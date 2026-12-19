@@ -1,3 +1,10 @@
+2026.12.19.17
+- Set up my bases: the step title no longer sits on top of the window title and the intro.
+- Set up my bases: when an armory build already has the base's curse and mundus, the guide loads it for both, instead of sending you to a mundus stone.
+- Set up my bases: your gear comes off into your bag before a base is saved, so bases hold no gear. It checks first that your bag has room.
+- Icon view: hovering a skill, champion star or gear piece shows the game's tooltip again.
+- The View drop-down now sits inside the side panel, so it no longer covers Copy backup and ESO-Hub.
+
 2026.12.19.16
 - New: Set up my bases. A guide that makes your bases for you, step by step: it backs up your armory, loads each armory build once at the armory to save its passives, picks one armory slot per base your variations use, finds the curse in your armory (or tells you where to get it), clears your skill, attribute and champion points with the game's respec where you stand, and saves each base to its armory slot. You only use the mundus stone and answer yes when something costs gold or overwrites a slot. Opens from Start here, with /farmory setup, or when offered the first time you open the window.
 - Needs a full game restart (not just /reloadui) the first time, because new files were added.

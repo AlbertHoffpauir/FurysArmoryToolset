@@ -168,6 +168,12 @@ local function ShowRole(var)
     local show = var ~= nil and not A.SetsPageOn()
     roleDrop:SetHidden(not show)
     viewDrop:SetHidden(not show)
+    -- 2026.12.19.17 (Albert: the drop-down covered Copy backup and ESO-Hub): it now sits inside the
+    -- side panel's top right, and the panel's text moves down under it while it shows.
+    local scroll, side = win:GetNamedChild("SideScroll"), win:GetNamedChild("Side")
+    scroll:ClearAnchors()
+    scroll:SetAnchor(TOPLEFT, side, TOPLEFT, 10, show and 44 or 8)
+    scroll:SetAnchor(BOTTOMRIGHT, side, BOTTOMRIGHT, -4, -8)
     if show then
         T().SetDrop(viewDrop, { prefix = GetString(FURYSARMORY_VIEW), choices = VIEW_CHOICES, value = A.SideView(), min = 120,
             tip = GetString(FURYSARMORY_VIEW_TIP),
@@ -893,6 +899,7 @@ local function Build()
     scribedLink:SetColor(T().VIOLET:UnpackRGBA())
     scribedLink:SetAnchor(TOPLEFT, sideRest, BOTTOMLEFT, 0, 8)
     scribedLink:SetWidth(330)
+    scribedLink:SetDrawLayer(DL_CONTROLS)   -- 2026.12.19.17: above the scroll area, so it takes the mouse
     scribedLink:SetMouseEnabled(true)
     scribedLink:SetHidden(true)
     scribedLink:SetHandler("OnMouseEnter", function(self) self:SetColor(T().TEXT:UnpackRGBA()) end)
@@ -903,10 +910,10 @@ local function Build()
             ShowPicked()
         end
     end)
-    -- 2026.12.19.14: Icons or Text, above the side panel's top right corner
+    -- 2026.12.19.14: Icons or Text; 2026.12.19.17: inside the side panel's top right corner
     viewDrop = T().DropDown("FurysArmoryWindowView", win)
     viewDrop:SetHeight(30)
-    viewDrop:SetAnchor(BOTTOMRIGHT, win:GetNamedChild("Side"), TOPRIGHT, 0, -4)
+    viewDrop:SetAnchor(TOPRIGHT, win:GetNamedChild("Side"), TOPRIGHT, -8, 7)
     viewDrop:SetHidden(true)
     roleDrop = T().DropDown("FurysArmoryWindowRole", win)
     roleDrop:SetHeight(30)

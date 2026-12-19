@@ -85,6 +85,15 @@ local function CurseSource(curse)
     end
 end
 
+-- An armory slot with this curse and this mundus (loading it gives both), or nil.
+local function BothSource(base)
+    if #(base.mundus or {}) == 0 then return nil end
+    local want = A.MundusText(base.mundus)
+    for b = 1, GetNumUnlockedArmoryBuilds() do
+        if GetArmoryBuildCurseType(b) == base.curse and A.MundusText(SlotMundus(b)) == want then return b end
+    end
+end
+
 local function SpentAttributes()
     local n = 0
     for _, attr in ipairs(A.ATTRS) do n = n + GetAttributeSpentPoints(attr) end
@@ -195,10 +204,14 @@ local function BaseLines(base, early)
     local out = {}
     local live = GetPlayerCurseType()
     local curseName = A.CurseName(base.curse)
+    -- 2026.12.19.17 (Albert: "I already have a build in the armory with that mundus"): a slot with
+    -- the curse and the mundus both is loaded for both
+    local both = not early and BothSource(base)
+    local mundusOk = early or #(base.mundus or {}) == 0 or A.MundusText(A.LiveMundus()) == A.MundusText(base.mundus)
     if live == base.curse then
         out[#out + 1] = { key = "curse", done = true, text = zo_strformat(GetString(FURYSARMORY_SETUP_L_CURSE_OK), curseName) }
     else
-        local src = CurseSource(base.curse)
+        local src = both or CurseSource(base.curse)
         if src then
             out[#out + 1] = { key = "curse", src = src, text = zo_strformat(GetString(FURYSARMORY_SETUP_L_CURSE_LOAD), curseName, src) }
         elseif base.curse == CURSE_TYPE_NONE then
@@ -209,8 +222,10 @@ local function BaseLines(base, early)
     end
     if not early then
         local want = A.MundusText(base.mundus)
-        if #(base.mundus or {}) == 0 or A.MundusText(A.LiveMundus()) == want then
+        if mundusOk then
             out[#out + 1] = { key = "mundus", done = true, text = zo_strformat(GetString(FURYSARMORY_SETUP_L_MUNDUS_OK), want) }
+        elseif both then
+            out[#out + 1] = { key = "mundus", src = both, text = zo_strformat(GetString(FURYSARMORY_SETUP_L_MUNDUS_LOAD), want, both) }
         else
             out[#out + 1] = { key = "mundus", text = zo_strformat(GetString(FURYSARMORY_SETUP_L_MUNDUS_GO), want) }
         end
@@ -366,14 +381,37 @@ local function SaveBase(base)
     T().Confirm(GetString(FURYSARMORY_SETUP_TITLE), zo_strformat(GetString(FURYSARMORY_SETUP_SAVE_ASK), base.slot, SlotName(base.slot)),
         zo_strformat(GetString(FURYSARMORY_SETUP_SAVE_BTN), base.slot), function()
             if busy or not ArmoryOpen() then return end
+            -- 2026.12.19.17 (Albert: "It didn't take off all the gear"): a base holds no gear, so
+            -- every worn piece goes into the bag first
+            local worn = {}
+            for _, slot in ipairs(A.GEAR) do
+                if GetItemLink(BAG_WORN, slot) ~= "" then worn[#worn + 1] = slot end
+            end
+            if #worn > GetNumBagFreeSlots(BAG_BACKPACK) then
+                ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.NEGATIVE_CLICK, zo_strformat(GetString(FURYSARMORY_SETUP_GEAR_NO_ROOM), #worn))
+                return
+            end
             busy, saveSlot, base.saving = "save", base.slot, true
-            SaveArmoryBuild(base.slot)
+            local function Save()
+                if not ArmoryOpen() then
+                    busy, base.saving = nil, nil
+                    ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.NEGATIVE_CLICK, GetString(FURYSARMORY_SETUP_SAVE_NEED_ARMORY))
+                    Refresh()
+                    return
+                end
+                SaveArmoryBuild(base.slot)
+            end
+            if #worn == 0 then
+                Save()
+            else
+                T().Paced(worn, function(slot) RequestUnequipItem(BAG_WORN, slot) end, 250, function() zo_callLater(Save, 800) end)
+            end
             zo_callLater(function()
                 if busy == "save" and saveSlot == base.slot then
                     busy, base.saving = nil, nil
                     Refresh()
                 end
-            end, 15000)
+            end, 15000 + #worn * 250)
         end)
 end
 
@@ -739,6 +777,13 @@ local function DrawBase(step)
             specs[#specs + 1] = { text = GetString(FURYSARMORY_OPEN_CROWN_STORE), tip = GetString(FURYSARMORY_OPENS_THE_CROWN_STORE_SEARCHED_FOR),
                                   click = function() ShowMarketAndSearch(CURE_SEARCH, MARKET_OPEN_OPERATION_DIRECT) end }
         end
+    elseif now and now.key == "mundus" and now.src then
+        if ArmoryOpen() then
+            specs[#specs + 1] = { text = zo_strformat(GetString(FURYSARMORY_SETUP_LOAD_SLOT_BTN), now.src), tip = GetString(FURYSARMORY_SETUP_LOAD_SLOT_TIP),
+                                  click = function() autoFailed[now.src] = nil Restore(now.src) end, enabled = not busy }
+        else
+            specs[#specs + 1] = Summon()
+        end
     elseif now and now.key == "mundus" then
         specs[#specs + 1] = { text = GetString(FURYSARMORY_TRAVEL_TO_NUBER_GUILD_HALL), tip = GetString(FURYSARMORY_TRAVELS_TO_FURY_S_GUILD_HALL),
                               click = function() HOUSING_SOCIAL_MANAGER:VisitHouse(GUILD_HALL_HOUSE, GUILD_HALL_OWNER) end }
@@ -902,7 +947,7 @@ local function AutoAct(step)
         end
     elseif step.key == "base" or step.key == "early" then
         for _, l in ipairs(BaseLines(step.base, step.key == "early")) do
-            if l.now and l.key == "curse" and l.src and not autoFailed[l.src] then Restore(l.src) end
+            if l.now and (l.key == "curse" or l.key == "mundus") and l.src and not autoFailed[l.src] then Restore(l.src) end
         end
     end
 end
@@ -978,8 +1023,9 @@ local function Build()
     header = WINDOW_MANAGER:CreateControl("FurysArmorySetupHeader", win, CT_LABEL)
     header:SetFont(T().FONT_SECTION)
     header:SetColor(T().BLUE:UnpackRGBA())
+    -- 2026.12.19.17 (Albert's screenshot: the step title sat on the window title): one anchor and a width
     header:SetAnchor(TOPLEFT, intro, BOTTOMLEFT, LEFT_W + 10, 10)
-    header:SetAnchor(TOPRIGHT, win, TOPRIGHT, -24, 0)
+    header:SetWidth(W - LEFT_W - 70)
     header:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)
     header:SetMaxLineCount(1)
     body = WINDOW_MANAGER:CreateControl("FurysArmorySetupBody", win, CT_LABEL)

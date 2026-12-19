@@ -55,8 +55,14 @@ local function Cell(size)
         local name = "FurysArmoryIconsCell" .. used.cells
         cell = WINDOW_MANAGER:CreateControl(name, pane, CT_BACKDROP)
         cell:SetEdgeTexture("", 1, 1, 2)
+        -- 2026.12.19.17 (Albert: no tooltip on hover): the scroll child sits on the BACKGROUND layer,
+        -- under the mouse-enabled scroll area, so the cells move up to the CONTROLS layer and the
+        -- icon itself takes no mouse.
+        cell:SetDrawLayer(DL_CONTROLS)
         cell:SetMouseEnabled(true)
         cell.icon = WINDOW_MANAGER:CreateControl(name .. "Icon", cell, CT_TEXTURE)
+        cell.icon:SetDrawLayer(DL_CONTROLS)
+        cell.icon:SetMouseEnabled(false)
         cell.icon:SetAnchor(TOPLEFT, cell, TOPLEFT, 2, 2)
         cell.icon:SetAnchor(BOTTOMRIGHT, cell, BOTTOMRIGHT, -2, -2)
         cell:SetHandler("OnMouseEnter", function(self)
