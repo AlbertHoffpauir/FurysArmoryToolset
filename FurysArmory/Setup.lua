@@ -1126,7 +1126,7 @@ function A.ShowSetup()
     -- much on the screen"): the guide is the only Fury's Armory Toolset window left open (a load
     -- that is running keeps its checklist)
     A.HideWalkthrough()
-    A.CloseWindow()
+    A.CloseWindowKeepMouse()
     A.HideBankSide()
     A.HideSetWindows()
     A.HideCopy()

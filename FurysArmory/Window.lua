@@ -979,6 +979,20 @@ function A.CloseWindow()
     end
 end
 
+-- 2026.12.19.24 (Albert: "the new clear windows works ... but the mouse is let go, I have to hit
+-- '.' to get it back"): closes the main window for a guide or checklist that opens in its place,
+-- and keeps the mouse cursor when the main window had it.
+function A.CloseWindowKeepMouse()
+    if not built then return end
+    local had = over or SCENE_MANAGER:IsShowing(A.SCENE)
+    A.CloseWindow()
+    if had then
+        zo_callLater(function()
+            if not SCENE_MANAGER:IsInUIMode() then SCENE_MANAGER:SetInUIMode(true) end
+        end, 300)
+    end
+end
+
 function A.ConfirmArmoryToVariations()
     T().Confirm(GetString(FURYSARMORY_FROM_ARMORY), zo_strformat(GetString(FURYSARMORY_MAKE_A_VARIATION_FROM_EACH_OF), GetNumUnlockedArmoryBuilds()),
         GetString(FURYSARMORY_MAKE_THEM), function() A.ArmoryToVariations() end)

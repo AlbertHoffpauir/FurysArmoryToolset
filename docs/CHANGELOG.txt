@@ -1,3 +1,6 @@
+2026.12.19.24
+- When Set up my bases or the load checklist closes the main window, the mouse cursor stays on, so you no longer have to press the UI mode key to click the guide or checklist.
+
 2026.12.19.23
 - Loading a variation: when the checklist opens, the addon's other windows close (main window, side window, Start here, Set up my bases, gear set, copy and ESO-Hub windows), so only the checklist stays on screen while you use the armory or a mundus stone.
 

@@ -679,7 +679,7 @@ function A.ShowChecklist(id)
     -- Fury's Armory Toolset window left open
     A.HideWalkthrough()
     A.HideSetup()
-    A.CloseWindow()
+    A.CloseWindowKeepMouse()
     A.HideBankSide()
     A.HideSetWindows()
     A.HideCopy()
