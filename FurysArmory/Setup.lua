@@ -122,30 +122,49 @@ end
 -- The plan: the bases the variations use, one armory slot each
 ------------------------------------------------------------------------------
 local function MakePlan()
-    local needed, order = {}, {}
+    local needed, order, noStone = {}, {}, {}
     for _, var in pairs(A.Char().vars) do
         local snap = var.snap
         -- a variation made from a never saved armory slot ("Blank") needs no base
         local empty = var.fromArmory and #(snap and snap.skills or {}) == 0
+        -- 2026.12.19.18 (Albert: "it also built me two clean lady bases"): a variation saved with
+        -- no mundus doesn't get a base of its own (a mundus can't be taken off, so that base was
+        -- saved with the stone you had on and doubled another one); it joins a base with its curse.
         if snap and not snap.anyBase and snap.curse ~= nil and not empty then
-            local key = A.BaseText(snap)
-            if not needed[key] then
-                needed[key] = { curse = snap.curse, mundus = snap.mundus or {}, names = {} }
-                order[#order + 1] = needed[key]
+            if #(snap.mundus or {}) == 0 then
+                noStone[#noStone + 1] = { curse = snap.curse, name = var.name }
+            else
+                local key = A.BaseText(snap)
+                if not needed[key] then
+                    needed[key] = { curse = snap.curse, mundus = snap.mundus, names = {} }
+                    order[#order + 1] = needed[key]
+                end
+                table.insert(needed[key].names, var.name)
             end
-            table.insert(needed[key].names, var.name)
         end
+    end
+    -- the mundus the variations use most (or the one you have on)
+    local stone, most = nil, -1
+    for _, base in ipairs(order) do
+        if #base.names > most then stone, most = base.mundus, #base.names end
+    end
+    stone = stone or A.LiveMundus()
+    for _, v in ipairs(noStone) do
+        local home
+        for _, base in ipairs(order) do
+            if base.curse == v.curse and (not home or #base.names > #home.names) then home = base end
+        end
+        if not home then
+            home = { curse = v.curse, mundus = stone, names = {} }
+            order[#order + 1] = home
+        end
+        table.insert(home.names, v.name)
     end
     -- 2026.12.19.18 (Albert: "it never offered to make me a WW and a Vamp build for the first two
     -- slots. this should be the first recommendation as it give the most possibilities"): with two or
     -- more armory slots, a Vampire and a Werewolf base are always in the plan, on the mundus your
     -- variations use most (or the one you have on).
     if GetNumUnlockedArmoryBuilds() >= 2 then
-        local stone, most = nil, -1
-        for _, base in ipairs(order) do
-            if #base.mundus > 0 and #base.names > most then stone, most = base.mundus, #base.names end
-        end
-        stone = stone or A.LiveMundus()
         for _, curse in ipairs({ CURSE_TYPE_VAMPIRE, CURSE_TYPE_WEREWOLF }) do
             local have = false
             for _, base in ipairs(order) do

@@ -1,6 +1,7 @@
 2026.12.19.18
 - Set up my bases: with two or more armory slots, the plan now always offers a Vampire base and a Werewolf base first (on the mundus your variations use most), so any variation can go either way. Your other bases follow.
 - Set up my bases: mundus stones compare in a fixed order, so a build with the Twice-Born Star's two stones is found in the armory too.
+- Set up my bases: a variation saved with no mundus no longer gets a base of its own (that base was saved with the stone you had on and doubled another one). It joins a base with the same curse.
 - Set up my bases: clearing your points waits 15 seconds after the skill respec before it clears your attributes, so the game no longer answers that the attribute respec is on cooldown.
 
 2026.12.19.17
