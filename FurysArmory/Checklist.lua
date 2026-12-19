@@ -674,6 +674,16 @@ function A.ShowChecklist(id)
     -- a tank on another base): the armory restore for the base swaps your gear before the load
     -- starts, so the gear you had on is read now, while it is still on.
     startGear = A.WornGear()
+    -- 2026.12.19.22 (Albert: "having both the Armory toolkit main window and the checklist while
+    -- trying to open things like the mundus and the armory is too much"): the checklist is the only
+    -- Fury's Armory Toolset window left open
+    A.HideWalkthrough()
+    A.HideSetup()
+    A.CloseWindow()
+    A.HideBankSide()
+    A.HideSetWindows()
+    A.HideCopy()
+    A.HideHubImport()
     win:SetHidden(false)
     A.RefreshChecklist(true)
     EVENT_MANAGER:UnregisterForUpdate(POLL)
