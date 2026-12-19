@@ -1252,7 +1252,7 @@ SafeAddString(FURYSARMORY_SETUP_BASE_TEXT, "Chaque ligne se coche toute seule qu
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_OK, "Malédiction : <<1>>", 1)
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_LOAD, "Malédiction : <<1>>. À l'arsenal je charge l'emplacement <<2>>, qui l'a.", 1)
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_CURE, "Malédiction : aucune. Prenez le remède gratuit vampire/loup-garou dans la boutique à couronnes.", 1)
-SafeAddString(FURYSARMORY_SETUP_L_CURSE_NEED, "Malédiction : <<1>>. Obtenez-la d'abord (étape Obtenir votre malédiction).", 1)
+SafeAddString(FURYSARMORY_SETUP_L_CURSE_NEED, "Malédiction : <<1>>. Obtenez-la avec la quête ci-dessous. Ceci se coche tout seul.", 1)
 SafeAddString(FURYSARMORY_SETUP_L_MUNDUS_OK, "Mundus : <<1>>", 1)
 SafeAddString(FURYSARMORY_SETUP_L_MUNDUS_GO, "Mundus : <<1>>. La plupart des halls de guilde ont toutes les pierres : allez dans le vôtre et utilisez-la. Pas de pierres chez vous ? Utilisez le hall de guilde nUber.", 1)
 SafeAddString(FURYSARMORY_SETUP_L_POINTS_OK, "Points : rien de dépensé", 1)
@@ -1302,3 +1302,5 @@ SafeAddString(FURYSARMORY_SETUP_GEAR_NO_ROOM, "Votre équipement est retiré ava
 
 -- 2026.12.19.18: suggested Vampire and Werewolf bases
 SafeAddString(FURYSARMORY_SETUP_PLAN_SUGGESTED, "conseillé, pour que chaque variante puisse être vampire ou loup-garou", 1)
+SafeAddString(FURYSARMORY_SETUP_L_CURSE_SWAP, "Malédiction : votre malédiction <<1>> part d'abord (impossible d'avoir les deux). À l'arsenal, je charge l'emplacement <<2>>, qui n'en a pas.", 1)
+SafeAddString(FURYSARMORY_SETUP_L_CURSE_CURE_FIRST, "Malédiction : votre malédiction <<1>> part d'abord (impossible d'avoir les deux). Prenez le remède gratuit vampire/loup-garou dans la boutique à couronnes.", 1)

@@ -1,3 +1,6 @@
+2026.12.19.19
+- Set up my bases: the separate Get your curse step is gone. Each base gets its own curse in its own step, so the Vampire base is saved before you go for Werewolf (you can only carry one curse). Before the second curse, the guide loads an armory build with no curse to take the first one off, or points you to the free cure when no such build exists.
+
 2026.12.19.18
 - Set up my bases: with two or more armory slots, the plan now always offers a Vampire base and a Werewolf base first (on the mundus your variations use most), so any variation can go either way. Your other bases follow.
 - Set up my bases: mundus stones compare in a fixed order, so a build with the Twice-Born Star's two stones is found in the armory too.

@@ -1252,7 +1252,7 @@ SafeAddString(FURYSARMORY_SETUP_BASE_TEXT, "Jede Zeile hakt sich selbst ab, wenn
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_OK, "Fluch: <<1>>", 1)
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_LOAD, "Fluch: <<1>>. Am Arsenal lade ich Platz <<2>>, der ihn hat.", 1)
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_CURE, "Fluch: keiner. Hol dir die kostenlose Vampir-/Werwolf-Heilung im Kronen-Shop.", 1)
-SafeAddString(FURYSARMORY_SETUP_L_CURSE_NEED, "Fluch: <<1>>. Hol ihn zuerst (Schritt Fluch holen).", 1)
+SafeAddString(FURYSARMORY_SETUP_L_CURSE_NEED, "Fluch: <<1>>. Hol ihn mit der Quest unten. Das hakt sich von selbst ab.", 1)
 SafeAddString(FURYSARMORY_SETUP_L_MUNDUS_OK, "Mundus: <<1>>", 1)
 SafeAddString(FURYSARMORY_SETUP_L_MUNDUS_GO, "Mundus: <<1>>. Die meisten Gildenhallen haben alle Mundussteine: geh in deine Gildenhalle und benutze ihn. Keine Steine in deiner? Nimm die nUber-Gildenhalle.", 1)
 SafeAddString(FURYSARMORY_SETUP_L_POINTS_OK, "Punkte: nichts ausgegeben", 1)
@@ -1302,3 +1302,5 @@ SafeAddString(FURYSARMORY_SETUP_GEAR_NO_ROOM, "Deine Ausrüstung kommt vor dem S
 
 -- 2026.12.19.18: suggested Vampire and Werewolf bases
 SafeAddString(FURYSARMORY_SETUP_PLAN_SUGGESTED, "empfohlen, damit jede Variante Vampir oder Werwolf sein kann", 1)
+SafeAddString(FURYSARMORY_SETUP_L_CURSE_SWAP, "Fluch: Dein <<1>>-Fluch muss zuerst weg (beide gehen nicht). Am Arsenal lade ich Platz <<2>>, der keinen Fluch hat.", 1)
+SafeAddString(FURYSARMORY_SETUP_L_CURSE_CURE_FIRST, "Fluch: Dein <<1>>-Fluch muss zuerst weg (beide gehen nicht). Hol dir die kostenlose Vampir-/Werwolf-Heilung im Kronen-Shop.", 1)

@@ -1252,7 +1252,7 @@ SafeAddString(FURYSARMORY_SETUP_BASE_TEXT, "Каждая строка отмеч
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_OK, "Проклятие: <<1>>", 1)
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_LOAD, "Проклятие: <<1>>. У арсенала я загружу ячейку <<2>>, где оно есть.", 1)
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_CURE, "Проклятие: нет. Заберите бесплатное лечение от вампиризма/ликантропии в магазине кронов.", 1)
-SafeAddString(FURYSARMORY_SETUP_L_CURSE_NEED, "Проклятие: <<1>>. Сначала получите его (шаг «Получить проклятие»).", 1)
+SafeAddString(FURYSARMORY_SETUP_L_CURSE_NEED, "Проклятие: <<1>>. Получите его заданием ниже. Отметится само.", 1)
 SafeAddString(FURYSARMORY_SETUP_L_MUNDUS_OK, "Мундус: <<1>>", 1)
 SafeAddString(FURYSARMORY_SETUP_L_MUNDUS_GO, "Мундус: <<1>>. В большинстве гильдхоллов есть все камни: идите в свой и активируйте. Нет камней? Используйте гильдхолл nUber.", 1)
 SafeAddString(FURYSARMORY_SETUP_L_POINTS_OK, "Очки: ничего не потрачено", 1)
@@ -1302,3 +1302,5 @@ SafeAddString(FURYSARMORY_SETUP_GEAR_NO_ROOM, "Снаряжение снимае
 
 -- 2026.12.19.18: suggested Vampire and Werewolf bases
 SafeAddString(FURYSARMORY_SETUP_PLAN_SUGGESTED, "рекомендуется: любой вариант сможет быть вампиром или вервольфом", 1)
+SafeAddString(FURYSARMORY_SETUP_L_CURSE_SWAP, "Проклятие: сначала уходит ваше проклятие «<<1>>» (оба сразу нельзя). У арсенала я загружу ячейку <<2>> без проклятия.", 1)
+SafeAddString(FURYSARMORY_SETUP_L_CURSE_CURE_FIRST, "Проклятие: сначала уходит ваше проклятие «<<1>>» (оба сразу нельзя). Заберите бесплатное лечение от вампиризма/ликантропии в магазине крон.", 1)

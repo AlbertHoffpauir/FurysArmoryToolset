@@ -235,21 +235,6 @@ local function NextPassive()
     end
 end
 
-local function NeededCurses()
-    local s, list, seen = S(), {}, {}
-    for _, base in ipairs(s.plan or {}) do
-        if base.slot and not base.skip and base.curse ~= CURSE_TYPE_NONE and not seen[base.curse] then
-            seen[base.curse] = true
-            list[#list + 1] = base.curse
-        end
-    end
-    return list
-end
-
-local function CurseReady(curse)
-    return GetPlayerCurseType() == curse or CurseSource(curse) ~= nil
-end
-
 -- The lines of a base step, in the order they are done.
 local function BaseLines(base, early)
     local s = S()
@@ -268,8 +253,18 @@ local function BaseLines(base, early)
             out[#out + 1] = { key = "curse", src = src, text = zo_strformat(GetString(FURYSARMORY_SETUP_L_CURSE_LOAD), curseName, src) }
         elseif base.curse == CURSE_TYPE_NONE then
             out[#out + 1] = { key = "curse", cure = true, text = GetString(FURYSARMORY_SETUP_L_CURSE_CURE) }
+        elseif live ~= CURSE_TYPE_NONE then
+            -- 2026.12.19.18 (Albert: "you can't get WW as long as you are vamp ... get curse, save to
+            -- game armory, cleanse, get second curse"): the curse you have goes first; an armory slot
+            -- with no curse takes it off for free
+            local clean = CurseSource(CURSE_TYPE_NONE)
+            if clean then
+                out[#out + 1] = { key = "curse", src = clean, text = zo_strformat(GetString(FURYSARMORY_SETUP_L_CURSE_SWAP), A.CurseName(live), clean) }
+            else
+                out[#out + 1] = { key = "curse", cure = true, text = zo_strformat(GetString(FURYSARMORY_SETUP_L_CURSE_CURE_FIRST), A.CurseName(live)) }
+            end
         else
-            out[#out + 1] = { key = "curse", text = zo_strformat(GetString(FURYSARMORY_SETUP_L_CURSE_NEED), curseName) }
+            out[#out + 1] = { key = "curse", need = base.curse, text = zo_strformat(GetString(FURYSARMORY_SETUP_L_CURSE_NEED), curseName) }
         end
     end
     if not early then
@@ -315,17 +310,9 @@ local function Steps()
     Add({ key = "passives", name = GetString(FURYSARMORY_SETUP_S_PASSIVES), done = passDone })
     Add({ key = "plan", name = GetString(FURYSARMORY_SETUP_S_PLAN), done = s and s.plan ~= nil })
     if s and s.plan then
-        local curses = NeededCurses()
-        if #curses > 0 then
-            local ok = true
-            for _, curse in ipairs(curses) do
-                if not CurseReady(curse) and not s.curseSkip[curse] then ok = false end
-            end
-            Add({ key = "curse", name = GetString(FURYSARMORY_SETUP_S_CURSE), done = ok })
-        end
         for i, base in ipairs(s.plan) do
             if base.slot then
-                Add({ key = "base", index = i, base = base, done = base.made or base.skip or (s.curseSkip[base.curse] and true),
+                Add({ key = "base", index = i, base = base, done = base.made or base.skip,
                       name = zo_strformat(GetString(FURYSARMORY_SETUP_S_BASE), A.BaseText(base)) })
             end
         end
@@ -710,7 +697,7 @@ end
 ------------------------------------------------------------------------------
 local function Start()
     local c = A.Char()
-    local s = { started = true, passDone = {}, passSkip = {}, curseSkip = {} }
+    local s = { started = true, passDone = {}, passSkip = {} }
     c.setup = s
     A.BackupArmory(true)
     A.ArmoryToVariations()
@@ -814,9 +801,15 @@ local function DrawBase(step)
         body:SetText(zo_strformat(GetString(FURYSARMORY_SETUP_BASE_TEXT), base.slot))
     end
     local list = BaseLines(base, early)
-    lines:SetText(LineText(list))
     local now
     for _, l in ipairs(list) do if l.now then now = l break end end
+    local text = LineText(list)
+    if now and now.need == CURSE_TYPE_VAMPIRE then
+        text = text .. "\n\n" .. GetString(FURYSARMORY_SETUP_VAMP_HOW)
+    elseif now and now.need == CURSE_TYPE_WEREWOLF then
+        text = text .. "\n\n" .. GetString(FURYSARMORY_SETUP_WW_HOW)
+    end
+    lines:SetText(text)
     local specs = {}
     if now and now.key == "curse" then
         if now.src then
@@ -926,40 +919,6 @@ local function DrawPlan()
     })
 end
 
-local function DrawCurse()
-    local s = S()
-    header:SetText(GetString(FURYSARMORY_SETUP_S_CURSE))
-    body:SetText(GetString(FURYSARMORY_SETUP_CURSE_TEXT))
-    local rows, missing = {}, nil
-    for _, curse in ipairs(NeededCurses()) do
-        local name = A.CurseName(curse)
-        local src = CurseSource(curse)
-        if GetPlayerCurseType() == curse then
-            rows[#rows + 1] = { done = true, text = zo_strformat(GetString(FURYSARMORY_SETUP_CURSE_ON), name) }
-        elseif src then
-            rows[#rows + 1] = { done = true, text = zo_strformat(GetString(FURYSARMORY_SETUP_CURSE_HAVE), name, src, SlotName(src)) }
-        elseif s.curseSkip[curse] then
-            rows[#rows + 1] = { done = true, text = zo_strformat(GetString(FURYSARMORY_SETUP_CURSE_SKIPPED), name) }
-        else
-            rows[#rows + 1] = { now = missing == nil, text = zo_strformat(GetString(FURYSARMORY_SETUP_CURSE_NEED), name) }
-            if not missing then missing = curse end
-        end
-    end
-    local text = LineText(rows)
-    if missing == CURSE_TYPE_VAMPIRE then
-        text = text .. "\n\n" .. GetString(FURYSARMORY_SETUP_VAMP_HOW)
-    elseif missing == CURSE_TYPE_WEREWOLF then
-        text = text .. "\n\n" .. GetString(FURYSARMORY_SETUP_WW_HOW)
-    end
-    lines:SetText(text)
-    local specs = {}
-    if missing then
-        specs[#specs + 1] = { text = GetString(FURYSARMORY_SETUP_SKIP_CURSE), tip = GetString(FURYSARMORY_SETUP_SKIP_CURSE_TIP),
-                              click = function() s.curseSkip[missing] = true Refresh() end }
-    end
-    SetButtons(specs)
-end
-
 local function DrawDone()
     local s = S()
     header:SetText(GetString(FURYSARMORY_SETUP_S_DONE))
@@ -1025,7 +984,6 @@ Refresh = function()
     elseif step.key == "early" or step.key == "base" then DrawBase(step)
     elseif step.key == "passives" then DrawPassives()
     elseif step.key == "plan" then DrawPlan()
-    elseif step.key == "curse" then DrawCurse()
     else DrawDone() end
     AutoAct(step)
 end

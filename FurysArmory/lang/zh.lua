@@ -1252,7 +1252,7 @@ SafeAddString(FURYSARMORY_SETUP_BASE_TEXT, "每行满足时会自动打勾。军
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_OK, "诅咒:<<1>>", 1)
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_LOAD, "诅咒:<<1>>。在军械库我会载入带有它的栏位<<2>>。", 1)
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_CURE, "诅咒:无。在皇冠商店领取免费的吸血鬼/狼人治疗。", 1)
-SafeAddString(FURYSARMORY_SETUP_L_CURSE_NEED, "诅咒:<<1>>。请先获得(“获得诅咒”一步)。", 1)
+SafeAddString(FURYSARMORY_SETUP_L_CURSE_NEED, "诅咒:<<1>>。用下面的任务获得。会自动打勾。", 1)
 SafeAddString(FURYSARMORY_SETUP_L_MUNDUS_OK, "曼德斯:<<1>>", 1)
 SafeAddString(FURYSARMORY_SETUP_L_MUNDUS_GO, "曼德斯:<<1>>。大多数公会大厅都有全部曼德斯石:去你的公会大厅使用它。你的没有?使用 nUber 公会大厅。", 1)
 SafeAddString(FURYSARMORY_SETUP_L_POINTS_OK, "点数:未花费", 1)
@@ -1302,3 +1302,5 @@ SafeAddString(FURYSARMORY_SETUP_GEAR_NO_ROOM, "保存前会卸下装备:请先�
 
 -- 2026.12.19.18: suggested Vampire and Werewolf bases
 SafeAddString(FURYSARMORY_SETUP_PLAN_SUGGESTED, "推荐:让任何变体都能成为吸血鬼或狼人", 1)
+SafeAddString(FURYSARMORY_SETUP_L_CURSE_SWAP, "诅咒:先去掉你的<<1>>诅咒(两种不能同时拥有)。我会在军械库加载没有诅咒的栏位 <<2>>。", 1)
+SafeAddString(FURYSARMORY_SETUP_L_CURSE_CURE_FIRST, "诅咒:先去掉你的<<1>>诅咒(两种不能同时拥有)。在皇冠商店领取免费的吸血鬼/狼人治疗。", 1)

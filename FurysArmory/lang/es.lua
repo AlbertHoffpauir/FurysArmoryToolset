@@ -1252,7 +1252,7 @@ SafeAddString(FURYSARMORY_SETUP_BASE_TEXT, "Cada línea se marca sola cuando est
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_OK, "Maldición: <<1>>", 1)
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_LOAD, "Maldición: <<1>>. En la armería cargo la ranura <<2>>, que la tiene.", 1)
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_CURE, "Maldición: ninguna. Reclama la cura gratuita de vampiro/hombre lobo en la tienda de coronas.", 1)
-SafeAddString(FURYSARMORY_SETUP_L_CURSE_NEED, "Maldición: <<1>>. Consíguela primero (paso Conseguir tu maldición).", 1)
+SafeAddString(FURYSARMORY_SETUP_L_CURSE_NEED, "Maldición: <<1>>. Consíguela con la misión de abajo. Esto se marca solo.", 1)
 SafeAddString(FURYSARMORY_SETUP_L_MUNDUS_OK, "Mundus: <<1>>", 1)
 SafeAddString(FURYSARMORY_SETUP_L_MUNDUS_GO, "Mundus: <<1>>. La mayoría de salones de hermandad tienen todas las piedras: ve al tuyo y úsala. ¿No hay piedras en el tuyo? Usa el salón de nUber.", 1)
 SafeAddString(FURYSARMORY_SETUP_L_POINTS_OK, "Puntos: nada gastado", 1)
@@ -1302,3 +1302,5 @@ SafeAddString(FURYSARMORY_SETUP_GEAR_NO_ROOM, "Tu equipo se quita antes de guard
 
 -- 2026.12.19.18: suggested Vampire and Werewolf bases
 SafeAddString(FURYSARMORY_SETUP_PLAN_SUGGESTED, "recomendado, para que cualquier variante pueda ser vampiro o hombre lobo", 1)
+SafeAddString(FURYSARMORY_SETUP_L_CURSE_SWAP, "Maldición: tu maldición de <<1>> se va primero (no puedes tener las dos). En la armería cargo la ranura <<2>>, que no tiene maldición.", 1)
+SafeAddString(FURYSARMORY_SETUP_L_CURSE_CURE_FIRST, "Maldición: tu maldición de <<1>> se va primero (no puedes tener las dos). Reclama la cura gratuita de vampiro/hombre lobo en la tienda de coronas.", 1)

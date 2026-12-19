@@ -81,9 +81,8 @@ Open it from Start here, with `/farmory setup`, or say yes when it is offered th
 1. **Back up**: a written copy of your armory, a variation from each armory build, and a variation called "Before base setup" of what you have on now.
 2. **Keep your curse**: only if you are a Vampire or Werewolf and no armory build holds that curse. That base is made first, because loading your other builds would take the curse away.
 3. **Save each build's passives**: open an armory station (or summon your armory assistant) and the addon loads each armory build once and copies every passive.
-4. **Choose your bases**: the bases your variations use, one armory slot each, Vampire and Werewolf first. Pick "nothing spent" (one respec now, every load free after) or "keep my points".
-5. **Get your curse**: only for a curse no armory build holds and you don't have. The guide says where (the Update 49 shrines in Auridon, Glenumbra and Stonefalls) and waits as long as the quest takes.
-6. **Make each base**: the addon loads the armory build that holds the curse, sends you to a mundus stone (most guild halls have all of them; the nUber guild hall button is there if yours doesn't), clears your skill, attribute and champion points with the game's respec where you stand, and saves the base to its armory slot.
+4. **Choose your bases**: the bases your variations use, one armory slot each. With two or more slots a Vampire base and a Werewolf base come first, so any variation can go either way. Picks in Auridon, Glenumbra and Stonefalls) and waits as long as the quest takes.
+5. **Make each base**, one at a time: the addon loads the armory build that holds the curse. If no build holds it, the guide says where to get it (the Update 49 shrines in Auridon, Glenumbra and Stonefalls) and waits as long as the quest takes. You can only carry one curse, so before the second one it loads a build with no curse to take the first off. Then it sends you to a mundus stone (most guild halls have all of them; the nUber guild hall button is there if yours doesn't), clears your skill, attribute and champion points with the game's respec where you stand, and saves the base to its armory slot.
 
 Close it any time; it opens again at the same step.
 

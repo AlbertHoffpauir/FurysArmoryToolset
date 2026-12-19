@@ -1258,7 +1258,7 @@ ZO_CreateStringId("FURYSARMORY_SETUP_BASE_TEXT", "Each line ticks by itself when
 ZO_CreateStringId("FURYSARMORY_SETUP_L_CURSE_OK", "Curse: <<1>>")
 ZO_CreateStringId("FURYSARMORY_SETUP_L_CURSE_LOAD", "Curse: <<1>>. At the armory I load slot <<2>>, which holds it.")
 ZO_CreateStringId("FURYSARMORY_SETUP_L_CURSE_CURE", "Curse: Clean. Claim the free Vampire/Werewolf cure in the Crown Store.")
-ZO_CreateStringId("FURYSARMORY_SETUP_L_CURSE_NEED", "Curse: <<1>>. Get it first (step Get your curse).")
+ZO_CreateStringId("FURYSARMORY_SETUP_L_CURSE_NEED", "Curse: <<1>>. Get it from the quest below. This ticks by itself.")
 ZO_CreateStringId("FURYSARMORY_SETUP_L_MUNDUS_OK", "Mundus: <<1>>")
 ZO_CreateStringId("FURYSARMORY_SETUP_L_MUNDUS_GO", "Mundus: <<1>>. Most guild halls have every mundus stone: go to your guild hall and use it. No stones in yours? Use the nUber guild hall.")
 ZO_CreateStringId("FURYSARMORY_SETUP_L_POINTS_OK", "Points: nothing spent")
@@ -1308,3 +1308,5 @@ ZO_CreateStringId("FURYSARMORY_SETUP_GEAR_NO_ROOM", "Your gear comes off before 
 
 -- 2026.12.19.18: suggested Vampire and Werewolf bases
 ZO_CreateStringId("FURYSARMORY_SETUP_PLAN_SUGGESTED", "suggested, so any variation can go Vampire or Werewolf")
+ZO_CreateStringId("FURYSARMORY_SETUP_L_CURSE_SWAP", "Curse: your <<1>> curse goes first (you can't have both). At the armory I load slot <<2>>, which has no curse.")
+ZO_CreateStringId("FURYSARMORY_SETUP_L_CURSE_CURE_FIRST", "Curse: your <<1>> curse goes first (you can't have both). Claim the free Vampire/Werewolf cure in the Crown Store.")

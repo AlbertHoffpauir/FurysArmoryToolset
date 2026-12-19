@@ -1252,7 +1252,7 @@ SafeAddString(FURYSARMORY_SETUP_BASE_TEXT, "各行は条件を満たすと自動
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_OK, "呪い: <<1>>", 1)
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_LOAD, "呪い: <<1>>。アーモリーで、それを持つ枠<<2>>を読み込みます。", 1)
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_CURE, "呪い: なし。クラウンストアの無料の吸血鬼/ウェアウルフ治療を受け取ってください。", 1)
-SafeAddString(FURYSARMORY_SETUP_L_CURSE_NEED, "呪い: <<1>>。先に手に入れてください(手順「呪いを得る」)。", 1)
+SafeAddString(FURYSARMORY_SETUP_L_CURSE_NEED, "呪い: <<1>>。下のクエストで手に入れてください。自動でチェックされます。", 1)
 SafeAddString(FURYSARMORY_SETUP_L_MUNDUS_OK, "ムンダス: <<1>>", 1)
 SafeAddString(FURYSARMORY_SETUP_L_MUNDUS_GO, "ムンダス: <<1>>。多くのギルドホールにはすべてのムンダスストーンがあります。自分のギルドホールで使ってください。ない場合はnUberのギルドホールへ。", 1)
 SafeAddString(FURYSARMORY_SETUP_L_POINTS_OK, "ポイント: 未使用", 1)
@@ -1302,3 +1302,5 @@ SafeAddString(FURYSARMORY_SETUP_GEAR_NO_ROOM, "保存の前に装備を外しま
 
 -- 2026.12.19.18: suggested Vampire and Werewolf bases
 SafeAddString(FURYSARMORY_SETUP_PLAN_SUGGESTED, "おすすめ: どのバリエーションも吸血鬼かウェアウルフにできます", 1)
+SafeAddString(FURYSARMORY_SETUP_L_CURSE_SWAP, "呪い: まず<<1>>の呪いを外します(両方は持てません)。アーモリーで呪いのないスロット<<2>>を読み込みます。", 1)
+SafeAddString(FURYSARMORY_SETUP_L_CURSE_CURE_FIRST, "呪い: まず<<1>>の呪いを外します(両方は持てません)。クラウンストアの無料の吸血鬼/ウェアウルフ治療を受け取ってください。", 1)
