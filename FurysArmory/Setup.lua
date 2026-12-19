@@ -119,6 +119,17 @@ local function SpentAttributes()
     return n
 end
 
+-- Skill points spent now (class mastery apart, as the game counts it).
+local function SpentSkills()
+    local n = 0
+    for _, typeData in SKILLS_DATA_MANAGER:SkillTypeIterator() do
+        for _, line in typeData:SkillLineIterator() do
+            if not line:IsClassMastery() then n = n + line:GetNumPointsAllocated() end
+        end
+    end
+    return n
+end
+
 local function SpentChampion()
     local n = 0
     for i = 1, GetNumChampionDisciplines() do n = n + GetNumSpentChampionPoints(GetChampionDisciplineId(i)) end
@@ -286,7 +297,9 @@ local function BaseLines(base, early)
     end
     if s.keep and not early then
         out[#out + 1] = { key = "points", done = true, text = GetString(FURYSARMORY_SETUP_L_POINTS_KEEP) }
-    elseif s.cleared and SpentAttributes() == 0 and SpentChampion() == 0 and GetAvailableSkillPoints() >= (s.freeSkill or 0) then
+    -- 2026.12.19.25 (Albert: "it keeps asking me to clear ... even after loading a clean base ...
+    -- put in a check to see if they are already clear"): nothing spent counts, however it got there
+    elseif SpentSkills() == 0 and SpentAttributes() == 0 and SpentChampion() == 0 then
         out[#out + 1] = { key = "points", done = true, text = GetString(FURYSARMORY_SETUP_L_POINTS_OK) }
     else
         out[#out + 1] = { key = "points", text = GetString(FURYSARMORY_SETUP_L_POINTS_DO) }
@@ -643,6 +656,7 @@ ClearNext = function()
         return
     end
     local wait = CooldownLeft()
+    if not job.skills and SpentSkills() == 0 then job.skills = true end   -- already clear
     if not job.skills then
         if wait > 0 then
             job.waitUntil = GetGameTimeMilliseconds() + wait

@@ -1,3 +1,6 @@
+2026.12.19.25
+- Set up my bases: the points line ticks by itself when no skill, attribute or champion points are spent, however they got that way (for example after loading a base saved with nothing spent). Clearing skips the skill respec when no skill points are spent.
+
 2026.12.19.24
 - When Set up my bases or the load checklist closes the main window, the mouse cursor stays on, so you no longer have to press the UI mode key to click the guide or checklist.
 
