@@ -45,11 +45,14 @@ local function Hex(color) return "|c" .. color:ToHex() end
 local function Paint(text, color) return Hex(color) .. text .. "|r" end
 
 local function CooldownLeft(gap)
+    -- 2026.12.19.20 (Albert: "Equip failed: You are on cooldown" right after a save): the game's
+    -- own armory cooldown counts too (a save starts it)
+    local armory = GetArmoryOperationsCooldownRemaining()
     local last = A.SV().lastRespecMs
-    if not last then return 0 end
+    if not last then return armory end
     local since = GetGameTimeMilliseconds() - last
-    if since < 0 then return 0 end
-    return zo_max(0, (gap or RESPEC_GAP_MS) - since)
+    if since < 0 then return armory end
+    return zo_max(armory, (gap or RESPEC_GAP_MS) - since)
 end
 
 local function ArmoryOpen() return ARMORY_KEYBOARD_FRAGMENT:IsShowing() end
@@ -380,7 +383,13 @@ local function OnRestored(_, result, b)
     elseif (result == ARMORY_BUILD_RESTORE_RESULT_BUSY or result == ARMORY_BUILD_RESTORE_RESULT_COOLDOWN) and restoreTries < 4 then
         restoreTries = restoreTries + 1
         s.passWait = nil   -- tried again by itself once the gap is over
-        ZO_Dialogs_ReleaseDialog("ARMORY_BUILD_RESTORE_FAILED_DIALOG")
+        -- the game's "Equip failed" pop-up opens right after this event: close it
+        local tries = 0
+        local function CloseFailed()
+            tries = tries + 1
+            if not ZO_Dialogs_ReleaseDialog("ARMORY_BUILD_RESTORE_FAILED_DIALOG") and tries < 10 then zo_callLater(CloseFailed, 300) end
+        end
+        CloseFailed()
         A.SV().lastRespecMs = GetGameTimeMilliseconds()   -- wait a full gap before trying again
     else
         restoreTries = 0
@@ -438,6 +447,9 @@ local function SaveBase(base)
                     Refresh()
                     return
                 end
+                -- 2026.12.19.20: wait out the game's armory cooldown (a load just before starts it)
+                local wait = GetArmoryOperationsCooldownRemaining()
+                if wait > 0 then zo_callLater(Save, wait + 200) return end
                 SaveArmoryBuild(base.slot)
             end
             if #worn == 0 then
@@ -450,7 +462,7 @@ local function SaveBase(base)
                     busy, base.saving = nil, nil
                     Refresh()
                 end
-            end, 15000 + #worn * 250)
+            end, 15000 + #worn * 250 + GetArmoryOperationsCooldownRemaining())
         end)
 end
 

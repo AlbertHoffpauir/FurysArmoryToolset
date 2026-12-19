@@ -1,3 +1,6 @@
+2026.12.19.21
+- Set up my bases: the guide waits out the game's armory cooldown before it loads or saves a build, so you no longer get "Equip failed: You are on cooldown" right after a base is saved.
+
 2026.12.19.20
 - Set up my bases: every step that needs an armory station now offers your armory assistant (if you have one) and the nUber guild hall, and says you can also place an armory station in your own home. Buttons wrap to a second row when they don't fit.
 
