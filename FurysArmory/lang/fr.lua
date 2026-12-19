@@ -1304,3 +1304,7 @@ SafeAddString(FURYSARMORY_SETUP_GEAR_NO_ROOM, "Votre équipement est retiré ava
 SafeAddString(FURYSARMORY_SETUP_PLAN_SUGGESTED, "conseillé, pour que chaque variante puisse être vampire ou loup-garou", 1)
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_SWAP, "Malédiction : votre malédiction <<1>> part d'abord (impossible d'avoir les deux). À l'arsenal, je charge l'emplacement <<2>>, qui n'en a pas.", 1)
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_CURE_FIRST, "Malédiction : votre malédiction <<1>> part d'abord (impossible d'avoir les deux). Prenez le remède gratuit vampire/loup-garou dans la boutique à couronnes.", 1)
+
+-- 2026.12.19.19: ways to an armory station
+SafeAddString(FURYSARMORY_SETUP_HALL_ARMORY_TIP, "Voyage vers le hall de guilde nUber, qui a une station d'arsenal.", 1)
+SafeAddString(FURYSARMORY_SETUP_ARMORY_WHERE, "Il faut une station d'arsenal. Invoquez votre assistant d'arsenal si vous en avez un, ou allez dans un hall de guilde qui en a une (le hall nUber en a une). Vous pouvez aussi placer une station d'arsenal dans votre maison et le faire là.", 1)

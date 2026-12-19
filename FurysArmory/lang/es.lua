@@ -1304,3 +1304,7 @@ SafeAddString(FURYSARMORY_SETUP_GEAR_NO_ROOM, "Tu equipo se quita antes de guard
 SafeAddString(FURYSARMORY_SETUP_PLAN_SUGGESTED, "recomendado, para que cualquier variante pueda ser vampiro o hombre lobo", 1)
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_SWAP, "Maldición: tu maldición de <<1>> se va primero (no puedes tener las dos). En la armería cargo la ranura <<2>>, que no tiene maldición.", 1)
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_CURE_FIRST, "Maldición: tu maldición de <<1>> se va primero (no puedes tener las dos). Reclama la cura gratuita de vampiro/hombre lobo en la tienda de coronas.", 1)
+
+-- 2026.12.19.19: ways to an armory station
+SafeAddString(FURYSARMORY_SETUP_HALL_ARMORY_TIP, "Viaja a la sede del gremio nUber, que tiene una estación de armería.", 1)
+SafeAddString(FURYSARMORY_SETUP_ARMORY_WHERE, "Hace falta una estación de armería. Invoca a tu asistente de armería si tienes uno, o ve a una sede de gremio que tenga una (la de nUber la tiene). También puedes colocar una estación de armería en tu propia casa y hacerlo allí.", 1)

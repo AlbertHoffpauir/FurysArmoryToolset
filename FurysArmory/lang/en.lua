@@ -1310,3 +1310,7 @@ ZO_CreateStringId("FURYSARMORY_SETUP_GEAR_NO_ROOM", "Your gear comes off before 
 ZO_CreateStringId("FURYSARMORY_SETUP_PLAN_SUGGESTED", "suggested, so any variation can go Vampire or Werewolf")
 ZO_CreateStringId("FURYSARMORY_SETUP_L_CURSE_SWAP", "Curse: your <<1>> curse goes first (you can't have both). At the armory I load slot <<2>>, which has no curse.")
 ZO_CreateStringId("FURYSARMORY_SETUP_L_CURSE_CURE_FIRST", "Curse: your <<1>> curse goes first (you can't have both). Claim the free Vampire/Werewolf cure in the Crown Store.")
+
+-- 2026.12.19.19: ways to an armory station
+ZO_CreateStringId("FURYSARMORY_SETUP_HALL_ARMORY_TIP", "Travels to the nUber guild hall, which has an armory station.")
+ZO_CreateStringId("FURYSARMORY_SETUP_ARMORY_WHERE", "This needs an armory station. Summon your armory assistant if you have one, or go to a guild hall that has one (the nUber guild hall does). You can also place an armory station in your own home and do this there.")

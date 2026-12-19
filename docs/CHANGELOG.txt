@@ -1,3 +1,6 @@
+2026.12.19.20
+- Set up my bases: every step that needs an armory station now offers your armory assistant (if you have one) and the nUber guild hall, and says you can also place an armory station in your own home. Buttons wrap to a second row when they don't fit.
+
 2026.12.19.19
 - Set up my bases: the separate Get your curse step is gone. Each base gets its own curse in its own step, so the Vampire base is saved before you go for Werewolf (you can only carry one curse). Before the second curse, the guide loads an armory build with no curse to take the first one off, or points you to the free cure when no such build exists.
 

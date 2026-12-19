@@ -1304,3 +1304,7 @@ SafeAddString(FURYSARMORY_SETUP_GEAR_NO_ROOM, "Deine Ausrüstung kommt vor dem S
 SafeAddString(FURYSARMORY_SETUP_PLAN_SUGGESTED, "empfohlen, damit jede Variante Vampir oder Werwolf sein kann", 1)
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_SWAP, "Fluch: Dein <<1>>-Fluch muss zuerst weg (beide gehen nicht). Am Arsenal lade ich Platz <<2>>, der keinen Fluch hat.", 1)
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_CURE_FIRST, "Fluch: Dein <<1>>-Fluch muss zuerst weg (beide gehen nicht). Hol dir die kostenlose Vampir-/Werwolf-Heilung im Kronen-Shop.", 1)
+
+-- 2026.12.19.19: ways to an armory station
+SafeAddString(FURYSARMORY_SETUP_HALL_ARMORY_TIP, "Reist zur nUber-Gildenhalle, die eine Arsenalstation hat.", 1)
+SafeAddString(FURYSARMORY_SETUP_ARMORY_WHERE, "Dafür brauchst du eine Arsenalstation. Ruf deinen Arsenal-Assistenten, falls du einen hast, oder geh in eine Gildenhalle mit Station (die nUber-Gildenhalle hat eine). Du kannst auch in deinem eigenen Haus eine Arsenalstation aufstellen und es dort machen.", 1)

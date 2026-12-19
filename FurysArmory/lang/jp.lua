@@ -1304,3 +1304,7 @@ SafeAddString(FURYSARMORY_SETUP_GEAR_NO_ROOM, "保存の前に装備を外しま
 SafeAddString(FURYSARMORY_SETUP_PLAN_SUGGESTED, "おすすめ: どのバリエーションも吸血鬼かウェアウルフにできます", 1)
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_SWAP, "呪い: まず<<1>>の呪いを外します(両方は持てません)。アーモリーで呪いのないスロット<<2>>を読み込みます。", 1)
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_CURE_FIRST, "呪い: まず<<1>>の呪いを外します(両方は持てません)。クラウンストアの無料の吸血鬼/ウェアウルフ治療を受け取ってください。", 1)
+
+-- 2026.12.19.19: ways to an armory station
+SafeAddString(FURYSARMORY_SETUP_HALL_ARMORY_TIP, "アーモリーステーションがあるnUberギルドホールへ移動します。", 1)
+SafeAddString(FURYSARMORY_SETUP_ARMORY_WHERE, "アーモリーステーションが必要です。アーモリーアシスタントがいれば呼び出すか、ステーションのあるギルドホールへ行ってください(nUberギルドホールにあります)。自分の家にアーモリーステーションを置いて、そこで行うこともできます。", 1)

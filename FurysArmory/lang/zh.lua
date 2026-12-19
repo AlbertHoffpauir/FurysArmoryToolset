@@ -1304,3 +1304,7 @@ SafeAddString(FURYSARMORY_SETUP_GEAR_NO_ROOM, "保存前会卸下装备:请先�
 SafeAddString(FURYSARMORY_SETUP_PLAN_SUGGESTED, "推荐:让任何变体都能成为吸血鬼或狼人", 1)
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_SWAP, "诅咒:先去掉你的<<1>>诅咒(两种不能同时拥有)。我会在军械库加载没有诅咒的栏位 <<2>>。", 1)
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_CURE_FIRST, "诅咒:先去掉你的<<1>>诅咒(两种不能同时拥有)。在皇冠商店领取免费的吸血鬼/狼人治疗。", 1)
+
+-- 2026.12.19.19: ways to an armory station
+SafeAddString(FURYSARMORY_SETUP_HALL_ARMORY_TIP, "前往 nUber 公会大厅,那里有军械库站。", 1)
+SafeAddString(FURYSARMORY_SETUP_ARMORY_WHERE, "这需要军械库站。如果你有军械库助手就召唤它,或者前往有军械库站的公会大厅(nUber 公会大厅就有)。你也可以在自己的家里放一个军械库站,在那里进行。", 1)

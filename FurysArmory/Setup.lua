@@ -751,21 +751,31 @@ local function SetButtons(list)
             b:SetHidden(true)
         end
     end
-    local previous
+    -- 2026.12.19.19: buttons wrap to a new row when the row is full
+    local x, y, maxW = 0, 0, buttonBar:GetWidth()
     for i = 1, MAX_BUTTONS do
         local b = buttons[i]
         if not b:IsHidden() then
+            local w = b:GetWidth()
+            if x > 0 and x + w > maxW then x, y = 0, y + 38 end
             b:ClearAnchors()
-            if previous then b:SetAnchor(LEFT, previous, RIGHT, 8, 0) else b:SetAnchor(TOPLEFT, buttonBar, TOPLEFT, 0, 0) end
-            previous = b
+            b:SetAnchor(TOPLEFT, buttonBar, TOPLEFT, x, y)
+            x = x + w + 8
         end
     end
 end
 
-local function Summon()
+-- 2026.12.19.19 (Albert: "this step should offer you the choice to go to a guild hall for the
+-- armory or explain that they can set up their own armory in their own home"): every way to an
+-- armory station: your armory assistant (if you have one) and the nUber guild hall.
+local function ArmoryWays(specs)
     local id = A.ArmoryHelperOwned()
-    if id then return { text = GetString(FURYSARMORY_SUMMON_ARMORY_ASSISTANT), tip = GetString(FURYSARMORY_SETUP_SUMMON_TIP),
-                        click = function() A.CallAssistant(id) end } end
+    if id then
+        specs[#specs + 1] = { text = GetString(FURYSARMORY_SUMMON_ARMORY_ASSISTANT), tip = GetString(FURYSARMORY_SETUP_SUMMON_TIP),
+                              click = function() A.CallAssistant(id) end }
+    end
+    specs[#specs + 1] = { text = GetString(FURYSARMORY_TRAVEL_TO_NUBER_GUILD_HALL), tip = GetString(FURYSARMORY_SETUP_HALL_ARMORY_TIP),
+                          click = function() HOUSING_SOCIAL_MANAGER:VisitHouse(GUILD_HALL_HOUSE, GUILD_HALL_OWNER) end }
 end
 
 local function LineText(list)
@@ -809,7 +819,6 @@ local function DrawBase(step)
     elseif now and now.need == CURSE_TYPE_WEREWOLF then
         text = text .. "\n\n" .. GetString(FURYSARMORY_SETUP_WW_HOW)
     end
-    lines:SetText(text)
     local specs = {}
     if now and now.key == "curse" then
         if now.src then
@@ -817,7 +826,8 @@ local function DrawBase(step)
                 specs[#specs + 1] = { text = zo_strformat(GetString(FURYSARMORY_SETUP_LOAD_SLOT_BTN), now.src), tip = GetString(FURYSARMORY_SETUP_LOAD_SLOT_TIP),
                                       click = function() autoFailed[now.src] = nil Restore(now.src) end, enabled = not busy }
             else
-                specs[#specs + 1] = Summon()
+                ArmoryWays(specs)
+                text = text .. "\n\n" .. GetString(FURYSARMORY_SETUP_ARMORY_WHERE)
             end
         elseif now.cure then
             specs[#specs + 1] = { text = GetString(FURYSARMORY_OPEN_CROWN_STORE), tip = GetString(FURYSARMORY_OPENS_THE_CROWN_STORE_SEARCHED_FOR),
@@ -828,7 +838,8 @@ local function DrawBase(step)
             specs[#specs + 1] = { text = zo_strformat(GetString(FURYSARMORY_SETUP_LOAD_SLOT_BTN), now.src), tip = GetString(FURYSARMORY_SETUP_LOAD_SLOT_TIP),
                                   click = function() autoFailed[now.src] = nil Restore(now.src) end, enabled = not busy }
         else
-            specs[#specs + 1] = Summon()
+            ArmoryWays(specs)
+            text = text .. "\n\n" .. GetString(FURYSARMORY_SETUP_ARMORY_WHERE)
         end
     elseif now and now.key == "mundus" then
         specs[#specs + 1] = { text = GetString(FURYSARMORY_TRAVEL_TO_NUBER_GUILD_HALL), tip = GetString(FURYSARMORY_TRAVELS_TO_FURY_S_GUILD_HALL),
@@ -840,10 +851,14 @@ local function DrawBase(step)
     elseif now and now.key == "save" then
         specs[#specs + 1] = { text = zo_strformat(GetString(FURYSARMORY_SETUP_SAVE_BTN), base.slot), tip = GetString(FURYSARMORY_SETUP_SAVE_TIP),
                               click = function() SaveBase(base) end, enabled = not busy and ArmoryOpen() }
-        if not ArmoryOpen() then specs[#specs + 1] = Summon() end
+        if not ArmoryOpen() then
+            ArmoryWays(specs)
+            text = text .. "\n\n" .. GetString(FURYSARMORY_SETUP_ARMORY_WHERE)
+        end
     end
     specs[#specs + 1] = { text = GetString(FURYSARMORY_SETUP_SKIP_BASE), tip = GetString(FURYSARMORY_SETUP_SKIP_BASE_TIP),
                           click = function() base.skip = true Refresh() end }
+    lines:SetText(text)
     SetButtons(specs)
 end
 
@@ -876,9 +891,13 @@ local function DrawPassives()
         end
         list[#list + 1] = l
     end
-    lines:SetText(LineText(list))
     local specs = {}
-    if nextSlot and not ArmoryOpen() then specs[#specs + 1] = Summon() end
+    if nextSlot and not ArmoryOpen() then
+        ArmoryWays(specs)
+        lines:SetText(LineText(list) .. "\n\n" .. GetString(FURYSARMORY_SETUP_ARMORY_WHERE))
+    else
+        lines:SetText(LineText(list))
+    end
     if nextSlot and ArmoryOpen() and autoFailed[nextSlot] then
         specs[#specs + 1] = { text = zo_strformat(GetString(FURYSARMORY_SETUP_LOAD_SLOT_BTN), nextSlot), tip = GetString(FURYSARMORY_SETUP_LOAD_SLOT_TIP),
                               click = function() autoFailed[nextSlot] = nil Refresh() end, enabled = not busy }

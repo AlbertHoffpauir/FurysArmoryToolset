@@ -1304,3 +1304,7 @@ SafeAddString(FURYSARMORY_SETUP_GEAR_NO_ROOM, "Снаряжение снимае
 SafeAddString(FURYSARMORY_SETUP_PLAN_SUGGESTED, "рекомендуется: любой вариант сможет быть вампиром или вервольфом", 1)
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_SWAP, "Проклятие: сначала уходит ваше проклятие «<<1>>» (оба сразу нельзя). У арсенала я загружу ячейку <<2>> без проклятия.", 1)
 SafeAddString(FURYSARMORY_SETUP_L_CURSE_CURE_FIRST, "Проклятие: сначала уходит ваше проклятие «<<1>>» (оба сразу нельзя). Заберите бесплатное лечение от вампиризма/ликантропии в магазине крон.", 1)
+
+-- 2026.12.19.19: ways to an armory station
+SafeAddString(FURYSARMORY_SETUP_HALL_ARMORY_TIP, "Перемещает в гильдхолл nUber, где есть станция арсенала.", 1)
+SafeAddString(FURYSARMORY_SETUP_ARMORY_WHERE, "Нужна станция арсенала. Призовите помощника арсенала, если он есть, или отправьтесь в гильдхолл со станцией (в гильдхолле nUber она есть). Можно также поставить станцию арсенала в своём доме и сделать это там.", 1)
