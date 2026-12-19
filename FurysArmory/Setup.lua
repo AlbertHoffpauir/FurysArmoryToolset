@@ -23,6 +23,10 @@ local EVENTS = A.name .. "Setup"
 local GUILD_HALL_OWNER, GUILD_HALL_HOUSE = "@Furyous", 129   -- nUber Guild Hall
 local CURE_SEARCH = GetString(FURYSARMORY_VAMPIRE_WEREWOLF_CURE)
 local RESPEC_GAP_MS = 7000     -- the same gap Load.lua waits after a respec or an armory load
+-- 2026.12.19.18 (Albert: "the first attribute respec gives the error the attribute respec is not
+-- ready yet but it does try again"): 7 s after the skill respec the game still answers "Attribute
+-- respec is currently on cooldown"; the retry 7 s later worked, so the attributes wait 15 s.
+local ATTR_GAP_MS = 15000
 local PASSIVE_WAIT_MS = 4000   -- A.KeepArmoryFull copies the passives 3 s after a load
 local MAX_STEPS = 16
 local MAX_BUTTONS = 5
@@ -40,12 +44,12 @@ local function S() return A.Char().setup end
 local function Hex(color) return "|c" .. color:ToHex() end
 local function Paint(text, color) return Hex(color) .. text .. "|r" end
 
-local function CooldownLeft()
+local function CooldownLeft(gap)
     local last = A.SV().lastRespecMs
     if not last then return 0 end
     local since = GetGameTimeMilliseconds() - last
     if since < 0 then return 0 end
-    return zo_max(0, RESPEC_GAP_MS - since)
+    return zo_max(0, (gap or RESPEC_GAP_MS) - since)
 end
 
 local function ArmoryOpen() return ARMORY_KEYBOARD_FRAGMENT:IsShowing() end
@@ -53,6 +57,14 @@ local function SlotName(b)
     local name = Clean(GetArmoryBuildName(b))
     if name == "" then name = GetString(FURYSARMORY_ARMORY) .. b end
     return name
+end
+
+-- Mundus names in a fixed order, so two lists compare (the Twice-Born Star gives two).
+local function MundusKey(list)
+    local copy = {}
+    for i, name in ipairs(list or {}) do copy[i] = name end
+    table.sort(copy)
+    return A.MundusText(copy)
 end
 
 local function SlotMundus(b)
@@ -88,9 +100,9 @@ end
 -- An armory slot with this curse and this mundus (loading it gives both), or nil.
 local function BothSource(base)
     if #(base.mundus or {}) == 0 then return nil end
-    local want = A.MundusText(base.mundus)
+    local want = MundusKey(base.mundus)
     for b = 1, GetNumUnlockedArmoryBuilds() do
-        if GetArmoryBuildCurseType(b) == base.curse and A.MundusText(SlotMundus(b)) == want then return b end
+        if GetArmoryBuildCurseType(b) == base.curse and MundusKey(SlotMundus(b)) == want then return b end
     end
 end
 
@@ -124,10 +136,31 @@ local function MakePlan()
             table.insert(needed[key].names, var.name)
         end
     end
-    -- Vampire and Werewolf first (only the armory gives a curse back), the most used first
+    -- 2026.12.19.18 (Albert: "it never offered to make me a WW and a Vamp build for the first two
+    -- slots. this should be the first recommendation as it give the most possibilities"): with two or
+    -- more armory slots, a Vampire and a Werewolf base are always in the plan, on the mundus your
+    -- variations use most (or the one you have on).
+    if GetNumUnlockedArmoryBuilds() >= 2 then
+        local stone, most = nil, -1
+        for _, base in ipairs(order) do
+            if #base.mundus > 0 and #base.names > most then stone, most = base.mundus, #base.names end
+        end
+        stone = stone or A.LiveMundus()
+        for _, curse in ipairs({ CURSE_TYPE_VAMPIRE, CURSE_TYPE_WEREWOLF }) do
+            local have = false
+            for _, base in ipairs(order) do
+                if base.curse == curse then have = true break end
+            end
+            if not have then
+                order[#order + 1] = { curse = curse, mundus = stone, names = {}, suggested = true }
+            end
+        end
+    end
+    -- Vampire, then Werewolf (only the armory gives a curse back), then the most used first
     table.sort(order, function(a, b)
         local ac, bc = a.curse ~= CURSE_TYPE_NONE, b.curse ~= CURSE_TYPE_NONE
         if ac ~= bc then return ac end
+        if ac and a.curse ~= b.curse then return a.curse == CURSE_TYPE_VAMPIRE end
         if #a.names ~= #b.names then return #a.names > #b.names end
         return A.BaseText(a) < A.BaseText(b)
     end)
@@ -149,7 +182,7 @@ local function MakePlan()
     end
     -- a slot that already holds the base, then one with its curse, then a Clean one, then any
     for _, base in ipairs(plan) do
-        Take(base, function(b) return GetArmoryBuildCurseType(b) == base.curse and A.MundusText(SlotMundus(b)) == A.MundusText(base.mundus) end)
+        Take(base, function(b) return GetArmoryBuildCurseType(b) == base.curse and MundusKey(SlotMundus(b)) == MundusKey(base.mundus) end)
     end
     for _, base in ipairs(plan) do
         Take(base, function(b) return GetArmoryBuildCurseType(b) == base.curse end)
@@ -207,7 +240,7 @@ local function BaseLines(base, early)
     -- 2026.12.19.17 (Albert: "I already have a build in the armory with that mundus"): a slot with
     -- the curse and the mundus both is loaded for both
     local both = not early and BothSource(base)
-    local mundusOk = early or #(base.mundus or {}) == 0 or A.MundusText(A.LiveMundus()) == A.MundusText(base.mundus)
+    local mundusOk = early or #(base.mundus or {}) == 0 or MundusKey(A.LiveMundus()) == MundusKey(base.mundus)
     if live == base.curse then
         out[#out + 1] = { key = "curse", done = true, text = zo_strformat(GetString(FURYSARMORY_SETUP_L_CURSE_OK), curseName) }
     else
@@ -605,6 +638,7 @@ ClearNext = function()
         end, 15000)
         Refresh()
     elseif not job.attr and SpentAttributes() > 0 then
+        wait = CooldownLeft(ATTR_GAP_MS)
         if wait > 0 then
             job.waitUntil = GetGameTimeMilliseconds() + wait
             zo_callLater(function() ClearNext() end, wait + 100)
@@ -857,10 +891,11 @@ local function DrawPlan()
     body:SetText(GetString(FURYSARMORY_SETUP_PLAN_TEXT))
     local rows = {}
     for _, base in ipairs(plan) do
+        local who = base.suggested and GetString(FURYSARMORY_SETUP_PLAN_SUGGESTED) or table.concat(base.names, ", ")
         if base.slot then
-            rows[#rows + 1] = zo_strformat(GetString(FURYSARMORY_SETUP_PLAN_ROW), A.BaseText(base), base.slot, SlotName(base.slot), table.concat(base.names, ", "))
+            rows[#rows + 1] = zo_strformat(GetString(FURYSARMORY_SETUP_PLAN_ROW), A.BaseText(base), base.slot, SlotName(base.slot), who)
         else
-            rows[#rows + 1] = Paint(zo_strformat(GetString(FURYSARMORY_SETUP_PLAN_NOSLOT), A.BaseText(base), table.concat(base.names, ", ")), T().WARN)
+            rows[#rows + 1] = Paint(zo_strformat(GetString(FURYSARMORY_SETUP_PLAN_NOSLOT), A.BaseText(base), who), T().WARN)
         end
     end
     lines:SetText(table.concat(rows, "\n"))

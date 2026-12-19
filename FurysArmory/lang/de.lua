@@ -1299,3 +1299,6 @@ SafeAddString(FURYSARMORY_SETUP_STARTHERE_TIP, "Öffnet die Anleitung, die deine
 -- 2026.12.19.17: mundus from an armory slot, gear comes off before a base is saved
 SafeAddString(FURYSARMORY_SETUP_L_MUNDUS_LOAD, "Mundus: <<1>>. Am Arsenal lade ich Platz <<2>>, der ihn hat.", 1)
 SafeAddString(FURYSARMORY_SETUP_GEAR_NO_ROOM, "Deine Ausrüstung kommt vor dem Speichern runter: mach zuerst <<1>> Taschenplätze frei.", 1)
+
+-- 2026.12.19.18: suggested Vampire and Werewolf bases
+SafeAddString(FURYSARMORY_SETUP_PLAN_SUGGESTED, "empfohlen, damit jede Variante Vampir oder Werwolf sein kann", 1)

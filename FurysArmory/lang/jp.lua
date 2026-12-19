@@ -1299,3 +1299,6 @@ SafeAddString(FURYSARMORY_SETUP_STARTHERE_TIP, "ベースを手順に沿って�
 -- 2026.12.19.17: mundus from an armory slot, gear comes off before a base is saved
 SafeAddString(FURYSARMORY_SETUP_L_MUNDUS_LOAD, "ムンダス: <<1>>。アーモリーで、それを持つ枠<<2>>を読み込みます。", 1)
 SafeAddString(FURYSARMORY_SETUP_GEAR_NO_ROOM, "保存の前に装備を外します。先にバッグを<<1>>枠空けてください。", 1)
+
+-- 2026.12.19.18: suggested Vampire and Werewolf bases
+SafeAddString(FURYSARMORY_SETUP_PLAN_SUGGESTED, "おすすめ: どのバリエーションも吸血鬼かウェアウルフにできます", 1)

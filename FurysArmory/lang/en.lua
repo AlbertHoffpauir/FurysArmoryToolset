@@ -1305,3 +1305,6 @@ ZO_CreateStringId("FURYSARMORY_SETUP_STARTHERE_TIP", "Opens the guide that makes
 -- 2026.12.19.17: mundus from an armory slot, gear comes off before a base is saved
 ZO_CreateStringId("FURYSARMORY_SETUP_L_MUNDUS_LOAD", "Mundus: <<1>>. At the armory I load slot <<2>>, which has it.")
 ZO_CreateStringId("FURYSARMORY_SETUP_GEAR_NO_ROOM", "Your gear comes off before the save: free <<1>> bag slots first.")
+
+-- 2026.12.19.18: suggested Vampire and Werewolf bases
+ZO_CreateStringId("FURYSARMORY_SETUP_PLAN_SUGGESTED", "suggested, so any variation can go Vampire or Werewolf")
