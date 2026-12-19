@@ -253,6 +253,10 @@ local function StepDone()
         } }
 end
 
+function A.HideWalkthrough()
+    if walk then walk:Hide() end
+end
+
 function A.ShowWalkthrough()
     if not walk then
         walk = A.Theme.SettingsWindow(nil, {

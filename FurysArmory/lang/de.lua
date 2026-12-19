@@ -1308,3 +1308,6 @@ SafeAddString(FURYSARMORY_SETUP_L_CURSE_CURE_FIRST, "Fluch: Dein <<1>>-Fluch mus
 -- 2026.12.19.19: ways to an armory station
 SafeAddString(FURYSARMORY_SETUP_HALL_ARMORY_TIP, "Reist zur nUber-Gildenhalle, die eine Arsenalstation hat.", 1)
 SafeAddString(FURYSARMORY_SETUP_ARMORY_WHERE, "Dafür brauchst du eine Arsenalstation. Ruf deinen Arsenal-Assistenten, falls du einen hast, oder geh in eine Gildenhalle mit Station (die nUber-Gildenhalle hat eine). Du kannst auch in deinem eigenen Haus eine Arsenalstation aufstellen und es dort machen.", 1)
+
+-- 2026.12.19.22: armory link lost after a respec
+SafeAddString(FURYSARMORY_SETUP_ARMORY_REOPEN, "Der Respec hat die Verbindung zum Arsenal beendet, deshalb habe ich das Arsenal geschlossen. Öffne es wieder (oder ruf deinen Arsenal-Assistenten), um weiterzumachen.", 1)

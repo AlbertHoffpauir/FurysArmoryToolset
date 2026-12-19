@@ -1314,3 +1314,6 @@ ZO_CreateStringId("FURYSARMORY_SETUP_L_CURSE_CURE_FIRST", "Curse: your <<1>> cur
 -- 2026.12.19.19: ways to an armory station
 ZO_CreateStringId("FURYSARMORY_SETUP_HALL_ARMORY_TIP", "Travels to the nUber guild hall, which has an armory station.")
 ZO_CreateStringId("FURYSARMORY_SETUP_ARMORY_WHERE", "This needs an armory station. Summon your armory assistant if you have one, or go to a guild hall that has one (the nUber guild hall does). You can also place an armory station in your own home and do this there.")
+
+-- 2026.12.19.22: armory link lost after a respec
+ZO_CreateStringId("FURYSARMORY_SETUP_ARMORY_REOPEN", "The respec closed your armory's link, so I closed the armory. Open it again (or summon your armory assistant) to go on.")

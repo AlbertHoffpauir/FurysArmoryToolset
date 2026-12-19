@@ -1308,3 +1308,6 @@ SafeAddString(FURYSARMORY_SETUP_L_CURSE_CURE_FIRST, "Malédiction : votre maléd
 -- 2026.12.19.19: ways to an armory station
 SafeAddString(FURYSARMORY_SETUP_HALL_ARMORY_TIP, "Voyage vers le hall de guilde nUber, qui a une station d'arsenal.", 1)
 SafeAddString(FURYSARMORY_SETUP_ARMORY_WHERE, "Il faut une station d'arsenal. Invoquez votre assistant d'arsenal si vous en avez un, ou allez dans un hall de guilde qui en a une (le hall nUber en a une). Vous pouvez aussi placer une station d'arsenal dans votre maison et le faire là.", 1)
+
+-- 2026.12.19.22: armory link lost after a respec
+SafeAddString(FURYSARMORY_SETUP_ARMORY_REOPEN, "La redistribution a coupé le lien avec l'arsenal, donc je l'ai fermé. Rouvrez-le (ou invoquez votre assistant d'arsenal) pour continuer.", 1)

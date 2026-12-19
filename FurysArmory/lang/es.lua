@@ -1308,3 +1308,6 @@ SafeAddString(FURYSARMORY_SETUP_L_CURSE_CURE_FIRST, "Maldición: tu maldición d
 -- 2026.12.19.19: ways to an armory station
 SafeAddString(FURYSARMORY_SETUP_HALL_ARMORY_TIP, "Viaja a la sede del gremio nUber, que tiene una estación de armería.", 1)
 SafeAddString(FURYSARMORY_SETUP_ARMORY_WHERE, "Hace falta una estación de armería. Invoca a tu asistente de armería si tienes uno, o ve a una sede de gremio que tenga una (la de nUber la tiene). También puedes colocar una estación de armería en tu propia casa y hacerlo allí.", 1)
+
+-- 2026.12.19.22: armory link lost after a respec
+SafeAddString(FURYSARMORY_SETUP_ARMORY_REOPEN, "La redistribución cortó el vínculo con la armería, así que la cerré. Ábrela de nuevo (o invoca a tu asistente de armería) para seguir.", 1)

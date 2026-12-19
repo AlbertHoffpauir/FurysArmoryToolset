@@ -1,3 +1,8 @@
+2026.12.19.22
+- Set up my bases: after saving a base, the guide renames the armory slot only when its name changes. Renaming a slot to the name it already had is the likely cause of a "Save failed: not interacting with an armory" pop-up right after a good save.
+- Set up my bases: the respec's Skills window ends your link to the armory while its list can stay on screen, so saves failed with "not interacting with an armory". The guide now checks the link itself, closes an armory that lost it, and asks you to open it again.
+- Set up my bases: opening the guide closes the addon's other windows (main window, side window, Start here, gear set windows, copy and ESO-Hub windows, and the checklist unless a load is running).
+
 2026.12.19.21
 - Set up my bases: the guide waits out the game's armory cooldown before it loads or saves a build, so you no longer get "Equip failed: You are on cooldown" right after a base is saved.
 

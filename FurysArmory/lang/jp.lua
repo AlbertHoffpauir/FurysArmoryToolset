@@ -1308,3 +1308,6 @@ SafeAddString(FURYSARMORY_SETUP_L_CURSE_CURE_FIRST, "呪い: まず<<1>>の呪�
 -- 2026.12.19.19: ways to an armory station
 SafeAddString(FURYSARMORY_SETUP_HALL_ARMORY_TIP, "アーモリーステーションがあるnUberギルドホールへ移動します。", 1)
 SafeAddString(FURYSARMORY_SETUP_ARMORY_WHERE, "アーモリーステーションが必要です。アーモリーアシスタントがいれば呼び出すか、ステーションのあるギルドホールへ行ってください(nUberギルドホールにあります)。自分の家にアーモリーステーションを置いて、そこで行うこともできます。", 1)
+
+-- 2026.12.19.22: armory link lost after a respec
+SafeAddString(FURYSARMORY_SETUP_ARMORY_REOPEN, "振り直しでアーモリーとの接続が切れたため、アーモリーを閉じました。続けるにはもう一度開いてください(またはアーモリーアシスタントを呼び出してください)。", 1)

@@ -55,7 +55,11 @@ local function CooldownLeft(gap)
     return zo_max(armory, (gap or RESPEC_GAP_MS) - since)
 end
 
-local function ArmoryOpen() return ARMORY_KEYBOARD_FRAGMENT:IsShowing() end
+-- 2026.12.19.22 (Albert: "Save failed: not interacting with an armory" at an open armory; closing
+-- and opening it again worked): the respec's Skills window ends the armory interaction while the
+-- armory list can still show, so the armory counts as open only while the game still links you to it.
+local function ArmoryOpen() return ARMORY_KEYBOARD_FRAGMENT:IsShowing() and GetInteractionType() == INTERACTION_ARMORY end
+local function ArmoryStale() return ARMORY_KEYBOARD_FRAGMENT:IsShowing() and GetInteractionType() ~= INTERACTION_ARMORY end
 local function SlotName(b)
     local name = Clean(GetArmoryBuildName(b))
     if name == "" then name = GetString(FURYSARMORY_ARMORY) .. b end
@@ -410,7 +414,12 @@ local function OnSaved(_, result, b)
         end
         if s.early and s.early.slot == b and s.early.saving then s.early.made, s.early.saving = true, nil end
         local name = A.SuggestBuildName(b)
-        if #{ IsValidArmoryBuildName(name) } == 0 then SetArmoryBuildName(b, name) end   -- no naming errors
+        -- 2026.12.19.21 (Albert: "Save failed: You can't save builds when you are not interacting
+        -- with an armory" right after "Saved B2 Clean Thief"): the rename looks like the cause when the
+        -- slot already had that name, so a slot keeps a name that is already right
+        if Clean(GetArmoryBuildName(b)) ~= name and #{ IsValidArmoryBuildName(name) } == 0 then   -- no naming errors
+            SetArmoryBuildName(b, name)
+        end
         A.Msg(zo_strformat(GetString(FURYSARMORY_SETUP_SAVED_BASE), name, b))
     else
         for _, base in ipairs(s.plan or {}) do base.saving = nil end
@@ -998,6 +1007,11 @@ end
 
 Refresh = function()
     if not built or win:IsHidden() then return end
+    -- an armory list with no armory behind it: close it, so opening it again links it back
+    if ArmoryStale() and not busy then
+        SCENE_MANAGER:Hide("armoryKeyboard")
+        A.Msg(GetString(FURYSARMORY_SETUP_ARMORY_REOPEN))
+    end
     local steps = Steps()
     local at, step = Current(steps)
     for i = 1, MAX_STEPS do
@@ -1108,6 +1122,17 @@ function A.ShowSetup()
     -- a wait from before a reload is over
     local s = S()
     if s and not busy then s.passWait = nil end
+    -- 2026.12.19.22 (Albert: "when the checklist starts, close all the other windows, there is too
+    -- much on the screen"): the guide is the only Fury's Armory Toolset window left open (a load
+    -- that is running keeps its checklist)
+    A.HideWalkthrough()
+    A.CloseWindow()
+    A.HideBankSide()
+    A.HideSetWindows()
+    A.HideCopy()
+    A.HideHubImport()
+    A.HideLines()
+    if not A.IsLoading() then A.HideChecklist() end
     win:SetHidden(false)
     SetListening(true)
     Refresh()
