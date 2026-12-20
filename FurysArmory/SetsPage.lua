@@ -463,6 +463,7 @@ function A.BuildSetsPage(window)
     ZO_ScrollList_AddDataType(list, ROW_TYPE, "FurysArmorySetRow", ROW_H, SetupRow)
     ZO_ScrollList_AddDataType(list, GROUP_TYPE, "FurysArmoryGroup", GROUP_H, SetupGroup)
     ZO_ScrollList_EnableHighlight(list, "ZO_ThinListHighlight")
+    ZO_ScrollList_AddCommitOnHeightChange(list)   -- 2026.12.20.04: the window can be resized
 
     local prev
     for _, def in ipairs(BUTTONS) do

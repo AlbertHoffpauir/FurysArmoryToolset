@@ -12,6 +12,7 @@ local ROW_TYPE, ROW_H = 1, 28
 local GROUP_TYPE, GROUP_H = 2, 30
 local built, open = false, false
 local win, list, fragment, search, nameBox, sideLabel
+local resize, sideW   -- 2026.12.20.04: the window can be resized (Voracity)
 -- 2026.12.19.14: the icon view (Icons.lua) sits under sideLabel, the rest of the text under it,
 -- then the "Show all scribed skills" link (C3)
 local sideRest, scribedLink, viewDrop
@@ -819,6 +820,7 @@ end
 local function Shown()
     open = true
     Place()
+    resize:Fit()
     A.RefreshWindow()
     if pendingText then
         sideLabel:SetText(pendingText)
@@ -953,6 +955,27 @@ local function Build()
     MakeButtons()
     A.BuildSetsPage(win)   -- 2026.12.15.36: the Gear sets tab
     T().SkinAll(win)
+    -- 2026.12.20.04 (Voracity: "Option to resize full window will be welcomed, because it will be
+    -- easier to read build details"): any edge or corner drags it bigger, like the small window.
+    -- The lists keep their width and get taller; the side panel (build details) takes the extra
+    -- width. Today's size is the smallest. The size is kept.
+    ZO_ScrollList_AddCommitOnHeightChange(list)
+    resize = T().Resizable(win, {
+        minW = 1010, minH = 640,
+        get = function() return A.SV().winSize end,
+        save = function(w, h) A.SV().winSize = { w = w, h = h } end,
+        moved = function() A.WindowMoved() end,
+        onSize = function()
+            local w = zo_floor(win:GetNamedChild("Side"):GetWidth()) - 36
+            if w == sideW then return end
+            sideW = w
+            sideLabel:SetWidth(w)
+            sideRest:SetWidth(w)
+            scribedLink:SetWidth(w)
+            A.SetIconsWidth(w)
+            if open and sideIsPicked and not A.SetsPageOn() then ShowPicked() end
+        end,
+    })
 
     fragment = ZO_SimpleSceneFragment:New(win)
     fragment:RegisterCallback("StateChange", function(_, newState)
