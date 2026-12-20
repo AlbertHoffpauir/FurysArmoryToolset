@@ -679,7 +679,7 @@ function A.MythicOff()
             if piece and there and there.set and there.max >= 3 and not SamePiece(outfit[e], piece) and A.PieceInfo(piece.link).set ~= there.set then
                 outfit[e] = { link = piece.link, u = piece.u }
                 gear[#gear + 1] = piece
-                notes[#notes + 1] = zo_strformat(GetString(FURYSARMORY_GOES_BACK_ON_YOUR), A.PieceInfo(piece.link).name, zo_strlower(A.SlotName(e)))
+                notes[#notes + 1] = zo_strformat(GetString(FURYSARMORY_GOES_BACK_ON_YOUR), A.PieceInfo(piece.link).name, A.SlotName(e))
             end
         end
     end
@@ -861,11 +861,21 @@ end
 -- From what I wear names a set by its set, armor weight and trait, so two copies of one set
 -- in other weights or traits don't end up as "Slimecraw" and "Slimecraw custom".
 local WEIGHT_SHORT = { [ARMORTYPE_LIGHT] = GetString(FURYSARMORY_LGT), [ARMORTYPE_MEDIUM] = GetString(FURYSARMORY_MED), [ARMORTYPE_HEAVY] = GetString(FURYSARMORY_HVY) }
-local TRAIT_SHORT = {   -- English trait names; other languages keep the full name
-    Bloodthirsty = GetString(FURYSARMORY_BLOOD), Charged = GetString(FURYSARMORY_CHARGED), Decisive = GetString(FURYSARMORY_DEC), Defending = GetString(FURYSARMORY_DEF), Divines = GetString(FURYSARMORY_DIV),
-    Impenetrable = GetString(FURYSARMORY_IMPEN), Infused = GetString(FURYSARMORY_INF), Intricate = GetString(FURYSARMORY_INTR), Invigorating = GetString(FURYSARMORY_INVIG), Nirnhoned = GetString(FURYSARMORY_NIRN),
-    Ornate = GetString(FURYSARMORY_ORN), Powered = GetString(FURYSARMORY_POW), Precise = GetString(FURYSARMORY_PREC), Protective = GetString(FURYSARMORY_PROT), Reinforced = GetString(FURYSARMORY_REINF),
-    Sharpened = GetString(FURYSARMORY_SHARP), Training = GetString(FURYSARMORY_TRAIN), ["Well-fitted"] = "WF", ["Well-Fitted"] = "WF",
+-- 2026.12.19.33 (German review): looked up by trait type, so every language gets its short name
+local TRAIT_SHORT = {
+    [ITEM_TRAIT_TYPE_JEWELRY_BLOODTHIRSTY] = GetString(FURYSARMORY_BLOOD), [ITEM_TRAIT_TYPE_WEAPON_CHARGED] = GetString(FURYSARMORY_CHARGED),
+    [ITEM_TRAIT_TYPE_WEAPON_DECISIVE] = GetString(FURYSARMORY_DEC), [ITEM_TRAIT_TYPE_WEAPON_DEFENDING] = GetString(FURYSARMORY_DEF),
+    [ITEM_TRAIT_TYPE_ARMOR_DIVINES] = GetString(FURYSARMORY_DIV), [ITEM_TRAIT_TYPE_ARMOR_IMPENETRABLE] = GetString(FURYSARMORY_IMPEN),
+    [ITEM_TRAIT_TYPE_ARMOR_INFUSED] = GetString(FURYSARMORY_INF), [ITEM_TRAIT_TYPE_WEAPON_INFUSED] = GetString(FURYSARMORY_INF),
+    [ITEM_TRAIT_TYPE_JEWELRY_INFUSED] = GetString(FURYSARMORY_INF), [ITEM_TRAIT_TYPE_ARMOR_INTRICATE] = GetString(FURYSARMORY_INTR),
+    [ITEM_TRAIT_TYPE_WEAPON_INTRICATE] = GetString(FURYSARMORY_INTR), [ITEM_TRAIT_TYPE_JEWELRY_INTRICATE] = GetString(FURYSARMORY_INTR),
+    [ITEM_TRAIT_TYPE_ARMOR_PROSPEROUS] = GetString(FURYSARMORY_INVIG), [ITEM_TRAIT_TYPE_ARMOR_NIRNHONED] = GetString(FURYSARMORY_NIRN),
+    [ITEM_TRAIT_TYPE_WEAPON_NIRNHONED] = GetString(FURYSARMORY_NIRN), [ITEM_TRAIT_TYPE_ARMOR_ORNATE] = GetString(FURYSARMORY_ORN),
+    [ITEM_TRAIT_TYPE_WEAPON_ORNATE] = GetString(FURYSARMORY_ORN), [ITEM_TRAIT_TYPE_JEWELRY_ORNATE] = GetString(FURYSARMORY_ORN),
+    [ITEM_TRAIT_TYPE_WEAPON_POWERED] = GetString(FURYSARMORY_POW), [ITEM_TRAIT_TYPE_WEAPON_PRECISE] = GetString(FURYSARMORY_PREC),
+    [ITEM_TRAIT_TYPE_JEWELRY_PROTECTIVE] = GetString(FURYSARMORY_PROT), [ITEM_TRAIT_TYPE_ARMOR_REINFORCED] = GetString(FURYSARMORY_REINF),
+    [ITEM_TRAIT_TYPE_WEAPON_SHARPENED] = GetString(FURYSARMORY_SHARP), [ITEM_TRAIT_TYPE_ARMOR_TRAINING] = GetString(FURYSARMORY_TRAIN),
+    [ITEM_TRAIT_TYPE_WEAPON_TRAINING] = GetString(FURYSARMORY_TRAIN), [ITEM_TRAIT_TYPE_ARMOR_WELL_FITTED] = GetString(FURYSARMORY_WF),
 }
 local function Most(counts)
     local best, n = nil, 0
@@ -881,7 +891,7 @@ local function WornSetName(name, gear)
         if w then weights[w] = (weights[w] or 0) + 1 end
         local t = A.PieceInfo(g.link).trait
         if t ~= "" then
-            t = TRAIT_SHORT[t] or t
+            t = TRAIT_SHORT[GetItemLinkTraitInfo(g.link)] or t
             traits[t] = (traits[t] or 0) + 1
         end
     end

@@ -169,7 +169,8 @@ ZO_CreateStringId("FURYSARMORY_ARMORY_BACKUP", "Armory backup, ") -- backup text
 ZO_CreateStringId("FURYSARMORY_NO_NAME", "(no name)") -- value in backup export when a build has no name | no limit | armory backup
 ZO_CreateStringId("FURYSARMORY_CURSE", "   Curse: ") -- backup line start: Curse: .. curse name | side panel text | armory backup
 ZO_CreateStringId("FURYSARMORY_MUNDUS", ".  Mundus: ") -- backup line fragment: .. Mundus: .. stone names | side panel text | armory backup
-ZO_CreateStringId("FURYSARMORY_NONE", "none") -- value in backup export, for mundus or outfit | no limit | armory backup
+ZO_CreateStringId("FURYSARMORY_NONE", "none") -- value in backup export and build details, for mundus or sets | no limit | armory backup
+ZO_CreateStringId("FURYSARMORY_NONE_OUTFIT", "none") -- value for an outfit (no outfit) in backup export and build details | no limit | armory backup
 ZO_CreateStringId("FURYSARMORY_ATTRIBUTES_2", "   Attributes: ") -- backup line start: Attributes: .. list | side panel text | armory backup
 ZO_CreateStringId("FURYSARMORY_SKILL_POINTS", ".  Skill points: ") -- backup line fragment: .. Skill points: .. number | side panel text | armory backup
 ZO_CreateStringId("FURYSARMORY_CHAMPION_POINTS_2", "   Champion points: ") -- backup line start: Champion points: .. list | side panel text | armory backup
@@ -369,7 +370,8 @@ ZO_CreateStringId("FURYSARMORY_YOUR_MYTHIC_STAYS_ON_SO_IS", "Your mythic stays o
 ZO_CreateStringId("FURYSARMORY_HAS_NO_PIECES_YET_PRESS_EDIT_AND", "<<1>> has no pieces yet. Press Edit and pick them.") -- whole sentence: chat set name; <<1>> set.name | no limit | gear sets
 ZO_CreateStringId("FURYSARMORY_YOU_HAVE_NO_MYTHIC_ON", "You have no mythic on.") -- chat line | no limit | mythic items
 ZO_CreateStringId("FURYSARMORY_NO_GEAR_SET_OF_YOURS_HAS", "No gear set of yours has a piece for the mythic's slot (<<1>>), so there is nothing to put in its place. Make or wear a gear set with that slot, or change the piece yourself.") -- chat line; <<1>> slot name | no limit | mythic items
-ZO_CreateStringId("FURYSARMORY_GOES_BACK_ON_YOUR", "<<1>> goes back on your <<2>>.") -- note line; <<1>> item, <<2>> slot name forced to lower case by the code | wraps | mythic swap
+ZO_CreateStringId("FURYSARMORY_GOES_BACK_ON_YOUR", "<<1>> goes back on your <<z:2>>.") -- note line; <<1>> item, <<2>> slot name (English writes it in lower case with z:) | wraps | mythic swap
+ZO_CreateStringId("FURYSARMORY_SET_NAME_WITH_KIND", "<<1>> <<z:2>>") -- suggested gear set name, <<1>> set name, <<2>> kind (Jewelry, Monster, Custom; English lower-cases it) | 50 chars | gear set editor
 ZO_CreateStringId("FURYSARMORY_OFF_3", "<<1>> off") -- whole sentence: mythic item name .. , used as the job name (dialog title); <<1>> name | ~30 chars | mythic swap
 ZO_CreateStringId("FURYSARMORY_NO_PIECES_YET", "|c8A86B0No pieces yet|r") -- where column in the Gear sets list | ~25 chars | gear sets
 ZO_CreateStringId("FURYSARMORY_ON", "|c5EE6A0On|r") -- where column part in the Gear sets list (pieces worn) | ~10 chars | gear sets
@@ -392,23 +394,24 @@ ZO_CreateStringId("FURYSARMORY_SET_DELETED", "|cFF6B86set deleted|r") -- stand-i
 ZO_CreateStringId("FURYSARMORY_LGT", "Lgt") -- short armor weight in auto set names like Slimecraw Med Dev | ~4 chars | armor weight
 ZO_CreateStringId("FURYSARMORY_MED", "Med") -- short armor weight in auto set names like Slimecraw Med Dev | ~4 chars | armor weight
 ZO_CreateStringId("FURYSARMORY_HVY", "Hvy") -- short armor weight in auto set names like Slimecraw Med Dev | ~4 chars | armor weight
-ZO_CreateStringId("FURYSARMORY_BLOOD", "Blood") -- short trait in auto set names like Slimecraw Med Dev; only matched on English trait names | ~6 chars | gear traits
-ZO_CreateStringId("FURYSARMORY_CHARGED", "Charged") -- short trait in auto set names like Slimecraw Med Dev; only matched on English trait names | ~6 chars | gear traits
-ZO_CreateStringId("FURYSARMORY_DEC", "Dec") -- short trait in auto set names like Slimecraw Med Dev; only matched on English trait names | ~6 chars | gear traits
-ZO_CreateStringId("FURYSARMORY_DEF", "Def") -- short trait in auto set names like Slimecraw Med Dev; only matched on English trait names | ~6 chars | gear traits
-ZO_CreateStringId("FURYSARMORY_DIV", "Div") -- short trait in auto set names like Slimecraw Med Dev; only matched on English trait names | ~6 chars | gear traits
-ZO_CreateStringId("FURYSARMORY_IMPEN", "Impen") -- short trait in auto set names like Slimecraw Med Dev; only matched on English trait names | ~6 chars | gear traits
-ZO_CreateStringId("FURYSARMORY_INF", "Inf") -- short trait in auto set names like Slimecraw Med Dev; only matched on English trait names | ~6 chars | gear traits
-ZO_CreateStringId("FURYSARMORY_INTR", "Intr") -- short trait in auto set names like Slimecraw Med Dev; only matched on English trait names | ~6 chars | gear traits
-ZO_CreateStringId("FURYSARMORY_INVIG", "Invig") -- short trait in auto set names like Slimecraw Med Dev; only matched on English trait names | ~6 chars | gear traits
-ZO_CreateStringId("FURYSARMORY_NIRN", "Nirn") -- short trait in auto set names like Slimecraw Med Dev; only matched on English trait names | ~6 chars | gear traits
-ZO_CreateStringId("FURYSARMORY_ORN", "Orn") -- short trait in auto set names like Slimecraw Med Dev; only matched on English trait names | ~6 chars | gear traits
-ZO_CreateStringId("FURYSARMORY_POW", "Pow") -- short trait in auto set names like Slimecraw Med Dev; only matched on English trait names | ~6 chars | gear traits
-ZO_CreateStringId("FURYSARMORY_PREC", "Prec") -- short trait in auto set names like Slimecraw Med Dev; only matched on English trait names | ~6 chars | gear traits
-ZO_CreateStringId("FURYSARMORY_PROT", "Prot") -- short trait in auto set names like Slimecraw Med Dev; only matched on English trait names | ~6 chars | gear traits
-ZO_CreateStringId("FURYSARMORY_REINF", "Reinf") -- short trait in auto set names like Slimecraw Med Dev; only matched on English trait names | ~6 chars | gear traits
-ZO_CreateStringId("FURYSARMORY_SHARP", "Sharp") -- short trait in auto set names like Slimecraw Med Dev; only matched on English trait names | ~6 chars | gear traits
-ZO_CreateStringId("FURYSARMORY_TRAIN", "Train") -- short trait in auto set names like Slimecraw Med Dev; only matched on English trait names | ~6 chars | gear traits
+ZO_CreateStringId("FURYSARMORY_BLOOD", "Blood") -- short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+ZO_CreateStringId("FURYSARMORY_CHARGED", "Charged") -- short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+ZO_CreateStringId("FURYSARMORY_DEC", "Dec") -- short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+ZO_CreateStringId("FURYSARMORY_DEF", "Def") -- short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+ZO_CreateStringId("FURYSARMORY_DIV", "Div") -- short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+ZO_CreateStringId("FURYSARMORY_IMPEN", "Impen") -- short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+ZO_CreateStringId("FURYSARMORY_INF", "Inf") -- short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+ZO_CreateStringId("FURYSARMORY_INTR", "Intr") -- short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+ZO_CreateStringId("FURYSARMORY_INVIG", "Invig") -- short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+ZO_CreateStringId("FURYSARMORY_NIRN", "Nirn") -- short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+ZO_CreateStringId("FURYSARMORY_ORN", "Orn") -- short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+ZO_CreateStringId("FURYSARMORY_POW", "Pow") -- short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+ZO_CreateStringId("FURYSARMORY_PREC", "Prec") -- short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+ZO_CreateStringId("FURYSARMORY_PROT", "Prot") -- short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+ZO_CreateStringId("FURYSARMORY_REINF", "Reinf") -- short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+ZO_CreateStringId("FURYSARMORY_SHARP", "Sharp") -- short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+ZO_CreateStringId("FURYSARMORY_TRAIN", "Train") -- short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+ZO_CreateStringId("FURYSARMORY_WF", "WF") -- short trait Well-fitted in auto set names like Slimecraw Med WF; picked by trait type | ~6 chars | gear traits
 ZO_CreateStringId("FURYSARMORY_NO_SET_PIECES_ON_YOU_NOTHING", "No set pieces on you: nothing to make.") -- chat line | no limit | gear sets made from worn gear
 ZO_CreateStringId("FURYSARMORY_FROM_WHAT_I_WEAR_NEW_SET", "From what I wear: <<1>> new set(s), <<2>> already saved. The group <<3>> already holds them.") -- chat line, <<1>>/<<2>> counts, <<3>> group name | no limit | gear set groups
 ZO_CreateStringId("FURYSARMORY_GROUP", "Group <<1>>") -- default group name, <<1>> = number | short, list row | gear set groups
@@ -854,10 +857,10 @@ ZO_CreateStringId("FURYSARMORY_BACK_BAR_ULTIMATE", "back bar ultimate") -- whole
 ZO_CreateStringId("FURYSARMORY_FRONT_BAR_SLOT", "front bar, slot <<1>>") -- whole sentence (when barNumber == 1): front/back .. bar, slot .. N; <<1>> (slot - ACTION_BAR_FIRST_NORMAL_SLOT_INDEX) | chat | armory build check, skill bar slot
 ZO_CreateStringId("FURYSARMORY_BACK_BAR_SLOT", "back bar, slot <<1>>") -- whole sentence (when not barNumber == 1): front/back .. bar, slot .. N; <<1>> (slot - ACTION_BAR_FIRST_NORMAL_SLOT_INDEX) | chat | armory build check, skill bar slot
 ZO_CreateStringId("FURYSARMORY_THE_BUILD_HAS_YOU_HAVE", "<<1>>: the build has <<2>>, you have <<3>>") -- whole sentence: slot place .. the build has .. skill .. you have .. skill; <<1>> where, <<2>> SkillWords(saved), <<3>> SkillWords(now) | chat | armory build check
-ZO_CreateStringId("FURYSARMORY_THE_BUILDS_PIECE_IS_NOT_WORN_IT", "<<1>>: the build's piece is not worn (it is in a bag)") -- whole sentence: gear slot name .. this; <<1>> slotWords | chat | armory build check, gear
-ZO_CreateStringId("FURYSARMORY_THE_BUILDS_PIECE_IS_WORN_IN_ANOTHER", "<<1>>: the build's piece is worn in another slot") -- whole sentence: gear slot name .. this; <<1>> slotWords | chat | armory build check, gear
-ZO_CreateStringId("FURYSARMORY_EMPTY_IN_THE_BUILD_YOU_WEAR_SOMETHING", "<<1>>: empty in the build, you wear something there") -- whole sentence: gear slot name .. this; <<1>> slotWords | chat | armory build check, gear
-ZO_CreateStringId("FURYSARMORY_THE_BUILDS_PIECE_IS_MISSING_OR_OUT", "<<1>>: the build's piece is missing or out of reach") -- whole sentence: gear slot name .. this; <<1>> slotWords | chat | armory build check, gear
+ZO_CreateStringId("FURYSARMORY_THE_BUILDS_PIECE_IS_NOT_WORN_IT", "<<z:1>>: the build's piece is not worn (it is in a bag)") -- whole sentence: gear slot name .. this; <<1>> the game's slot name (English lower-cases it with z:) | chat | armory build check, gear
+ZO_CreateStringId("FURYSARMORY_THE_BUILDS_PIECE_IS_WORN_IN_ANOTHER", "<<z:1>>: the build's piece is worn in another slot") -- whole sentence: gear slot name .. this; <<1>> the game's slot name (English lower-cases it with z:) | chat | armory build check, gear
+ZO_CreateStringId("FURYSARMORY_EMPTY_IN_THE_BUILD_YOU_WEAR_SOMETHING", "<<z:1>>: empty in the build, you wear something there") -- whole sentence: gear slot name .. this; <<1>> the game's slot name (English lower-cases it with z:) | chat | armory build check, gear
+ZO_CreateStringId("FURYSARMORY_THE_BUILDS_PIECE_IS_MISSING_OR_OUT", "<<z:1>>: the build's piece is missing or out of reach") -- whole sentence: gear slot name .. this; <<1>> the game's slot name (English lower-cases it with z:) | chat | armory build check, gear
 ZO_CreateStringId("FURYSARMORY_THIS_CHARACTER_HAS_NO_ARMORY_BUILDS", "This character has no armory builds.") -- chat line | no limit | armory build check
 ZO_CreateStringId("FURYSARMORY_MATCHES_WHAT_YOU_HAVE_ON_2", "<<1>>: matches what you have on.") -- whole sentence: build name .. this, chat line; <<1>> BuildName(buildIndex) | no limit | armory build check
 ZO_CreateStringId("FURYSARMORY_CURRENT_BUILD", "Current build:  ") -- label at top of the game Armory window, followed by icon and build name | ~20 chars | current armory build
