@@ -1,3 +1,6 @@
+2026.12.19.29
+- ESO theme: the favorite row tint and the group lines stay faint instead of solid bars.
+
 2026.12.19.28
 - New Theme box in the settings: Fury's theme (the violet look) or ESO theme (the game's own fonts and colors). Command Center can switch every Fury addon at once. Needs LibFury 2026.12.19.05.
 

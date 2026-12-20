@@ -67,7 +67,13 @@ local function Look(control, font, color)
     if not control then return end
     local T = A.Theme
     if font then control:SetFont(T.Font(font)) end
-    if color then control:SetColor(T[color]:UnpackRGBA()) end
+    if color then
+        -- 2026.12.19.29: keep the XML alpha (a texture's alpha is its color alpha; the favorite tint
+        -- and group lines are see-through, and painting them solid made them solid bars)
+        local r, g, b = T[color]:UnpackRGB()
+        local _, _, _, a = control:GetColor()
+        control:SetColor(r, g, b, a)
+    end
 end
 -- A row made from an XML template: call once when the row is made.
 function A.ThemeRow(row, template)
