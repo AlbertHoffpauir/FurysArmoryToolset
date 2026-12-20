@@ -1311,3 +1311,8 @@ SafeAddString(FURYSARMORY_SETUP_ARMORY_WHERE, "Il faut une station d'arsenal. In
 
 -- 2026.12.19.22: armory link lost after a respec
 SafeAddString(FURYSARMORY_SETUP_ARMORY_REOPEN, "La redistribution a coupé le lien avec l'arsenal, donc je l'ai fermé. Rouvrez-le (ou invoquez votre assistant d'arsenal) pour continuer.", 1)
+
+-- 2026.12.19.26: Scribing step on the load checklist
+SafeAddString(FURYSARMORY_SCRIBE_STEP, "Calligraphie", 1)
+SafeAddString(FURYSARMORY_SCRIBE_STEP_OK, "Vos compétences calligraphiées sur les barres ont les scripts enregistrés.", 1)
+SafeAddString(FURYSARMORY_SCRIBE_STEP_TODO, "<<1>>. Ouvrez un autel de calligraphie et Fury's Armory Toolset les recalligraphie (<<2>> encre). Ceci se coche tout seul.", 1)

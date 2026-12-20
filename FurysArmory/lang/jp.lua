@@ -1311,3 +1311,8 @@ SafeAddString(FURYSARMORY_SETUP_ARMORY_WHERE, "アーモリーステーション
 
 -- 2026.12.19.22: armory link lost after a respec
 SafeAddString(FURYSARMORY_SETUP_ARMORY_REOPEN, "振り直しでアーモリーとの接続が切れたため、アーモリーを閉じました。続けるにはもう一度開いてください(またはアーモリーアシスタントを呼び出してください)。", 1)
+
+-- 2026.12.19.26: Scribing step on the load checklist
+SafeAddString(FURYSARMORY_SCRIBE_STEP, "スクライビング", 1)
+SafeAddString(FURYSARMORY_SCRIBE_STEP_OK, "バーのスクライブスキルは保存したスクリプトのままです。", 1)
+SafeAddString(FURYSARMORY_SCRIBE_STEP_TODO, "<<1>>。スクライビング祭壇を開くと、Fury's Armory Toolsetが書き直します(インク<<2>>)。自動でチェックされます。", 1)

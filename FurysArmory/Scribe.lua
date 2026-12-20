@@ -74,6 +74,7 @@ local function Next()
         Stop()
         A.Msg(GetString(FURYSARMORY_SCRIBE_ALL_DONE))
         A.RefreshPicked()
+        A.RefreshChecklist(true)   -- 2026.12.19.26: the Scribing step ticks
         return
     end
     A.Msg(zo_strformat(GetString(FURYSARMORY_SCRIBE_GO), e.name, A.ScriptText(e.scripts)))
@@ -94,8 +95,9 @@ local function Start(list)
 end
 
 -- At a scribing altar: offer to scribe what the variation you loaded last needs.
-local function OnStation(_, craftingType)
-    if craftingType ~= CRAFTING_TYPE_SCRIBING or queue or not IsScribingEnabled() then return end
+-- (2026.12.19.26: also called by the load checklist when you are at the altar already.)
+function A.ScribeOffer()
+    if queue or not IsScribingEnabled() then return end
     local var = A.Var(A.Char().current)
     if not var then return end
     local needs = A.ScribeNeeds(A.VarSnap(var))
@@ -125,6 +127,10 @@ local function OnStation(_, craftingType)
         zo_strformat(GetString(FURYSARMORY_SCRIBE_ASK), #can, var.name) .. "\n\n" .. table.concat(lines, "\n") .. "\n\n"
             .. zo_strformat(GetString(FURYSARMORY_SCRIBE_COST), cost, InkName(), have),
         GetString(FURYSARMORY_SCRIBE_BUTTON), function() Start(can) end)
+end
+
+local function OnStation(_, craftingType)
+    if craftingType == CRAFTING_TYPE_SCRIBING then A.ScribeOffer() end
 end
 
 function A.ScribeListen(on)

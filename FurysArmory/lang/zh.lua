@@ -1311,3 +1311,8 @@ SafeAddString(FURYSARMORY_SETUP_ARMORY_WHERE, "这需要军械库站。如果你
 
 -- 2026.12.19.22: armory link lost after a respec
 SafeAddString(FURYSARMORY_SETUP_ARMORY_REOPEN, "重置切断了与军械库的连接,所以我关闭了军械库。请再次打开它(或召唤军械库助手)以继续。", 1)
+
+-- 2026.12.19.26: Scribing step on the load checklist
+SafeAddString(FURYSARMORY_SCRIBE_STEP, "书写", 1)
+SafeAddString(FURYSARMORY_SCRIBE_STEP_OK, "技能栏上的书写技能使用的是已保存的脚本。", 1)
+SafeAddString(FURYSARMORY_SCRIBE_STEP_TODO, "<<1>>。打开书写祭坛,Fury's Armory Toolset 会重新书写它们(<<2>> 墨水)。会自动打勾。", 1)

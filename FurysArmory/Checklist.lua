@@ -15,7 +15,7 @@ local nowBtn, travelBtn, bankerBtn
 -- 2026.12.17.05 (Albert: "when it gets to that step on the checklist, I want the store brought up
 -- to the cure"): the Crown Store opens once per load, searched for the cure. Addons can't buy or
 -- claim there: you press the button yourself.
-local storeBtn, cureShown
+local storeBtn, cureShown, scribeOffered
 -- 2026.12.17.18 (Albert: "the store kills the checklist window"): the Crown Store is its own
 -- screen; the checklist waits while it is up and comes back when it closes
 local open = false
@@ -110,6 +110,7 @@ local STEPS = {
     { key = "mundus",     name = GetString(FURYSARMORY_MUNDUS_2) },
     { key = "champion",   name = GetString(FURYSARMORY_CHAMPION_POINTS_4) },
     { key = "skills",     name = GetString(FURYSARMORY_SKILLS_AND_BARS) },
+    { key = "scribe",     name = GetString(FURYSARMORY_SCRIBE_STEP) },
     { key = "gear",       name = GetString(FURYSARMORY_GEAR_4) },
     { key = "attributes", name = GetString(FURYSARMORY_ATTRIBUTES_3) },
     { key = "role",       name = GetString(FURYSARMORY_ROLE_3) },
@@ -248,6 +249,25 @@ local function Evaluate(target, live)
         local fit = A.SkillFit(target)
         if fit.short > 0 then
             st.skills.how = zo_strformat(GetString(FURYSARMORY_NEEDS_ABOUT_SKILL_POINTS_YOU_HAVE), fit.need, fit.total)
+        end
+    end
+
+    -- 2026.12.19.26 (Albert: "I loaded a build and then changed the scribed skill then I tried to
+    -- reload it and nothing happened"): scribed skills whose scripts differ are a step of their own,
+    -- so the checklist stays open until they are rescribed at an altar (Scribe.lua does it there)
+    local needs = A.ScribeNeeds(target)
+    if #needs == 0 then
+        st.scribe = { state = "done", how = GetString(FURYSARMORY_SCRIBE_STEP_OK) }
+    else
+        local can, cant = {}, {}
+        for _, e in ipairs(needs) do
+            if e.why then cant[#cant + 1] = e.name .. ": " .. e.why else can[#can + 1] = e.name .. " (" .. A.ScriptText(e.scripts) .. ")" end
+        end
+        if #can > 0 then
+            st.scribe = { state = "todo", how = zo_strformat(GetString(FURYSARMORY_SCRIBE_STEP_TODO), table.concat(can, "; "), A.ScribeCost(needs)) }
+            st.scribeAltar = true
+        else
+            st.scribe = { state = "skip", byYou = true, how = table.concat(cant, "; ") }
         end
     end
 
@@ -620,6 +640,11 @@ function A.RefreshChecklist(fast)
                 end
             end
         end
+        -- 2026.12.19.26: already standing at a scribing altar once the load is done: offer it now
+        if st.scribeAltar and finished and not scribeOffered and GetCraftingInteractionType() == CRAFTING_TYPE_SCRIBING then
+            scribeOffered = true
+            A.ScribeOffer()
+        end
         -- 2026.12.17.05: the cure step is up: the store opens to it once
         if st.cure and not cureShown and not started and not IsUnitInCombat("player") then
             cureShown = true
@@ -670,6 +695,7 @@ function A.ShowChecklist(id)
     Build()
     targetId, started, finished, lastNotes, closeAt, st = id, false, false, nil, nil, nil
     skip, cureShown, helperCalled, bankerCalled, bankerTries, open = {}, false, false, false, 0, true
+    scribeOffered = false
     -- 2026.12.18.07 (Albert: Werewolf DPS gear set to Keep in Bank stayed in the bag after loading
     -- a tank on another base): the armory restore for the base swaps your gear before the load
     -- starts, so the gear you had on is read now, while it is still on.

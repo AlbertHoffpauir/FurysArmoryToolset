@@ -1317,3 +1317,8 @@ ZO_CreateStringId("FURYSARMORY_SETUP_ARMORY_WHERE", "This needs an armory statio
 
 -- 2026.12.19.22: armory link lost after a respec
 ZO_CreateStringId("FURYSARMORY_SETUP_ARMORY_REOPEN", "The respec closed your armory's link, so I closed the armory. Open it again (or summon your armory assistant) to go on.") -- chat line | no limit | armory respec, armory window
+
+-- 2026.12.19.26: Scribing step on the load checklist
+ZO_CreateStringId("FURYSARMORY_SCRIBE_STEP", "Scribing") -- checklist step name | one line, ~20 chars | scribing
+ZO_CreateStringId("FURYSARMORY_SCRIBE_STEP_OK", "Your scribed skills on the bars have the saved scripts.") -- checklist step text, done | 3 lines max | scribing
+ZO_CreateStringId("FURYSARMORY_SCRIBE_STEP_TODO", "<<1>>. Open a scribing altar and Fury's Armory Toolset rescribes them (<<2>> ink). This ticks by itself.") -- checklist step text; <<1>> list of skills with scripts, <<2>> ink count | 3 lines max | scribing

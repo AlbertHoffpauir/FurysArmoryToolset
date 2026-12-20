@@ -1311,3 +1311,8 @@ SafeAddString(FURYSARMORY_SETUP_ARMORY_WHERE, "Нужна станция арс�
 
 -- 2026.12.19.22: armory link lost after a respec
 SafeAddString(FURYSARMORY_SETUP_ARMORY_REOPEN, "Перераспределение разорвало связь с арсеналом, поэтому я закрыл арсенал. Откройте его снова (или призовите помощника арсенала), чтобы продолжить.", 1)
+
+-- 2026.12.19.26: Scribing step on the load checklist
+SafeAddString(FURYSARMORY_SCRIBE_STEP, "Начертание", 1)
+SafeAddString(FURYSARMORY_SCRIBE_STEP_OK, "Начертанные навыки на панелях имеют сохранённые скрипты.", 1)
+SafeAddString(FURYSARMORY_SCRIBE_STEP_TODO, "<<1>>. Откройте алтарь начертания, и Fury's Armory Toolset перепишет их (<<2>> чернил). Отметится само.", 1)

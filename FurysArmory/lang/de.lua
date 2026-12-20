@@ -1311,3 +1311,8 @@ SafeAddString(FURYSARMORY_SETUP_ARMORY_WHERE, "Dafür brauchst du eine Arsenal-S
 
 -- 2026.12.19.22: armory link lost after a respec
 SafeAddString(FURYSARMORY_SETUP_ARMORY_REOPEN, "Die Neuverteilung hat die Verbindung zum Arsenal beendet, deshalb habe ich das Arsenal geschlossen. Öffne es wieder (oder ruf deinen Arsenal-Assistenten), um weiterzumachen.", 1)
+
+-- 2026.12.19.26: Scribing step on the load checklist
+SafeAddString(FURYSARMORY_SCRIBE_STEP, "Beschriften", 1)
+SafeAddString(FURYSARMORY_SCRIBE_STEP_OK, "Deine geschriebenen Fertigkeiten auf den Leisten haben die gespeicherten Skripte.", 1)
+SafeAddString(FURYSARMORY_SCRIBE_STEP_TODO, "<<1>>. Öffne einen Schreibaltar, dann beschriftet Fury's Armory Toolset sie neu (<<2>> Tinte). Das hakt sich von selbst ab.", 1)

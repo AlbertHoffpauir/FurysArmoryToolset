@@ -1311,3 +1311,8 @@ SafeAddString(FURYSARMORY_SETUP_ARMORY_WHERE, "Hace falta una estación de armer
 
 -- 2026.12.19.22: armory link lost after a respec
 SafeAddString(FURYSARMORY_SETUP_ARMORY_REOPEN, "La redistribución cortó el vínculo con la armería, así que la cerré. Ábrela de nuevo (o invoca a tu asistente de armería) para seguir.", 1)
+
+-- 2026.12.19.26: Scribing step on the load checklist
+SafeAddString(FURYSARMORY_SCRIBE_STEP, "Escritura", 1)
+SafeAddString(FURYSARMORY_SCRIBE_STEP_OK, "Tus habilidades escritas en las barras tienen los guiones guardados.", 1)
+SafeAddString(FURYSARMORY_SCRIBE_STEP_TODO, "<<1>>. Abre un altar de escritura y Fury's Armory Toolset las vuelve a escribir (<<2>> de tinta). Esto se marca solo.", 1)
