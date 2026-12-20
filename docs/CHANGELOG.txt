@@ -1,3 +1,6 @@
+2026.12.19.33
+- Other languages: gear slot names and set kinds keep their capital letters (German nouns), From what I wear uses the short trait names in every language, and "none" for an outfit has its own text.
+
 2026.12.19.32
 - Gear sets page: the set and group editors are built in the background while the page opens, so the first New or Edit click opens them without a hitch.
 

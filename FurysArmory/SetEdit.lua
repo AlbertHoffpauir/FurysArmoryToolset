@@ -57,7 +57,7 @@ local function SuggestName(gear)
     if not best then best = A.PieceInfo(gear[1].link).name end
     local kind = A.KindOf(Ticked())
     local single = #gear == 1 and A.PieceInfo(gear[1].link).mythic
-    local name = (kind == "armor" or single) and best or (best .. " " .. zo_strlower(A.KindName(kind)))
+    local name = (kind == "armor" or single) and best or zo_strformat(GetString(FURYSARMORY_SET_NAME_WITH_KIND), best, A.KindName(kind))
     local taken = {}
     for id, other in pairs(A.Sets()) do
         if id ~= st.id then taken[zo_strlower(other.name)] = true end

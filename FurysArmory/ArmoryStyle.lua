@@ -211,7 +211,7 @@ local function IsWearing(buildIndex)
     end
     for _, equipSlot in ipairs(MATCH_SLOTS) do
         local state, bagId, slotIndex = GetArmoryBuildEquipSlotInfo(buildIndex, equipSlot)
-        local slotWords = zo_strlower(GetString("SI_EQUIPSLOT", equipSlot))
+        local slotWords = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", equipSlot))   -- English lower-cases it in the text (<<z:1>>)
         if state == ARMORY_BUILD_EQUIP_SLOT_STATE_VALID then
             if bagId ~= BAG_WORN then
                 return false, zo_strformat(GetString(FURYSARMORY_THE_BUILDS_PIECE_IS_NOT_WORN_IT), tostring(slotWords))

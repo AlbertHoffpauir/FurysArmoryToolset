@@ -95,7 +95,7 @@ function A.BackupText(backup)
         local stars = {}
         for _, e in ipairs(b.cp) do stars[#stars + 1] = e.n end
         lines[#lines + 1] = GetString(FURYSARMORY_CHAMPION_BAR_3) .. table.concat(stars, ", ")
-        lines[#lines + 1] = GetString(FURYSARMORY_OUTFIT) .. (b.outfit and Clean(GetOutfitName(GAMEPLAY_ACTOR_CATEGORY_PLAYER, b.outfit)) or GetString(FURYSARMORY_NONE))
+        lines[#lines + 1] = GetString(FURYSARMORY_OUTFIT) .. (b.outfit and Clean(GetOutfitName(GAMEPLAY_ACTOR_CATEGORY_PLAYER, b.outfit)) or GetString(FURYSARMORY_NONE_OUTFIT))
         for _, g in ipairs(b.gear) do
             lines[#lines + 1] = "   " .. Clean(GetString("SI_EQUIPSLOT", g.e)) .. ": " .. g.n
         end
