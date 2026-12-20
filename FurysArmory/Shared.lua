@@ -368,7 +368,7 @@ end
 local function AsImported(count)
     T().Confirm(GetString(FURYSARMORY_BROUGHT_OVER_FROM_ACCOUNT_SYNC),
         zo_strformat(GetString(FURYSARMORY_FROM_ACCOUNT_SYNC_NOW_IN_SHARED),
-            count == 1 and (GetString(FURYSARMORY_N1_BUILD)) or (count .. GetString(FURYSARMORY_BUILDS)), count == 1 and (GetString(FURYSARMORY_IS)) or GetString(FURYSARMORY_ARE), count == 1 and (GetString(FURYSARMORY_IT)) or GetString(FURYSARMORY_THEM)),
+            count == 1 and (GetString(FURYSARMORY_N1_BUILD)) or (count .. GetString(FURYSARMORY_BUILDS)), count == 1 and (GetString(FURYSARMORY_IS)) or GetString(FURYSARMORY_ARE), count == 1 and (GetString(FURYSARMORY_IT_BUILD)) or GetString(FURYSARMORY_THEM)),
         GetString(FURYSARMORY_GOT_IT), function() end, nil, "info")
 end
 

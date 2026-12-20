@@ -119,6 +119,7 @@ ZO_CreateStringId("FURYSARMORY_IN_YOUR_BANK_OPEN_YOUR_BANK", "<<1>> in your bank
 ZO_CreateStringId("FURYSARMORY_N1_PIECE_IS", "1 piece is") -- fragment: <<1>> of bank gear templates, before in your bank | no limit | gear in bank
 ZO_CreateStringId("FURYSARMORY_PIECES_ARE", " pieces are") -- fragment: number .. X, <<1>> of bank gear templates | no limit | gear in bank
 ZO_CreateStringId("FURYSARMORY_IT", "it") -- fragment: pronoun for 1 gear piece, filled into a template | no limit | gear to bank
+ZO_CreateStringId("FURYSARMORY_IT_BUILD", "it") -- fragment: pronoun for 1 build (an armory build / variation), filled into a template | no limit | Account Sync import
 ZO_CreateStringId("FURYSARMORY_THEM", "them") -- fragment: pronoun for several gear pieces, filled into a template | no limit | gear to bank
 ZO_CreateStringId("FURYSARMORY_AND_PUT_THE_GEAR_YOU_TAKE", " and put the gear you take off back in") -- fragment: goes into <<4>> of the bank note, after take .. out | no limit | gear storage, bank
 ZO_CreateStringId("FURYSARMORY_IN_OPEN_THAT_CHEST_AND_FURY", "In <<1>>: <<2>>. Open that chest and Fury's Armory Toolset asks to take <<3>> out.") -- load note, <<1>> is a house storage chest, <<3>> is it or them | no limit | gear storage, housing
