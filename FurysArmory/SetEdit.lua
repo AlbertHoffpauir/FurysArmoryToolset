@@ -103,7 +103,7 @@ local function Draw()
         row.tick:SetEnabled(not taken)
         row.button:SetHidden(not on)
         row.status:SetHidden(not on and not taken)
-        if taken then row.status:SetText(GetString(FURYSARMORY_USED_BY_2) .. taken .. "|r") end
+        if taken then row.status:SetText(zo_strformat(GetString(FURYSARMORY_USED_BY_3), tostring(taken))) end
         if on then
             local pick = st.pick[e]
             if Blocked(e) then
@@ -164,7 +164,7 @@ local function Pick(e, it)
     if info.mythic then
         for slot, pick in pairs(st.pick) do
             if slot ~= e and A.PieceInfo(pick.link).mythic then
-                ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.NEGATIVE_CLICK, GetString(FURYSARMORY_ONLY_ONE_MYTHIC_IN_A_SET) .. A.PieceInfo(pick.link).name .. GetString(FURYSARMORY_IS_IN) .. A.SlotName(slot) .. ".")
+                ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.NEGATIVE_CLICK, zo_strformat(GetString(FURYSARMORY_ONLY_ONE_MYTHIC_IN_A_SET_IS), tostring(A.PieceInfo(pick.link).name), tostring(A.SlotName(slot))))
                 return
             end
         end
@@ -290,7 +290,7 @@ local function Save()
     local low = zo_strlower(name)
     for id, other in pairs(sets) do
         if id ~= st.id and zo_strlower(other.name) == low then
-            A.Msg(GetString(FURYSARMORY_THERE_IS_ALREADY_A_GEAR_SET) .. name .. GetString(FURYSARMORY_TYPE_ANOTHER_NAME))
+            A.Msg(zo_strformat(GetString(FURYSARMORY_THERE_IS_ALREADY_A_GEAR_SET_CALLED), tostring(name)))
             nameBox.edit:TakeFocus()
             return
         end
@@ -299,7 +299,7 @@ local function Save()
     local kind = A.KindOf(slots)
     sets[id] = { id = id, name = name, kind = kind, slots = slots, gear = gear, at = os.time(),
                  tags = { dps = st.tags.dps == true, heal = st.tags.heal == true, tank = st.tags.tank == true } }
-    A.Msg(GetString(FURYSARMORY_SAVED_THE_GEAR_SET) .. name .. " (" .. A.KindName(kind) .. ").")
+    A.Msg(zo_strformat(GetString(FURYSARMORY_SAVED_THE_GEAR_SET_2), tostring(name), tostring(A.KindName(kind))))
     local onSaved = st.onSaved
     A.HideSetEdit()
     A.SetSaved(id)
@@ -347,12 +347,12 @@ local function MakeRow(i, e)
     local y = ROWS_Y + (i - 1) * ROW_H
     local row = { e = e }
     row.tick = T().Button("FurysArmorySetEditTick" .. i, win, A.SlotName(e), function() Toggle(e) end,
-        GetString(FURYSARMORY_TICK_TO_MAKE) .. A.SlotName(e) .. GetString(FURYSARMORY_PART_OF_THIS_SET_UNTICK_TO))
+        zo_strformat(GetString(FURYSARMORY_TICK_TO_MAKE_PART_OF_THIS_SET), tostring(A.SlotName(e))))
     row.tick:SetDimensions(200, 28)
     row.tick:SetAnchor(TOPLEFT, win, TOPLEFT, 16, y)
     row.button = T().Button("FurysArmorySetEditPiece" .. i, win, "", function() ShowPieces(row) end, function()
         local pick = st and st.pick[e]
-        if pick then return A.PieceText(pick.link) .. GetString(FURYSARMORY_WHERE_IT_IS_2) .. (pick.where or "?") .. GetString(FURYSARMORY_CLICK_TO_PICK_ANOTHER_PIECE) end
+        if pick then return zo_strformat(GetString(FURYSARMORY_WHERE_IT_IS_CLICK_TO_PICK_ANOTHER), tostring(A.PieceText(pick.link)), tostring((pick.where or "?"))) end
         return GetString(FURYSARMORY_CLICK_TO_PICK_A_PIECE_FOR)
     end)
     row.button:SetDimensions(400, 28)
@@ -397,7 +397,7 @@ local function Build()
         local b = T().Button("FurysArmorySetEditTag" .. tag.key, win, tag.text, function()
             st.tags[tag.key] = not st.tags[tag.key]
             Draw()
-        end, GetString(FURYSARMORY_LISTS_THE_SET_UNDER) .. tag.text .. GetString(FURYSARMORY_ON_THE_GEAR_SETS_PAGE_ONLY))
+        end, zo_strformat(GetString(FURYSARMORY_LISTS_THE_SET_UNDER_ON_THE_GEAR), tostring(tag.text)))
         b:SetDimensions(100, 28)
         if prev then b:SetAnchor(LEFT, prev, RIGHT, 6, 0) else b:SetAnchor(TOPLEFT, win, TOPLEFT, 150, 123) end
         prev = b
@@ -419,10 +419,10 @@ local function Build()
         GetString(FURYSARMORY_PUTS_THE_PIECE_YOU_WEAR_NOW))
     worn:SetDimensions(200, 30)
     worn:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 16, -14)
-    local cancel = T().Button("FurysArmorySetEditCancel", win, GetString(FURYSARMORY_CANCEL), function() A.HideSetEdit() end, GetString(FURYSARMORY_CLOSES_WITHOUT_SAVING))
+    local cancel = T().Button("FurysArmorySetEditCancel", win, GetString(SI_CANCEL), function() A.HideSetEdit() end, GetString(FURYSARMORY_CLOSES_WITHOUT_SAVING))
     cancel:SetDimensions(110, 30)
     cancel:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -16, -14)
-    local save = T().Button("FurysArmorySetEditSave", win, GetString(FURYSARMORY_SAVE), Save, GetString(FURYSARMORY_SAVES_THE_SET_FOR_ALL_YOUR), "main")
+    local save = T().Button("FurysArmorySetEditSave", win, GetString(SI_SAVE), Save, GetString(FURYSARMORY_SAVES_THE_SET_FOR_ALL_YOUR), "main")
     save:SetDimensions(110, 30)
     save:SetAnchor(RIGHT, cancel, LEFT, -8, 0)
     T().SkinAll(win)

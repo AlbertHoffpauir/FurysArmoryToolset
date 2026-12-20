@@ -250,9 +250,9 @@ function A.GearWhere(target)
             for _, it in ipairs(pool) do
                 if it.where == p.item.where and AWAY[it.kind] == AWAY[p.item.kind] and A.ItemSig(it.link) == sig then copies = copies + 1 end
             end
-            text = "|c" .. A.Theme.HEX.WARN .. p.item.where .. (copies > 1 and (", " .. copies .. GetString(FURYSARMORY_COPIES)) or "") .. "|r"
+            text = "|c" .. A.Theme.HEX.WARN .. p.item.where .. (copies > 1 and (zo_strformat(GetString(FURYSARMORY_COPIES_2), tostring(copies))) or "") .. "|r"
         end
-        if p.near then text = text .. GetString(FURYSARMORY_NEAR_MATCH) end
+        if p.near then text = zo_strformat(GetString(FURYSARMORY_NEAR_MATCH_2), tostring(text)) end
         where[p.g.e] = text
     end
     return where
@@ -558,11 +558,11 @@ local function BankOpened()
         return
     end
     local name = pending.name or A.Var(pending.id).name
-    local function Count(n) return n == 1 and (GetString(FURYSARMORY_N1_PIECE)) or (n .. GetString(FURYSARMORY_PIECES)) end
+    local function Count(n) return n == 1 and (GetString(FURYSARMORY_N1_PIECE)) or (zo_strformat(GetString(FURYSARMORY_PIECES_5), tostring(n))) end
     local parts = {}
-    if out > 0 then parts[#parts + 1] = Count(out) .. GetString(FURYSARMORY_OUT_OF_THE_BANK_AND_ON) end
-    if back > 0 then parts[#parts + 1] = Count(back) .. GetString(FURYSARMORY_YOU_TOOK_OFF_BACK_IN) end
-    A.Theme.Confirm(GetString(FURYSARMORY_FINISH) .. name, zo_strformat(GetString(FURYSARMORY_STILL_HAS_GEAR_WAITING_DO_IT), name, table.concat(parts, ", ")),
+    if out > 0 then parts[#parts + 1] = zo_strformat(GetString(FURYSARMORY_OUT_OF_THE_BANK_AND_ON_3), tostring(Count(out))) end
+    if back > 0 then parts[#parts + 1] = zo_strformat(GetString(FURYSARMORY_YOU_TOOK_OFF_BACK_IN_2), tostring(Count(back))) end
+    A.Theme.Confirm(zo_strformat(GetString(FURYSARMORY_FINISH_2), tostring(name)), zo_strformat(GetString(FURYSARMORY_STILL_HAS_GEAR_WAITING_DO_IT), name, table.concat(parts, ", ")),
         GetString(FURYSARMORY_DO_IT), function()
             if A.Char().pending ~= pending or #A.OpenBags() == 0 then return end
             if pending.gear then

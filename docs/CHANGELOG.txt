@@ -1,3 +1,6 @@
+2026.12.19.31
+- Translations: sentences the addon used to build from pieces are now whole sentences (singular and plural apart), and slot names, attributes, Armory, Curse, Mundus, Skills, Scribing, Outfit, Save and Cancel come from the game itself. English text is unchanged.
+
 2026.12.19.30
 - German, French, Spanish, Russian, Japanese and Chinese: game words now match the game's own client (Armory, armory build and many more).
 

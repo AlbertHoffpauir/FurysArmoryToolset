@@ -35,10 +35,10 @@ A.SET_SLOTS = {
     EQUIP_SLOT_MAIN_HAND, EQUIP_SLOT_OFF_HAND, EQUIP_SLOT_BACKUP_MAIN, EQUIP_SLOT_BACKUP_OFF,
 }
 local SLOT_NAME = {
-    [EQUIP_SLOT_HEAD] = GetString(FURYSARMORY_HEAD), [EQUIP_SLOT_SHOULDERS] = GetString(FURYSARMORY_SHOULDERS), [EQUIP_SLOT_CHEST] = GetString(FURYSARMORY_CHEST),
-    [EQUIP_SLOT_HAND] = GetString(FURYSARMORY_HANDS), [EQUIP_SLOT_WAIST] = GetString(FURYSARMORY_WAIST), [EQUIP_SLOT_LEGS] = GetString(FURYSARMORY_LEGS),
-    [EQUIP_SLOT_FEET] = GetString(FURYSARMORY_FEET), [EQUIP_SLOT_NECK] = GetString(FURYSARMORY_NECK), [EQUIP_SLOT_RING1] = GetString(FURYSARMORY_RING_1),
-    [EQUIP_SLOT_RING2] = GetString(FURYSARMORY_RING_2), [EQUIP_SLOT_MAIN_HAND] = GetString(FURYSARMORY_FRONT_BAR_MAIN_HAND),
+    [EQUIP_SLOT_HEAD] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_HEAD)), [EQUIP_SLOT_SHOULDERS] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_SHOULDERS)), [EQUIP_SLOT_CHEST] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_CHEST)),
+    [EQUIP_SLOT_HAND] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_HAND)), [EQUIP_SLOT_WAIST] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_WAIST)), [EQUIP_SLOT_LEGS] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_LEGS)),
+    [EQUIP_SLOT_FEET] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_FEET)), [EQUIP_SLOT_NECK] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_NECK)), [EQUIP_SLOT_RING1] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_RING1)),
+    [EQUIP_SLOT_RING2] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_RING2)), [EQUIP_SLOT_MAIN_HAND] = GetString(FURYSARMORY_FRONT_BAR_MAIN_HAND),
     [EQUIP_SLOT_OFF_HAND] = GetString(FURYSARMORY_FRONT_BAR_OFF_HAND), [EQUIP_SLOT_BACKUP_MAIN] = GetString(FURYSARMORY_BACK_BAR_MAIN_HAND),
     [EQUIP_SLOT_BACKUP_OFF] = GetString(FURYSARMORY_BACK_BAR_OFF_HAND),
 }
@@ -553,7 +553,7 @@ local function Go(name, gear, outfit, notes, onGo)
         if onGo then onGo() end
         if #notes > 0 then A.Msg(table.concat(notes, " ")) end
         if #list == 0 then
-            A.Msg(name .. GetString(FURYSARMORY_IS_ALREADY_ON))
+            A.Msg(zo_strformat(GetString(FURYSARMORY_IS_ALREADY_ON_2), tostring(name)))
             A.RefreshSets()
             return
         end
@@ -561,8 +561,7 @@ local function Go(name, gear, outfit, notes, onGo)
     end
     local findings = A.SetFindings(outfit)
     if #findings == 0 then Run() return end
-    local text = GetString(FURYSARMORY_WITH) .. name .. GetString(FURYSARMORY_ON_YOU_WOULD_WEAR) .. table.concat(findings, "\n")
-        .. GetString(FURYSARMORY_NOTHING_HAS_MOVED_YET_PUT_IT)
+    local text = zo_strformat(GetString(FURYSARMORY_WITH_ON_YOU_WOULD_WEAR_NOTHING_HAS), tostring(name), table.concat(findings, "\n"))
     if #notes > 0 then text = text .. "\n\n" .. table.concat(notes, "\n") end
     A.Theme.Confirm(GetString(FURYSARMORY_SET_CHECK), text, GetString(FURYSARMORY_PUT_IT_ON_ANYWAY), Run)
 end
@@ -608,7 +607,7 @@ end
 function A.WearSet(id)
     local set = A.Sets()[id]
     if not set then return end
-    if #(set.gear or {}) == 0 then A.Msg(set.name .. GetString(FURYSARMORY_HAS_NO_PIECES_YET_PRESS_EDIT)) return end
+    if #(set.gear or {}) == 0 then A.Msg(zo_strformat(GetString(FURYSARMORY_HAS_NO_PIECES_YET_PRESS_EDIT_AND), tostring(set.name))) return end
     Wear(set.name, set.gear, function() A.Char().wornSets[set.kind] = id end)
 end
 
@@ -684,7 +683,7 @@ function A.MythicOff()
             end
         end
     end
-    Go(name .. GetString(FURYSARMORY_OFF), gear, outfit, notes)
+    Go(zo_strformat(GetString(FURYSARMORY_OFF_3), tostring(name)), gear, outfit, notes)
 end
 
 ------------------------------------------------------------------------------
@@ -733,7 +732,7 @@ end
 
 -- The side panel's text for a set.
 function A.SetText(set)
-    local lines = { set.name, "", GetString(FURYSARMORY_TYPE) .. A.KindName(set.kind), GetString(FURYSARMORY_TAGS) .. A.TagText(set), "", GetString(FURYSARMORY_PIECES_2) }
+    local lines = { set.name, "", zo_strformat(GetString(FURYSARMORY_TYPE_3), tostring(A.KindName(set.kind))), zo_strformat(GetString(FURYSARMORY_TAGS_3), tostring(A.TagText(set))), "", GetString(FURYSARMORY_PIECES_2) }
     local where = A.GearWhere({ gear = set.gear or {} })
     local have = {}
     for _, g in ipairs(set.gear or {}) do have[g.e] = g end
@@ -742,7 +741,7 @@ function A.SetText(set)
         if g then
             lines[#lines + 1] = "   " .. A.SlotName(e) .. ": " .. A.PieceText(g.link) .. (where[e] and ("  " .. where[e]) or "")
         else
-            lines[#lines + 1] = "   " .. A.SlotName(e) .. GetString(FURYSARMORY_EMPTY_2)
+            lines[#lines + 1] = zo_strformat(GetString(FURYSARMORY_EMPTY_5), tostring(A.SlotName(e)))
         end
     end
     lines[#lines + 1] = ""
@@ -771,7 +770,7 @@ function A.WearGroup(id)
     local group = A.Groups()[id]
     if not group then return end
     local pieces, gone = A.GroupPieces(group)
-    if #pieces == 0 then A.Msg(group.name .. GetString(FURYSARMORY_HAS_NO_SETS_WITH_PIECES_PRESS)) return end
+    if #pieces == 0 then A.Msg(zo_strformat(GetString(FURYSARMORY_HAS_NO_SETS_WITH_PIECES_PRESS_EDIT), tostring(group.name))) return end
     if gone > 0 then
         A.Msg(zo_strformat(GetString(FURYSARMORY_OF_ITS_SETS_DELETED_SO_THOSE), group.name, gone, gone == 1 and (GetString(FURYSARMORY_WAS)) or GetString(FURYSARMORY_WERE)))
     end
@@ -988,7 +987,7 @@ end
 function A.GroupText(group)
     local all = A.Sets()
     local where = A.GearWhere({ gear = A.GroupPieces(group) })
-    local lines = { group.name, "", GetString(FURYSARMORY_TAGS) .. A.TagText(group) }
+    local lines = { group.name, "", zo_strformat(GetString(FURYSARMORY_TAGS_3), tostring(A.TagText(group))) }
     for i, id in ipairs(group.list or {}) do
         local set = all[id]
         lines[#lines + 1] = ""

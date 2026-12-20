@@ -94,8 +94,8 @@ end
 local function Add(id)
     local problem = A.StackProblem(st.list, id)
     if problem then
-        ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.NEGATIVE_CLICK, A.Sets()[id].name .. GetString(FURYSARMORY_CAN_T_BE_ADDED) .. problem .. GetString(FURYSARMORY_NOTHING_WAS_ADDED))
-        A.Msg(A.Sets()[id].name .. GetString(FURYSARMORY_CAN_T_BE_ADDED) .. problem .. GetString(FURYSARMORY_NOTHING_WAS_ADDED))
+        ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.NEGATIVE_CLICK, zo_strformat(GetString(FURYSARMORY_CANT_BE_ADDED_NOTHING_WAS_ADDED), tostring(A.Sets()[id].name), tostring(problem)))
+        A.Msg(zo_strformat(GetString(FURYSARMORY_CANT_BE_ADDED_NOTHING_WAS_ADDED), tostring(A.Sets()[id].name), tostring(problem)))
         return
     end
     st.list[#st.list + 1] = id
@@ -181,14 +181,14 @@ local function Save()
     local low = zo_strlower(name)
     for otherId, other in pairs(groups) do
         if otherId ~= id and zo_strlower(other.name) == low then
-            A.Msg(GetString(FURYSARMORY_THERE_IS_ALREADY_A_GROUP_CALLED) .. name .. GetString(FURYSARMORY_TYPE_ANOTHER_NAME))
+            A.Msg(zo_strformat(GetString(FURYSARMORY_THERE_IS_ALREADY_A_GROUP_CALLED_TYPE), tostring(name)))
             nameBox.edit:TakeFocus()
             return
         end
     end
     groups[id] = { id = id, name = name, list = list, at = os.time(),
                    tags = { dps = st.tags.dps == true, heal = st.tags.heal == true, tank = st.tags.tank == true } }
-    A.Msg(GetString(FURYSARMORY_SAVED_THE_GROUP) .. name .. ".")
+    A.Msg(zo_strformat(GetString(FURYSARMORY_SAVED_THE_GROUP_2), tostring(name)))
     A.HideGroupEdit()
     A.GroupSaved(id)
 end
@@ -263,7 +263,7 @@ local function Build()
         local b = T().Button("FurysArmoryGroupEditTag" .. tag.key, win, tag.text, function()
             st.tags[tag.key] = not st.tags[tag.key]
             Draw()
-        end, GetString(FURYSARMORY_LISTS_THE_GROUP_UNDER) .. tag.text .. GetString(FURYSARMORY_ON_THE_GROUPS_TAB_ONLY_A))
+        end, zo_strformat(GetString(FURYSARMORY_LISTS_THE_GROUP_UNDER_ON_THE_GROUPS), tostring(tag.text)))
         b:SetDimensions(100, 28)
         if prev then b:SetAnchor(LEFT, prev, RIGHT, 6, 0) else b:SetAnchor(TOPLEFT, win, TOPLEFT, 150, 89) end
         prev = b
@@ -295,10 +295,10 @@ local function Build()
         GetString(FURYSARMORY_FINDS_THE_SETS_YOU_HAVE_ON))
     worn:SetDimensions(190, 30)
     worn:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 16, -14)
-    local cancel = T().Button("FurysArmoryGroupEditCancel", win, GetString(FURYSARMORY_CANCEL), function() A.HideGroupEdit() end, GetString(FURYSARMORY_CLOSES_WITHOUT_SAVING_THE_LIST_SETS))
+    local cancel = T().Button("FurysArmoryGroupEditCancel", win, GetString(SI_CANCEL), function() A.HideGroupEdit() end, GetString(FURYSARMORY_CLOSES_WITHOUT_SAVING_THE_LIST_SETS))
     cancel:SetDimensions(100, 30)
     cancel:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -16, -14)
-    local save = T().Button("FurysArmoryGroupEditSave", win, GetString(FURYSARMORY_SAVE), Save, GetString(FURYSARMORY_SAVES_THE_LIST_NOTHING_IS_PUT), "main")
+    local save = T().Button("FurysArmoryGroupEditSave", win, GetString(SI_SAVE), Save, GetString(FURYSARMORY_SAVES_THE_LIST_NOTHING_IS_PUT), "main")
     save:SetDimensions(100, 30)
     save:SetAnchor(RIGHT, cancel, LEFT, -8, 0)
     T().SkinAll(win)
@@ -337,7 +337,7 @@ function A.ShowVarSets(id)
     Build()
     A.HideSetEdit()
     st = { mode = "var", id = id, tags = {}, list = A.LiveList(var.sets) }
-    win:GetNamedChild("Title"):SetText(GetString(FURYSARMORY_GEAR_SETS_5) .. var.name)
+    win:GetNamedChild("Title"):SetText(zo_strformat(GetString(FURYSARMORY_GEAR_SETS_6), tostring(var.name)))
     Open()
 end
 
