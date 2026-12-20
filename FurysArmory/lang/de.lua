@@ -1316,3 +1316,6 @@ SafeAddString(FURYSARMORY_SETUP_ARMORY_REOPEN, "Die Neuverteilung hat die Verbin
 SafeAddString(FURYSARMORY_SCRIBE_STEP, "Beschriften", 1)
 SafeAddString(FURYSARMORY_SCRIBE_STEP_OK, "Deine geschriebenen Fertigkeiten auf den Leisten haben die gespeicherten Skripte.", 1)
 SafeAddString(FURYSARMORY_SCRIBE_STEP_TODO, "<<1>>. Öffne einen Schreibaltar, dann beschriftet Fury's Armory Toolset sie neu (<<2>> Tinte). Das hakt sich von selbst ab.", 1)
+
+-- 2026.12.19.27: scribed skill tooltip in the icon view
+SafeAddString(FURYSARMORY_SCRIBE_TIP_DIFFERS, "Diese Fertigkeit hat gerade andere Skripte. Öffne nach dem Laden einen Schreibaltar, dann beschriftet das Addon sie neu.", 1)

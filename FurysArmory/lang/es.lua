@@ -1316,3 +1316,6 @@ SafeAddString(FURYSARMORY_SETUP_ARMORY_REOPEN, "La redistribución cortó el ví
 SafeAddString(FURYSARMORY_SCRIBE_STEP, "Escritura", 1)
 SafeAddString(FURYSARMORY_SCRIBE_STEP_OK, "Tus habilidades escritas en las barras tienen los guiones guardados.", 1)
 SafeAddString(FURYSARMORY_SCRIBE_STEP_TODO, "<<1>>. Abre un altar de escritura y Fury's Armory Toolset las vuelve a escribir (<<2>> de tinta). Esto se marca solo.", 1)
+
+-- 2026.12.19.27: scribed skill tooltip in the icon view
+SafeAddString(FURYSARMORY_SCRIBE_TIP_DIFFERS, "Esta habilidad tiene ahora otros guiones. Abre un altar de escritura después de cargar y el addon la vuelve a escribir.", 1)

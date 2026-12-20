@@ -1316,3 +1316,6 @@ SafeAddString(FURYSARMORY_SETUP_ARMORY_REOPEN, "重置切断了与军械库的�
 SafeAddString(FURYSARMORY_SCRIBE_STEP, "书写", 1)
 SafeAddString(FURYSARMORY_SCRIBE_STEP_OK, "技能栏上的书写技能使用的是已保存的脚本。", 1)
 SafeAddString(FURYSARMORY_SCRIBE_STEP_TODO, "<<1>>。打开书写祭坛,Fury's Armory Toolset 会重新书写它们(<<2>> 墨水)。会自动打勾。", 1)
+
+-- 2026.12.19.27: scribed skill tooltip in the icon view
+SafeAddString(FURYSARMORY_SCRIBE_TIP_DIFFERS, "此技能目前使用的是其他脚本。加载后打开书写祭坛,插件会重新书写它。", 1)

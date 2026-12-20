@@ -1322,3 +1322,6 @@ ZO_CreateStringId("FURYSARMORY_SETUP_ARMORY_REOPEN", "The respec closed your arm
 ZO_CreateStringId("FURYSARMORY_SCRIBE_STEP", "Scribing") -- checklist step name | one line, ~20 chars | scribing
 ZO_CreateStringId("FURYSARMORY_SCRIBE_STEP_OK", "Your scribed skills on the bars have the saved scripts.") -- checklist step text, done | 3 lines max | scribing
 ZO_CreateStringId("FURYSARMORY_SCRIBE_STEP_TODO", "<<1>>. Open a scribing altar and Fury's Armory Toolset rescribes them (<<2>> ink). This ticks by itself.") -- checklist step text; <<1>> list of skills with scripts, <<2>> ink count | 3 lines max | scribing
+
+-- 2026.12.19.27: scribed skill tooltip in the icon view
+ZO_CreateStringId("FURYSARMORY_SCRIBE_TIP_DIFFERS", "You have other scripts on this skill now. Open a scribing altar after loading and the addon rescribes it.") -- extra line in the game skill tooltip on the icon view | wraps | scribing

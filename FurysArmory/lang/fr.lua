@@ -1316,3 +1316,6 @@ SafeAddString(FURYSARMORY_SETUP_ARMORY_REOPEN, "La redistribution a coupé le li
 SafeAddString(FURYSARMORY_SCRIBE_STEP, "Calligraphie", 1)
 SafeAddString(FURYSARMORY_SCRIBE_STEP_OK, "Vos compétences calligraphiées sur les barres ont les scripts enregistrés.", 1)
 SafeAddString(FURYSARMORY_SCRIBE_STEP_TODO, "<<1>>. Ouvrez un autel de calligraphie et Fury's Armory Toolset les recalligraphie (<<2>> encre). Ceci se coche tout seul.", 1)
+
+-- 2026.12.19.27: scribed skill tooltip in the icon view
+SafeAddString(FURYSARMORY_SCRIBE_TIP_DIFFERS, "Cette compétence a d'autres scripts en ce moment. Ouvrez un autel de calligraphie après le chargement et l'addon la recalligraphie.", 1)

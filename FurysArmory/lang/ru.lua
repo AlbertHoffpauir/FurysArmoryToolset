@@ -1316,3 +1316,6 @@ SafeAddString(FURYSARMORY_SETUP_ARMORY_REOPEN, "Перераспределени
 SafeAddString(FURYSARMORY_SCRIBE_STEP, "Начертание", 1)
 SafeAddString(FURYSARMORY_SCRIBE_STEP_OK, "Начертанные навыки на панелях имеют сохранённые скрипты.", 1)
 SafeAddString(FURYSARMORY_SCRIBE_STEP_TODO, "<<1>>. Откройте алтарь начертания, и Fury's Armory Toolset перепишет их (<<2>> чернил). Отметится само.", 1)
+
+-- 2026.12.19.27: scribed skill tooltip in the icon view
+SafeAddString(FURYSARMORY_SCRIBE_TIP_DIFFERS, "Сейчас у этого навыка другие скрипты. После загрузки откройте алтарь начертания, и аддон перепишет его.", 1)

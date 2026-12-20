@@ -68,7 +68,13 @@ local function Cell(size)
         cell:SetHandler("OnMouseEnter", function(self)
             local tip = self.tip
             if not tip then return end
-            if tip.kind == "item" then
+            if tip.kind == "crafted" then
+                -- 2026.12.19.27 (Albert: the tooltip changed when he rescribed, without a load): a
+                -- scribed skill shows the scripts the variation saved, not the ones you have now
+                InitializeTooltip(AbilityTooltip, self, RIGHT, -8, 0, LEFT)
+                AbilityTooltip:SetCraftedAbility(tip.value, tip.a, tip.b, tip.c, SCRIBING_TOOLTIP_DISPLAY_FLAGS_SHOW_SELECTED_SCRIPTS)
+                if tip.differs then AbilityTooltip:AddLine(GetString(FURYSARMORY_SCRIBE_TIP_DIFFERS), "", T().WARN:UnpackRGB()) end
+            elseif tip.kind == "item" then
                 InitializeTooltip(ItemTooltip, self, RIGHT, -8, 0, LEFT)
                 ItemTooltip:SetLink(tip.value)
             elseif tip.kind == "champion" then
@@ -120,6 +126,7 @@ local function EntryAbility(e, morph)
 end
 
 local function DrawBars(s, y)
+    local live = A.LiveScripts()
     local morph = {}
     for _, e in ipairs(A.Skills(s)) do morph[e.l .. ":" .. e.i] = e.k end
     for _, cat in ipairs(A.BARS) do
@@ -131,7 +138,19 @@ local function DrawBars(s, y)
                 local cell = Cell(SKILL)
                 cell:SetAnchor(TOPLEFT, pane, TOPLEFT, (n - 1) * (SKILL + SKILL_GAP), y)
                 local id = EntryAbility(e, morph)
-                if id then
+                local key = e.l and (e.l .. ":" .. e.i)
+                local saved = key and s.scripts and s.scripts[key]
+                local skill = saved and A.SkillData(e.l, e.i)
+                if id and skill and skill:IsCraftedAbility() then
+                    cell.icon:SetTexture(GetAbilityIcon(id))
+                    local a, b, c = saved:match("(%d+):(%d+):(%d+)")
+                    cell.tip = { kind = "crafted", value = skill:GetCraftedAbilityId(), a = tonumber(a) or 0, b = tonumber(b) or 0, c = tonumber(c) or 0 }
+                    -- other scripts than you have scribed now: a warning edge (rescribe at an altar)
+                    if live[key] ~= saved then
+                        cell:SetEdgeColor(T().WARN:UnpackRGBA())
+                        cell.tip.differs = true
+                    end
+                elseif id then
                     cell.icon:SetTexture(GetAbilityIcon(id))
                     cell.tip = { kind = "ability", value = id }
                 else

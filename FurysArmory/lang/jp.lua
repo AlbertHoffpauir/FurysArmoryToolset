@@ -1316,3 +1316,6 @@ SafeAddString(FURYSARMORY_SETUP_ARMORY_REOPEN, "振り直しでアーモリー�
 SafeAddString(FURYSARMORY_SCRIBE_STEP, "スクライビング", 1)
 SafeAddString(FURYSARMORY_SCRIBE_STEP_OK, "バーのスクライブスキルは保存したスクリプトのままです。", 1)
 SafeAddString(FURYSARMORY_SCRIBE_STEP_TODO, "<<1>>。スクライビング祭壇を開くと、Fury's Armory Toolsetが書き直します(インク<<2>>)。自動でチェックされます。", 1)
+
+-- 2026.12.19.27: scribed skill tooltip in the icon view
+SafeAddString(FURYSARMORY_SCRIBE_TIP_DIFFERS, "このスキルには今、別のスクリプトが付いています。読み込み後にスクライビング祭壇を開くと、アドオンが書き直します。", 1)

@@ -1,3 +1,6 @@
+2026.12.19.27
+- Icon view: a scribed skill's tooltip shows the scripts the variation saved, not the ones you have scribed now. When they differ, the icon gets a gold warning edge and the tooltip says to rescribe at an altar after loading.
+
 2026.12.19.26
 - Load checklist: new Scribing step. When the variation's scribed skills on the bars need other scripts than you have, the checklist names them with the ink cost and stays open until they are rescribed, instead of a line in chat you could miss. Open a scribing altar and the addon offers to rescribe them; if you are standing at one already, it offers right away.
 - German texts reviewed (98 fixes) and every English text has a context note for translators.
