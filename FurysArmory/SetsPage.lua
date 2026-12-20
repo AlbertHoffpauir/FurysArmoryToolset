@@ -371,6 +371,10 @@ function ShowPage(which)
     T().HideTip()
     A.HideSetWindows()
     if sets then
+        -- 2026.12.19.32: build the set and group editors now, a piece per frame, so the first
+        -- New/Edit click opens them at once
+        A.PrebuildSetEdit()
+        A.PrebuildGroupEdit()
         A.RoleOff()   -- the role pick belongs to the Variations page
         search.edit:SetText("")
         A.RefreshSets(true)

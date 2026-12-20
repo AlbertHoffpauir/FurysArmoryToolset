@@ -1,3 +1,6 @@
+2026.12.19.32
+- Gear sets page: the set and group editors are built in the background while the page opens, so the first New or Edit click opens them without a hitch.
+
 2026.12.19.31
 - Translations: sentences the addon used to build from pieces are now whole sentences (singular and plural apart), and slot names, attributes, Armory, Curse, Mundus, Skills, Scribing, Outfit, Save and Cancel come from the game itself. English text is unchanged.
 
