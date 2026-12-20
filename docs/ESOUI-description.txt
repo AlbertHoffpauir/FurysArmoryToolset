@@ -12,7 +12,7 @@
 
 [CENTER][SIZE="6"][FONT="Georgia"][COLOR="#A08CFF"][B]Fury's Armory Toolset[/B][/COLOR][/FONT][/SIZE]
 [SIZE="3"][COLOR="#5CC2FF"][I]More builds than the armory has slots.[/I][/COLOR][/SIZE][/CENTER]
-[CENTER][SIZE="2"][COLOR="#B4B0D8"]Languages: English, Deutsch, Français, Español, Русский, 日本語, 简体中文 (follows your game client). [URL="https://github.com/AlbertHoffpauir/FurysArmoryToolset"]README in each language on GitHub[/URL].[/COLOR][/SIZE][/CENTER]
+[CENTER][SIZE="2"][COLOR="#B4B0D8"]Languages (follows your game client). README in each language: [URL="https://github.com/AlbertHoffpauir/FurysArmoryToolset/blob/main/README.md"]English[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysArmoryToolset/blob/main/README.de.md"]Deutsch[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysArmoryToolset/blob/main/README.fr.md"]Fran&#231;ais[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysArmoryToolset/blob/main/README.es.md"]Espa&#241;ol[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysArmoryToolset/blob/main/README.ru.md"]&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysArmoryToolset/blob/main/README.jp.md"]&#26085;&#26412;&#35486;[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysArmoryToolset/blob/main/README.zh.md"]&#31616;&#20307;&#20013;&#25991;[/URL][/COLOR][/SIZE][/CENTER]
 
 The game's armory has only a few slots. Fury's Armory Toolset lets you keep as many builds as you like.
 
@@ -24,10 +24,10 @@ And no champion point respec fees*: save your bases with no champion points spen
 
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]What you need[/B][/COLOR][/FONT][/SIZE]
-You need three small libraries. They are free, and the addon won't load without them. Minion 3 does not add libraries for you, so search for each one in Minion and install it.
+You need three small libraries. They are free, and the addon won't load without them. In Minion, search for each one and install it.
 [LIST]
 [*][URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). It makes the settings page.
-[*][URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.17.08 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
+[*][URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.19.09 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
 [*][URL="https://www.esoui.com/downloads/info2125-LibAsync.html"]LibAsync[/URL] (3.1.6 or newer), by votan, Sharlikran and Dack. LibFury needs it.
 [/LIST]
 The addon is made for keyboard and mouse. It is not built or tested for gamepad mode.
