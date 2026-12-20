@@ -849,6 +849,9 @@ end
 ------------------------------------------------------------------------------
 local NextStep
 
+-- 2026.12.20.05: true while the build's look is still going back on (see A.LookBusy)
+function A.StyleBusy() return current ~= nil or #queue > 0 end
+
 local function KindWords(kindType)
     for _, kind in ipairs(KINDS) do
         if kind.type == kindType then return kind.words end

@@ -118,6 +118,10 @@ end
 local queue, current, putBack, wantRandom, lastDid, forName = {}, nil, 0, nil, nil, nil
 local NextStep
 
+-- 2026.12.20.05 (Albert: the banker call failed every first try): true while the look is still
+-- going back on, so the banker call waits its turn (the game refuses a second collectible then)
+function A.LookBusy() return current ~= nil or #queue > 0 end
+
 local function IsDone(step)
     if step.style then return (GetActiveProgressionSkillAbilityFxOverrideCollectibleId(step.style)) == step.id end
     if step.id ~= 0 and IsCollectibleActive(step.id, PLAYER) then return true end

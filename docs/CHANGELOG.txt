@@ -1,3 +1,6 @@
+2026.12.20.05
+- Load checklist: the banker assistant is called once you have stepped away from the armory and your look and skill styles are back on. The first call no longer fails.
+
 2026.12.20.04
 - The full window can be resized: drag any edge or corner. The lists get taller, and the build details panel takes the extra width (text and icon view). Today's size is the smallest, and the size is kept.
 

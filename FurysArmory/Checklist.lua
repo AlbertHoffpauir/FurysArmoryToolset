@@ -25,6 +25,7 @@ local function InStore() return SCENE_MANAGER:IsShowing("market") end
 -- 2026.12.17.08 (Albert: "check for armory assistant ... an option to auto summon it and put a
 -- button to summon it on that part of the checklist like banker")
 local helperBtn, helperCalled
+local bankerWait = false                     -- 2026.12.20.05: a recheck is already set
 local bankerCalled, bankerTries = false, 0   -- 2026.12.19.03 (Albert: "let's get it to auto summon the banker too")
 
 -- Your armory assistant (an assistant collectible that names the armory), or nil.
@@ -618,6 +619,17 @@ function A.RefreshChecklist(fast)
         -- once more if the banker isn't out (up to 5 calls per wait)
         if not st.banker then
             bankerCalled, bankerTries = false, 0
+        -- 2026.12.20.05 (Albert: "it always fails on the first attempt"): the first call went out
+        -- while you still stood at the armory and while the look and skill styles were going back
+        -- on, one collectible at a time; the game refuses an assistant then. Wait until you have
+        -- stepped away and those are done.
+        elseif A.SV().autoBanker and finished and not A.IsLoading() and not SCENE_MANAGER:IsShowing("skills") and not IsUnitInCombat("player")
+            and (GetInteractionType() ~= INTERACTION_NONE or A.LookBusy() or A.StyleBusy()) then
+            -- look again in a second (the checklist itself only looks every few seconds)
+            if not bankerWait then
+                bankerWait = true
+                zo_callLater(function() bankerWait = false A.RefreshChecklist(true) end, 1000)
+            end
         elseif A.SV().autoBanker and finished and not A.IsLoading() and not SCENE_MANAGER:IsShowing("skills") and not IsUnitInCombat("player") then
             -- 2026.12.19.07 (Albert: "trying to exit Skills and Bars without submitting the changes"):
             -- only once the load is over, never while its skills wait in the Skills window
