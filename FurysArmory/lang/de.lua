@@ -1314,7 +1314,7 @@ SafeAddString(FURYSARMORY_SETUP_ARMORY_REOPEN, "Die Neuverteilung hat die Verbin
 
 -- 2026.12.19.26: Scribing step on the load checklist
 SafeAddString(FURYSARMORY_SCRIBE_STEP, "Beschriften", 1)
-SafeAddString(FURYSARMORY_SCRIBE_STEP_OK, "Deine geschriebenen Fertigkeiten auf den Leisten haben die gespeicherten Skripte.", 1)
+SafeAddString(FURYSARMORY_SCRIBE_STEP_OK, "Deine beschrifteten Fertigkeiten auf den Leisten haben die gespeicherten Skripte.", 1)
 SafeAddString(FURYSARMORY_SCRIBE_STEP_TODO, "<<1>>. Öffne einen Schreibaltar, dann beschriftet Fury's Armory Toolset sie neu (<<2>> Tinte). Das hakt sich von selbst ab.", 1)
 
 -- 2026.12.19.27: scribed skill tooltip in the icon view
