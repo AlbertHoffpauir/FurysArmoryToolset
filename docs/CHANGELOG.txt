@@ -1,3 +1,6 @@
+2026.12.19.28
+- New Theme box in the settings: Fury's theme (the violet look) or ESO theme (the game's own fonts and colors). Command Center can switch every Fury addon at once. Needs LibFury 2026.12.19.05.
+
 2026.12.19.27
 - Icon view: a scribed skill's tooltip shows the scripts the variation saved, not the ones you have scribed now. When they differ, the icon gets a gold warning edge and the tooltip says to rescribe at an altar after loading.
 

@@ -250,7 +250,7 @@ function A.GearWhere(target)
             for _, it in ipairs(pool) do
                 if it.where == p.item.where and AWAY[it.kind] == AWAY[p.item.kind] and A.ItemSig(it.link) == sig then copies = copies + 1 end
             end
-            text = "|cFFC857" .. p.item.where .. (copies > 1 and (", " .. copies .. GetString(FURYSARMORY_COPIES)) or "") .. "|r"
+            text = "|c" .. A.Theme.HEX.WARN .. p.item.where .. (copies > 1 and (", " .. copies .. GetString(FURYSARMORY_COPIES)) or "") .. "|r"
         end
         if p.near then text = text .. GetString(FURYSARMORY_NEAR_MATCH) end
         where[p.g.e] = text

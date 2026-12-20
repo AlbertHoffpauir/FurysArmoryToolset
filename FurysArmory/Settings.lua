@@ -206,6 +206,7 @@ function A.InitSettings()
           tooltip = GetString(FURYSARMORY_BRINGS_ACCOUNT_SYNC_S_SAVED_BUILDS) },
         { type = "description", text = function() return A.AsImportedText() end },
     }
+    for _, o in ipairs(A.Theme.ThemeOptions()) do options[#options + 1] = o end   -- 2026.12.19: Theme (Fury's theme / ESO theme)
     options = A.Theme.Boxes(options, true)
     A.Theme.MoreOptions(options)
     LAM:RegisterOptionControls("FurysArmory_Settings", options)

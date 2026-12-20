@@ -711,7 +711,7 @@ function A.SetWhere(set, items)
             elseif p.src == "later" then Add(GetString(FURYSARMORY_WORN_OTHER_SLOT))
             elseif p.src == "bag" then Add(GetString(FURYSARMORY_BAG))
             elseif p.src == "missing" then Add(GetString(FURYSARMORY_NOT_FOUND))
-            else Add("|cFFC857" .. p.item.where .. "|r") end
+            else Add("|c" .. A.Theme.HEX.WARN .. p.item.where .. "|r") end
         end
     end
     if on then return GetString(FURYSARMORY_ON_NOW), true end

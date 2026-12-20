@@ -94,6 +94,7 @@ local function PaintHeads()
 end
 
 local function SetupRow(row, data)
+    A.ThemeRow(row, "FurysArmoryRow")   -- 2026.12.19: ESO theme
     local var = data.var
     local nameLabel = row:GetNamedChild("Name")
     -- 2026.12.14.09: a game icon, not "●" (the font has no such letter: it showed as a box)
@@ -120,6 +121,7 @@ local function SetupRow(row, data)
 end
 
 local function SetupGroup(row, data)
+    A.ThemeRow(row, "FurysArmoryGroup")   -- 2026.12.19: ESO theme
     local name, hint, line = row:GetNamedChild("Name"), row:GetNamedChild("Hint"), row:GetNamedChild("Line")
     name:SetText(data.text)
     hint:SetText(data.hint)

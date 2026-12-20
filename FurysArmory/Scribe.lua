@@ -105,7 +105,7 @@ function A.ScribeOffer()
     local can, cant, cost = {}, {}, 0
     for _, e in ipairs(needs) do
         if e.why then
-            cant[#cant + 1] = "|cFF6B86" .. e.name .. ": " .. e.why .. "|r"
+            cant[#cant + 1] = "|c" .. A.Theme.HEX.BAD .. e.name .. ": " .. e.why .. "|r"
         else
             can[#can + 1] = e
             cost = cost + e.cost

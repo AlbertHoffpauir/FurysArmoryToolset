@@ -235,7 +235,7 @@ local ROW_H = 30
 
 local function Label(name, font, color)
     local l = WINDOW_MANAGER:CreateControl(name, win, CT_LABEL)
-    l:SetFont(font)
+    l:SetFont(A.Theme.Font(font))
     l:SetColor(color:UnpackRGBA())
     return l
 end
@@ -296,7 +296,7 @@ local function DrawRows(rows, list, kind, y)
             r.info:ClearAnchors()
             r.info:SetAnchor(TOPRIGHT, win, TOPRIGHT, -18, y + 4)
             local label = row.name
-            if kind == "foreign" then label = label .. "  |c8A86B0(" .. A.ClassName(row.class) .. ")|r" end
+            if kind == "foreign" then label = label .. "  |c" .. A.Theme.HEX.MUTED .. "(" .. A.ClassName(row.class) .. ")|r" end
             r.button:SetText(T().Pick(label, st.picks[kind][row.id] == true))
             r.button:SetEnabled(row.ok)
             if row.mastery then

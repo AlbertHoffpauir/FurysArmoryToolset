@@ -28,7 +28,7 @@ end
 
 local function Label(name, parent, font, color)
     local l = WINDOW_MANAGER:CreateControl(name, parent, CT_LABEL)
-    l:SetFont(font)
+    l:SetFont(A.Theme.Font(font))
     l:SetColor(color:UnpackRGBA())
     return l
 end
@@ -114,9 +114,9 @@ local function ShowGear()
         if not row.item then
             status = GetString(FURYSARMORY_MISSING_3)
         elseif #row.why > 0 then
-            status = "|cFFA45C" .. (row.where or GetString(FURYSARMORY_BAG_2)) .. ", " .. table.concat(row.why, ", ") .. "|r"
+            status = "|c" .. A.Theme.HEX.ORANGE .. (row.where or GetString(FURYSARMORY_BAG_2)) .. ", " .. table.concat(row.why, ", ") .. "|r"
         else
-            status = "|c5EE6A0" .. (row.where or GetString(FURYSARMORY_BAG_2)) .. "|r"
+            status = "|c" .. A.Theme.HEX.GOOD .. (row.where or GetString(FURYSARMORY_BAG_2)) .. "|r"
         end
         lines[#lines + 1] = A.SlotName(row.d.e) .. ": " .. A.HubPieceText(row.d) .. "   " .. status
     end
@@ -136,7 +136,7 @@ local function Draw()
     note:SetHidden(showingGear)
     gearText:SetHidden(not showingGear)
     if type(current) == "string" then
-        note:SetText("|cFF6B86" .. current .. "|r")
+        note:SetText("|c" .. A.Theme.HEX.BAD .. current .. "|r")
         return
     end
     if not hasBuild then

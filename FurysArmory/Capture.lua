@@ -828,9 +828,9 @@ function A.Describe(s, where, icons, allScribed)
             if not row.item then
                 lines[#lines + 1] = GetString(FURYSARMORY_NO_PIECE_FOUND)
             elseif #row.why > 0 then
-                lines[#lines + 1] = "      |cFFA45C" .. Clean(GetItemLinkName(row.item.link)) .. " (" .. table.concat(row.why, ", ") .. "), " .. (row.where or "") .. "|r"
+                lines[#lines + 1] = "      |c" .. A.Theme.HEX.ORANGE .. Clean(GetItemLinkName(row.item.link)) .. " (" .. table.concat(row.why, ", ") .. "), " .. (row.where or "") .. "|r"
             else
-                lines[#lines + 1] = "      |c5EE6A0" .. Clean(GetItemLinkName(row.item.link)) .. ", " .. (row.where or "") .. "|r"
+                lines[#lines + 1] = "      |c" .. A.Theme.HEX.GOOD .. Clean(GetItemLinkName(row.item.link)) .. ", " .. (row.where or "") .. "|r"
             end
         end
         if s.hubMundus then lines[#lines + 1] = "" lines[#lines + 1] = GetString(FURYSARMORY_ESO_HUB_S_MUNDUS) .. A.MundusText(s.hubMundus) end

@@ -60,11 +60,11 @@ local function Where(gear, items)
     end
     if on == #gear then return GetString(FURYSARMORY_ON_NOW), true end
     local parts = {}
-    if missing > 0 then parts[#parts + 1] = "|cFF6B86" .. missing .. GetString(FURYSARMORY_NOT_FOUND_3) end
+    if missing > 0 then parts[#parts + 1] = "|c" .. A.Theme.HEX.BAD .. missing .. GetString(FURYSARMORY_NOT_FOUND_3) end
     for _, place in ipairs(order) do
         parts[#parts + 1] = GetString(FURYSARMORY_C) .. color[place] .. count[place] .. GetString(FURYSARMORY_IN) .. place .. "|r"
     end
-    if on > 0 then parts[#parts + 1] = "|c5EE6A0" .. on .. GetString(FURYSARMORY_ON_2) end
+    if on > 0 then parts[#parts + 1] = "|c" .. A.Theme.HEX.GOOD .. on .. GetString(FURYSARMORY_ON_2) end
     return table.concat(parts, ", "), false
 end
 
@@ -86,6 +86,7 @@ end
 -- Drawing
 ------------------------------------------------------------------------------
 local function SetupRow(row, data)
+    A.ThemeRow(row, "FurysArmoryBankRow")   -- 2026.12.19: ESO theme
     row:GetNamedChild("Name"):SetText((data.on and "|t16:16:EsoUI/Art/Inventory/inventory_icon_equipped.dds|t " or "") .. data.name)
     row:GetNamedChild("Where"):SetText(data.where)
     row:GetNamedChild("Pick"):SetHidden(data.id ~= picked[data.show])
@@ -93,6 +94,7 @@ local function SetupRow(row, data)
 end
 
 local function SetupGroup(row, data)
+    A.ThemeRow(row, "FurysArmoryBankGroup")   -- 2026.12.19: ESO theme
     row:GetNamedChild("Name"):SetText(data.text)
 end
 
@@ -120,7 +122,7 @@ local function DrawDetail(items)
         detail:SetText(GetString(FURYSARMORY_PICK_A_ROW_THEN_WEAR_DOUBLE))
         return
     end
-    local lines = { "|cECEAF8" .. name .. "|r" }
+    local lines = { "|c" .. A.Theme.HEX.TEXT .. name .. "|r" }
     if show == "sets" then
         lines[#lines + 1] = A.KindName(A.Sets()[id].kind) .. GetString(FURYSARMORY_SET_7)
     elseif show == "groups" then

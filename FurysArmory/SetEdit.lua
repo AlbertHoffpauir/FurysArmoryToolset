@@ -99,7 +99,7 @@ local function Draw()
     for _, row in ipairs(rows) do
         local e, on = row.e, st.on[row.e] == true
         local taken = st.taken[e]
-        row.tick:SetText(taken and ("|c8A86B0" .. A.SlotName(e) .. "|r") or T().Pick(A.SlotName(e), on))
+        row.tick:SetText(taken and ("|c" .. A.Theme.HEX.MUTED .. A.SlotName(e) .. "|r") or T().Pick(A.SlotName(e), on))
         row.tick:SetEnabled(not taken)
         row.button:SetHidden(not on)
         row.status:SetHidden(not on and not taken)

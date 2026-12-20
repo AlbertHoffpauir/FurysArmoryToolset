@@ -44,7 +44,7 @@ local function Draw()
             local set = all[id]
             row.label:SetText(zo_strformat(GetString(FURYSARMORY_SET_5), i))
             if set then
-                row.name:SetText(set.name .. "  |c8A86B0" .. A.KindName(set.kind) .. "|r")
+                row.name:SetText(set.name .. "  |c" .. A.Theme.HEX.MUTED .. A.KindName(set.kind) .. "|r")
                 row.where:SetText((A.SetWhere(set, items)))
             else
                 row.name:SetText(GetString(FURYSARMORY_SET_DELETED))
@@ -116,7 +116,7 @@ local function ShowAdd()
         local set = choices[i]
         local problem = A.StackProblem(st.list, set.id)
         local text = set.name .. "  (" .. A.KindName(set.kind) .. ")"
-        if problem then text = "|c8A86B0" .. text .. "  " .. problem .. "|r" end
+        if problem then text = "|c" .. A.Theme.HEX.MUTED .. text .. "  " .. problem .. "|r" end
         AddMenuItem(text, function() Add(set.id) end)
     end
     if #choices > MAX_MENU then

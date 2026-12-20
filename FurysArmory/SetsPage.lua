@@ -68,6 +68,7 @@ end
 -- Rows
 ------------------------------------------------------------------------------
 local function SetupRow(row, data)
+    A.ThemeRow(row, "FurysArmorySetRow")   -- 2026.12.19: ESO theme
     row:GetNamedChild("Name"):SetText((data.on and "|t18:18:EsoUI/Art/Inventory/inventory_icon_equipped.dds|t " or "") .. data.name)
     row:GetNamedChild("Loc"):SetText(data.locText)
     row:GetNamedChild("Where"):SetText(data.where)
@@ -76,6 +77,7 @@ local function SetupRow(row, data)
 end
 
 local function SetupGroup(row, data)
+    A.ThemeRow(row, "FurysArmoryGroup")   -- 2026.12.19: ESO theme
     local name, hint, line = row:GetNamedChild("Name"), row:GetNamedChild("Hint"), row:GetNamedChild("Line")
     name:SetText(data.text)
     hint:SetText(data.hint)
@@ -472,7 +474,7 @@ function A.BuildSetsPage(window)
     end
 
     footer = WINDOW_MANAGER:CreateControl("FurysArmoryWindowSetsFooter", page, CT_LABEL)
-    footer:SetFont("$(ANTIQUE_FONT)|15|soft-shadow-thin")
+    footer:SetFont(A.Theme.Font("$(ANTIQUE_FONT)|15|soft-shadow-thin"))
     footer:SetColor(T().MUTED:UnpackRGBA())
     footer:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)
     footer:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 16, -12)
