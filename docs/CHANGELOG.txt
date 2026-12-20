@@ -1,3 +1,8 @@
+2026.12.20.02
+- Small window (bank and inventory), ESO theme: the lists no longer show empty rows or gaps. Rows that were blank until you clicked them now show at once.
+- Small window: "bag" and "bank" are now in your game's language.
+- Icon view: a long set name stays on one line and ends in "...", so "Not found" no longer sits on top of it.
+
 2026.12.20.01
 - Other languages: smoother wording in German, French, Spanish, Russian, Japanese and Chinese for the longer messages.
 

@@ -35,6 +35,7 @@ local function Label(font, color)
     label:SetFont(font or T().FONT_SMALL)
     label:SetColor((color or T().TEXT):UnpackRGBA())
     label:SetDimensionConstraints(0, 0, 0, 0)
+    label:SetMaxLineCount(0)
     label:SetHidden(false)
     label:ClearAnchors()
     return label
@@ -235,6 +236,10 @@ local function DrawPiece(slot, g, where, x, y)
     local under = Label(T().FONT_SMALL, T().MUTED)
     under:SetAnchor(TOPLEFT, top, BOTTOMLEFT, 0, -3)
     under:SetWidth(166 - PIECE - 10)
+    -- 2026.12.20.02 (Voracity: "not found" sat on the set name): one line each, so a long set name
+    -- ends in "..." instead of wrapping onto the line under it (the tooltip has the whole name)
+    top:SetMaxLineCount(1)
+    under:SetMaxLineCount(1)
     local slotName = Clean(GetString("SI_EQUIPSLOT", slot))
     if not g then
         cell.icon:SetTexture(ZO_Character_GetEmptyEquipSlotTexture(slot) or "")
