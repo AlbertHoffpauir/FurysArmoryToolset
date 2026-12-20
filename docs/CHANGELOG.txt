@@ -1,3 +1,6 @@
+2026.12.20.03
+- Gear storage: what a house storage chest holds is kept in saved data (per account), so its pieces are still found after a reload, a relog or on another character. It updates every time you open the chest.
+
 2026.12.20.02
 - Small window (bank and inventory), ESO theme: the lists no longer show empty rows or gaps. Rows that were blank until you clicked them now show at once.
 - Small window: "bag" and "bank" are now in your game's language.

@@ -13,7 +13,18 @@ local A = FurysArmory
 local EVENTS = A.name .. "Storage"
 local BANKERS = { 267, 6376, 8994, 9743, 11097, 12413 }   -- the banker assistants
 local MOVE_MS = 200   -- for the wait estimate only: each move waits for the game's answer
-local chests = {}   -- house storage chests opened this session: [bag] = { name, items }
+-- House storage chests you opened: [bag] = { name, items }. 2026.12.20.03 (Voracity: chest pieces
+-- showed "not found" after a reload or relog): kept in saved data, so what a chest holds is still
+-- known after a reload, a relog and on your other characters. The saved data is shared by every
+-- account on the PC and chests belong to one account, so they are kept per account. It is what
+-- the chest held the last time you opened it.
+local function Chests()
+    local st = A.Storage()
+    st.chests = st.chests or {}
+    local account = GetDisplayName()
+    st.chests[account] = st.chests[account] or {}
+    return st.chests[account]
+end
 
 local function Clean(text) return zo_strformat("<<1>>", text or "") end
 
@@ -76,7 +87,7 @@ local function RememberChest(bag)
             items[#items + 1] = { u = Id64ToString(GetItemUniqueId(bag, slot)), link = link }
         end
     end
-    chests[bag] = { name = ChestName(bag), items = items }
+    Chests()[bag] = { name = ChestName(bag), items = items }
 end
 
 local lastChest   -- the chest that is open (or was last), to read it once more as it closes
@@ -96,6 +107,7 @@ local function RememberClosingChest()
     local bag = lastChest
     lastChest = nil
     if not bag then return end
+    local chests = Chests()
     local old = chests[bag]
     RememberChest(bag)
     if old and #old.items > 0 and #chests[bag].items == 0 then chests[bag] = old end
@@ -129,7 +141,7 @@ function A.OwnedItems()
         for _, bag in ipairs({ BAG_BANK, BAG_SUBSCRIBER_BANK }) do
             if not isOpen[bag] then Read(bag, "bank", GetString(FURYSARMORY_BANK)) end
         end
-        for bag, chest in pairs(chests) do
+        for bag, chest in pairs(Chests()) do
             if not isOpen[bag] then
                 for _, it in ipairs(chest.items) do
                     items[#items + 1] = { kind = "chest", bag = bag, link = it.link, u = it.u, where = chest.name, id = GetItemLinkItemId(it.link) }
