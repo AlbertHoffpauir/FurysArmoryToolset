@@ -1244,3 +1244,13 @@ SafeAddString(FURYSARMORY_SCRIBE_STEP_TODO, "<<1>>. Откройте алтар�
 
 -- 2026.12.19.27: scribed skill tooltip in the icon view
 SafeAddString(FURYSARMORY_SCRIBE_TIP_DIFFERS, "Сейчас у этой способности другие записи. После загрузки откройте алтарь чарописи, и аддон перепишет её.", 1)
+
+-- 2026.12.21.01: Missing gear list
+SafeAddString(FURYSARMORY_GEAR_LIST_BTN, "Недостающее снаряжение", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_TIP, "Список всех предметов, которых ещё не хватает этому варианту: слот, комплект, вес или оружие, особенность, зачарование и качество, чтобы их изготовить или найти. Копируется с табуляцией между столбцами.", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_TITLE, "Недостающее снаряжение: <<1>>", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_HINT, "Ctrl+A, затем Ctrl+C копирует список. Он вставляется в таблицу, по столбцу на каждую деталь.", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_HEAD, "Слот ·\tКомплект ·\tВес или оружие ·\tОсобенность ·\tЗачарование ·\tКачество ·\tПримечание", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_NOT_FOUND, "Не найдено", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_CLOSE, "Используется похожий (<<1>>): <<2>>", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_STEP, "Не найден предмет для: <<1>>. «Недостающее снаряжение» покажет, что изготовить или найти.", 1)

@@ -1244,3 +1244,13 @@ SafeAddString(FURYSARMORY_SCRIBE_STEP_TODO, "<<1>>. Öffne einen Schreibaltar, d
 
 -- 2026.12.19.27: scribed skill tooltip in the icon view
 SafeAddString(FURYSARMORY_SCRIBE_TIP_DIFFERS, "Diese Fertigkeit hat gerade andere Skripturen. Öffne nach dem Laden einen Schreibaltar, dann schreibt das Addon sie neu.", 1)
+
+-- 2026.12.21.01: Missing gear list
+SafeAddString(FURYSARMORY_GEAR_LIST_BTN, "Fehlende Ausrüstung", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_TIP, "Listet jedes Teil auf, das dieser Variante noch fehlt: Platz, Set, Gewicht oder Waffe, Eigenschaft, Verzauberung und Qualität, damit du es herstellen oder finden kannst. Kopiert mit Tabs zwischen den Spalten.", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_TITLE, "Fehlende Ausrüstung: <<1>>", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_HINT, "Strg+A, dann Strg+C kopiert die Liste. Sie lässt sich in eine Tabelle einfügen, eine Spalte pro Angabe.", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_HEAD, "Platz ·\tSet ·\tGewicht oder Waffe ·\tEigenschaft ·\tVerzauberung ·\tQualität ·\tHinweis", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_NOT_FOUND, "Nicht gefunden", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_CLOSE, "Ähnliches Teil genutzt (<<1>>): <<2>>", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_STEP, "Kein Teil gefunden für: <<1>>. „Fehlende Ausrüstung“ zeigt, was herzustellen oder zu finden ist.", 1)

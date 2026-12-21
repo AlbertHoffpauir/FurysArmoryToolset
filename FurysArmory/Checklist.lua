@@ -11,7 +11,7 @@ local T = function() return A.Theme end
 local built, win, targetId
 local started, finished, lastNotes, closeAt
 local rows = {}
-local nowBtn, travelBtn, bankerBtn
+local nowBtn, travelBtn, bankerBtn, listBtn
 -- 2026.12.17.05 (Albert: "when it gets to that step on the checklist, I want the store brought up
 -- to the cure"): the Crown Store opens once per load, searched for the cure. Addons can't buy or
 -- claim there: you press the button yourself.
@@ -298,6 +298,20 @@ local function Evaluate(target, live)
             st.gear = { state = "todo", how = GetString(FURYSARMORY_GOES_ON_BY_ITSELF_WHILE_THE) }
         end
     end
+    -- 2026.12.21.01 (Albert: a detailed list of gear that isn't found, to go and make it): a
+    -- Missing gear list button; an imported build's slots with no piece at all hold the step
+    st.gearList = nil
+    if not skip.gear then
+        local list, notFound = A.GearToMake(target)
+        if #list > 0 then st.gearList = list end
+        if notFound > 0 and target.hubGear and st.gear.state == "done" then
+            local slots = {}
+            for _, r in ipairs(list) do
+                if r.note == GetString(FURYSARMORY_GEAR_LIST_NOT_FOUND) then slots[#slots + 1] = A.SlotName(r.e) end
+            end
+            st.gear = { state = "todo", how = zo_strformat(GetString(FURYSARMORY_GEAR_LIST_STEP), table.concat(slots, ", ")) }
+        end
+    end
     -- 2026.12.18.07 (Albert: "do stop the process and offer a Open your bank or a skip option for
     -- putting stuff back"): after the load, gear you took off that waits for the bank holds the
     -- Gear step until it is in the bank or skipped
@@ -447,6 +461,13 @@ local function Build()
     bankerBtn:SetWidth(220)
     bankerBtn:SetAnchor(TOPRIGHT, rows.gear.box, TOPLEFT, RIGHT - 90 - 8, -4)   -- left of Skip
     bankerBtn:SetHidden(true)
+    listBtn = T().Button("FurysArmoryChecklistGearList", win, GetString(FURYSARMORY_GEAR_LIST_BTN), function()
+        local var = targetId and A.Var(targetId)
+        if not (var and st and st.gearList) then return end
+        A.ShowCopyText(zo_strformat(GetString(FURYSARMORY_GEAR_LIST_TITLE), tostring(var.name)), GetString(FURYSARMORY_GEAR_LIST_HINT), A.GearToMakeText(st.gearList))
+    end, GetString(FURYSARMORY_GEAR_LIST_TIP))
+    listBtn:SetWidth(180)
+    listBtn:SetHidden(true)
     -- 2026.12.18.07: Skip for gear waiting to go back into the bank (after the load)
     backSkipBtn = T().Button("FurysArmoryChecklistBackSkip", win, GetString(FURYSARMORY_SKIP), function()
         A.SkipBack()
@@ -572,6 +593,14 @@ local function Draw()
     end
     local progress = load and load.step == "gear" and load.progress
     bankerBtn:SetHidden(not st.banker or load ~= nil)
+    -- left of the banker button when that shows, else in its place
+    listBtn:ClearAnchors()
+    if bankerBtn:IsHidden() then
+        listBtn:SetAnchor(TOPRIGHT, rows.gear.box, TOPLEFT, RIGHT - 90 - 8, -4)
+    else
+        listBtn:SetAnchor(TOPRIGHT, bankerBtn, TOPLEFT, -8, 0)
+    end
+    listBtn:SetHidden(not st.gearList or load ~= nil)
     backSkipBtn:SetHidden(not st.putBack or load ~= nil)
     gearCount:SetHidden(not progress)
     gearBar:SetHidden(not progress)

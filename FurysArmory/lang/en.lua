@@ -1250,3 +1250,13 @@ ZO_CreateStringId("FURYSARMORY_SCRIBE_STEP_TODO", "<<1>>. Open a scribing altar 
 
 -- 2026.12.19.27: scribed skill tooltip in the icon view
 ZO_CreateStringId("FURYSARMORY_SCRIBE_TIP_DIFFERS", "You have other scripts on this skill now. Open a scribing altar after loading and the addon rescribes it.") -- extra line in the game skill tooltip on the icon view | wraps | scribing
+
+-- 2026.12.21.01: Missing gear list (load checklist, Gear row)
+ZO_CreateStringId("FURYSARMORY_GEAR_LIST_BTN", "Missing gear list") -- button in load checklist, Gear row | 180 px, font shrinks | missing gear list
+ZO_CreateStringId("FURYSARMORY_GEAR_LIST_TIP", "Lists every piece this variation still needs: slot, set, weight or weapon, trait, enchant and quality, so you can craft or find it. Copies with tabs between the columns.") -- hover tip on a button | long, wraps | missing gear list
+ZO_CreateStringId("FURYSARMORY_GEAR_LIST_TITLE", "Missing gear: <<1>>") -- window title; <<1>> variation name | one line | missing gear list
+ZO_CreateStringId("FURYSARMORY_GEAR_LIST_HINT", "Ctrl+A, then Ctrl+C copies the list. It pastes into a spreadsheet, one column per detail.") -- hint line under the copy window title | one line, wraps | missing gear list
+ZO_CreateStringId("FURYSARMORY_GEAR_LIST_HEAD", "Slot ·\tSet ·\tWeight or weapon ·\tTrait ·\tEnchant ·\tQuality ·\tNote") -- header line of the copied list; keep " ·\t" between the 7 columns | no limit | missing gear list
+ZO_CreateStringId("FURYSARMORY_GEAR_LIST_NOT_FOUND", "Not found") -- last column of the list: you have no such piece | short | missing gear list
+ZO_CreateStringId("FURYSARMORY_GEAR_LIST_CLOSE", "Close match in use (<<1>>): <<2>>") -- last column of the list; <<1>> what differs (other trait, other weapon...), <<2>> the item used | no limit | missing gear list
+ZO_CreateStringId("FURYSARMORY_GEAR_LIST_STEP", "No piece found for: <<1>>. Missing gear list shows what to craft or find.") -- checklist step text, Gear row; <<1>> slot list | 3 lines max | missing gear list

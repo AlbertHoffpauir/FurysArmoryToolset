@@ -1244,3 +1244,13 @@ SafeAddString(FURYSARMORY_SCRIBE_STEP_TODO, "<<1>>。打开书写祭坛,Fury's A
 
 -- 2026.12.19.27: scribed skill tooltip in the icon view
 SafeAddString(FURYSARMORY_SCRIBE_TIP_DIFFERS, "此技能目前使用的是其他脚本。加载后打开书写祭坛,插件会重新书写它。", 1)
+
+-- 2026.12.21.01: Missing gear list
+SafeAddString(FURYSARMORY_GEAR_LIST_BTN, "缺少的装备", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_TIP, "列出此变体仍缺少的每件装备：部位、套装、重量或武器、特性、附魔和品质，方便你制作或寻找。复制时各列之间用制表符分隔。", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_TITLE, "缺少的装备：<<1>>", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_HINT, "按 Ctrl+A，再按 Ctrl+C 复制列表。可粘贴到表格中，每项信息一列。", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_HEAD, "部位 ·\t套装 ·\t重量或武器 ·\t特性 ·\t附魔 ·\t品质 ·\t备注", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_NOT_FOUND, "未找到", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_CLOSE, "正在使用近似装备（<<1>>）：<<2>>", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_STEP, "未找到装备：<<1>>。“缺少的装备”会显示需要制作或寻找的物品。", 1)

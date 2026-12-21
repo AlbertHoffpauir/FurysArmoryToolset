@@ -1244,3 +1244,13 @@ SafeAddString(FURYSARMORY_SCRIBE_STEP_TODO, "<<1>>。書記祭壇を開くと、
 
 -- 2026.12.19.27: scribed skill tooltip in the icon view
 SafeAddString(FURYSARMORY_SCRIBE_TIP_DIFFERS, "このスキルには今、別のスクリプトが付いています。読み込み後に書記祭壇を開くと、アドオンが書き直します。", 1)
+
+-- 2026.12.21.01: Missing gear list
+SafeAddString(FURYSARMORY_GEAR_LIST_BTN, "不足装備リスト", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_TIP, "このバリエーションにまだ足りない装備をすべて表示します: 部位、セット、重さまたは武器、特性、付呪、品質。作成や入手に使えます。列の間はタブでコピーされます。", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_TITLE, "不足装備: <<1>>", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_HINT, "Ctrl+A、次にCtrl+Cでリストをコピーします。表計算ソフトに貼り付けると、項目ごとに列が分かれます。", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_HEAD, "部位 ·\tセット ·\t重さまたは武器 ·\t特性 ·\t付呪 ·\t品質 ·\t備考", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_NOT_FOUND, "見つかりません", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_CLOSE, "近いものを使用中(<<1>>): <<2>>", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_STEP, "装備が見つかりません: <<1>>。「不足装備リスト」で作成・入手するものを確認できます。", 1)

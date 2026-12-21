@@ -1244,3 +1244,13 @@ SafeAddString(FURYSARMORY_SCRIBE_STEP_TODO, "<<1>>. Ouvrez un autel d'écriture 
 
 -- 2026.12.19.27: scribed skill tooltip in the icon view
 SafeAddString(FURYSARMORY_SCRIBE_TIP_DIFFERS, "Cette compétence a d'autres scripts en ce moment. Ouvrez un autel d'écriture après le chargement et l'addon la réécrit.", 1)
+
+-- 2026.12.21.01: Missing gear list
+SafeAddString(FURYSARMORY_GEAR_LIST_BTN, "Équipement manquant", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_TIP, "Liste chaque pièce qui manque encore à cette variante : emplacement, set, poids ou arme, trait, enchantement et qualité, pour la fabriquer ou la trouver. Copie avec des tabulations entre les colonnes.", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_TITLE, "Équipement manquant : <<1>>", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_HINT, "Ctrl+A, puis Ctrl+C copie la liste. Elle se colle dans un tableur, une colonne par détail.", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_HEAD, "Emplacement ·\tSet ·\tPoids ou arme ·\tTrait ·\tEnchantement ·\tQualité ·\tNote", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_NOT_FOUND, "Introuvable", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_CLOSE, "Équivalent proche utilisé (<<1>>) : <<2>>", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_STEP, "Aucune pièce trouvée pour : <<1>>. « Équipement manquant » montre quoi fabriquer ou trouver.", 1)

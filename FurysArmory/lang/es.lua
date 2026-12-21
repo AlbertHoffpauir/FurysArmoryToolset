@@ -1244,3 +1244,13 @@ SafeAddString(FURYSARMORY_SCRIBE_STEP_TODO, "<<1>>. Abre un altar de escribanía
 
 -- 2026.12.19.27: scribed skill tooltip in the icon view
 SafeAddString(FURYSARMORY_SCRIBE_TIP_DIFFERS, "Esta habilidad tiene ahora otras escrituras. Abre un altar de escribanía después de cargar y el addon la vuelve a escribir.", 1)
+
+-- 2026.12.21.01: Missing gear list
+SafeAddString(FURYSARMORY_GEAR_LIST_BTN, "Equipo que falta", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_TIP, "Enumera cada pieza que aún le falta a esta variante: ranura, conjunto, peso o arma, rasgo, encantamiento y calidad, para fabricarla o encontrarla. Se copia con tabulaciones entre las columnas.", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_TITLE, "Equipo que falta: <<1>>", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_HINT, "Ctrl+A y luego Ctrl+C copia la lista. Se pega en una hoja de cálculo, una columna por dato.", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_HEAD, "Ranura ·\tConjunto ·\tPeso o arma ·\tRasgo ·\tEncantamiento ·\tCalidad ·\tNota", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_NOT_FOUND, "No encontrado", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_CLOSE, "Se usa una pieza casi igual (<<1>>): <<2>>", 1)
+SafeAddString(FURYSARMORY_GEAR_LIST_STEP, "No se encontró pieza para: <<1>>. «Equipo que falta» muestra qué fabricar o encontrar.", 1)

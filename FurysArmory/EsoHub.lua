@@ -177,20 +177,28 @@ function A.HubPiece(e, link)
     return { e = e, t = TypeOf(link), set = SetOf(link), tr = trait, en = GetItemLinkFinalEnchantId(link) }
 end
 
--- "Pearlescent Ward, heavy, Sturdy, Prismatic Defense"
-function A.HubPieceText(d)
-    local parts = {}
-    parts[#parts + 1] = d.set ~= 0 and Clean(GetItemSetName(d.set)) or GetString(FURYSARMORY_NO_SET)
+-- A description's parts: set, weight or weapon, trait, enchant ("" where it names none).
+-- 2026.12.21.01: one helper for the side panel text and the Missing gear list.
+function A.HubPieceParts(d)
+    local set = d.set ~= 0 and Clean(GetItemSetName(d.set)) or GetString(FURYSARMORY_NO_SET)
     local typeName = ""
     if d.e == EQUIP_SLOT_MAIN_HAND or d.e == EQUIP_SLOT_OFF_HAND or d.e == EQUIP_SLOT_BACKUP_MAIN or d.e == EQUIP_SLOT_BACKUP_OFF then
         if d.t ~= 0 then typeName = Clean(GetString("SI_WEAPONTYPE", d.t)) end
     elseif d.t ~= 0 then
         typeName = zo_strlower(Clean(GetString("SI_ARMORTYPE", d.t)))
     end
-    if typeName ~= "" then parts[#parts + 1] = typeName end
-    if d.tr ~= 0 then parts[#parts + 1] = Clean(GetString("SI_ITEMTRAITTYPE", d.tr)) end
+    local trait = d.tr ~= 0 and Clean(GetString("SI_ITEMTRAITTYPE", d.tr)) or ""
     local kind = EnchantKind(d.en)
-    if kind then parts[#parts + 1] = Clean(GetString("SI_ENCHANTMENTSEARCHCATEGORYTYPE", kind)) end
+    local enchant = kind and Clean(GetString("SI_ENCHANTMENTSEARCHCATEGORYTYPE", kind)) or ""
+    return set, typeName, trait, enchant
+end
+
+-- "Pearlescent Ward, heavy, Sturdy, Prismatic Defense"
+function A.HubPieceText(d)
+    local parts = {}
+    for _, part in ipairs({ A.HubPieceParts(d) }) do
+        if part ~= "" then parts[#parts + 1] = part end
+    end
     return table.concat(parts, ", ")
 end
 
@@ -294,6 +302,47 @@ function A.HubResolve(snap)
     if #close > 0 then notes[#notes + 1] = zo_strformat(GetString(FURYSARMORY_CLOSE_MATCHES_USED_2), table.concat(close, "; ")) end
     if #missing > 0 then notes[#notes + 1] = zo_strformat(GetString(FURYSARMORY_NO_PIECE_FOUND_FOR_LEFT_AS_IT), table.concat(missing, ", ")) end
     return #notes > 0 and table.concat(notes, " ") or nil
+end
+
+-- 2026.12.21.01 (Albert: "with any not found gear I want a list of what's missing in detail so I
+-- can go make it"): every piece a variation still needs, described in full.
+--   rows = { e, d (description), q (quality or nil), note }; missing = how many are not found at
+--   all (the others are close matches in use: another trait, weapon or enchant).
+function A.GearToMake(snap)
+    local rows, missing = {}, 0
+    if not snap then return rows, 0 end
+    if snap.hubGear then
+        local _, hubRows = A.HubMatch(snap.hubGear)
+        for _, row in ipairs(hubRows) do
+            if not row.item then
+                missing = missing + 1
+                rows[#rows + 1] = { e = row.d.e, d = row.d, note = GetString(FURYSARMORY_GEAR_LIST_NOT_FOUND) }
+            elseif #row.why > 0 then
+                rows[#rows + 1] = { e = row.d.e, d = row.d, note = zo_strformat(GetString(FURYSARMORY_GEAR_LIST_CLOSE), table.concat(row.why, ", "), Clean(GetItemLinkName(row.item.link))) }
+            end
+        end
+    else
+        for _, p in ipairs(A.GearPlan(snap)) do
+            if p.src == "missing" and p.g.link then
+                missing = missing + 1
+                rows[#rows + 1] = { e = p.g.e, d = A.HubPiece(p.g.e, p.g.link), q = GetItemLinkFunctionalQuality(p.g.link),
+                                    note = GetString(FURYSARMORY_GEAR_LIST_NOT_FOUND) }
+            end
+        end
+    end
+    return rows, missing
+end
+
+-- The list as text: a header line, then one line per piece, TABS between the columns (pastes into
+-- a spreadsheet) and " ·" before each tab so the columns show apart in the copy window.
+function A.GearToMakeText(rows)
+    local lines = { GetString(FURYSARMORY_GEAR_LIST_HEAD) }
+    for _, r in ipairs(rows) do
+        local set, typeName, trait, enchant = A.HubPieceParts(r.d)
+        local quality = r.q and Clean(GetString("SI_ITEMQUALITY", r.q)) or ""
+        lines[#lines + 1] = table.concat({ A.SlotName(r.e), set, typeName, trait, enchant, quality, r.note }, " ·\t")
+    end
+    return table.concat(lines, "\n")
 end
 
 ------------------------------------------------------------------------------
