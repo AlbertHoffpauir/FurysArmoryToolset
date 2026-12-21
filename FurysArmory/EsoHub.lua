@@ -259,7 +259,7 @@ local function Differs(d, link)
     end
     local trait = GetItemLinkTraitInfo(link)
     if d.tr ~= 0 and trait ~= d.tr then
-        HasWants(trait ~= 0 and Clean(GetString("SI_ITEMTRAITTYPE", trait)) or GetString(FURYSARMORY_NONE), Clean(GetString("SI_ITEMTRAITTYPE", d.tr)))
+        HasWants(trait ~= ITEM_TRAIT_TYPE_NONE and Clean(GetString("SI_ITEMTRAITTYPE", trait)) or GetString(FURYSARMORY_NONE), Clean(GetString("SI_ITEMTRAITTYPE", d.tr)))
     end
     local want = EnchantKind(d.en)
     local has = EnchantKind(GetItemLinkFinalEnchantId(link))
@@ -672,7 +672,7 @@ end
 
 local LANGS = { en = true, de = true, fr = true, ru = true, es = true }
 function A.HubLink(var)
-    local lang = GetCVar("language.2")
+    local lang = LibFury.LANG
     if not LANGS[lang] then lang = "en" end
     return string.format("https://eso-hub.com/%s/build-editor?addondata=%s", lang, A.HubString(var))
 end

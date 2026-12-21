@@ -34,7 +34,7 @@ function A.BackupTable(backup, only)
     Add(GetString(SI_GAMEPAD_ARMORY_CURSE_HEADER), A.CurseName(b.curse))
     Add(GetString(SI_STATS_MUNDUS_TITLE), #b.mundus > 0 and table.concat(b.mundus, " + ") or GetString(FURYSARMORY_NONE))
     for i, n in ipairs(attrNames) do Add(n, tostring(b.attr[i] or 0)) end
-    Add(GetString(FURYSARMORY_SKILL_POINTS_3), tostring(b.skillPoints or 0))
+    Add(GetString(LIBFURY_W_SKILL_POINTS), tostring(b.skillPoints or 0))
     for _, d in ipairs(b.cpPoints) do Add(zo_strformat(GetString(FURYSARMORY_POINTS_3), tostring(d.name)), tostring(d.points)) end
     for _, cat in ipairs(A.BARS) do
         for i, e in ipairs(b.bars[cat] or {}) do Add(A.BAR_NAMES[cat] .. " " .. i, e.n) end
@@ -79,7 +79,7 @@ local function Build()
     copyBox:SetHandler("OnFocusGained", function() edit:SetColor(T.VIOLET:UnpackRGBA()) end)
     copyBox:SetHandler("OnFocusLost", function() edit:SetColor(T.TEXT:UnpackRGBA()) end)
     copyBox:SetHandler("OnEscape", function(self) self:LoseFocus() end)
-    local select = T.Button("FurysArmoryCopySelect", win, GetString(FURYSARMORY_SELECT_ALL), function()
+    local select = T.Button("FurysArmoryCopySelect", win, GetString(LIBFURY_W_SELECT_ALL), function()
         if copyText then
             copyBox:SetText(copyText)
             copyBox:TakeFocus()
@@ -88,7 +88,7 @@ local function Build()
         end
         edit:TakeFocus()
         edit:SelectAll()
-    end, GetString(FURYSARMORY_SELECTS_ALL_THE_TEXT_THEN_PRESS), "main")
+    end, GetString(LIBFURY_W_SELECTS_ALL_THE_TEXT_THEN_PRESS), "main")
     select:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 16, -14)
     local close = T.Button("FurysArmoryCopyDone", win, GetString(FURYSARMORY_CLOSE), function() A.HideCopy() end, GetString(FURYSARMORY_CLOSES_THIS_WINDOW))
     close:SetAnchor(LEFT, select, RIGHT, 8, 0)

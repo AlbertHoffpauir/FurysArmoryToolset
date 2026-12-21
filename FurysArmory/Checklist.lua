@@ -116,7 +116,7 @@ local STEPS = {
     { key = "champion",   name = GetString(FURYSARMORY_CHAMPION_POINTS_4) },
     { key = "skills",     name = GetString(FURYSARMORY_SKILLS_AND_BARS) },
     { key = "scribe",     name = GetString(SI_SCRIBING_TITLE) },
-    { key = "gear",       name = GetString(FURYSARMORY_GEAR_4) },
+    { key = "gear",       name = GetString(LIBFURY_W_GEAR) },
     { key = "attributes", name = GetString(SI_STATS_ATTRIBUTES) },
     { key = "role",       name = GetString(FURYSARMORY_ROLE_3) },
 }

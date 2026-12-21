@@ -9,7 +9,7 @@ local function Clean(text) return zo_strformat("<<1>>", text or "") end
 local ATTR_NAMES = { GetString("SI_ATTRIBUTES", ATTRIBUTE_HEALTH), GetString("SI_ATTRIBUTES", ATTRIBUTE_MAGICKA), GetString("SI_ATTRIBUTES", ATTRIBUTE_STAMINA) }
 
 local function AbilityText(id)
-    if not id or id == 0 then return GetString(FURYSARMORY_EMPTY) end
+    if not id or id == 0 then return GetString(LIBFURY_W_EMPTY) end
     local name = GetAbilityName(id)
     if name == nil or name == "" then return "#" .. id end
     return Clean(name)
@@ -63,7 +63,7 @@ local function ReadBuild(b)
     local first, last = GetAssignableChampionBarStartAndEndSlots()
     for slot = first, last do
         local id = GetArmoryBuildSlotBoundId(b, slot, HOTBAR_CATEGORY_CHAMPION)
-        build.cp[#build.cp + 1] = { id = id, n = (id and id ~= 0) and Clean(GetChampionSkillName(id)) or GetString(FURYSARMORY_EMPTY) }
+        build.cp[#build.cp + 1] = { id = id, n = (id and id ~= 0) and Clean(GetChampionSkillName(id)) or GetString(LIBFURY_W_EMPTY) }
     end
     for _, slot in ipairs(A.GEAR) do
         local text, link = GearText(b, slot)

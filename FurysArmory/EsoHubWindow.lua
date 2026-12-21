@@ -50,7 +50,7 @@ local function Lines(b)
     if b.race ~= 0 then who[#who + 1] = Clean(GetRaceName(gender, b.race)) end
     if s.role then who[#who + 1] = A.RoleName(s.role) end
     local mine = b.class == GetUnitClassId("player")
-    Add(GetString(FURYSARMORY_CLASS), table.concat(who, ", "), mine and (GetString(FURYSARMORY_MATCHES_YOU)) or GetString(FURYSARMORY_NOT_YOUR_CLASS), mine and T().GOOD or T().ORANGE,
+    Add(GetString(LIBFURY_W_CLASS), table.concat(who, ", "), mine and (GetString(FURYSARMORY_MATCHES_YOU)) or GetString(FURYSARMORY_NOT_YOUR_CLASS), mine and T().GOOD or T().ORANGE,
         mine and nil or GetString(FURYSARMORY_CLASS_SKILLS_OF_ANOTHER_CLASS_LOAD))
     -- skills
     local actives, passives = 0, 0
@@ -92,7 +92,7 @@ local function Lines(b)
     local gearStatus = zo_strformat(GetString(FURYSARMORY_FOUND), found)
     if close > 0 then gearStatus = gearStatus .. zo_strformat(GetString(FURYSARMORY_CLOSE_2), close) end
     if missing > 0 then gearStatus = gearStatus .. zo_strformat(GetString(FURYSARMORY_MISSING_2), missing) end
-    Add(GetString(FURYSARMORY_GEAR_4), zo_strformat(GetString(FURYSARMORY_MATCHED_BY_DESCRIPTION_2), tostring(Count(#s.hubGear, GetString(FURYSARMORY_PIECE), GetString(FURYSARMORY_PIECES_4)))), gearStatus,
+    Add(GetString(LIBFURY_W_GEAR), zo_strformat(GetString(FURYSARMORY_MATCHED_BY_DESCRIPTION_2), tostring(Count(#s.hubGear, GetString(FURYSARMORY_PIECE), GetString(FURYSARMORY_PIECES_4)))), gearStatus,
         (close + missing) == 0 and T().GOOD or T().ORANGE, GetString(FURYSARMORY_PRESS_SHOW_GEAR_TO_SEE_EACH))
     -- mundus
     if s.hubMundus then

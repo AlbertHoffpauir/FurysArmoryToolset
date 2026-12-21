@@ -219,14 +219,14 @@ end
 
 local function StepDone()
     local function Line(on, name) return ((on) and zo_strformat(GetString(FURYSARMORY_ON_4), tostring(name)) or zo_strformat(GetString(FURYSARMORY_OFF_4), tostring(name))) end
-    return { title = GetString(FURYSARMORY_YOU_RE_SET), note = NOTE_LAST,
+    return { title = GetString(LIBFURY_W_YOURE_SET), note = NOTE_LAST,
         controls = {
             Text(function()
                 local lines = {
                     Line(A.IsOn(), "Fury's Armory Toolset"),
                     Line(A.Storage().on == true, GetString(FURYSARMORY_GEAR_IN_THE_BANK)),
                     Line(A.SV().sideBag == true, GetString(FURYSARMORY_SIDE_WINDOW_AT_THE_INVENTORY)),
-                    Line(A.SV().look == true, GetString(FURYSARMORY_LOOK_2)),
+                    Line(A.SV().look == true, GetString(LIBFURY_W_LOOK)),
                     Line(A.SV().quick == true, GetString(FURYSARMORY_QUICKSLOTS_2)),
                     Line(A.SV().lockSaved == true, GetString(FURYSARMORY_LOCK_SAVED_GEAR)),
                     Line(A.SV().markSaved == true, GetString(FURYSARMORY_MARK_SAVED_GEAR)),
@@ -240,10 +240,10 @@ local function StepDone()
             { type = "button", name = GetString(FURYSARMORY_OPEN_FURY_S_ARMORY_TOOLSET), width = "half", disabled = Off,
               tooltip = GetString(FURYSARMORY_OPENS_THE_FURY_S_ARMORY_TOOLSET),
               func = function() walk:Hide() A.ToggleWindow() end },
-            { type = "button", name = GetString(FURYSARMORY_OPEN_SETTINGS), width = "half",
+            { type = "button", name = GetString(LIBFURY_W_OPEN_SETTINGS), width = "half",
               tooltip = GetString(FURYSARMORY_OPENS_FURY_S_ARMORY_TOOLSET_SETTINGS),
               func = function() walk:Hide() A.OpenSettings() end },
-            { type = "button", name = GetString(FURYSARMORY_VIDEO_TUTORIAL), width = "half",
+            { type = "button", name = GetString(LIBFURY_W_VIDEO_TUTORIAL), width = "half",
               tooltip = GetString(FURYSARMORY_OPENS_THE_VIDEO_TUTORIAL_ON_YOUTUBE),
               -- Close the guide first, then ask the game to open the page (the game's question stays on top).
               func = function()

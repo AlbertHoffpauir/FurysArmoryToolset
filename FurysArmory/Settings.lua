@@ -52,7 +52,7 @@ function A.InitSettings()
     local options = {
         { type = "description",
           text = GetString(FURYSARMORY_MORE_BUILDS_THAN_THE_ARMORY_HAS) },
-        { type = "button", name = GetString(FURYSARMORY_START_HERE), width = "half",
+        { type = "button", name = GetString(LIBFURY_START_HERE), width = "half",
           func = function() A.StartHere() end,
           tooltip = GetString(FURYSARMORY_A_SHORT_GUIDE_TO_GET_YOU) },
         { type = "header", name = "Fury's Armory Toolset", fixed = true },
@@ -115,7 +115,7 @@ function A.InitSettings()
         { type = "description",
           text = GetString(FURYSARMORY_DUPLICATE_SETS_KEEP_AS_MANY_COPIES) },
         -- 2026.12.15.59: the look with each variation, off until you turn it on
-        { type = "header", name = GetString(FURYSARMORY_LOOK_2), state = function() return A.SV().look == true end },
+        { type = "header", name = GetString(LIBFURY_W_LOOK), state = function() return A.SV().look == true end },
         { type = "description",
           text = GetString(FURYSARMORY_SAVE_NEW_AND_UPDATE_ALSO_KEEP) },
         { type = "checkbox", name = GetString(FURYSARMORY_SAVE_AND_PUT_BACK_MY_LOOK),
@@ -189,7 +189,7 @@ function A.InitSettings()
           default = false, disabled = function() return not A.IsOn() end,
           tooltip = GetString(FURYSARMORY_TM_SETTING_TIP) },
         -- 2026.12.16.10: Armory style, moved here from Quality of Life with the same switches
-        { type = "header", name = GetString(FURYSARMORY_ARMORY_STYLE), state = function()
+        { type = "header", name = GetString(LIBFURY_W_ARMORY_STYLE), state = function()
               local st = A.StyleSV()
               return st.armoryLoaded or st.armoryLock or st.armorySort or st.armoryNames or false
           end },
@@ -201,7 +201,7 @@ function A.InitSettings()
             GetString(FURYSARMORY_ADDS_A_LOCK_NEXT_TO_THE)),
         StyleSwitch("armorySort", GetString(FURYSARMORY_SORT_THE_ARMORY_BUILDS),
             GetString(FURYSARMORY_ADDS_SORT_AT_THE_TOP_RIGHT)),
-        StyleSwitch("armoryNames", GetString(FURYSARMORY_SUGGEST_BUILD_NAMES),
+        StyleSwitch("armoryNames", GetString(LIBFURY_W_SUGGEST_BUILD_NAMES),
             GetString(FURYSARMORY_ADDS_SUGGEST_A_NAME_TO_THE)),
         { type = "button", name = GetString(FURYSARMORY_IMPORT_FROM_QUALITY_OF_LIFE), width = "half",
           func = function() A.ImportStyle() end, disabled = function() return not A.IsOn() end,

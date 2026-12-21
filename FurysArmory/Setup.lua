@@ -1431,7 +1431,7 @@ function A.RegisterTiles(cc)
         id = "FurysArmory.putBack", addon = ADDON, name = GetString(FURYSARMORY_CC_BACK_NAME), order = 20,
         glyph = "EsoUI/Art/Icons/servicemappins/servicepin_bank.dds", essential = true,
         action = {
-            name = function() return A.BankerOwned() and GetString(FURYSARMORY_CC_CALL_BANKER) or GetString(FURYSARMORY_CC_OPEN) end,
+            name = function() return A.BankerOwned() and GetString(FURYSARMORY_CC_CALL_BANKER) or GetString(LIBFURY_W_OPEN) end,
             tip = GetString(FURYSARMORY_CC_CALL_BANKER_TIP),
         },
         count = function() return On() and A.StorageOn() and A.BackWaiting() or 0, "warn" end,

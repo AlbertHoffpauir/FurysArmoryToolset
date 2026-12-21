@@ -6,7 +6,7 @@ local A = FurysArmory
 -- 2026.12.15.20 (Albert: "is there support for the 3rd werewolf skill bar?"): the werewolf bar is
 -- saved when it has skills on it, and loaded only while you have the Werewolf skill line.
 A.BARS = { HOTBAR_CATEGORY_PRIMARY, HOTBAR_CATEGORY_BACKUP, HOTBAR_CATEGORY_WEREWOLF }
-A.BAR_NAMES = { [HOTBAR_CATEGORY_PRIMARY] = GetString(FURYSARMORY_FRONT_BAR), [HOTBAR_CATEGORY_BACKUP] = GetString(FURYSARMORY_BACK_BAR), [HOTBAR_CATEGORY_WEREWOLF] = GetString(FURYSARMORY_WEREWOLF_BAR) }
+A.BAR_NAMES = { [HOTBAR_CATEGORY_PRIMARY] = GetString(FURYSARMORY_FRONT_BAR), [HOTBAR_CATEGORY_BACKUP] = GetString(LIBFURY_W_BACK_BAR), [HOTBAR_CATEGORY_WEREWOLF] = GetString(FURYSARMORY_WEREWOLF_BAR) }
 
 -- The game only saves werewolf bar changes while the Werewolf skill line is yours.
 function A.WerewolfOn()
@@ -730,7 +730,7 @@ end
 -- Words
 ------------------------------------------------------------------------------
 function A.CurseName(curse)
-    if curse == CURSE_TYPE_VAMPIRE then return GetString(FURYSARMORY_VAMPIRE) end
+    if curse == CURSE_TYPE_VAMPIRE then return GetString(LIBFURY_W_VAMPIRE) end
     if curse == CURSE_TYPE_WEREWOLF then return GetString(FURYSARMORY_WEREWOLF) end
     return GetString(FURYSARMORY_CLEAN)
 end
@@ -774,7 +774,7 @@ function A.Describe(s, where, icons, allScribed)
         local bar = (s.bars or {})[cat]
         if cat ~= HOTBAR_CATEGORY_WEREWOLF or A.BarHasAny(bar) then
             lines[#lines + 1] = A.BAR_NAMES[cat] .. ":"
-            for _, e in ipairs(bar or {}) do lines[#lines + 1] = "   " .. (e.n or GetString(FURYSARMORY_EMPTY)) end
+            for _, e in ipairs(bar or {}) do lines[#lines + 1] = "   " .. (e.n or GetString(LIBFURY_W_EMPTY)) end
         end
     end
     if not icons then lines[#lines + 1] = "" end
@@ -785,7 +785,7 @@ function A.Describe(s, where, icons, allScribed)
         lines[#lines + 1] = ""
         lines[#lines + 1] = GetString(FURYSARMORY_CHAMPION_BAR)
         for _, c in ipairs(s.cp or {}) do
-            lines[#lines + 1] = "   " .. (c.id ~= 0 and Clean(GetChampionSkillName(c.id)) or GetString(FURYSARMORY_EMPTY))
+            lines[#lines + 1] = "   " .. (c.id ~= 0 and Clean(GetChampionSkillName(c.id)) or GetString(LIBFURY_W_EMPTY))
         end
     end
     -- 2026.12.18.11 (Albert: "not seeing the passive champion stars on the side panel"): they were

@@ -18,7 +18,7 @@ local function Clean(text) return zo_strformat("<<1>>", text or "") end
 
 -- A to Z
 A.SET_KINDS = {
-    { id = "armor",   label = GetString(FURYSARMORY_ARMOR) },
+    { id = "armor",   label = GetString(LIBFURY_W_ARMOR) },
     { id = "custom",  label = GetString(FURYSARMORY_CUSTOM) },
     { id = "jewelry", label = GetString(FURYSARMORY_JEWELRY) },
     { id = "monster", label = GetString(FURYSARMORY_MONSTER) },
@@ -352,7 +352,7 @@ end
 
 -- 2026.12.18.22 (Albert: "show when I mouse over it ... I don't know which is which"): each piece
 -- of a set as "Chest: Slimecraw Jerkin (Medium), Divines", for the Gear sets tab's hover tip.
-local WEIGHT_WORD = { [ARMORTYPE_LIGHT] = GetString(FURYSARMORY_LIGHT), [ARMORTYPE_MEDIUM] = GetString(FURYSARMORY_MEDIUM), [ARMORTYPE_HEAVY] = GetString(FURYSARMORY_HEAVY) }
+local WEIGHT_WORD = { [ARMORTYPE_LIGHT] = GetString(LIBFURY_W_LIGHT), [ARMORTYPE_MEDIUM] = GetString(FURYSARMORY_MEDIUM), [ARMORTYPE_HEAVY] = GetString(LIBFURY_W_HEAVY) }
 function A.SetPieceLines(set)
     local lines = {}
     for _, g in ipairs(set and set.gear or {}) do
@@ -731,7 +731,7 @@ function A.TagText(set)
     local tags = {}
     if set.tags and set.tags.dps then tags[#tags + 1] = "DPS" end
     if set.tags and set.tags.heal then tags[#tags + 1] = GetString(FURYSARMORY_HEAL) end
-    if set.tags and set.tags.tank then tags[#tags + 1] = GetString(FURYSARMORY_TANK) end
+    if set.tags and set.tags.tank then tags[#tags + 1] = GetString(LIBFURY_W_TANK) end
     if #tags == 0 then return "none" end
     return table.concat(tags, ", ")
 end

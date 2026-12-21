@@ -26,7 +26,7 @@ local TidyClassSkills -- below, with Update
 
 local COLUMNS = {
     { key = "name",  text = GetString(FURYSARMORY_VARIATION_2), x = 6,   w = 214, tip = GetString(FURYSARMORY_THE_VARIATION_S_NAME_THE_STAR) },
-    { key = "class", text = GetString(FURYSARMORY_CLASS),     x = 224, w = 100, tip = GetString(FURYSARMORY_THE_CLASS_IT_WAS_MADE_ON) },
+    { key = "class", text = GetString(LIBFURY_W_CLASS),     x = 224, w = 100, tip = GetString(FURYSARMORY_THE_CLASS_IT_WAS_MADE_ON) },
     { key = "base",  text = GetString(FURYSARMORY_BASE_3),      x = 328, w = 168, tip = GetString(FURYSARMORY_THE_CURSE_AND_MUNDUS_IT_WAS) },
     { key = "saved", text = GetString(FURYSARMORY_SAVED),     x = 500, w = 84,  tip = GetString(FURYSARMORY_WHEN_IT_WAS_SAVED), right = true },
 }
@@ -144,7 +144,7 @@ local ROLE_CHOICES = {
 local keepDrop
 local setsBtn   -- 2026.12.18.18: the picked variation's gear sets
 local wornBtn   -- 2026.12.18.20: From what I wear, while the variation has no sets
-local KEEP_CHOICES = { { id = "bank", label = GetString(FURYSARMORY_BANK) }, { id = "bag", label = GetString(FURYSARMORY_BAG_2) } }
+local KEEP_CHOICES = { { id = "bank", label = GetString(LIBFURY_W_BANK) }, { id = "bag", label = GetString(FURYSARMORY_BAG_2) } }
 
 -- 2026.12.21.06 (Albert: "I want a choice to use near matches for each variation"): Use (another
 -- enchant, quality, trait or armor weight may stand in) or Exact only; kept on the variation
@@ -693,7 +693,7 @@ local function Delete()
     local var = picked and Vars()[picked]
     if not var then return end
     local id = picked   -- the one the question names, whatever is picked when you answer
-    T().Confirm(GetString(FURYSARMORY_DELETE), zo_strformat(GetString(FURYSARMORY_DELETE_THIS_CANT_BE_UNDONE), tostring(var.name)), GetString(FURYSARMORY_DELETE), function()
+    T().Confirm(GetString(LIBFURY_W_DELETE), zo_strformat(GetString(FURYSARMORY_DELETE_THIS_CANT_BE_UNDONE), tostring(var.name)), GetString(LIBFURY_W_DELETE), function()
         Vars()[id] = nil
         if A.Char().current == id then A.Char().current = nil end
         A.Msg(zo_strformat(GetString(FURYSARMORY_DELETED_2), tostring(var.name)))
@@ -725,7 +725,7 @@ local BUTTONS = {
       end },
     { key = "Rename", text = GetString(FURYSARMORY_RENAME), fn = Rename,
       tip = GetString(FURYSARMORY_GIVES_THE_PICKED_VARIATION_THE_NAME) },
-    { key = "Delete", text = GetString(FURYSARMORY_DELETE), kind = "danger", fn = Delete,
+    { key = "Delete", text = GetString(LIBFURY_W_DELETE), kind = "danger", fn = Delete,
       tip = GetString(FURYSARMORY_DELETES_THE_PICKED_VARIATION) },
     { key = "Bases", text = GetString(FURYSARMORY_BASES), fn = function() A.ShowBases() end,
       tip = GetString(FURYSARMORY_WHICH_BASES_CURSE_AND_MUNDUS_YOUR) },
@@ -987,7 +987,7 @@ local function Build()
 
     MakeHeads()
     MakeNameBox()
-    search = T().SearchBox("FurysArmoryWindowSearch", win, 192, GetString(FURYSARMORY_SEARCH), function() A.RefreshWindow() end,
+    search = T().SearchBox("FurysArmoryWindowSearch", win, 192, GetString(LIBFURY_W_SEARCH), function() A.RefreshWindow() end,
         GetString(FURYSARMORY_TYPE_PART_OF_A_VARIATION_S))
     search:SetAnchor(TOPLEFT, win, TOPLEFT, 330, 96)
     MakeButtons()

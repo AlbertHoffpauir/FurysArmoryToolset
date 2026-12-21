@@ -219,7 +219,7 @@ local function DrawChampion(s, y)
                 label:SetText(Clean(GetChampionSkillName(c.id)))
             else
                 cell.icon:SetTexture(textures and textures.empty or "")
-                label:SetText(GetString(FURYSARMORY_EMPTY))
+                label:SetText(GetString(LIBFURY_W_EMPTY))
             end
         end
         y = y + zo_ceil(#trees[d] / 2) * (STAR + 4) + 6
@@ -254,7 +254,7 @@ local function DrawPiece(slot, g, where, x, y)
         cell.icon:SetColor(1, 1, 1, 0.4)
         top:SetColor(T().MUTED:UnpackRGBA())
         top:SetText(slotName)
-        under:SetText(GetString(FURYSARMORY_EMPTY))
+        under:SetText(GetString(LIBFURY_W_EMPTY))
         return
     end
     cell.icon:SetTexture(GetItemLinkIcon(g.link))
@@ -290,7 +290,7 @@ end
 
 local function DrawGear(s, where, y)
     if s.hubGear then return y end   -- ESO-Hub gear by description stays text
-    y = Head(GetString(FURYSARMORY_ICONS_GEAR), y)
+    y = Head(GetString(LIBFURY_W_GEAR), y)
     local bySlot = {}
     for _, g in ipairs(s.gear or {}) do bySlot[g.e] = g end
     for n = 1, #LEFT_SLOTS do

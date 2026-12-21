@@ -18,8 +18,8 @@ local WAIT_MS, GAP_MS = 3000, 250
 
 local KIND_NAMES = {
     { "COSTUME", "costume" }, { "HAT", "hat" }, { "HAIR", "hair" }, { "SKIN", "skin" },
-    { "POLYMORPH", "polymorph" }, { "HEAD_MARKING", GetString(FURYSARMORY_HEAD_MARKINGS) }, { "BODY_MARKING", GetString(FURYSARMORY_BODY_MARKINGS) },
-    { "FACIAL_HAIR_HORNS", GetString(FURYSARMORY_FACIAL_HAIR_OR_HORNS) }, { "FACIAL_ACCESSORY", GetString(FURYSARMORY_MAJOR_ADORNMENT) },
+    { "POLYMORPH", "polymorph" }, { "HEAD_MARKING", GetString(LIBFURY_W_HEAD_MARKINGS) }, { "BODY_MARKING", GetString(LIBFURY_W_BODY_MARKINGS) },
+    { "FACIAL_HAIR_HORNS", GetString(LIBFURY_W_FACIAL_HAIR_OR_HORNS) }, { "FACIAL_ACCESSORY", GetString(FURYSARMORY_MAJOR_ADORNMENT) },
     { "PIERCING_JEWELRY", GetString(FURYSARMORY_MINOR_ADORNMENT) }, { "PERSONALITY", "personality" },
     { "MOUNT", "mount" }, { "VANITY_PET", "pet" },
 }
@@ -153,7 +153,7 @@ local function SetRandom(randomType)
         wantRandom = nil
         return
     end
-    lastDid = GetString(FURYSARMORY_THE_RANDOM_MOUNT_SETTING)
+    lastDid = GetString(LIBFURY_W_THE_RANDOM_MOUNT_SETTING)
     SetRandomMountType(randomType, PLAYER)
 end
 

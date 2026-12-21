@@ -765,7 +765,7 @@ local function Build()
         GetString(FURYSARMORY_CLOSES_THIS_WINDOW))
     close:SetAnchor(LEFT, go, RIGHT, 8, 0)
     -- 2026.12.21.24 (Albert: "there is a stop button?"): stops after the piece being made now
-    local stop = T().Button("FurysArmoryTransmuteStop", win, GetString(FURYSARMORY_TM_STOP), function()
+    local stop = T().Button("FurysArmoryTransmuteStop", win, GetString(LIBFURY_W_STOP), function()
         if run then
             run.stop = true
             Hint(GetString(FURYSARMORY_TM_STOPPING))

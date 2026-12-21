@@ -1,0 +1,1336 @@
+Fury's Armory Toolset: notes for translators, one per text id (id, a tab, then the note).
+The texts themselves are in the addon folder: lang/strings.lua (English) and lang/<language>.lua.
+Note format: where it shows | length limit | what it is about.
+
+SI_BINDING_NAME_FURYSARMORY_WINDOW	Controls > key name | ~40 chars | open the addon window
+FURYSARMORY_BASES	copy window title and first part in a spreadsheet export | short | bases (curse plus mundus)
+FURYSARMORY_THE_BASES_YOUR_VARIATIONS_NEED_WHERE	copy window help text | wraps, no limit | bases, spreadsheet export
+FURYSARMORY_SAVED_EVERY_PASSIVE_OF_FROM_THE	chat line | no limit | skills, armory builds
+FURYSARMORY_FRONT_BAR	skill bar name in build details | short, ~15 chars | skill bars
+FURYSARMORY_WEREWOLF_BAR	skill bar name in build details | short, ~15 chars | skill bars
+FURYSARMORY_THE_SAVED_DATA_OF_COULD_NOT_BE	whole sentence: character name or this character .. Y, chat line; <<1>> (c.who or GetString(FURYSARMORY_THIS_CHARACTER)) | no limit | saved data error
+FURYSARMORY_THIS_CHARACTER	stand-in for a character name inside <<2>> (of X s sets) | short | gear sets
+FURYSARMORY_SCRIBED_WITH_OTHER_SCRIPTS_THAN_SAVED_2	whole sentence: skill list .. period, notice text; <<1>> table.concat(out, "; "), <<2>> zo_strformat(GetString(FURYSARMORY_SCRIBE_AT_ALTAR | no limit | scribing
+FURYSARMORY_NOT_BOUGHT	short reason after a skill name | short | skills
+FURYSARMORY_RANK_OF	whole sentence: rank number, reason after a skill name; <<1>> (h.k or 0), <<2>> (e.k or 0) | short | skills
+FURYSARMORY_OF_4	whole sentence: number number, progress 3 of 12 and rank 2 of 4; <<1>> at, <<2>> count | - | load progress, skill ranks
+FURYSARMORY_OTHER_MORPH	short reason after a skill name | short | skill morphs
+FURYSARMORY_NONE_SAVED	role value when no group role is saved | short | group role
+FURYSARMORY_BASE_4	whole sentence: base text (checklist header and change line); <<1>> A.BaseText(A.Char().vars[id].snap) | ~60 chars line | armory bases
+FURYSARMORY_BASE_5	whole sentence: base text (checklist header and change line); <<1>> A.BaseText(old), <<2>> A.BaseText(new) | ~60 chars line | armory bases
+FURYSARMORY_BASE_YOU_ARE_ON	whole sentence: base text (checklist header and change line); <<1>> A.BaseText(var.snap), <<2>> A.BaseText(live) | ~60 chars line | armory bases
+FURYSARMORY_QUICKSLOTS_CHANGED	change list line after Update | no limit | armory build changes (guess)
+FURYSARMORY_QUICKSLOTS_SAVED_NEW	change list line after Update | no limit | armory build changes (guess)
+FURYSARMORY_LOOK_CHANGED	change list line after Update | no limit | armory build changes (guess) (appearance)
+FURYSARMORY_LOOK_SAVED_NEW	change list line after Update | no limit | armory build changes (guess) (appearance)
+FURYSARMORY_ROLE_6	whole sentence: role name (change line and build details); <<1>> A.RoleName(s.role) | no limit | group role
+FURYSARMORY_ROLE_7	whole sentence: role name (change line and build details); <<1>> A.RoleName(old.role), <<2>> A.RoleName(new.role) | no limit | group role
+FURYSARMORY_ROLE	fragment: X .. role name (change line and build details) | no limit | group role
+FURYSARMORY_SCRIBING_SCRIPTS_CHANGED	change list line after Update | no limit | armory build changes (guess)
+FURYSARMORY_SCRIBING_SCRIPTS_SAVED_NEW	change list line after Update | no limit | armory build changes (guess)
+FURYSARMORY_NEW_SKILLS_2	whole sentence: skill list, change line; <<1>> table.concat(bought, ", ") | no limit | skills
+FURYSARMORY_RANK_OR_MORPH_2	whole sentence: skill list, change line; <<1>> table.concat(ranked, ", ") | no limit | skill ranks and morphs
+FURYSARMORY_SKILLS_NO_LONGER_BOUGHT_2	whole sentence: skill list, change line; <<1>> table.concat(dropped, ", ") | no limit | skills
+FURYSARMORY_MADE_FROM_AN_ARMORY_BUILD_IT	change list line after Update | no limit | armory build changes (guess) (it = the variation)
+FURYSARMORY_WEREWOLF_BAR_ADDED	change list line after Update | no limit | armory build changes (guess)
+FURYSARMORY_BARS_CHANGED	change list line after Update | no limit | armory build changes (guess)
+FURYSARMORY_ATTRIBUTES_4	whole sentence: attribute list (change line and build details); <<1>> table.concat(parts, ", ") | no limit | attributes
+FURYSARMORY_CHAMPION_BAR_CHANGED	change list line after Update | no limit | armory build changes (guess)
+FURYSARMORY_CHAMPION_POINTS_SAVED_STAR_BY_STAR	change list line after Update | no limit | armory build changes (guess)
+FURYSARMORY_CHAMPION_POINTS_CHANGED	change list line after Update | no limit | armory build changes (guess)
+FURYSARMORY_GEAR_5	whole sentence: gear slot list, change line; <<1>> (#parts > 0 and table.concat(parts, ", ") or GetSt | no limit | gear
+FURYSARMORY_A_SLOT_IS_EMPTY_NOW	value after Gear:, change line (gear slot) | no limit | gear
+FURYSARMORY_WEREWOLF	curse name, used alone and inside sentences | short | werewolf curse
+FURYSARMORY_CLEAN	word for no curse (not vampire/werewolf), also part of a suggested build name (20 char limit) | short | curse
+FURYSARMORY_NO_MUNDUS	mundus value when none | short | mundus stone
+FURYSARMORY_NOT_SAVED_YOURS_STAY_AS_THEY	value after Attributes:, build details | no limit | attributes
+FURYSARMORY_CHAMPION_BAR	section heading in build details | no limit | champion bar
+FURYSARMORY_PASSIVE_CHAMPION_STARS	section heading in build details | no limit | champion points
+FURYSARMORY_GEAR_2	section heading in build details | no limit | gear
+FURYSARMORY_NO_PIECE_FOUND	indented line under a gear slot, build details | no limit | ESO-Hub gear
+FURYSARMORY_ESO_HUBS_MUNDUS	whole sentence: mundus names, build details; <<1>> A.MundusText(s.hubMundus) | no limit | ESO-Hub import
+FURYSARMORY_SKILLS_BOUGHT	heading line in build details, <<1>> = count | no limit | skills
+FURYSARMORY_NOT_FOUND_NO_COPY_IS_ON	grey note line in build details | no limit | gear storage
+FURYSARMORY_SCRIBED_SKILLS	section heading in build details | no limit | scribing
+FURYSARMORY_A_STORAGE_CHEST	fallback name for a house storage chest in lists | ~20 chars | bank and storage chests
+FURYSARMORY_WORN	status text of a gear piece in a list (colored) | tight, ~15 chars | gear storage
+FURYSARMORY_WORN_OTHER_SLOT	status text of a gear piece in a list (colored) | tight, ~25 chars | gear storage
+FURYSARMORY_BAG	status text of a gear piece in a list (colored) | tight, ~10 chars | gear storage
+FURYSARMORY_NOT_FOUND	status text of a gear piece in a list (colored) | tight, ~15 chars | gear storage
+FURYSARMORY_COPIES_2	whole sentence: joined as where, N .. in a gear piece status; <<1>> copies | - | gear storage
+FURYSARMORY_NEAR_MATCH_2	whole sentence: added after a gear piece status (colored); <<1>> text | tight, ~15 chars | gear storage
+FURYSARMORY_STILL_STORING_TRY_AGAIN_IN_A	chat line | no limit | gear storage in the bank
+FURYSARMORY_STILL_LOADING_TRY_AGAIN_IN_A	chat line | no limit | loading a variation
+FURYSARMORY_THE_BANK_IS_CLOSED_SO_NOTHING	chat line | no limit | gear storage in the bank
+FURYSARMORY_N1_PIECE	fragment: <<1>> of gear templates, with goes / it goes / itself | no limit | gear to bank
+FURYSARMORY_PIECES_5	whole sentence: number .. , <<1>> of gear templates; <<1>> n | no limit | gear pieces
+FURYSARMORY_OUT_OF_THE_BANK_AND_ON_3	whole sentence: joined as N pieces .. , listed in the Finish pop-up; <<1>> Count(out) | - | gear waiting in the bank
+FURYSARMORY_YOU_TOOK_OFF_BACK_IN_2	whole sentence: joined as N pieces .. , listed in the Finish pop-up; <<1>> Count(back) | - | gear waiting in the bank
+FURYSARMORY_FINISH_2	whole sentence: pop-up title, joined as .. variation name; <<1>> name | - | gear waiting in the bank
+FURYSARMORY_STILL_HAS_GEAR_WAITING_DO_IT	pop-up text, <<1>> variation name, <<2>> list of moves | long, wraps | gear waiting in the bank
+FURYSARMORY_DO_IT	pop-up confirm button | Fury button, ~12 chars | gear waiting in the bank
+FURYSARMORY_LAST_RESPEC_SECONDS_AGO	fragment: appended to a load note | no limit | respec cooldown
+FURYSARMORY_RESULT_2	whole sentence: result number, when the game has no text; <<1>> tostring(result) | short | load errors
+FURYSARMORY_CLASS_SKILL_LINES_NOT_AVAILABLE_TRAIN_THEM	whole sentence: load note .. list of lines; <<1>> table.concat(missing, ", ") | no limit | skill lines
+FURYSARMORY_LEFT_OFF_WITH	load note: lines left off: N skills | no limit | subclassing
+FURYSARMORY_N1_SKILL	count text 1 skill in load notes | short | skills
+FURYSARMORY_SKILLS_4	whole sentence: number .. in load notes; <<1>> n | short | skills
+FURYSARMORY_YOU_HAD_BEFORE_DIDN_T_FIT	load note | no limit | skills, subclassing
+FURYSARMORY_SKILL_RESPEC	confirm dialog title | one line, ~30 chars | skill point respec
+FURYSARMORY_THIS_RESPEC_COSTS_GOLD_PAY_IT	confirm dialog text, <<1>> = gold | wraps | skill point respec
+FURYSARMORY_PAY	confirm dialog button | tight, ~12 chars | respec cost
+FURYSARMORY_COULD_NOT_BE_BOUGHT_2	whole sentence: load note .. list; <<1>> table.concat(failed, ", ") | no limit | skills, champion points
+FURYSARMORY_PLEASE_WAIT	heading of the waiting notice during a load | ~20 chars | respec cooldown
+FURYSARMORY_THE_GAME_S_RESPEC_COOLDOWN_ISN	waiting notice text | wraps | respec cooldown
+FURYSARMORY_SKILLS_NOT_CHANGED_2	whole sentence: load note .. game reason; <<1>> RespecFailText(result), <<2>> SinceLast() | no limit | skills
+FURYSARMORY_LEFT_OFF_YOUR_BARS_NOT_BOUGHT_2	whole sentence: load note .. list; <<1>> table.concat(unbought, ", ") | no limit | skill bars
+FURYSARMORY_SKILLS_NOT_CHANGED_THE_SKILLS_WINDOW	load note | no limit | skills
+FURYSARMORY_MADE_FROM_AN_ARMORY_BUILD_YOUR	load note | no limit | skills, armory builds
+FURYSARMORY_YOUR_LAST_BUILD_CHANGE_WAS_A	waiting notice text | wraps | respec cooldown
+FURYSARMORY_SKILLS_NOT_CHANGED_THE_RESPEC_DID_NOT	whole sentence: load note .. time since last respec .. period; <<1>> SinceLast() | no limit | skills
+FURYSARMORY_NOT_ON_YOUR_BARS_SKILL_NOT_FOUND	whole sentence: load note .. list; <<1>> table.concat(missing, ", ") | no limit | skill bars
+FURYSARMORY_CHANGE_ATTRIBUTES	confirm dialog title | one line, ~30 chars | attribute respec
+FURYSARMORY_THE_GAME_ASKS_GOLD_TO_MOVE	confirm dialog text, <<1>> = gold | wraps | attribute respec
+FURYSARMORY_ATTRIBUTES_NOT_CHANGED_YOU_KEPT_YOUR	load note | no limit | attributes
+FURYSARMORY_THE_GAME_TURNED_DOWN_THE_ATTRIBUTE_CHANGE	whole sentence: waiting text .. game reason .. ). This tries again; <<1>> RespecFailText(result) | wraps | attributes
+FURYSARMORY_ATTRIBUTES_NOT_CHANGED_2	whole sentence: load note .. game reason; <<1>> RespecFailText(result), <<2>> SinceLast() | no limit | attributes
+FURYSARMORY_ATTRIBUTES_COME_NEXT_THE_GAME_ALLOWS	waiting notice text | wraps | attributes, respec cooldown
+FURYSARMORY_ATTRIBUTES_NOT_CHANGED_THIS_VARIATION_HAS	load note | no limit | attributes
+FURYSARMORY_ATTRIBUTES_NOT_CHANGED_THE_RESPEC_DID_NOT	whole sentence: load note .. time since last respec .. period; <<1>> SinceLast() | no limit | attributes
+FURYSARMORY_CHAMPION_POINTS_RAN_OUT_NOT_FULLY	load note, <<1>> is 1 star or N stars | no limit | champion points
+FURYSARMORY_N1_STAR	count text 1 star (champion star) in a load note | short | champion points
+FURYSARMORY_STARS_2	whole sentence: number .. (champion stars); <<1>> #left | short | champion points
+FURYSARMORY_NEEDS_UNSPENT_CHAMPION_POINTS_YOU_HAVE	load note | no limit | champion points, bases
+FURYSARMORY_STARS_MISSING_SLOT_LEFT_EMPTY_2	whole sentence: load note .. list; <<1>> table.concat(missing, ", ") | no limit | champion bar
+FURYSARMORY_CHAMPION_POINTS_NOT_BOUGHT_STARS_YOU_OWN	whole sentence: load note .. game reason .. Stars you own still go on; <<1>> ResultText("SI_CHAMPIONPURCHASERESULT", result) | no limit | champion points
+FURYSARMORY_CHAMPION_POINTS	list item in a load summary of what was done | short | champion points
+FURYSARMORY_CHAMPION_BAR_2	list item in a load summary of what was done | short | champion bar
+FURYSARMORY_CHAMPION_BAR_NOT_CHANGED_2	whole sentence: load note .. game reason; <<1>> ResultText("SI_CHAMPIONPURCHASERESULT", result) | no limit | champion bar
+FURYSARMORY_1_PIECE_IS_IN_YOUR_BANK_OPEN	load note (when #inBank == 1); <<1>> table.concat(inBank, ", "), <<2>> A.Storage().putBack and (GetString(FURYSARMORY_AND | no limit | gear storage, bank
+FURYSARMORY_IN_YOUR_BANK_OPEN_YOUR_BANK_A	load note (when not #inBank == 1); <<1>> (zo_strformat(GetString(FURYSARMORY_PIECES_ARE_2),, <<2>> table.concat(inBank, ", "), <<3>> A.Storage().putBack and (GetString(FURYSARMORY_AND | no limit | gear storage, bank
+FURYSARMORY_PIECES_ARE_2	whole sentence: number .. , <<1>> of bank gear templates; <<1>> bank | no limit | gear in bank
+FURYSARMORY_AND_PUT_THE_GEAR_YOU_TAKE	fragment: goes into <<4>> of the bank note, after take .. out | no limit | gear storage, bank
+FURYSARMORY_IN_OPEN_THAT_CHEST_AND_FURYS_ARMORY	load note (when #names == 1); <<1>> where, <<2>> table.concat(names, ", ") | no limit | gear storage, housing
+FURYSARMORY_IN_OPEN_THAT_CHEST_AND_FURYS_ARMORY_2	load note (when not #names == 1); <<1>> where, <<2>> table.concat(names, ", ") | no limit | gear storage, housing
+FURYSARMORY_STAYED_IN_THE_BANK_IS_YOUR_BAG	whole sentence: load note .. list; <<1>> table.concat(stuck, ", ") | no limit | gear storage, bank
+FURYSARMORY_NOT_FOUND_IN_YOUR_BAG_OR_BANK	whole sentence (when storage): gear list .. period, checklist status; <<1>> table.concat(missing, ", ") | long, wraps | gear
+FURYSARMORY_NOT_IN_YOUR_BAG_3	whole sentence (when not storage): gear list .. period, checklist status; <<1>> table.concat(missing, ", ") | long, wraps | gear
+FURYSARMORY_NOT_FOUND_IN_YOUR_BAG_OR_BANK_2	whole sentence (when #missing == 1): gear list .. period, checklist status; <<1>> table.concat(missing, ", ") | long, wraps | gear
+FURYSARMORY_NOT_FOUND_IN_YOUR_BAG_OR_BANK_3	whole sentence (when not #missing == 1): gear list .. period, checklist status; <<1>> table.concat(missing, ", ") | long, wraps | gear
+FURYSARMORY_GEAR_NOT_IN_YOUR_BAG_2	whole sentence: load note .. list; <<1>> table.concat(missing, ", ") | no limit | gear
+FURYSARMORY_WORN_IN_ANOTHER_SLOT_THAT_DIDNT_COME	whole sentence: load note .. list; <<1>> table.concat(elsewhere, ", ") | no limit | gear slots
+FURYSARMORY_NO_EXACT_COPY_FOUND_SO_A_NEAR	whole sentence: load note .. list; <<1>> table.concat(near, ", ") | no limit | gear matching
+FURYSARMORY_STAYED_IN_YOUR_BAG_BANK_FULL	note line, followed by a comma list of items and a period | wraps, no limit | armory load, bank gear moves
+FURYSARMORY_YOU_TOOK_OFF_CAN_GO_BACK	note line; <<1>> is a piece count like 3 pieces | wraps, no limit | armory load, putting gear back in bank
+FURYSARMORY_THE_BANK_WAS_CLOSED_BEFORE_THE	note line in the load result window | wraps, no limit | armory load, bank gear moves
+FURYSARMORY_THE_BANK_DID_NOT_ANSWER_IN	note line in the load result window | wraps, no limit | armory load, bank gear moves
+FURYSARMORY_GEAR_PUT_BACK	item in the list of what a load did, joined with commas | short | armory load
+FURYSARMORY_PUTTING_GEAR_BACK	title of the please-wait panel during a load | one line, ~30 chars (guess) | armory load, gear moves
+FURYSARMORY_PUTTING_BACK_THE_LAST_VARIATION_USED	body of the please-wait panel; <<1>> is a piece count like 3 pieces | wraps | putting gear back into the bank
+FURYSARMORY_CHANGING_GEAR	title of the please-wait panel during a load | one line, ~30 chars (guess) | armory load, gear moves
+FURYSARMORY_PLEASE_WAIT_WHILE_MORE_GOES_ON	please-wait body (when #moves2 == 1); <<1>> Pieces(#moves2) | wraps | equipping gear
+FURYSARMORY_PLEASE_WAIT_WHILE_MORE_GO_ON	please-wait body (when not #moves2 == 1); <<1>> Pieces(#moves2) | wraps | equipping gear
+FURYSARMORY_PLEASE_WAIT_WHILE_GOES_ON_THE_GAME	please-wait body (when #moves + later == 1); <<1>> Pieces(#moves + later) | wraps | equipping gear
+FURYSARMORY_PLEASE_WAIT_WHILE_GO_ON_THE_GAME	please-wait body (when not #moves + later == 1); <<1>> Pieces(#moves + later) | wraps | equipping gear
+FURYSARMORY_GEAR_FROM_THE_BANK	item in the list of what a load did, joined with commas | short | armory load
+FURYSARMORY_GEAR_FROM_THE_BANK_2	title of the please-wait panel during a load | one line, ~30 chars (guess) | armory load, gear moves
+FURYSARMORY_TAKING_OUT_OF_THE_BANK_THEN_IT	please-wait body (when #take == 1); <<1>> Pieces(#take) | wraps | taking gear from bank
+FURYSARMORY_TAKING_OUT_OF_THE_BANK_THEN_THEY	please-wait body (when not #take == 1); <<1>> Pieces(#take) | wraps | taking gear from bank
+FURYSARMORY_ROLE_THE_GAME_WONT_CHANGE_IT_RIGHT	whole sentence: role name .. in the Group window after. (note line); <<1>> A.RoleName(role) | wraps | group finder role
+FURYSARMORY_NO_WEREWOLF_BAR_SAVED_IN_THIS	note line in the load result window | wraps, no limit | werewolf skill bar
+FURYSARMORY_STILL_DIFFERENT_AFTER_THE_LOAD_2	whole sentence: list of skills that differ (note line); <<1>> (#missing > 0 and table.concat(missing, ", ") or G | wraps | skill bars after load
+FURYSARMORY_SKILLS_2	plural noun after a number (N skills), note lines and ESO-Hub import window | short | skills
+FURYSARMORY_YOUR_BARS_STILL_DIFFER_FROM_THE	note line in the load result window (or checklist) | wraps, no limit | armory load, skill bars
+FURYSARMORY_IS_ALREADY_ON_2	whole sentence: set or variation name .. (chat line or dialog); <<1>> j.name | no limit | wearing gear
+FURYSARMORY_LOADED_2	whole sentence: variation name (checklist title, chat line); <<1>> var.name | ~40 chars title | loading builds
+FURYSARMORY_LOADED_3	whole sentence: variation name (checklist title, chat line); <<1>> j.name | ~40 chars title | loading builds
+FURYSARMORY_DONE_3	whole sentence: gear set name .. (first line of the done dialog); <<1>> j.name | one line | wearing a gear set
+FURYSARMORY_GEAR_FOR_IS_DONE	whole sentence: set name .. is done. (done dialog first line); <<1>> j.name | one line | wearing a gear set
+FURYSARMORY_BASE_THIS_VARIATION_WAS_SAVED_ON_YOU	whole sentence: base description .. ; you are on .. base description (note line); <<1>> A.BaseText(j.target), <<2>> A.BaseText(live), <<3>> A.BaseHint(j.target) | wraps | armory build base
+FURYSARMORY_ALREADY_ON	title of the done dialog when nothing needed changing | one line, ~30 chars | armory load
+FURYSARMORY_DONE_2	title of the done dialog after a load | one line, ~30 chars | armory load
+FURYSARMORY_STILL_LOADING_2	whole sentence: chat line .. variation name .. period; <<1>> job.name | no limit | armory load busy
+FURYSARMORY_LOAD_AFTER_THE_FIGHT	chat line and checklist failure reason | no limit | loading in combat
+FURYSARMORY_NOTHING_TO_UNDO_YET	chat line | no limit | undo last load
+FURYSARMORY_BEFORE_LAST_LOAD	name shown for the undo load (dialog titles, chat) | ~30 chars | undo last load
+FURYSARMORY_CHANGE_GEAR_AFTER_THE_FIGHT	chat line | no limit | in combat, gear swap refused
+FURYSARMORY_UNDO	button in a load checklist row, also confirm title | tight, ~90 px (guess), font shrinks | load checklist
+FURYSARMORY_PUT_BACK_WHAT_YOU_HAD_ON_BEFORE	whole sentence: confirm dialog text .. time ago .. )?; <<1>> A.Theme.Ago(c.undo.at) | wraps | undo last load
+FURYSARMORY_IN_YOUR_BANK	backup text: shown in place of an item name | side panel text | armory backup, gear
+FURYSARMORY_MISSING	backup text: shown in place of an item name | side panel text | armory backup, gear
+FURYSARMORY_NO_BACKUP_YET_PRESS_BACK_UP	side panel text; Back up armory is a button name | wraps | armory backup
+FURYSARMORY_ARMORY_BACKUP	backup text head: .. date and time, character name | side panel text | armory backup
+FURYSARMORY_NO_NAME	value in backup export when a build has no name | no limit | armory backup
+FURYSARMORY_CURSE	backup line start: Curse: .. curse name | side panel text | armory backup
+FURYSARMORY_MUNDUS	backup line fragment: .. Mundus: .. stone names | side panel text | armory backup
+FURYSARMORY_NONE	value in backup export and build details, for mundus or sets | no limit | armory backup
+FURYSARMORY_NONE_OUTFIT	value for an outfit (no outfit) in backup export and build details | no limit | armory backup
+FURYSARMORY_ATTRIBUTES_2	backup line start: Attributes: .. list | side panel text | armory backup
+FURYSARMORY_SKILL_POINTS	backup line fragment: .. Skill points: .. number | side panel text | armory backup
+FURYSARMORY_CHAMPION_POINTS_2	backup line start: Champion points: .. list | side panel text | armory backup
+FURYSARMORY_CHAMPION_BAR_3	backup line start: Champion bar: .. star names | side panel text | armory backup
+FURYSARMORY_OUTFIT	backup line start: Outfit: .. outfit name | side panel text | armory backup
+FURYSARMORY_SAVED_A_WRITTEN_COPY_OF_YOUR	chat line: build count | no limit | armory backup
+FURYSARMORY_ARMORY	default build name prefix, followed by slot number | short | armory slots
+FURYSARMORY_BLANK	name given to an empty variation | short, list row | variations
+FURYSARMORY_FULL_VARIATION_KEPT_AS_THEY_ARE_THEY	chat line: count, variation/variations word (when kept == 1); <<1>> kept | no limit | variations made from armory builds
+FURYSARMORY_FULL_VARIATIONS_KEPT_AS_THEY_ARE_THEY	chat line: count, variation/variations word (when not kept == 1); <<1>> kept | no limit | variations made from armory builds
+FURYSARMORY_VARIATION	fragment: inserted as <<1>>/<<2>> in a sentence when the count is 1 | -- | variations
+FURYSARMORY_VARIATIONS	plural word, <<2>> in other texts | short | variations
+FURYSARMORY_MADE_VARIATIONS_FROM_YOUR_ARMORY_BUILDS	chat line: count, then the updated fragment | no limit | variations made from armory builds
+FURYSARMORY_UPDATED	fragment: <<2>> of the made variations line, count | chat | variations
+FURYSARMORY_BAR_SLOTS_SCRIBED_SKILLS_COULDN_T	fragment appended to the made variations line: count | chat | variations, scribed skills
+FURYSARMORY_SLOT	text: base description (slot list) | wraps | armory bases
+FURYSARMORY_YOUR_ARMORY_HOLDS	text: count, base/bases word, list | wraps | armory bases
+FURYSARMORY_BASE_2	singular word, <<2>> in base count texts | short | armory bases
+FURYSARMORY_BASES_2	plural word, <<2>> in base count texts | short | armory bases
+FURYSARMORY_ONE_SLOT_PER_BASE_IS_ENOUGH	fragment appended to the armory holds line: slot numbers | wraps | armory bases
+FURYSARMORY_LOAD_ARMORY_BUILD_SLOT_FOR_IT	hint text: build name, slot number | wraps | armory bases
+FURYSARMORY_NOT_IN_YOUR_ARMORY_IF_YOU	hint text | wraps | armory bases, curse, mundus stone
+FURYSARMORY_NONE_OF_YOUR_ARMORY_BUILDS_HAS	hint text; Bases is a tab name | wraps | armory bases
+FURYSARMORY_ARMORY_SLOT	short text in a base heading of a list: slot number, build name | one line, ~40 chars | armory bases
+FURYSARMORY_NOT_IN_YOUR_ARMORY_SPARE_SLOT	short text in a base heading of a list | one line, ~60 chars | armory bases
+FURYSARMORY_NOT_IN_YOUR_ARMORY_YET_SEE	short text in a base heading of a list; Bases is a tab name | one line, ~40 chars | armory bases
+FURYSARMORY_OTHER	champion tree name fallback in a list | short | champion points
+FURYSARMORY_SAVE_EVERY_BASE_AT_THE_ARMORY	advice text: gold cost | wraps | champion points, armory bases
+FURYSARMORY_SKILL_POINTS_4	whole sentence: number .. skill points, in a comma list; <<1>> skills | wraps | armory bases
+FURYSARMORY_CHAMPION_POINTS_5	whole sentence: number .. champion points, in a comma list; <<1>> cp | wraps | armory bases
+FURYSARMORY_ATTRIBUTE_POINTS_2	whole sentence: number .. attribute points, in a comma list; <<1>> attrs | wraps | armory bases
+FURYSARMORY_N1_PIECE_OF_GEAR	item in a comma list | wraps | armory bases, gear
+FURYSARMORY_PIECES_OF_GEAR_2	whole sentence: number .. pieces of gear, in a comma list; <<1>> gear | wraps | armory bases, gear
+FURYSARMORY_A_BASE_SHOULD_HOLD_ONLY_CURSE	advice text: build name, list of extras | wraps | armory bases
+FURYSARMORY_BOUGHT_FOR_YOU_FROM_YOUR_UNSPENT	advice text start, champion star names follow | wraps | champion points
+FURYSARMORY_NEEDS_ABOUT_FREE	list item: tree name, needed points, free points | wraps | champion points
+FURYSARMORY_NOT_ENOUGH_UNSPENT_POINTS_FOR_YOUR	advice text: star names, short list, gold cost | wraps | champion points, armory bases
+FURYSARMORY_NO_VARIATIONS_SAVED_YET	text in the Bases view | wraps | variations
+FURYSARMORY_SLOT_2	list line: base text, slot number, build name | one line, wraps | armory bases
+FURYSARMORY_YOUR_VARIATIONS_USE_OF_THEM_NEED	text in the Bases view: counts, base/bases word | wraps | armory bases
+FURYSARMORY_ADD_TO_YOUR_ARMORY	section heading in Bases report | no limit | armory slots and bases
+FURYSARMORY_ALREADY_IN_YOUR_ARMORY	section heading in Bases report | no limit | armory slots and bases
+FURYSARMORY_CLEAN_NO_SLOT_NEEDED_FREE_CURE	section heading in Bases report | no limit | curse cure and mundus
+FURYSARMORY_FEWEST_SLOTS_POSSIBLE_ONE_PER_CURSE	line in Bases report, <<1>> = number | no limit | armory slots per curse
+FURYSARMORY_SLOT_3	list item: slot number, build name, base text | no limit | armory slots
+FURYSARMORY_NOT_USED_BY_ANY_VARIATION_3	whole sentence: list of slots .. period, in Bases report; <<1>> table.concat(unused, "; ") | no limit | armory slots
+FURYSARMORY_BASE_3	box heading in the guide and checklist label | short, ~15 chars | armory bases
+FURYSARMORY_VARIATIONS_2	drop-down choice in the bank side window | ~25 chars | variations
+FURYSARMORY_SLOT_4	value: slot number and build name | no limit | armory slots
+FURYSARMORY_ADD_IT_TO_YOUR_ARMORY_A	row value in Bases summary (after label and tab) | no limit | armory slots (it = the base)
+FURYSARMORY_NO_SLOT_LEFT_FREE_CURE_AT	row value in Bases summary (after label and tab) | no limit | armory slots
+FURYSARMORY_NO_SLOT_LEFT_FOR_IT	row value in Bases summary (after label and tab) | no limit | armory slots
+FURYSARMORY_CHAMPION_POINTS_4	box heading in the guide and checklist step name | ~20 chars | champion points
+FURYSARMORY_SPENT_IN_THIS_ARMORY_BUILD_SAVE	row value, <<1>> = number of champion points | no limit | champion points in armory builds
+FURYSARMORY_NONE_SPENT_GOOD_EACH_VARIATION_GETS	row value in Bases summary | no limit | champion points in armory builds
+FURYSARMORY_ARMORY_SLOTS_USED	row label in Bases summary (label, tab, value) | short, ~25 chars | armory slots
+FURYSARMORY_OF_YOUR	row value: <<1>> used of your <<2>> armory slots | short | armory slots
+FURYSARMORY_NOT_ENOUGH_SLOTS	row label in Bases summary (label, tab, value) | short, ~25 chars | armory slots
+FURYSARMORY_BASES_SLOTS_FEWEST_POSSIBLE_ONE_PER	row value in Bases summary, <<1>>..<<3>> numbers | no limit | armory slots
+FURYSARMORY_NOT_USED_BY_ANY_VARIATION_2	row label in Bases summary (label, tab, value) | short, ~25 chars | armory slots
+FURYSARMORY_VARIATION_2	box heading in the guide and column header in the main list (214 px) | ~25 chars | variations
+FURYSARMORY_THE_VARIATION_S_NAME_THE_STAR	column header tooltip (Variation column) | long, wraps | variation list, favorites
+FURYSARMORY_THE_CLASS_IT_WAS_MADE_ON	column header tooltip (Class column) | long, wraps | character class of a variation
+FURYSARMORY_THE_CURSE_AND_MUNDUS_IT_WAS	column header tooltip (Base column) | long, wraps | base = curse plus mundus stone
+FURYSARMORY_SAVED	column header in the variation list | very tight, 84 px, ~10 chars | save date
+FURYSARMORY_WHEN_IT_WAS_SAVED	column header tooltip | long, wraps | save date
+FURYSARMORY_TEXT_2	whole sentence; <<1>> (data.kid and " " or ""), <<2>> (data.same and "/t18:18:EsoUI/Art/Inventory/invent, <<3>> var.name, <<4>> (data.shared and not data.kid and (GetString(FURYS, <<5>> (data.changed and (GetString(FURYSARMORY_CHANGED)) | no limit | text
+FURYSARMORY_SHARED	fragment: tag after a variation name in a list row | short, ~12 chars | shared builds
+FURYSARMORY_CHANGED	fragment: tag after a variation name in a list row | short, ~12 chars | changed since last load
+FURYSARMORY_ANY_BASE	list cell in the Base column | tight, 168 px, ~20 chars | shared build base
+FURYSARMORY_NONE_SAVED_2	dropdown choice after the prefix Role: | ~160 px dropdown | group finder role (none set)
+FURYSARMORY_BAG_2	name of the inventory in gear lists | short, ~10 chars | gear storage
+FURYSARMORY_KEEP_IN	dropdown prefix, joined with Bank or Bag | tight, dropdown min 140 px | where gear is kept
+FURYSARMORY_WHERE_THIS_VARIATION_S_GEAR_STAYS	dropdown tooltip | long, wraps | gear storage, bank or bag
+FURYSARMORY_GEAR_STAYS_IN_YOUR_BAG_WHEN_YOU	whole sentence (when where == "bag"): chat line name .. .. bag/bank .. when you load another variation; <<1>> v.name | no limit | gear storage
+FURYSARMORY_GEAR_STAYS_IN_YOUR_BANK_WHEN_YOU	whole sentence (when not where == "bag"): chat line name .. .. bag/bank .. when you load another variation; <<1>> v.name | no limit | gear storage
+FURYSARMORY_THE_GROUP_FINDER_ROLE_THIS_VARIATION	dropdown tooltip | long, wraps | group finder role (tank, healer, DPS)
+FURYSARMORY_ROLE_8	whole sentence: chat line name .. .. role name .. period; <<1>> v.name, <<2>> A.RoleName(v.snap.role) | no limit | group finder role
+FURYSARMORY_NOT_YOUR_BASE_NOW_YOU_ARE_ON	whole sentence: side panel warning, .. base text .. hint; <<1>> A.BaseText(now), <<2>> A.BaseHint(var.snap) | wraps, no limit | base = curse plus mundus
+FURYSARMORY_SHARED_WITH_ALL_CHARACTERS_MADE_ON_4	whole sentence: side panel line, .. class name (.. who); <<1>> A.ClassName(A.VarClass(var)), <<2>> (var.who and (" (" .. var.who .. ")") or "") | wraps, no limit | shared builds
+FURYSARMORY_BASED_ON_2	whole sentence: side panel line, .. parent build name; <<1>> head, <<2>> parent.name | wraps, no limit | shared builds
+FURYSARMORY_SET	side panel line: Set number, set name, kind | wraps, no limit | gear sets
+FURYSARMORY_SET_SET_DELETED	side panel line: Set number, deleted marker | wraps, no limit | gear sets
+FURYSARMORY_GEAR_SETS	side panel heading before the set lines | one line | gear sets
+FURYSARMORY_PICK_A_VARIATION_ON_THE_LEFT	side panel help text (nothing picked) | wraps, no limit | variation list
+FURYSARMORY_TO_START_PUT_ON_YOUR_SKILLS	side panel help text (nothing picked) | wraps, no limit | saving a variation
+FURYSARMORY_DOUBLE_CLICK_A_VARIATION_TO_LOAD	side panel help text (nothing picked) | wraps, no limit | loading, undo
+FURYSARMORY_UNSHARE	main window toolbar button (Share on a shared build), pop-up button | Fury button, ~10 chars | sharing
+FURYSARMORY_SHARE	toolbar button in the main window and pop-up confirm button | Fury button, ~10 chars | sharing builds
+FURYSARMORY_SHARED_WITH_ALL_CHARACTERS	group header row in the variation list | one line, ~35 chars | shared builds
+FURYSARMORY_EACH_ON_ITS_OWN_BASE_THE	hint after a group header in the list, muted | one line, ~50 chars (guess) | shared builds
+FURYSARMORY_YOUR_BASE_NOW_LOADS_IN_ONE	hint after a group header in the list, muted | one line, ~50 chars (guess) | base = curse plus mundus
+FURYSARMORY_YOUR_BASE_NOW_4	whole sentence: window label, .. base text; <<1>> A.BaseText(live) | one line, ~60 chars | current base
+FURYSARMORY_VARIATION_ON_THIS_CHARACTER_CLICK_A_ROW	window footer (when count == 1); <<1>> count | one line, ~90 chars | variation list
+FURYSARMORY_VARIATIONS_ON_THIS_CHARACTER_CLICK_A_ROW	window footer (when not count == 1); <<1>> count | one line, ~90 chars | variation list
+FURYSARMORY_ANY_BASE_IT_GOES_ON_THE	row tooltip line, after Base: | wraps | shared build base
+FURYSARMORY_SAVED_4	whole sentence: row tooltip line, .. date and time; <<1>> T().DateTime(data.var.at) | wraps | save date
+FURYSARMORY_SHARED_WITH_ALL_CHARACTERS_MADE_ON_3	whole sentence: row tooltip line, .. class name .. period; <<1>> A.ClassName(A.VarClass(data.var)) | wraps | shared builds
+FURYSARMORY_ANOTHER_CLASS_IT_STILL_LOADS_CLASS	row tooltip line | wraps | character class, class skills
+FURYSARMORY_YOU_HAVE_THIS_ON_NOW	row tooltip line | wraps | worn variation
+FURYSARMORY_LOADED_LAST_AND_YOU_CHANGED_SOMETHING	row tooltip line | wraps | changed since last load
+FURYSARMORY_SAVED_ON_ANOTHER_BASE_LOADING_IT_CHANGES	whole sentence: row tooltip line, .. base hint; <<1>> A.BaseHint(data.var.snap) | wraps | base = curse plus mundus
+FURYSARMORY_DOUBLE_CLICK_TO_LOAD_IT_RIGHT	row tooltip line | wraps | loading, name box
+FURYSARMORY_FAVORITE_CLICK_THE_STAR_TO_TAKE	row tooltip line | wraps | favorites
+FURYSARMORY_CLICK_THE_STAR_IN_FRONT_TO	row tooltip line | wraps | favorites
+FURYSARMORY_VARIATION_3	default name for a new variation, <<1>> number | name box, ~30 chars | variation names
+FURYSARMORY_THERE_IS_ALREADY_A_VARIATION_CALLED_TYPE	whole sentence: chat .. name .. Type another name; <<1>> name | no limit | variations
+FURYSARMORY_THERE_IS_ALREADY_A_VARIATION_CALLED_TYPE_2	whole sentence: chat .. name .. Type another name; <<1>> name | no limit | variations
+FURYSARMORY_THERE_IS_ALREADY_A_VARIATION_CALLED_2	whole sentence: chat .. name .. Type another name; <<1>> name | no limit | variations
+FURYSARMORY_THERE_IS_ALREADY_A_VARIATION_CALLED_PICK	whole sentence: chat .. name .. Type another name; <<1>> name | no limit | variations
+FURYSARMORY_SAVED_FROM_ESO_HUB_NOTHING_ON_YOUR	whole sentence: chat .. build name .. from ESO-Hub / under; <<1>> name | no limit | saving builds
+FURYSARMORY_SAVED_UNDER	whole sentence: chat .. build name .. from ESO-Hub / under; <<1>> name, <<2>> top.name | no limit | saving builds
+FURYSARMORY_SAVED_5	whole sentence: chat .. build name .. from ESO-Hub / under; <<1>> name, <<2>> A.BaseText(c.vars[id].snap) | no limit | saving builds
+FURYSARMORY_TOOK_OUT_CLASS_FROM_VARIATIONS_THAT	chat line, <<1>> count, <<2>> skill/skills | no limit | class skills, subclassing
+FURYSARMORY_AND_2	whole sentence: joins counts or list items, and Y; <<1>> Count(actives, GetString(FURYSARMORY_SKILL), GetSt, <<2>> Count(passives, GetString(FURYSARMORY_PASSIVE), Ge | - | generic
+FURYSARMORY_SKILL	count word singular, 1 skill (active skills) in summary and chat | short | skills
+FURYSARMORY_ALREADY_MATCHES_WHAT_YOU_HAVE_ON_2	whole sentence: chat line, name; <<1>> var.name | no limit | updating a variation
+FURYSARMORY_UPDATE_3	whole sentence: pop-up title / text start, joined as .. variation name .. rest; <<1>> var.name | - | updating a variation
+FURYSARMORY_UPDATE_WITH_WHAT_YOU_HAVE_ON_NOW	whole sentence: pop-up title / text start, joined as .. variation name .. rest; <<1>> var.name, <<2>> table.concat(changes, "\n") | - | updating a variation
+FURYSARMORY_UPDATE_2	pop-up title and confirm button | Fury button, ~14 chars | updating a variation
+FURYSARMORY_UPDATED_FOR_ALL_YOUR_CHARACTERS	whole sentence: chat line start, joined as .. variation name .. rest; <<1>> var.name | - | updating a variation
+FURYSARMORY_UPDATED_3	whole sentence: chat line start, joined as .. variation name .. rest; <<1>> var.name, <<2>> table.concat(changes, "; ") | - | updating a variation
+FURYSARMORY_YOUR_OTHER_VARIATIONS	confirm dialog title | one line, ~40 chars | copying new skills to variations
+FURYSARMORY_ADD_THESE_TO_YOUR_OTHER_VARIATIONS	confirm dialog text, <<1>> list of variations | wraps | copying new skills to variations
+FURYSARMORY_ADD_THEM	confirm dialog button | ~15 chars | copying new skills to variations
+FURYSARMORY_ADDED_TO_OTHER_VARIATION	chat line (when done == 1); <<1>> done | no limit | copying new skills to variations
+FURYSARMORY_ADDED_TO_OTHER_VARIATIONS	chat line (when not done == 1); <<1>> done | no limit | copying new skills to variations
+FURYSARMORY_TYPE_THE_NEW_NAME_IN_THE	chat line | no limit | renaming a variation
+FURYSARMORY_RENAMED_TO	whole sentence: chat line .. old name .. to .. new name; <<1>> var.name, <<2>> name | no limit | renaming a variation
+FURYSARMORY_DELETE_FOR_ALL_YOUR_CHARACTERS_THIS_CANT	whole sentence: pop-up text start, joined as .. variation name .. rest; <<1>> var.name | - | deleting a variation
+FURYSARMORY_DELETE_THIS_CANT_BE_UNDONE	whole sentence: pop-up text start, joined as .. variation name .. rest; <<1>> var.name | - | deleting a variation
+FURYSARMORY_DELETED_2	whole sentence: chat line, joined as .. variation name .. period; <<1>> var.name | - | deleting a variation
+FURYSARMORY_LOAD	Fury main button (120 px) | ~14 chars, font shrinks | armory builds, variations
+FURYSARMORY_PUTS_THE_PICKED_VARIATION_ON_SKILLS	button tooltip (Load) | long, wraps | loading a variation, respec
+FURYSARMORY_SAVE_NEW	toolbar button in the main window and pop-up title | Fury button, font shrinks, ~14 chars | saving a variation
+FURYSARMORY_SAVES_WHAT_YOU_HAVE_ON_NOW	button tooltip (Save new) | long, wraps | saving a variation
+FURYSARMORY_KEEPS_THE_CHANGES_YOU_MADE_TO	button tooltip (Update) | long, wraps | updating a variation
+FURYSARMORY_MOVES_THE_PICKED_SHARED_BUILD_BACK	button tooltip (Unshare) | long, wraps | shared builds
+FURYSARMORY_MOVES_THE_PICKED_VARIATION_TO_SHARED	button tooltip (Share) | long, wraps | shared builds
+FURYSARMORY_RENAME	button in the window toolbar | ~112 px, font shrinks | renaming a variation
+FURYSARMORY_GIVES_THE_PICKED_VARIATION_THE_NAME	button tooltip (Rename) | long, wraps | renaming a variation
+FURYSARMORY_DELETES_THE_PICKED_VARIATION	button tooltip (Delete) | long, wraps | deleting a variation
+FURYSARMORY_WHICH_BASES_CURSE_AND_MUNDUS_YOUR	button tooltip (Bases) | long, wraps | bases, armory slots, champion stars
+FURYSARMORY_PUTS_BACK_WHAT_YOU_HAD_ON	button tooltip (Undo) | long, wraps | undo last load
+FURYSARMORY_BACK_UP_ARMORY	LAM half width button | ~14 chars, cut off if longer | armory backup
+FURYSARMORY_SAVES_A_WRITTEN_COPY_OF_EVERY	button tooltip (Back up armory) | long, wraps | armory backup
+FURYSARMORY_FROM_ARMORY	LAM half width button and main window toolbar button (108 px, font shrinks) | ~14 chars | armory import
+FURYSARMORY_MAKES_ONE_VARIATION_FROM_EACH_ARMORY	button tooltip (From armory) | long, wraps | armory builds to variations
+FURYSARMORY_COPY_BACKUP	button in the top toolbar | tight, 108 px, font shrinks to 13 | armory backup export
+FURYSARMORY_SHOWS_YOUR_LATEST_ARMORY_BACKUP_IN	button tooltip (Copy backup) | long, wraps | armory backup export, spreadsheet
+FURYSARMORY_ESO_HUB	button in the top toolbar, opens a menu | 108 px | ESO-Hub site name, keep
+FURYSARMORY_IMPORT_A_BUILD_FROM_ESO_HUB	button tooltip (ESO-Hub) | long, wraps | build import and export
+FURYSARMORY_CLICK_TO_SORT_CLICK_AGAIN_TO	tooltip suffix appended after a column tip (leading space) | wraps | list sorting
+FURYSARMORY_NAME_FOR_SAVE_NEW_OR_RENAME	placeholder text inside the name box | 300 px box, ~38 chars | variation names
+FURYSARMORY_TYPE_A_NAME_THEN_PRESS_SAVE	name box tooltip | long, wraps | variation names
+FURYSARMORY_NEW_HERE_A_SHORT_GUIDE_BASE	title bar Start here button tooltip | long, wraps | armory setup guide
+FURYSARMORY_OPENS_SETTINGS_ADDONS_FURY_S_ARMORY	title bar gear icon tooltip | long, wraps | addon settings menu path
+FURYSARMORY_GEAR_SETS_2	drop-down choice in the bank side window | ~25 chars | gear sets
+FURYSARMORY_THIS_VARIATION_S_GEAR_SETS_SET	button tooltip (Gear sets) | long, wraps | gear sets
+FURYSARMORY_FROM_WHAT_I_WEAR	Fury button, w 160 to 190 px (shrinks to 13) | ~20 chars | gear sets from worn gear
+FURYSARMORY_NONE_OF_THE_GEAR_YOU_HAVE	chat line | no limit | gear sets
+FURYSARMORY_GEAR_SET_S_FROM_WHAT_YOU	chat line, <<1>> name, <<2>>-<<4>> counts | no limit | gear sets from worn gear
+FURYSARMORY_MAKES_A_GEAR_SET_FOR_EVERY	button tooltip (sets from worn gear) | long, wraps | gear sets, group role
+FURYSARMORY_TYPE_PART_OF_A_VARIATION_S	search box tooltip | long, wraps | variation list filter
+FURYSARMORY_MAKE_A_VARIATION_FROM_EACH_OF	confirm dialog text, <<1>> count | wraps | armory builds to variations
+FURYSARMORY_MAKE_THEM	confirm dialog button | ~15 chars | armory builds to variations
+FURYSARMORY_CUSTOM	kind button label (100 px) and set kind name | ~12 chars | gear set kind
+FURYSARMORY_JEWELRY	kind button label (100 px) and set kind name | ~12 chars | gear set kind
+FURYSARMORY_MONSTER	kind button label (100 px) and set kind name | ~12 chars | gear set kind
+FURYSARMORY_FRONT_BAR_MAIN_HAND	slot name: slot button in the Edit gear set window (200 px, font shrinks) and in chat/tips | ~22 chars | gear slots
+FURYSARMORY_FRONT_BAR_OFF_HAND	slot name: slot button in the Edit gear set window (200 px, font shrinks) and in chat/tips | ~22 chars | gear slots
+FURYSARMORY_BACK_BAR_MAIN_HAND	slot name: slot button in the Edit gear set window (200 px, font shrinks) and in chat/tips | ~22 chars | gear slots
+FURYSARMORY_BACK_BAR_OFF_HAND	slot name: slot button in the Edit gear set window (200 px, font shrinks) and in chat/tips | ~22 chars | gear slots
+FURYSARMORY_GEAR_SETS_OF_S_SETS_MOVED	chat line once after an update; <<1>> count, <<2>> character name | no limit | gear sets
+FURYSARMORY_THAT_SET_WAS_DELETED	reason shown when adding a set to a group | wraps | gear set groups
+FURYSARMORY_IT_IS_IN_THE_LIST_ALREADY	reason shown when adding a set to a group | wraps | gear set groups
+FURYSARMORY_USED_BY	reason; <<1>> slot names, <<2>> is/are word, <<3>> set name | wraps | gear set groups
+FURYSARMORY_IS	verb inside <<2>> of slot list .. used by X (singular) | short | gear set groups
+FURYSARMORY_ARE	verb inside <<2>> of slot list .. used by X (plural) | short | gear set groups
+FURYSARMORY_ONLY_ONE_MYTHIC_HOLDS_ONE_ALREADY	reason; <<1>> set name | wraps | mythic items
+FURYSARMORY_MEDIUM	armor weight word in set lists and tips | short | armor weight
+FURYSARMORY_PIECES_THE_SET_ONLY_COUNTS	line in the set check dialog; <<1>> set, <<2>> pieces, <<3>> max | wraps | set bonuses
+FURYSARMORY_OF_2	line in the set check dialog; <<1>> set, <<2>> pieces, <<3>> max | wraps | set bonuses
+FURYSARMORY_WITH_ON_YOU_WOULD_WEAR_NOTHING_HAS	whole sentence: dialog text .. set name .. on you would wear; <<1>> name, <<2>> table.concat(findings, "\n") | wraps | set check
+FURYSARMORY_SET_CHECK	title of the set check dialog | one line, ~30 chars | set check
+FURYSARMORY_PUT_IT_ON_ANYWAY	confirm button in the set check dialog | ~20 chars | set check
+FURYSARMORY_YOU_WEAR_AND_THE_GAME_ALLOWS	chat line; <<1>> item, <<2>> slot name | no limit | mythic items
+FURYSARMORY_COMES_OFF_ONE_MYTHIC_AT_A	note line after wearing a set; <<1>> old item, <<2>> new item | wraps | mythic items
+FURYSARMORY_YOUR_MYTHIC_STAYS_ON_SO_IS	note line after wearing a set; <<1>> slot name, <<2>> item | wraps | mythic items
+FURYSARMORY_HAS_NO_PIECES_YET_PRESS_EDIT_AND	whole sentence: chat set name; <<1>> set.name | no limit | gear sets
+FURYSARMORY_YOU_HAVE_NO_MYTHIC_ON	chat line | no limit | mythic items
+FURYSARMORY_NO_GEAR_SET_OF_YOURS_HAS	chat line; <<1>> slot name | no limit | mythic items
+FURYSARMORY_GOES_BACK_ON_YOUR	note line; <<1>> item, <<2>> slot name (English writes it in lower case with z:) | wraps | mythic swap
+FURYSARMORY_SET_NAME_WITH_KIND	suggested gear set name, <<1>> set name, <<2>> kind (Jewelry, Monster, Custom; English lower-cases it) | 50 chars | gear set editor
+FURYSARMORY_OFF_3	whole sentence: mythic item name .. , used as the job name (dialog title); <<1>> name | ~30 chars | mythic swap
+FURYSARMORY_NO_PIECES_YET	where column in the Gear sets list | ~25 chars | gear sets
+FURYSARMORY_ON	where column part in the Gear sets list (pieces worn) | ~10 chars | gear sets
+FURYSARMORY_NEAR_MATCH_ON	where column part in the Gear sets list | ~15 chars | gear sets
+FURYSARMORY_ON_NOW	where column in the Gear sets list and bank side panel | ~12 chars | gear sets
+FURYSARMORY_HEAL	tag button (100 px) in Edit gear set and tag word in lists | ~10 chars | gear set role tags
+FURYSARMORY_TYPE_3	whole sentence: set tip line .. kind name; <<1>> A.KindName(set.kind) | wraps | gear sets
+FURYSARMORY_TAGS_3	whole sentence: set tip line .. tag list; <<1>> A.TagText(set) | wraps | gear set tags
+FURYSARMORY_PIECES_2	heading line in the set tip, slot list follows | one line | gear sets
+FURYSARMORY_EMPTY_5	whole sentence: slot name .. (set tip line); <<1>> A.SlotName(e) | short | gear sets
+FURYSARMORY_WEAR_PUTS_THESE_PIECES_ON_AND	set hover tip | wraps | gear sets
+FURYSARMORY_PIECES_ARE_LOOKED_FOR_ON_YOU	set hover tip | wraps | gear storage
+FURYSARMORY_HAS_NO_SETS_WITH_PIECES_PRESS_EDIT	whole sentence: chat group name; <<1>> group.name | no limit | gear set groups
+FURYSARMORY_OF_ITS_SETS_DELETED_SO_THOSE	chat line; <<1>> group, <<2>> count, <<3>> was/were word | no limit | gear set groups
+FURYSARMORY_WAS	verb inside <<3>> (singular) of N of its sets X deleted | short | gear set groups
+FURYSARMORY_WERE	verb inside <<3>> (plural) of N of its sets X deleted | short | gear set groups
+FURYSARMORY_SET_DELETED	stand-in name for a deleted set in group lists | ~20 chars | gear set groups
+FURYSARMORY_LGT	short armor weight in auto set names like Slimecraw Med Dev | ~4 chars | armor weight
+FURYSARMORY_MED	short armor weight in auto set names like Slimecraw Med Dev | ~4 chars | armor weight
+FURYSARMORY_HVY	short armor weight in auto set names like Slimecraw Med Dev | ~4 chars | armor weight
+FURYSARMORY_BLOOD	short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+FURYSARMORY_CHARGED	short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+FURYSARMORY_DEC	short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+FURYSARMORY_DEF	short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+FURYSARMORY_DIV	short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+FURYSARMORY_IMPEN	short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+FURYSARMORY_INF	short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+FURYSARMORY_INTR	short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+FURYSARMORY_INVIG	short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+FURYSARMORY_NIRN	short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+FURYSARMORY_ORN	short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+FURYSARMORY_POW	short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+FURYSARMORY_PREC	short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+FURYSARMORY_PROT	short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+FURYSARMORY_REINF	short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+FURYSARMORY_SHARP	short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+FURYSARMORY_TRAIN	short trait in auto set names like Slimecraw Med Dev; picked by trait type | ~6 chars | gear traits
+FURYSARMORY_WF	short trait Well-fitted in auto set names like Slimecraw Med WF; picked by trait type | ~6 chars | gear traits
+FURYSARMORY_NO_SET_PIECES_ON_YOU_NOTHING	chat line | no limit | gear sets made from worn gear
+FURYSARMORY_FROM_WHAT_I_WEAR_NEW_SET	chat line, <<1>>/<<2>> counts, <<3>> group name | no limit | gear set groups
+FURYSARMORY_GROUP	default group name, <<1>> = number | short, list row | gear set groups
+FURYSARMORY_FROM_WHAT_I_WEAR_NEW_SET_2	chat line, <<1>>/<<2>> counts, <<3>> group name | no limit | gear set groups
+FURYSARMORY_SET_2	side panel line: Set <<1>> number, <<2>> set name, <<3>> type | wraps | gear set groups
+FURYSARMORY_SET_SET_DELETED_2	side panel line, <<1>> = set number in group | wraps | gear set groups
+FURYSARMORY_WEAR_PUTS_EVERY_SET_OF_THE	side panel help text under a group | wraps, no limit | gear set groups
+FURYSARMORY_SET_3	column header in the sets list | w 250 px | gear sets
+FURYSARMORY_THE_NAME_THE_WORN_GEAR_MARK	column header tooltip | wraps | gear sets
+FURYSARMORY_TYPE_2	column header in the sets list | very tight, w 104 px, ~10 chars | gear set type
+FURYSARMORY_A_SET_ARMOR_JEWELRY_MONSTER_OR	column header tooltip | wraps | gear set type
+FURYSARMORY_WHERE_IT_IS	column header in the sets list | tight, ~12 chars | where gear pieces are stored
+FURYSARMORY_WHERE_ITS_PIECES_ARE_NOW_YOUR	column header tooltip | wraps | gear storage bank
+FURYSARMORY_GROUPS	side panel heading, joined with the 3 help texts after it | one line | gear set groups
+FURYSARMORY_A_GROUP_IS_A_LIST_OF	side panel help paragraph | wraps, no limit | gear set groups
+FURYSARMORY_TO_START_PUT_ON_THE_GEAR	side panel help paragraph, names buttons New group and From what I wear | wraps | gear set groups
+FURYSARMORY_A_GROUP_POINTS_AT_YOUR_GEAR	side panel help paragraph | wraps | gear set groups
+FURYSARMORY_GEAR_SETS_3	side panel heading, joined with help texts after it | one line | gear sets
+FURYSARMORY_A_GEAR_SET_IS_A_NAME	side panel help paragraph | wraps, no limit | gear sets and equipment slots
+FURYSARMORY_TO_START_PRESS_NEW_SET_PICK	side panel help paragraph, names button New set | wraps | gear sets
+FURYSARMORY_A_VARIATION_CAN_HOLD_GEAR_SETS	side panel help paragraph, names Variations tab | wraps | gear sets in variations
+FURYSARMORY_DOUBLE_CLICK_A_SET_TO_WEAR	side panel help paragraph | wraps | wearing gear sets
+FURYSARMORY_DPS_HEAL_AND_TANK_ARE_ONLY	side panel help paragraph | wraps | role tags on sets
+FURYSARMORY_NEW_GROUP	toolbar button text and editor window title | tight, Fury button (shrinks to 13) | gear set groups
+FURYSARMORY_NEW_SET	toolbar button text and editor title | tight, Fury button (shrinks to 13) | gear sets
+FURYSARMORY_NONE_2	drop-down choice (no mythic item) | tight, ~8 chars | mythic item
+FURYSARMORY_MYTHIC	drop-down prefix, followed by item name | tight, ~10 chars | mythic item
+FURYSARMORY_THE_MYTHIC_YOU_WEAR_PICKED_ON	drop-down tooltip | wraps | mythic item slot
+FURYSARMORY_SET_4	word after a count (1 set) in chat/hints | short | gear sets
+FURYSARMORY_SETS	word after a count (2 sets) in chat/hints | short | gear sets
+FURYSARMORY_GROUP_2	word after a count (1 group) in list hint and footer | short | gear set groups
+FURYSARMORY_GROUPS_2	word after a count (2 groups) in list hint and footer | short | gear set groups
+FURYSARMORY_NO_TAG	group heading in the list (no DPS/Heal/Tank tag) | one line, ~30 chars | gear sets
+FURYSARMORY_ALL	drop-down choice in the type filter | tight, ~8 chars | gear set type filter
+FURYSARMORY_SHOW_ONLY_ONE_TYPE_OF_SET	drop-down tooltip | wraps | gear set type filter
+FURYSARMORY_THE_SAME_ON_ALL_YOUR_CHARACTERS	footer line under list: <<1>> count, <<2>> noun, <<3>> on-now text | one line, ~90 chars | gear sets
+FURYSARMORY_GEAR_SET	noun after count in footer (1 gear set) | short | gear sets
+FURYSARMORY_GEAR_SETS_4	noun after count in footer (2 gear sets) | short | gear sets
+FURYSARMORY_ON_NOW_2	footer fragment, followed by list of names | short | worn gear sets
+FURYSARMORY_CLICK_A_ROW_TO_SEE_IT	footer hint under list | one line, ~50 chars | gear sets list
+FURYSARMORY_SETS_2	row tooltip line prefix, followed by set names | wraps | gear set groups
+FURYSARMORY_PIECES_3	row tooltip line, <<1>> = piece count | wraps | gear sets
+FURYSARMORY_ALL_OF_IT_IS_ON_NOW	row tooltip line | wraps | worn gear sets
+FURYSARMORY_DOUBLE_CLICK_TO_WEAR_IT	row tooltip line | wraps | wearing gear sets
+FURYSARMORY_DELETE_THE_GROUP_ITS_GEAR_SETS_STAY	whole sentence: group name .. Y in confirm dialog (see next id); <<1>> group.name | wraps | deleting a group
+FURYSARMORY_DELETED_THE_GROUP	chat line fragment, followed by group name and a period | no limit | deleting a group
+FURYSARMORY_GROUP_3	suffix after a group name in a list of names | short | gear set groups
+FURYSARMORY_DELETE_THE_GEAR_SET_FOR_ALL_YOUR	whole sentence: set name .. Y in confirm dialog (see next id); <<1>> set.name | wraps | deleting a gear set
+FURYSARMORY_IT_LEAVES_VARIATIONS_ON_YOUR_OTHER_CHARACTERS	whole sentence: in delete dialog: .. list of groups/variations .. Y (next id); <<1>> text, <<2>> table.concat(users, ", ") | wraps | deleting a gear set
+FURYSARMORY_DELETED_THE_GEAR_SET	chat line fragment, followed by set name and a period | no limit | deleting a gear set
+FURYSARMORY_WEAR	button in the bank side window, 150 px | ~14 chars, font shrinks | wear gear
+FURYSARMORY_PUTS_THE_PICKED_SET_S_PIECES	tooltip of the Wear button | wraps | wearing gear sets, bank
+FURYSARMORY_GEAR_SETS_MAKES_A_NEW_SET	tooltip of the New button | wraps | gear sets and groups
+FURYSARMORY_EDIT	toolbar button | tight, Fury button (shrinks to 13) | gear sets
+FURYSARMORY_CHANGES_THE_PICKED_SET_NAME_TAGS	tooltip of the Edit button | wraps | gear sets
+FURYSARMORY_DELETES_THE_PICKED_SET_OR_GROUP	tooltip of the Delete button | wraps | gear sets
+FURYSARMORY_MAKES_A_GEAR_SET_FOR_EVERY_2	tooltip of the From what I wear button | wraps | gear sets from worn gear
+FURYSARMORY_YOUR_VARIATIONS_SKILLS_BARS_ATTRIBUTES_GEAR	tab tooltip (Variations tab) | wraps | builds
+FURYSARMORY_YOUR_GEAR_SETS_THE_SAME_ON	tab tooltip (Gear sets tab) | wraps | gear sets
+FURYSARMORY_GROUPS_3	drop-down choice in the bank side window | ~25 chars | groups of gear sets
+FURYSARMORY_GROUPS_OF_GEAR_SETS_WORN_IN	tab tooltip (Groups tab) | wraps | gear set groups
+FURYSARMORY_TYPE_PART_OF_A_SET_S	search box tooltip | wraps | gear sets list filter
+FURYSARMORY_OF_14_SLOTS_TICKED	label in the Edit gear set window; <<1>> count | ~25 chars | gear set slots
+FURYSARMORY_USED_BY_3	whole sentence: colored status .. set name (slot taken by another set); <<1>> taken | ~20 chars | gear set slots
+FURYSARMORY_THE_OTHER_HAND_HOLDS_IT	slot row button text when a two-hander blocks the off hand | ~25 chars, Fury button | gear set slots
+FURYSARMORY_TWO_HANDED	status label beside a slot row in the Edit gear set window | ~20 chars | gear sets
+FURYSARMORY_FILLED_IN	status label beside a slot row in the Edit gear set window | ~20 chars | gear sets
+FURYSARMORY_YOU_PICKED	status label beside a slot row in the Edit gear set window | ~20 chars | gear sets
+FURYSARMORY_PICK_A_PIECE	slot row button text in the Edit gear set window | ~25 chars, Fury button | gear set slots
+FURYSARMORY_NONE_OWNED	status label beside a slot row in the Edit gear set window | ~20 chars | gear sets
+FURYSARMORY_STEP_1_PRESS_ARMOR_JEWELRY_OR	guide note under the slot rows, Edit gear set window | wraps, no limit | gear sets
+FURYSARMORY_STEP_2_PICK_ONE_PIECE_AND	guide note under the slot rows, Edit gear set window | wraps, no limit | gear sets
+FURYSARMORY_ONLY_ONE_MYTHIC_IN_A_SET_IS	whole sentence: alert .. item name .. is in .. slot name; <<1>> A.PieceInfo(pick.link).name, <<2>> A.SlotName(slot) | no limit | mythic items
+FURYSARMORY_IS_IN_S_OWN_LIST_NOW	whole sentence: item name .. .. slot name (alert); <<1>> var.name, <<2>> homeName | no limit | mythic items
+FURYSARMORY_A_TWO_HANDED_WEAPON_IS_IN	disabled entry in a right-click piece menu | ~40 chars | weapons
+FURYSARMORY_MORE_TYPE_PART_OF_THE_NAME	last entry in a piece menu; <<1>> count; Find a piece is the search box caption | ~50 chars | gear sets
+FURYSARMORY_NOTHING_YOU_OWN_FITS_HERE_WITH	disabled entry in a piece menu | ~50 chars | gear sets
+FURYSARMORY_NOTHING_YOU_OWN_FITS_HERE	disabled entry in a piece menu | ~50 chars | gear sets
+FURYSARMORY_PICK_AT_LEAST_ONE_PIECE_FIRST	chat line | no limit | gear set save
+FURYSARMORY_THERE_IS_ALREADY_A_GEAR_SET_CALLED	whole sentence: chat .. set name .. Type another name; <<1>> name | no limit | gear set save
+FURYSARMORY_SAVED_THE_GEAR_SET_2	whole sentence: chat .. set name .. (kind); <<1>> name, <<2>> A.KindName(kind) | no limit | gear set save
+FURYSARMORY_FILLS_IN_WHEN_YOU_PICK_A	grey placeholder inside the name box | ~35 chars | gear set name
+FURYSARMORY_THE_SET_S_NAME_FOR_EXAMPLE	hover tip on the name box | wraps | gear set name
+FURYSARMORY_TICK_TO_MAKE_PART_OF_THIS_SET	whole sentence: tip .. slot name .. part of this set, untick; <<1>> A.SlotName(e) | wraps | gear set slots
+FURYSARMORY_WHERE_IT_IS_CLICK_TO_PICK_ANOTHER	whole sentence: tip item text .. .. location .. Click to pick; <<1>> A.PieceText(pick.link), <<2>> (pick.where or "?") | wraps | gear set slots
+FURYSARMORY_CLICK_TO_PICK_A_PIECE_FOR	slot button hover tip | wraps | gear set slots
+FURYSARMORY_TICKS_CHEST_HANDS_WAIST_LEGS_AND	hover tip of the Armor kind button | wraps | gear set slots
+FURYSARMORY_TICKS_NECK_BOTH_RINGS_THE_FRONT	hover tip of the Jewelry kind button | wraps | gear set slots
+FURYSARMORY_TICKS_HEAD_AND_SHOULDERS	hover tip of the Monster kind button | wraps | gear set slots
+FURYSARMORY_UNTICKS_EVERY_SLOT_TICK_THE_ONES	hover tip of the Custom kind button | wraps | gear set slots
+FURYSARMORY_NAME	label left of a name edit box | tight, ~10 chars | variations and set groups
+FURYSARMORY_SLOTS	caption left of the kind buttons | tight, 92 px, ~11 chars | gear set slots
+FURYSARMORY_TAGS_2	caption left of tag checkboxes (DPS, Healer, Tank) | tight, ~12 chars | gear set groups
+FURYSARMORY_LISTS_THE_SET_UNDER_ON_THE_GEAR	whole sentence: tip .. tag word .. on the Gear sets page; <<1>> tag.text | wraps | gear set tags
+FURYSARMORY_FIND_A_PIECE	caption left of the search box | 160 px, ~20 chars | gear set piece search
+FURYSARMORY_PART_OF_A_PIECE_OR_SET	grey placeholder in the search box | 360 px, ~45 chars | gear set piece search
+FURYSARMORY_TYPE_PART_OF_A_PIECE_S	hover tip of the search box | wraps | gear set piece search
+FURYSARMORY_FILL_FROM_WHAT_I_WEAR	button, Edit gear set window | 200 px, ~25 chars (font shrinks to 13) | gear sets
+FURYSARMORY_PUTS_THE_PIECE_YOU_WEAR_NOW	hover tip in the Edit gear set window | wraps, no limit | gear sets
+FURYSARMORY_CLOSES_WITHOUT_SAVING	hover tip of the Cancel button | wraps | gear sets
+FURYSARMORY_SAVES_THE_SET_FOR_ALL_YOUR	hover tip of the Save button | wraps | gear sets
+FURYSARMORY_SAVED_IN_THIS_SET	location text shown after Where it is: in a tip | short | gear sets
+FURYSARMORY_EDIT_GEAR_SET	window title | one line, ~35 chars | gear sets
+FURYSARMORY_NEW_GEAR_SET	window title | one line, ~35 chars | gear sets
+FURYSARMORY_SET_5	row label in the group editor: Set 1, Set 2 | tight, ~8 chars | gear sets
+FURYSARMORY_NO_GEAR_SETS_YET_ADD_SET	note in the empty group editor, names three buttons | wraps | gear sets
+FURYSARMORY_ON_LOAD_THESE_SETS_GO_ON	note in the group editor | wraps, no limit | gear sets, mythic items
+FURYSARMORY_WEAR_PUTS_EVERY_SET_ON_IN	note in the group editor | wraps, no limit | gear sets, mythic items
+FURYSARMORY_CANT_BE_ADDED_NOTHING_WAS_ADDED	whole sentence: alert set name .. .. problem .. Nothing was added; <<1>> A.Sets()[id].name, <<2>> problem | no limit | gear sets
+FURYSARMORY_MORE_TYPE_PART_OF_THE_NAME_2	last item of a long drop-down menu | ~45 chars | gear set search
+FURYSARMORY_NO_GEAR_SET_WITH_THAT_IN	menu item when the search finds nothing | ~40 chars | gear set search
+FURYSARMORY_NO_GEAR_SETS_YET_PRESS_NEW	menu item when there are no sets | ~40 chars | gear sets
+FURYSARMORY_SET_6	greyed-out reason in a menu: taken by Set N: name | ~40 chars | gear sets
+FURYSARMORY_FROM_WHAT_YOU_WEAR_MADE_NEW	chat line, <<2>> is the word set or sets | no limit | gear sets
+FURYSARMORY_GEAR_3	chat line: variation name: N gear set(s), <<3>> is the word set or sets | no limit | gear sets
+FURYSARMORY_PICK_AT_LEAST_ONE_GEAR_SET	chat line | no limit | gear sets
+FURYSARMORY_THERE_IS_ALREADY_A_GROUP_CALLED_TYPE	whole sentence: chat .. name .. Type another name (group = group of gear sets); <<1>> name | no limit | gear set groups
+FURYSARMORY_SAVED_THE_GROUP_2	whole sentence: chat .. group name .. period; <<1>> name | no limit | gear set groups
+FURYSARMORY_FILLS_IN_WHEN_YOU_ADD_A	grey hint in the empty name box | ~35 chars | gear set groups
+FURYSARMORY_THE_GROUP_S_NAME	tooltip on the name box | no limit | gear set groups
+FURYSARMORY_REMOVE	Fury button per row (90 px) | tight, ~11 chars, font shrinks | gear sets
+FURYSARMORY_TAKES_THIS_SET_OUT_OF_THE	tooltip on Remove | wraps, no limit | gear sets
+FURYSARMORY_LISTS_THE_GROUP_UNDER_ON_THE_GROUPS	whole sentence: tooltip .. tag name (DPS/Healer/Tank) .. on the Groups tab; <<1>> tag.text | no limit | gear set groups
+FURYSARMORY_GEAR_SETS_ARE_ONE_LIST_FOR	intro text at the top of the group editor | wraps | gear sets, account wide
+FURYSARMORY_SEARCH_SETS	grey placeholder in a search box (220 px) | ~25 chars | gear set search
+FURYSARMORY_TYPE_PART_OF_A_SET_S_2	tooltip on the search box | wraps, no limit | gear set search
+FURYSARMORY_ADD_SET	Fury button (130 px) | ~16 chars, font shrinks | gear sets
+FURYSARMORY_LISTS_EVERY_GEAR_SET_A_TO	tooltip on Add set | wraps, no limit | gear sets, mythic items
+FURYSARMORY_MAKES_A_NEW_GEAR_SET_THE	tooltip on New set | wraps, no limit | gear sets
+FURYSARMORY_FINDS_THE_SETS_YOU_HAVE_ON	tooltip on From what I wear | wraps, no limit | gear sets, mythic items
+FURYSARMORY_CLOSES_WITHOUT_SAVING_THE_LIST_SETS	tooltip on Cancel | wraps, no limit | gear sets
+FURYSARMORY_SAVES_THE_LIST_NOTHING_IS_PUT	tooltip on Save | wraps, no limit | gear sets
+FURYSARMORY_EDIT_GROUP	window title | one line, ~30 chars | gear set groups
+FURYSARMORY_GEAR_SETS_6	whole sentence: window title .. variation name; <<1>> var.name | one line ~40 chars | gear sets
+FURYSARMORY_BUILD	part column in armory backup export (tab, value) | no limit, plain | armory backup
+FURYSARMORY_POINTS_3	whole sentence: champion tree name .. , export part column; <<1>> d.name | no limit | armory backup
+FURYSARMORY_CHAMPION_BAR_5	whole sentence: slot number, export part column; <<1>> i | no limit | armory backup
+FURYSARMORY_CLOSE	button at window bottom | Fury button, font shrinks | windows
+FURYSARMORY_CLOSES_THIS_WINDOW	hover tip on a button | long, wraps | windows
+FURYSARMORY_NEXT_PAGE_ALL_BUILDS_FIRST_THEN	hover tip on arrow button | long, wraps | armory backup pages
+FURYSARMORY_PAGE_BEFORE_THIS_ONE	hover tip on arrow button | long, wraps | armory backup pages
+FURYSARMORY_NO_ARMORY_BACKUP_YET_PRESS_BACK	chat line, names the Back up armory button | no limit | armory backup
+FURYSARMORY_ARMORY_BACKUP_FIRST_COPY	window title | one line, ~35 chars | armory backup
+FURYSARMORY_ARMORY_BACKUP_LATEST	window title | one line, ~35 chars | armory backup
+FURYSARMORY_SAVED_ON_THE_FIRST_PAGE_HOLDS	hint text in window, <<1>> = date and time, <<2>> = character name | wraps | armory backup
+FURYSARMORY_ALL_BUILDS	page label between arrows, <<1>> = count | tight, ~20 chars | armory backup pages
+FURYSARMORY_BUILD_OF	page label between arrows | tight, ~20 chars | armory backup pages
+FURYSARMORY_NO_SET	gear piece description part when no set | short | ESO-Hub gear
+FURYSARMORY_PERFECTED_OR_NOT	short reason in near match list | short | ESO-Hub gear sets
+FURYSARMORY_OTHER_WEAPON	short reason in near match list | short | ESO-Hub gear
+FURYSARMORY_OTHER_WEIGHT	short reason in near match list (armor weight) | short | ESO-Hub gear
+FURYSARMORY_OTHER_TRAIT	short reason in near match list (item trait) | short | ESO-Hub gear
+FURYSARMORY_OTHER_ENCHANT	short reason in near match list | short | ESO-Hub gear
+FURYSARMORY_CLOSE_MATCHES_USED_2	whole sentence: list .. period, import notes; <<1>> table.concat(close, "; ") | no limit | ESO-Hub gear
+FURYSARMORY_NO_PIECE_FOUND_FOR_LEFT_AS_IT	whole sentence: slot list .. left as it is; <<1>> table.concat(missing, ", ") | no limit | ESO-Hub gear
+FURYSARMORY_THAT_ISN_T_AN_ESO_HUB	error line under the paste box (ESO-Hub button names stay English) | wraps, long ok | ESO-Hub import
+FURYSARMORY_SKILL_LINE_2	whole sentence: skill line name .. , in a skipped list; <<1>> Clean(GetSkillLineNameById(n)) | no limit | ESO-Hub import, skills
+FURYSARMORY_CLASS_SKILL_YOU_CAN_T_USE	fragment: skill name .. X, in a skipped list | no limit | ESO-Hub import, subclassing
+FURYSARMORY_SKILL_LINE_NOT_UNLOCKED	fragment: skill name .. X, in a skipped list | no limit | ESO-Hub import, skills
+FURYSARMORY_NOT_FOUND_2	fragment: skill name .. X, in a skipped list | no limit | ESO-Hub import, skills
+FURYSARMORY_FOR_ESO_HUB_2	whole sentence: copy window title, variation name; <<1>> var.name | one line ~40 chars | ESO-Hub export
+FURYSARMORY_THE_BUILD_AS_ESO_HUB_S	copy window help text above the text box | wraps | ESO-Hub export
+FURYSARMORY_IMPORT_A_BUILD_FROM_ESO_HUB_2	context menu item of the ESO-Hub button | ~40 chars | ESO-Hub import
+FURYSARMORY_A_VARIATION	fragment: stands in for the name in Copy X as ESO-Hub text menu items | short | variations
+FURYSARMORY_PICK_A_VARIATION_IN_THE_LIST	chat line | no limit | ESO-Hub export, variations
+FURYSARMORY_COPY_AS_ESO_HUB_TEXT	whole sentence: menu item .. variation name .. as ESO-Hub text; <<1>> name | ~45 chars total | ESO-Hub export
+FURYSARMORY_OPEN_ON_ESO_HUB	whole sentence: menu item .. variation name .. on ESO-Hub (opens website); <<1>> name | ~45 chars total | ESO-Hub
+FURYSARMORY_MATCHES_YOU	ESO-Hub import window, summary table status column (green) | tight, ~16 chars | character class
+FURYSARMORY_NOT_YOUR_CLASS	ESO-Hub import window, summary table status column (orange) | tight, ~18 chars | character class
+FURYSARMORY_CLASS_SKILLS_OF_ANOTHER_CLASS_LOAD	tooltip on the class row | wraps, no limit | subclassing, skills
+FURYSARMORY_AND	fragment: joins counts or list items, X and Y | -- | generic
+FURYSARMORY_PASSIVE	count word singular, 1 passive (passive skill) | short | skills
+FURYSARMORY_PASSIVES	count word plural, N passives (passive skills) | short | skills
+FURYSARMORY_ALL_ON_YOUR_LINES	ESO-Hub import window, summary table status column (green): all skills are on lines you have | ~20 chars | skills
+FURYSARMORY_LEFT_OUT	count word, N left out (skills skipped), status column | short | ESO-Hub import, skills
+FURYSARMORY_LEFT_OUT_NEVER_GUESSED_2	whole sentence: tooltip .. list of skipped skills; <<1>> table.concat(b.skipped, ", ") | no limit | ESO-Hub import, skills
+FURYSARMORY_OF_3	ESO-Hub import window, summary table status: N of 6 bar slots filled | short | skill bars
+FURYSARMORY_EMPTY_3	ESO-Hub import window, summary table value column: skill bar has no skills | short | skill bars
+FURYSARMORY_SCRIBED_SKILL_DIFFERS	count word after a number, joined after bar status: , 1 X | ~25 chars | scribing
+FURYSARMORY_SCRIBED_SKILLS_DIFFER	count word after a number, joined after bar status: , 2 X | ~25 chars | scribing
+FURYSARMORY_A_SCRIBED_SKILL_KEEPS_THE_SCRIPTS	tooltip addition (starts with 2 line breaks) | wraps, no limit | scribing
+FURYSARMORY_MAGICKA_STAMINA_HEALTH	ESO-Hub import window, summary table value column | ~40 chars | attributes
+FURYSARMORY_FITS	summary status column (green): enough points | tight, ~10 chars | attributes, champion points
+FURYSARMORY_YOU_HAVE_POINTS	ESO-Hub import window, summary table status column (orange) | ~20 chars | attributes
+FURYSARMORY_CHAMPION	ESO-Hub import window, summary table row label | tight, ~12 chars | champion points
+FURYSARMORY_POINTS_2	ESO-Hub import window, summary table value: N slotted stars, N points | ~35 chars | champion points
+FURYSARMORY_SLOTTED_STAR	count word singular, 1 slotted star (champion star on the bar) | short | champion points
+FURYSARMORY_SLOTTED_STARS	count word plural, N slotted stars (champion stars on the bar) | short | champion points
+FURYSARMORY_YOU_HAVE_3	whole sentence: mundus names or a number; <<1>> stones | long, wraps | load checklist
+FURYSARMORY_YOU_HAVE_4	whole sentence: mundus names or a number; <<1>> ZO_CommaDelimitNumber(earned) | long, wraps | load checklist
+FURYSARMORY_FOUND	ESO-Hub import window, summary table gear status, start: N found | short | gear matching
+FURYSARMORY_CLOSE_2	fragment: gear status, appended: , N close (near match) | short | gear matching
+FURYSARMORY_MISSING_2	fragment: gear status, appended: , N missing | short | gear matching
+FURYSARMORY_MATCHED_BY_DESCRIPTION_2	whole sentence: summary value N pieces; <<1>> Count(#s.hubGear, GetString(FURYSARMORY_PIECE), Ge | ~35 chars total | gear matching
+FURYSARMORY_PIECE	count word singular, 1 piece (gear), summary and chat | short | gear
+FURYSARMORY_PIECES_4	count word plural, N pieces (gear), summary and chat | short | gear
+FURYSARMORY_PRESS_SHOW_GEAR_TO_SEE_EACH	tooltip on the gear row | wraps, no limit | gear matching
+FURYSARMORY_SAME_AS_YOUR_BASE	ESO-Hub import window, summary table status column (green), mundus row | ~20 chars | mundus, bases
+FURYSARMORY_NOT_YOUR_BASE	ESO-Hub import window, summary table status column (orange), mundus row | ~20 chars | mundus, bases
+FURYSARMORY_THE_VARIATION_IS_SAVED_ON_THE_BASE	whole sentence: tooltip .. base name .. Loading it reminds you to visit .. mundus; <<1>> A.BaseText(live), <<2>> A.MundusText(s.hubMundus) | no limit | mundus, bases
+FURYSARMORY_NONE_IN_THE_BUILD	ESO-Hub import window, summary table value column: no mundus in the build | ~20 chars | mundus
+FURYSARMORY_YOUR_BASE_KEPT	ESO-Hub import window, summary table status column (grey), mundus row | ~20 chars | mundus, bases
+FURYSARMORY_NOT_USED	ESO-Hub import window, summary table row label | tight, ~12 chars | food, potions
+FURYSARMORY_FOOD_POTIONS_CURSE	ESO-Hub import window, summary table value column | ~30 chars | food, potions, vampire or werewolf curse
+FURYSARMORY_LEFT_OUT_2	ESO-Hub import window, summary table status column (grey) | ~20 chars | ESO-Hub import
+FURYSARMORY_ARMORY_DOESN_T_KEEP_FOOD_OR	tooltip on the Not used row | wraps, no limit | armory, curse
+FURYSARMORY_ESO_HUB_NAMES_A_PIECE_NOT	help text above the gear list (Show gear view) | wraps, no limit | gear matching
+FURYSARMORY_MISSING_3	gear list status per piece (red) | short | gear matching
+FURYSARMORY_NO_GEAR_IN_THIS_BUILD	gear list line | no limit | gear
+FURYSARMORY_SHOW_SUMMARY	Fury button, toggles back from gear view (140 px) | ~18 chars, font shrinks | ESO-Hub import
+FURYSARMORY_SHOW_GEAR	Fury button (140 px), shows the gear list | ~18 chars, font shrinks | ESO-Hub import
+FURYSARMORY_PASTE_A_BUILD_ABOVE_TO_SEE	grey note under the summary when nothing is pasted | wraps | ESO-Hub import
+FURYSARMORY_SAVE_ONLY_ADDS_A_VARIATION_NOTHING	note under the summary | wraps, no limit | ESO-Hub import
+FURYSARMORY_YOU_ARE_CHAMPION_POINTS_SHORT_THE	note under the summary | wraps, no limit | champion points
+FURYSARMORY_ON_ESO_HUB_OPEN_A_BUILD	how-to line at the top of the import window (ESO-Hub button names stay English) | wraps | ESO-Hub import
+FURYSARMORY_PASTE_THE_ESO_HUB_BUILD_HERE	tooltip on the paste box | wraps, no limit | ESO-Hub import
+FURYSARMORY_THE_NEW_VARIATION_S_NAME_FILLED	tooltip on the name box | wraps, no limit | variations
+FURYSARMORY_WHAT_THIS_BUILD_HOLDS	section heading in the import window | one line, ~35 chars | ESO-Hub import
+FURYSARMORY_CHECKED_AGAINST_THIS_CHARACTER	small grey subheading beside the heading | ~35 chars | ESO-Hub import
+FURYSARMORY_SAVE_AS_VARIATION	Fury main button (170 px) | ~22 chars, font shrinks | ESO-Hub import, variations
+FURYSARMORY_SAVES_THE_BUILD_AS_A_NEW	tooltip on Save as variation | wraps, no limit | variations
+FURYSARMORY_SHOWS_EACH_PIECE_OF_THE_BUILD	tooltip on Show gear | wraps, no limit | gear matching
+FURYSARMORY_CLOSES_THIS_WINDOW_NOTHING_IS_SAVED	tooltip on Cancel | wraps, no limit | ESO-Hub import
+FURYSARMORY_IMPORT_FROM_ESO_HUB	window title (big font) | one line, ~30 chars | ESO-Hub import
+FURYSARMORY_SHARE_3	whole sentence: pop-up title, joined as .. variation name; <<1>> var.name | - | sharing builds
+FURYSARMORY_MOVE_TO_SHARED_WITH_ALL_CHARACTERS_EVERY	whole sentence: pop-up text start, joined as .. name .. to Shared / back to .. owner; <<1>> var.name | - | sharing builds
+FURYSARMORY_MOVE_BACK_TO_S_OWN_LIST_YOUR	whole sentence: pop-up text start, joined as .. name .. to Shared / back to .. owner; <<1>> var.name, <<2>> homeName | - | sharing builds
+FURYSARMORY_IS_SHARED_WITH_ALL_YOUR_CHARACTERS_NOW	whole sentence: chat line, joined as name; <<1>> var.name | - | sharing builds
+FURYSARMORY_YOU_ARE_ON_IT_LEAVES_THIS_CHARACTERS	whole sentence: joined as .. your character name .. : it leaves; <<1>> text, <<2>> Clean(GetUnitName("player")), <<3>> homeName | - | unsharing builds
+FURYSARMORY_ITS_VARIATIONS_STAY_SHARED_AND_MOVE_UP	whole sentence: pop-up text, followed by a list of variation names; <<1>> text, <<2>> table.concat(kids, ", ") | - | unsharing builds
+FURYSARMORY_UNSHARE_3	whole sentence: pop-up title, joined as .. variation name; <<1>> var.name | - | unsharing builds
+FURYSARMORY_SAVE_WHAT_YOU_HAVE_ON_NOW	pop-up text, <<1>> new name, <<2>> parent build name | long, wraps | saving a shared variation
+FURYSARMORY_THIS_BUILD_IS_SHARED_EVERY_CHARACTER	pop-up text start for updating a shared build | long, wraps | sharing builds
+FURYSARMORY_ITS_STAY_AS_THEY_ARE	fragment: pop-up text, <<1>> variation or N variations, <<2>> their names | -- | sharing builds
+FURYSARMORY_VARIATIONS_4	whole sentence: joined as number .. , used as <<1>> in a sentence; <<1>> #kids | - | variations
+FURYSARMORY_ITS_VARIATIONS_STAY_AND_MOVE_UP_A	whole sentence: pop-up text, followed by a list of variation names; <<1>> text, <<2>> table.concat(kids, ", ") | - | deleting a shared build
+FURYSARMORY_TIP_FILL_THE_EMPTY_BAR_SLOTS_WITH	whole sentence: hint, joined as .. name - class .. closing quote, under .. name; <<1>> var.name, <<2>> A.ClassName(GetUnitClassId("player")), <<3>> var.name | - | other class builds
+FURYSARMORY_LOAD_AT_THE_ARMORY_FREE_TO_GET	whole sentence (when (slot and not zero)): build or variation name (checklist sentence, window title); <<1>> where | ~40 chars title | loading builds
+FURYSARMORY_LOAD_AT_THE_ARMORY_FREE_TO_GET_2	whole sentence (when not (slot and not zero)): build or variation name (checklist sentence, window title); <<1>> where | ~40 chars title | loading builds
+FURYSARMORY_LOAD_4	whole sentence: build or variation name (checklist sentence, window title); <<1>> var.name | ~40 chars title | loading builds
+FURYSARMORY_WAS_SAVED_ON_A_ON_THIS	pop-up text, <<1>> build name, <<2>> and <<3>> class names | long, wraps | shared builds from another class
+FURYSARMORY_ACCOUNT_SYNC	tag added after build names in lists, name of another addon | short, ~15 chars | Account Sync import
+FURYSARMORY_BROUGHT_OVER_FROM_ACCOUNT_SYNC	pop-up title | one line, ~40 chars | Account Sync import
+FURYSARMORY_1_BUILD_FROM_ACCOUNT_SYNC_IS_NOW	pop-up text (when count == 1) | long, wraps | Account Sync import
+FURYSARMORY_FROM_ACCOUNT_SYNC_ARE_NOW_IN_SHARED	pop-up text (when not count == 1); <<1>> (zo_strformat(GetString(FURYSARMORY_BUILDS_2), tos | long, wraps | Account Sync import
+FURYSARMORY_BUILDS_2	whole sentence: joined as number .. , used as <<1>>; <<1>> count | - | Account Sync import
+FURYSARMORY_GOT_IT	dialog button (OK) | ~14 chars | info dialogs
+FURYSARMORY_IMPORT_FROM_ACCOUNT_SYNC	LAM button half width and dialog title | ~14 chars, cut off | import from addon Account Sync
+FURYSARMORY_NOTHING_TO_BRING_OVER_ACCOUNT_SYNC	pop-up text | long, wraps | Account Sync import
+FURYSARMORY_BRING_ACCOUNT_SYNC_S_BUILDS_OVER	pop-up question | long, wraps | Account Sync import
+FURYSARMORY_IMPORT	dialog confirm button | ~14 chars | import settings from another addon
+FURYSARMORY_NOT_BROUGHT_OVER_FROM_ACCOUNT_SYNC	settings description line (guess) | long, wraps | Account Sync import
+FURYSARMORY_BROUGHT_OVER_FROM_ACCOUNT_SYNC_ON_2	whole sentence: settings description line, joined as .. date .. period; <<1>> T().Date(at) | - | Account Sync import
+FURYSARMORY_SKILLS_LEFT_OFF	summary line in the pick lines window | wraps | subclassing, skills
+FURYSARMORY_SKILLS_ALL_OF_THEM_COME_ALONG	summary line in the pick lines window | wraps | subclassing, skills
+FURYSARMORY_BARS_OF_SKILLS_GO_ON	summary line in the pick lines window | wraps | skill bars
+FURYSARMORY_GEAR_MATCHED_BY_DESCRIPTION_FOUND_MISSING	summary line in the pick lines window | wraps | gear matching
+FURYSARMORY_MUNDUS_YOU_HAVE_IT	whole sentence (when same): summary line .. mundus name .. (you have it); <<1>> A.MundusText(snap.hubMundus) | wraps | mundus
+FURYSARMORY_MUNDUS_YOURS_STAYS_AS_IT_IS_VISIT	whole sentence (when not same): summary line .. mundus name .. (you have it); <<1>> A.MundusText(snap.hubMundus) | wraps | mundus
+FURYSARMORY_N1_BAR_SKILL	row info in the pick lines list, 1 skill on the bars | ~20 chars | subclassing, skills
+FURYSARMORY_BAR_SKILLS_2	whole sentence: number .. in the pick lines list; <<1>> row.bars | ~20 chars | subclassing, skills
+FURYSARMORY_N1_OTHER_SKILL	row info in the pick lines list | ~20 chars | subclassing, skills
+FURYSARMORY_OTHER_SKILLS_2	whole sentence: number .. in the pick lines list; <<1>> other | ~20 chars | subclassing, skills
+FURYSARMORY_NO_SKILLS_IN_THE_BUILD	row info in the pick lines list | ~25 chars | skills
+FURYSARMORY_PURE_ONLY	whole sentence: red row info .. class name .. only (color code opens here); <<1>> A.ClassName(row.class) | ~30 chars | class mastery
+FURYSARMORY_CLASS_MASTERY_WORKS_ONLY_ON_A_PURE	whole sentence: tooltip .. class name .. with all three of its own lines; <<1>> A.ClassName(row.class) | no limit | class mastery
+FURYSARMORY_NOT_TRAINED_ON_THIS_CHARACTER	red row info in the pick lines list | ~35 chars | skill lines
+FURYSARMORY_TRAIN_THIS_LINE_ON_THIS_CHARACTER	tooltip on a row | no limit | skill lines
+FURYSARMORY_TICK_TO_BRING_THIS_LINE_THE	tooltip on a row checkbox | no limit | subclassing
+FURYSARMORY_TICK_TO_KEEP_THIS_LINE_OF	tooltip on a row checkbox | no limit | subclassing
+FURYSARMORY_THIS_BUILD_USES_A_CLASS_YOUR	intro text of the pick lines window, <<1>> and <<2>> are class names | wraps | subclassing
+FURYSARMORY_THIS_BUILD_USES_CLASSES_YOUR_CHARACTER	intro text of the pick lines window, <<3>> is a class name | wraps | subclassing
+FURYSARMORY_BUILD_LINES_PICK_ONE	section heading in the pick lines window | ~30 chars | subclassing
+FURYSARMORY_BUILD_LINES_PICK	section heading in the pick lines window | ~30 chars | subclassing
+FURYSARMORY_OF_PICKED	small count right of a section heading | ~15 chars | subclassing
+FURYSARMORY_YOUR_LINES_PICK	section heading, <<1>> is a class name | ~35 chars | subclassing
+FURYSARMORY_TIP_FILL_THE_EMPTY_BAR_SLOTS_2	grey tip at the bottom of the pick lines window (584 px) | wraps | subclassing, variations
+FURYSARMORY_FOREIGN	row tag for skill lines of another class (guess) | tight, ~8 chars | subclassing
+FURYSARMORY_OWN	row tag for skill lines of your own class (guess) | tight, ~8 chars | subclassing
+FURYSARMORY_LOADS_THE_BUILD_WITH_THE_LINES	tooltip on Load | no limit | subclassing
+FURYSARMORY_CLOSES_THIS_WINDOW_NOTHING_CHANGES	tooltip on Cancel | no limit | generic
+FURYSARMORY_YOUR_ASSISTANT_ISN_T_READY_YET	alert, <<1>> = seconds | no limit | armory assistant
+FURYSARMORY_CANT_CALL_YOUR_ASSISTANT_HERE	whole sentence: alert .. reason; <<1>> why | no limit | armory assistant
+FURYSARMORY_VAMPIRE_WEREWOLF_CURE	Crown Store search text, must match the German product name | search box | vampire/werewolf cure
+FURYSARMORY_SKILLS_AND_BARS	step name in load checklist row | tight, ~16 chars (guess) | load checklist
+FURYSARMORY_ROLE_3	step name in load checklist row | tight, ~16 chars (guess) | load checklist
+FURYSARMORY_ANY_BASE_A_SHARED_BUILD_GOES_ON	whole sentence: base text .. (armory build name) .. Y; <<1>> A.BaseText(target), <<2>> (made and (zo_strformat(GetString(FURYSARMORY_ARMO | long, wraps | shared builds
+FURYSARMORY_ARMORY_BUILD_3	whole sentence: build name .. ) inside checklist status; <<1>> made.name | long, wraps | armory builds
+FURYSARMORY_YOU_ARE_ON_ITS_BASE_2	whole sentence: base text .. period; <<1>> A.BaseText(target) | long, wraps | armory bases
+FURYSARMORY_LOAD_ARMORY_BUILD_SLOT_AT_AN	status text in load checklist row | long, wraps | armory builds, curse and mundus
+FURYSARMORY_IT_ALSO_GIVES_YOUR_CHAMPION_POINTS	fragment: appended sentence, checklist status | long, wraps | champion points
+FURYSARMORY_LOAD_ARMORY_BUILD_SLOT_AT_AN_2	status text in load checklist row | long, wraps | armory builds, curse cure
+FURYSARMORY_NONE_OF_YOUR_ARMORY_BUILDS_HOLDS	status text in load checklist row | long, wraps | armory bases
+FURYSARMORY_CLEAN_AFTER_THE_ARMORY_BUILD_THE	status text in load checklist row | long, wraps | curse cure
+FURYSARMORY_YOU_ARE_2	whole sentence: curse or role name .. period; <<1>> A.CurseName(live.curse) | long, wraps | load checklist
+FURYSARMORY_CLOSE_THE_CROWN_STORE_ESC_OR_ALT	whole sentence: appended sentence, checklist status; <<1>> st.curse.how | long, wraps | Crown Store
+FURYSARMORY_COMES_WITH_THE_ARMORY_BUILD_2	whole sentence: curse name; <<1>> stones | long, wraps | curse
+FURYSARMORY_CROWN_STORE_VAMPIRE_WEREWOLF_CURE_FREE	status text in load checklist row | long, wraps | curse cure in Crown Store
+FURYSARMORY_NEEDS_SAVE_IT_IN_AN_ARMORY_BUILD	whole sentence: curse name .. Y; <<1>> A.CurseName(target.curse) | long, wraps | curse
+FURYSARMORY_THIS_BUILD_WAS_MADE_WITH_VISIT_THAT	whole sentence: mundus names .. Y; <<1>> A.MundusText(target.hubMundus) | long, wraps | mundus stone
+FURYSARMORY_ANY_BASE_YOU_HAVE_2	whole sentence: mundus names .. period; <<1>> A.MundusText(live.mundus) | long, wraps | mundus stone
+FURYSARMORY_SAVED_WITH_NO_MUNDUS	status text in load checklist row | long, wraps | mundus stone
+FURYSARMORY_VISIT_THE_MUNDUS_STONES_MOST_GUILD_HALLS	whole sentence (when #target.mundus > 1): mundus names .. stone(s) .. Y; <<1>> stones | long, wraps | mundus stone
+FURYSARMORY_VISIT_THE_MUNDUS_STONE_MOST_GUILD_HALLS	whole sentence (when not #target.mundus > 1): mundus names .. stone(s) .. Y; <<1>> stones | long, wraps | mundus stone
+FURYSARMORY_PLURAL_S	plural suffix, empty in German on purpose | none | grammar helper
+FURYSARMORY_POINTS_ARE_ON_STARS_THIS_VARIATION	status text in load checklist row | long, wraps | champion points, <<1>> = tree name
+FURYSARMORY_NEEDS_YOU_HAVE_IN_ALL_NOT	status text in load checklist row | long, wraps | champion points, <<1>> = tree name
+FURYSARMORY_ARMORY_BUILD_SLOT	whole sentence: load .. .. build name .. (slot N); <<1>> slot.name, <<2>> slot.slot | long, wraps | armory builds
+FURYSARMORY_YOUR_BASE	fragment: load .. X .. at the armory | long, wraps | armory bases
+FURYSARMORY_NO_CHAMPION_POINTS_YET_NOTHING_TO	status text in load checklist row | long, wraps | champion points
+FURYSARMORY_CHAMPION_POINTS_AND_BAR_MATCH	status text in load checklist row | long, wraps | champion points
+FURYSARMORY_BAR_SWAP_FREE_EVERY_STAR_ON	status text in load checklist row | long, wraps | champion bar
+FURYSARMORY_FREE_YOUR_UNSPENT_POINTS_GO_ON	status text in load checklist row | long, wraps | champion points
+FURYSARMORY_SKILLS_MORPHS_AND_BOTH_BARS_MATCH	status text in load checklist row | long, wraps | skills and bars
+FURYSARMORY_FREE_RESPEC_STARTS_BY_ITSELF_AFTERWARDS	status text in load checklist row | long, wraps | skill respec
+FURYSARMORY_BARS_ONLY_NO_RESPEC_INSTANT_EVERYTHING	status text in load checklist row | long, wraps | skill bars
+FURYSARMORY_NEEDS_ABOUT_SKILL_POINTS_YOU_HAVE	status text in load checklist row | long, wraps | skill points
+FURYSARMORY_GEAR_MATCHES	status text in load checklist row | long, wraps | gear
+FURYSARMORY_ON_WITH_A_NEAR_MATCH_ANOTHER_ENCHANT	whole sentence: gear list .. period, on = worn; <<1>> table.concat(near, ", ") | long, wraps | gear
+FURYSARMORY_1_PIECE_COMES_OUT_OF_THE_BANK	status text in load checklist row (when open == 1); <<1>> back and (GetString(FURYSARMORY_THE_LAST_VARIATION | long, wraps | gear from bank; <<1>>..<<4>> are piece/verb fragments
+FURYSARMORY_OUT_OF_THE_BANK_AND_GO_ON	status text in load checklist row (when not open == 1); <<1>> (zo_strformat(GetString(FURYSARMORY_PIECES_COME_2), <<2>> back and (GetString(FURYSARMORY_THE_LAST_VARIATION | long, wraps | gear from bank; <<1>>..<<4>> are piece/verb fragments
+FURYSARMORY_PIECES_COME_2	whole sentence: number .. , <<1>> of out of the bank template; <<1>> open | long, wraps | gear from bank
+FURYSARMORY_THE_LAST_VARIATION_S_GEAR_GOES	fragment: optional <<4>> at sentence end | long, wraps | gear to bank
+FURYSARMORY_1_PIECE_IS_IN_YOUR_BANK_OR	status text in load checklist row (when bank == 1); <<1>> back and (GetString(FURYSARMORY_AND_THE_GEAR_YOU_T | long, wraps | gear in bank; <<1>>..<<4>> are piece/verb fragments
+FURYSARMORY_IN_YOUR_BANK_OR_A_CHEST_OPEN	status text in load checklist row (when not bank == 1); <<1>> (zo_strformat(GetString(FURYSARMORY_PIECES_ARE_2),, <<2>> back and (GetString(FURYSARMORY_AND_THE_GEAR_YOU_T | long, wraps | gear in bank; <<1>>..<<4>> are piece/verb fragments
+FURYSARMORY_AND_THE_GEAR_YOU_TAKE_OFF	fragment: optional <<4>> at sentence end | long, wraps | gear to bank
+FURYSARMORY_GOES_ON_BY_ITSELF_WHILE_THE	status text in load checklist row | long, wraps | gear
+FURYSARMORY_1_PIECE_YOU_TOOK_OFF_GOES_BACK	status text in load checklist row (when n == 1) | long, wraps | gear to bank; <<1>>..<<5>> are piece/verb/pronoun fragments
+FURYSARMORY_YOU_TOOK_OFF_GO_BACK_INTO_YOUR	status text in load checklist row (when not n == 1); <<1>> (zo_strformat(GetString(FURYSARMORY_PIECES_5), tos | long, wraps | gear to bank; <<1>>..<<5>> are piece/verb/pronoun fragments
+FURYSARMORY_NOT_SAVED_IN_THIS_BUILD_YOURS	status text in load checklist row | long, wraps | attributes
+FURYSARMORY_ATTRIBUTES_MATCH	status text in load checklist row | long, wraps | attributes
+FURYSARMORY_SPENDS_YOUR_UNSPENT_POINTS_NO_RESPEC	status text in load checklist row | long, wraps | attribute points
+FURYSARMORY_FREE_RESPEC_ABOUT_7_SECONDS_AFTER	status text in load checklist row | long, wraps | attribute respec
+FURYSARMORY_FREE_RESPEC_STARTS_BY_ITSELF	status text in load checklist row | long, wraps | attribute respec
+FURYSARMORY_NO_ROLE_SAVED_PICK_ONE_FOR	status text in load checklist row | long, wraps | group role
+FURYSARMORY_SET_BY_ITSELF_AT_THE_END_2	whole sentence: role name; <<1>> A.RoleName(target.role) | long, wraps | group role
+FURYSARMORY_THE_GAME_WONT_CHANGE_IT_RIGHT_NOW	whole sentence: role name .. (it = the role); <<1>> A.RoleName(target.role) | long, wraps | group role
+FURYSARMORY_SKIPPED_IT_LOADS_ON_THE_BASE_YOU	whole sentence: base text .. period; <<1>> A.BaseText(live) | long, wraps | armory bases
+FURYSARMORY_SKIPPED_LEFT_AS_YOU_HAVE_IT	status text in load checklist row | long, wraps | skipped step
+FURYSARMORY_SKIP	button in a load checklist row | tight, ~90 px, font shrinks | load checklist
+FURYSARMORY_SKIPS_THE_BASE_ARMORY_CURSE_AND	hover tip on a button | long, wraps | load checklist
+FURYSARMORY_SKIPS_THIS_STEP_FOR_THIS_LOAD	hover tip on a button | long, wraps | load checklist
+FURYSARMORY_TRAVEL_TO_NUBER_GUILD_HALL	LAM half width button and setup guide button | ~14 chars in LAM, English is already longer | guild hall travel
+FURYSARMORY_TRAVELS_TO_FURY_S_GUILD_HALL	tooltip of travel button | wraps | guild hall, mundus stones
+FURYSARMORY_SUMMON_ARMORY_ASSISTANT	Fury button, w 220 px (shrinks to 13) | ~28 chars | armory assistant
+FURYSARMORY_CALLS_YOUR_ARMORY_ASSISTANT_TALK_TO	hover tip on a button | long, wraps | armory assistant
+FURYSARMORY_OPEN_CROWN_STORE	Fury button, w 180 px (shrinks to 13) | ~22 chars | Crown Store cure
+FURYSARMORY_OPENS_THE_CROWN_STORE_SEARCHED_FOR	button tooltip | wraps | Crown Store cure
+FURYSARMORY_SUMMON_BANKER_ASSISTANT	button in load checklist | 220 px, font shrinks | banker assistant
+FURYSARMORY_CALLS_YOUR_BANKER_ASSISTANT_TALK_TO	hover tip on a button | long, wraps | banker assistant
+FURYSARMORY_LEAVES_THE_GEAR_YOU_TOOK_OFF	hover tip on a button | long, wraps | gear to bank
+FURYSARMORY_LOAD_THE_REST_NOW	button in load checklist | Fury button, font shrinks | loading builds
+FURYSARMORY_LOADS_EVERYTHING_AFTER_THE_BASE_NOW	hover tip on a button | long, wraps | loading builds
+FURYSARMORY_CLOSES_THE_CHECKLIST_A_LOAD_ALREADY	hover tip on a button | long, wraps | load checklist
+FURYSARMORY_WORKING_ON_IT_NOW	status text in load checklist row | long, wraps | loading builds
+FURYSARMORY_S	status text: wait text and seconds left | long, wraps | loading builds
+FURYSARMORY_NOT_NEEDED_2	whole sentence: status text, checklist row; <<1>> how | long, wraps | load checklist
+FURYSARMORY_UNDO_SKIP	button in the base row of load checklist (same button as Skip base) | tight, ~90 px (guess) | load checklist
+FURYSARMORY_SKIP_BASE	button in the base row of load checklist | tight, ~90 px (guess), font shrinks | load checklist
+FURYSARMORY_IS_ON_2	whole sentence: variation name .. , checklist title; <<1>> var.name | ~40 chars | loading builds
+FURYSARMORY_LOADING_3	whole sentence: variation name, checklist title; <<1>> var.name | ~40 chars | loading builds
+FURYSARMORY_LOADING_ARMORY_BUILD_FOR	chat line, <<1>> = armory build, <<2>> = variation | no limit | loading builds
+FURYSARMORY_NO_PIECES	list row status, colored | ~25 chars | where gear pieces are
+FURYSARMORY_C_NOT_FOUND	whole sentence: colored count .. not found; <<1>> A.Theme.HEX.BAD, <<2>> missing | list row, tight | where gear pieces are
+FURYSARMORY_C_IN	whole sentence: color code start, keep; <<1>> color[place], <<2>> count[place], <<3>> place | none | code
+FURYSARMORY_C_ON	whole sentence: count .. on (worn now); <<1>> A.Theme.HEX.GOOD, <<2>> on | list row, tight | where gear pieces are
+FURYSARMORY_PICK_A_ROW_THEN_WEAR_DOUBLE	detail text in the bank side window | wraps | wear gear
+FURYSARMORY_SET_8	whole sentence: set kind name .. set (e.g. body set); <<1>> A.KindName(A.Sets()[id].kind) | detail text | gear sets
+FURYSARMORY_WHAT_THE_LIST_SHOWS_YOUR_GEAR	drop-down tooltip | wraps | bank side window
+FURYSARMORY_YOUR_BASE_NOW_3	whole sentence (when h.first): after a group heading in the list; <<1>> h.text | one line | armory bases
+FURYSARMORY_NO_VARIATIONS_YET_PRESS_FULL_WINDOW	detail text | wraps; Full window is a button name | variations
+FURYSARMORY_NO_GROUPS_YET_PRESS_FULL_WINDOW	detail text | wraps; Full window and Groups are names in the UI | groups of gear sets
+FURYSARMORY_NO_GEAR_SETS_YET_PRESS_FULL	detail text | wraps; Full window and Gear sets are names in the UI | gear sets
+FURYSARMORY_OPEN_YOUR_BANK_OR_A_STORAGE	chat line | no limit | store gear in bank
+FURYSARMORY_NO_PIECE_OF_IS_ON_YOU_OR	whole sentence: No piece of .. set name .. this; <<1>> name | chat | store gear in bank
+FURYSARMORY_PUT_OF_INTO_THIS_BANK	confirm dialog text: this piece / these N pieces, set name | wraps | store gear in bank
+FURYSARMORY_THIS_PIECE	fragment: <<1>> of the store question, one piece | short | store gear in bank
+FURYSARMORY_THESE_PIECES	whole sentence: these .. N .. pieces; <<1>> total | short | store gear in bank
+FURYSARMORY_FROM_YOUR_BAG	dialog text fragment, item list follows | wraps | store gear in bank
+FURYSARMORY_YOU_ARE_WEARING_THIS_ONE_IT_COMES	whole sentence (when #wornNames == 1): dialog fragment: You are wearing .. this one .. off and .. N .. into the bank too, and .. empty; <<1>> text, <<2>> table.concat(wornNames, "\n") | wraps | store gear
+FURYSARMORY_YOU_ARE_WEARING_THESE_THEY_COME_OFF	whole sentence (when not #wornNames == 1): dialog fragment: You are wearing .. this one .. off and .. N .. into the bank too, and .. empty; <<1>> text, <<2>> table.concat(wornNames, "\n") | wraps | store gear
+FURYSARMORY_THE_BANK_WAS_CLOSED_BEFORE_STORE	chat line: stored count, total, item list | no limit | store gear in bank
+FURYSARMORY_THE_BANK_DID_NOT_ANSWER_IN_2	chat line: stored count, total, item list | no limit | store gear in bank
+FURYSARMORY_STORED_OF_STAYED_IN_YOUR_BAG	chat line: stored count, total, item list | no limit | store gear in bank
+FURYSARMORY_STORED_OF	chat line: count, piece/pieces, set name | no limit | store gear in bank
+FURYSARMORY_STORE	dialog title and button in the bank side window, 150 px | ~14 chars, font shrinks | store gear in bank
+FURYSARMORY_STORE_1_PIECE	dialog confirm button | ~20 chars | store gear in bank
+FURYSARMORY_STORE_PIECES	whole sentence: dialog confirm button start: Store .. N .. pieces; <<1>> total | ~20 chars | store gear in bank
+FURYSARMORY_DIDN_T_COME_OFF_IS_YOUR	chat line start, item list follows | no limit | store gear in bank
+FURYSARMORY_WHERE_ITS_PIECES_ARE	row tooltip start, place list follows | wraps | where gear pieces are
+FURYSARMORY_DOUBLE_CLICK_TO	row tooltip fragment: new line, Double-click to .. load/wear .. it | wraps | bank side window
+FURYSARMORY_LOAD_3	verb inside Double-click to .. it | short | variations
+FURYSARMORY_WEAR_2	verb inside Double-click to .. it | short | gear sets
+FURYSARMORY_IT_2	end of Double-click to .. load/wear .. it | short | bank side window
+FURYSARMORY_CLOSE_IT_OPENS_AGAIN_THE_NEXT	tooltip of the window close button | wraps | bank side window
+FURYSARMORY_TYPE_PART_OF_A_NAME_TO	search box tooltip | wraps | bank side window search
+FURYSARMORY_PUTS_THE_PICKED_ROW_ON_RIGHT	button tooltip (Wear) | wraps | wear gear from the bank
+FURYSARMORY_PUTS_THE_PICKED_ROW_S_PIECES	button tooltip (Store) | wraps | store gear in bank
+FURYSARMORY_FULL_WINDOW	button in the bank side window | ~14 chars (guess), font shrinks | open main window
+FURYSARMORY_OPENS_THE_WHOLE_FURY_S_ARMORY	button tooltip (Full window) | wraps | open main window
+FURYSARMORY_S_2	countdown number in a small wait window, <<1>> seconds | very tight, ~5 chars | wait between changes
+FURYSARMORY_EVERY_SAVED_PIECE_ON_YOU_IN	chat line | no limit | item lock (protect saved gear)
+FURYSARMORY_LOCKED_SAVED_IN_YOUR_GEAR_SETS	chat line; <<1>> is 1 piece or N pieces | no limit | item lock
+FURYSARMORY_MAJOR_ADORNMENT	fragment: collectible kind, joined after taking off your .. X and used in look lists | short | appearance
+FURYSARMORY_MINOR_ADORNMENT	fragment: collectible kind, joined after taking off your .. X and used in look lists | short | appearance
+FURYSARMORY_LOOK_NOT_SAVED_FURY_S_ARMORY	side panel text, saved look summary | wraps | appearance
+FURYSARMORY_OUTFIT_4	whole sentence: outfit number, part of the look summary list; <<1>> look.outfit | short | appearance outfit
+FURYSARMORY_TITLE_3	whole sentence: player title, part of the look summary list; <<1>> look.title | short | appearance title
+FURYSARMORY_SKILL_STYLE_6	whole sentence (when k == 1): number .. (singular), look summary list; <<1>> k | short | skill styles
+FURYSARMORY_SKILL_STYLES_3	whole sentence (when not k == 1): number .. (singular), look summary list; <<1>> k | short | skill styles
+FURYSARMORY_LOOK_3	whole sentence: comma list of look parts (side panel); <<1>> (#parts > 0 and table.concat(parts, ", ") or GetSt | wraps | appearance
+FURYSARMORY_NOTHING_OUT	fragment: after Look: or build name: when nothing is out | short | appearance
+FURYSARMORY_LOOK_THE_GAME_REFUSED_2	whole sentence: chat line .. what was tried .. period; <<1>> lastDid | no limit | appearance
+FURYSARMORY_LOOK_FOR_PUT_BACK	chat line; <<1>> variation name, <<2>> 1 thing or N things | no limit | appearance restore
+FURYSARMORY_THIS_VARIATION	stand-in for a variation name inside <<1>> of chat lines | short | armory variation
+FURYSARMORY_N1_THING	count inside <<2>> of Look for X: N put back | short | appearance items
+FURYSARMORY_THINGS_2	whole sentence: number .. , inside <<2>> of Look for : N put back; <<1>> putBack | short | appearance items
+FURYSARMORY_TAKING_OFF_THE_SKILL_STYLE_2	whole sentence: skill style name, after Look: the game refused; <<1>> data:GetFormattedName() | short | skill styles
+FURYSARMORY_PUTTING_AWAY_YOUR_PET_2	whole sentence: pet name, after Look: the game refused; <<1>> data:GetFormattedName() | short | vanity pets
+FURYSARMORY_TAKING_OFF_YOUR_2	whole sentence: collectible kind word, after Look: the game refused; <<1>> KindWords(step.type) | short | appearance
+FURYSARMORY_LOOK_SKIPPED_THE_GAME_WONT_LET_YOU	whole sentence: chat line .. collectible name .. , the game won t let you; <<1>> Name(step.id) | no limit | appearance
+FURYSARMORY_SKILL_STYLE_5	whole sentence (when step.style): collectible name .. , after Look: the game refused; <<1>> CollectibleWords(step.id) | short | skill styles
+FURYSARMORY_TEXT	whole sentence (when not step.style): collectible name .. , after Look: the game refused; <<1>> CollectibleWords(step.id) | short | skill styles
+FURYSARMORY_QUICKSLOTS_NOT_SAVED_FURY_S_ARMORY	side panel text, saved quickslots summary | wraps | quickslots
+FURYSARMORY_QUICKSLOTS_3	whole sentence: comma list of quickslot items (side panel); <<1>> (#names > 0 and table.concat(names, ", ") or GetSt | wraps | quickslots
+FURYSARMORY_ALL_EMPTY	fragment: after Quickslots: when every slot is empty | short | quickslots
+FURYSARMORY_QUICKSLOTS_FOR_SET	chat line; <<1>> variation name, <<2>> 1 slot or N slots | no limit | quickslots
+FURYSARMORY_N1_SLOT	count inside <<2>> of Quickslots for X: N set | short | quickslots
+FURYSARMORY_SLOTS_4	whole sentence: number .. , inside Quickslots for : N set; <<1>> done | short | quickslots
+FURYSARMORY_NOT_IN_YOUR_BAG_4	whole sentence: chat line .. .. comma list of missing items; <<1>> text, <<2>> table.concat(missing, ", ") | no limit | quickslots
+FURYSARMORY_BUILD_3	whole sentence: build .. number, fallback name of an unnamed armory build; <<1>> buildIndex | short | armory builds
+FURYSARMORY_FRONT_BAR_ULTIMATE	whole sentence (when barNumber == 1): front/back .. bar ultimate (the ultimate skill slot) | chat | armory build check
+FURYSARMORY_BACK_BAR_ULTIMATE	whole sentence (when not barNumber == 1): front/back .. bar ultimate (the ultimate skill slot) | chat | armory build check
+FURYSARMORY_FRONT_BAR_SLOT	whole sentence (when barNumber == 1): front/back .. bar, slot .. N; <<1>> (slot - ACTION_BAR_FIRST_NORMAL_SLOT_INDEX) | chat | armory build check, skill bar slot
+FURYSARMORY_BACK_BAR_SLOT	whole sentence (when not barNumber == 1): front/back .. bar, slot .. N; <<1>> (slot - ACTION_BAR_FIRST_NORMAL_SLOT_INDEX) | chat | armory build check, skill bar slot
+FURYSARMORY_THE_BUILD_HAS_YOU_HAVE	whole sentence: slot place .. the build has .. skill .. you have .. skill; <<1>> where, <<2>> SkillWords(saved), <<3>> SkillWords(now) | chat | armory build check
+FURYSARMORY_THE_BUILDS_PIECE_IS_NOT_WORN_IT	whole sentence: gear slot name .. this; <<1>> the game's slot name (English lower-cases it with z:) | chat | armory build check, gear
+FURYSARMORY_THE_BUILDS_PIECE_IS_WORN_IN_ANOTHER	whole sentence: gear slot name .. this; <<1>> the game's slot name (English lower-cases it with z:) | chat | armory build check, gear
+FURYSARMORY_EMPTY_IN_THE_BUILD_YOU_WEAR_SOMETHING	whole sentence: gear slot name .. this; <<1>> the game's slot name (English lower-cases it with z:) | chat | armory build check, gear
+FURYSARMORY_THE_BUILDS_PIECE_IS_MISSING_OR_OUT	whole sentence: gear slot name .. this; <<1>> the game's slot name (English lower-cases it with z:) | chat | armory build check, gear
+FURYSARMORY_THIS_CHARACTER_HAS_NO_ARMORY_BUILDS	chat line | no limit | armory build check
+FURYSARMORY_MATCHES_WHAT_YOU_HAVE_ON_2	whole sentence: build name .. this, chat line; <<1>> BuildName(buildIndex) | no limit | armory build check
+FURYSARMORY_CURRENT_BUILD	label at top of the game Armory window, followed by icon and build name | ~20 chars | current armory build
+FURYSARMORY_FURY_S_ARMORY_TOOLSET_THE_ARMORY	hover tooltip of the current build label | wraps, no limit | current armory build
+FURYSARMORY_SKILL_STYLE_3	fragment inside the saved look chat line: count of skill styles + plural suffix | chat | armory look
+FURYSARMORY_SAVED_YOUR_LOOK_WITH_COLLECTIBLES	chat line: build name, collectible count, then title/role/skill style fragments | no limit | armory look
+FURYSARMORY_TITLE_4	whole sentence: title .. title name, inside saved look chat line; <<1>> look.title | chat | armory look
+FURYSARMORY_NO_TITLE	fragment inside saved look chat line | chat | armory look
+FURYSARMORY_THE_GAME_HIDES_HERE_BUT_IT	chat line: collectible name | no limit | armory look, collectibles
+FURYSARMORY_IS_LOCKED_SO_IT_CANT_BE_SAVED	whole sentence: build name .. this, chat or dialog; <<1>> BuildName(buildIndex) | no limit | armory build lock
+FURYSARMORY_MOUNT	tooltip prefix: Mount: .. random mount type | wraps | armory look, mounts
+FURYSARMORY_GROUP_FINDER_ROLE	tooltip prefix: .. role name (Tank/Healer/DPS) | wraps | armory look, group finder
+FURYSARMORY_SKILL_STYLES_2	tooltip prefix: .. list of skill style names | wraps | armory look, skill styles
+FURYSARMORY_OTHER_SKILL_WITHOUT_A_STYLE	fragment appended to skill styles tooltip: count + plural suffix | wraps | armory look, skill styles
+FURYSARMORY_SKILL_STYLES_SAVED_NONE_OF_THE	icon tooltip | wraps | armory look, skill styles
+FURYSARMORY_FURY_S_ARMORY_TOOLSET_THIS_BUILD	hover tooltip of the lock icon on an armory build | wraps, no limit | armory build lock
+FURYSARMORY_FURY_S_ARMORY_TOOLSET_LOCK_THIS	hover tooltip of the lock icon on an armory build | wraps, no limit | armory build lock
+FURYSARMORY_NO_LOOK_SAVED_YET	label at right of an armory build header in the game Armory window | tight, ~20 chars | armory look
+FURYSARMORY_FURY_S_ARMORY_TOOLSET_THIS_BUILD_2	hover tooltip of the no look label | wraps, no limit | armory look
+FURYSARMORY_SAVED_WITH_THIS_BUILD	label in an armory build header before look icons | ~25 chars, shares line with icons | armory look
+FURYSARMORY_SAVED_WITH_THIS_BUILD_TITLE_2	whole sentence: title name .. ): label before look icons; <<1>> look.title | ~30 chars | armory look
+FURYSARMORY_LOOK_SAVED_NOTHING_OUT	label at right of an armory build header | tight, ~25 chars | armory look
+FURYSARMORY_ALSO_SAVED_WITH_THIS_BUILD	tooltip head of the +N icon, list follows | wraps | armory look
+FURYSARMORY_THE_GAME_S_OWN_ORDER_BUILD	tooltip of the sort menu entry | wraps | sorting armory builds
+FURYSARMORY_BY_THE_BUILD_S_NAME_A	tooltip of the sort menu entry | wraps | sorting armory builds
+FURYSARMORY_OLDEST_FIRST_BY_THE_FIRST_TIME	tooltip of the sort menu entry | wraps | sorting armory builds
+FURYSARMORY_NEWEST_FIRST_BY_THE_LAST_TIME	tooltip of the sort menu entry | wraps | sorting armory builds
+FURYSARMORY_NEWEST_FIRST_BY_THE_LAST_TIME_2	tooltip of the sort menu entry | wraps | sorting armory builds
+FURYSARMORY_TANK_THEN_HEALER_THEN_DAMAGE_THE	tooltip of the sort menu entry | wraps | sorting armory builds
+FURYSARMORY_SORT	clickable label prefix: Sort: .. sort name + arrow icon, in the Armory window | ~30 chars total | sorting
+FURYSARMORY_FURY_S_ARMORY_TOOLSET_CLICK_TO	tooltip start of the sort label, sort name and its tip follow | wraps | sorting armory builds
+FURYSARMORY_ONLY_THE_LIST_ORDER_CHANGES_BUILD	tooltip end of the sort label (starts with a line break) | wraps | sorting armory builds
+FURYSARMORY_VAMP	short word for vampire inside a suggested build name (20 char limit) | very tight, ~4 chars | curse
+FURYSARMORY_NOTHING_TO_NAME_THIS_BUILD_BY	on-screen alert | no limit | build names
+FURYSARMORY_FURY_S_ARMORY_TOOLSET_FILLS_IN	tooltip of the name link, part 1 of 4 (joined in order) | wraps | build names
+FURYSARMORY_ROLE_TANK_HEAL_OR_DPS_THE	tooltip of the name link, part 2 of 4; role words and class short names stay as is | wraps | build names
+FURYSARMORY_THEN_UP_TO_THREE_GEAR_SETS	tooltip of the name link, part 3 of 4 | wraps | build names, gear sets
+FURYSARMORY_EXAMPLE_TANK_ARC_DK_NB_NULL	tooltip of the name link, part 4 of 4; example name stays as is | wraps | build names
+FURYSARMORY_ARMORY_STYLE_THE_GAME_REFUSED_2	whole sentence: chat prefix .. collectible name .. period; <<1>> lastDid | chat | armory look, collectibles
+FURYSARMORY_ARMORY_STYLE_THE_GAME_REFUSED_A	chat line | no limit | armory look, collectibles
+FURYSARMORY_SKIPPED_THE_MOUNT_SETTING_FOR_THIS	chat line: random mount type name | no limit | armory look, mounts
+FURYSARMORY_PUT_BACK_COLLECTIBLE_FOR_THIS_BUILD	chat line: count + plural suffix | no limit | armory look, collectibles
+FURYSARMORY_SKIPPED_FOR_THIS_BUILD_THE_GAME	chat line: collectible name | no limit | armory look, collectibles
+FURYSARMORY_HAS_NO_SAVED_LOOK_YET_SAVE_THE	whole sentence: build name .. this, chat line; <<1>> BuildName(buildIndex) | no limit | armory look
+FURYSARMORY_ROLE_5	whole sentence: role .. role name, in a comma list in chat; <<1>> GetString("SI_LFGROLE", look.role) | chat | armory look
+FURYSARMORY_SKILL_STYLE_4	fragment: count + plural suffix, in a comma list in chat | chat | armory look, skill styles
+FURYSARMORY_NO_ARMORY_BUILD_OF_THIS_CHARACTER	chat line | no limit | armory look
+FURYSARMORY_SAVE_MY_LOOK	switch name listed in the import summary dialog (comma list) | wraps | armory look settings
+FURYSARMORY_THE_TITLE_TOO	switch name listed in the import summary dialog (comma list) | wraps | armory look settings
+FURYSARMORY_THE_GROUP_FINDER_ROLE_TOO	switch name listed in the import summary dialog (comma list) | wraps | armory look settings
+FURYSARMORY_CURRENT_BUILD_2	switch name listed in the import summary dialog (comma list) | wraps | current build label setting
+FURYSARMORY_SHOW_THE_SAVED_LOOK	switch name listed in the import summary dialog (comma list) | wraps | armory look settings
+FURYSARMORY_LOCK_BUTTON	switch name listed in the import summary dialog (comma list) | wraps | armory build lock setting
+FURYSARMORY_SORT_2	switch name listed in the import summary dialog (comma list) | wraps | sorting setting
+FURYSARMORY_SAVED_LOOKS_ARMORY_BUILD_ON_CHARACTER	summary text in the import dialog: counts + plural suffixes, switch list | wraps | import armory look data
+FURYSARMORY_YOUR_ARMORY_STYLE_SETTINGS_AND_SAVED	dialog text start, summary follows | wraps | import armory look data from Quality of Life
+FURYSARMORY_QUALITY_OF_LIFE_NO_LONGER_DOES	dialog text end; menu path must match the settings names | wraps | import from Quality of Life
+FURYSARMORY_BROUGHT_OVER_FROM_QUALITY_OF_LIFE	dialog title | one line, ~40 chars | import from Quality of Life
+FURYSARMORY_IMPORT_FROM_QUALITY_OF_LIFE	settings button name and dialog title | ~30 chars (full width button) | import from Quality of Life
+FURYSARMORY_NOTHING_TO_BRING_OVER_QUALITY_OF	dialog text | wraps | import from Quality of Life
+FURYSARMORY_REPLACE_FURY_S_ARMORY_TOOLSET_S	confirm dialog text | wraps | import from Quality of Life
+FURYSARMORY_NOT_BROUGHT_OVER_FROM_QUALITY_OF	settings description line | wraps | import from Quality of Life
+FURYSARMORY_BROUGHT_OVER_FROM_QUALITY_OF_LIFE_ON	whole sentence: date .. period, settings description line; <<1>> A.Theme.Date(at) | wraps | import from Quality of Life
+FURYSARMORY_LOOKS_NOW_GO_WITH_YOUR_VARIATIONS_1	dialog/chat text: count, its/their word (when moved == 1); <<1>> moved | wraps | armory look moved to variations
+FURYSARMORY_LOOKS_NOW_GO_WITH_YOUR_VARIATIONS_1_2	dialog/chat text: count, its/their word (when not moved == 1); <<1>> moved | wraps | armory look moved to variations
+FURYSARMORY_ALSO_GOT_ITS_GROUP_FINDER_ROLE	fragment appended to the moved looks text: count | wraps | variations, group finder role
+FURYSARMORY_LOOKS_MOVED_TO_YOUR_VARIATIONS	dialog title | one line, ~40 chars | armory look moved to variations
+FURYSARMORY_FURY_S_ARMORY_TOOLSET_IS_ON	chat line on login | no limit | addon start
+FURYSARMORY_FURY_S_ARMORY_TOOLSET	LAM panel display name (addon name, color code) | one line | addon name
+FURYSARMORY_MORE_BUILDS_THAN_THE_ARMORY_HAS	LAM description at top of settings | wraps, no limit | armory builds and variations
+FURYSARMORY_A_SHORT_GUIDE_TO_GET_YOU	LAM button tooltip | wraps | setup guide
+FURYSARMORY_TURN_ON_FURY_S_ARMORY_TOOLSET	settings checkbox label | ~45 chars, wraps | addon on/off
+FURYSARMORY_TURNS_FURY_S_ARMORY_TOOLSET_ON	LAM checkbox tooltip | wraps | addon on/off
+FURYSARMORY_OPEN_WINDOW	LAM button half width | ~14 chars, cut off | main window
+FURYSARMORY_OPENS_THE_FURY_S_ARMORY_TOOLSET	settings tooltip | long, wraps | main window
+FURYSARMORY_SAVES_A_WRITTEN_COPY_OF_EVERY_2	LAM button tooltip | wraps | armory backup
+FURYSARMORY_ARMORY_BUILDS_TO_VARIATIONS	LAM button half width | ~14 chars, cut off (EN already long) | armory builds to variations
+FURYSARMORY_MAKES_ONE_VARIATION_FROM_EACH_ARMORY_2	LAM button tooltip | wraps | armory builds to variations
+FURYSARMORY_COPY_LATEST_BACKUP	LAM button half width | ~14 chars, cut off (EN already long) | armory backup copy
+FURYSARMORY_SHOWS_YOUR_LATEST_ARMORY_BACKUP_IN_2	LAM button tooltip | wraps | armory backup, spreadsheet export
+FURYSARMORY_COPY_FIRST_BACKUP	LAM button half width | ~14 chars, cut off (EN already long) | armory backup copy
+FURYSARMORY_THE_SAME_FOR_YOUR_VERY_FIRST	LAM button tooltip | wraps | armory backup
+FURYSARMORY_GEAR_STORAGE	LAM header | one line, ~40 chars | gear storage in bank
+FURYSARMORY_WHEN_YOU_LOAD_A_VARIATION_AT	LAM description | wraps, no limit | gear storage in bank and house chests
+FURYSARMORY_USE_THE_BANK_AND_STORAGE_CHESTS	settings checkbox label | ~45 chars, wraps | gear storage in the bank
+FURYSARMORY_LOADING_A_VARIATION_TAKES_ITS_GEAR	LAM checkbox tooltip | wraps | gear storage in bank
+FURYSARMORY_PUT_BACK_GEAR_THE_NEW_VARIATION	LAM checkbox label | ~45 chars, wraps | gear storage in bank
+FURYSARMORY_AFTER_THE_NEW_GEAR_IS_ON	LAM checkbox tooltip | wraps | gear storage in bank
+FURYSARMORY_KEEP_GEAR_OTHER_VARIATIONS_OF_THIS	LAM checkbox label | ~45 chars, wraps (2 lines ok) | gear storage in bank
+FURYSARMORY_ON_A_PIECE_ANOTHER_VARIATION_OF	LAM checkbox tooltip | wraps | gear storage in bank
+FURYSARMORY_SIDE_WINDOW_AT_THE_BANK	LAM checkbox label | ~45 chars | bank side window
+FURYSARMORY_A_SMALL_FURY_S_ARMORY_TOOLSET	LAM checkbox tooltip | wraps | bank side window
+FURYSARMORY_SIDE_WINDOW_AT_THE_INVENTORY	settings checkbox label, also a line in a summary list | ~45 chars, wraps | inventory side window
+FURYSARMORY_THE_SAME_SMALL_WINDOW_OPENS_NEXT	LAM checkbox tooltip | wraps | inventory side window
+FURYSARMORY_DUPLICATE_SETS_KEEP_AS_MANY_COPIES	LAM description | wraps, no limit | duplicate gear in bank
+FURYSARMORY_SAVE_NEW_AND_UPDATE_ALSO_KEEP	LAM description | wraps, no limit | appearance (outfit, collectibles) per variation
+FURYSARMORY_SAVE_AND_PUT_BACK_MY_LOOK	settings checkbox label | ~45 chars, wraps | appearance (look)
+FURYSARMORY_VARIATIONS_SAVED_BEFORE_YOU_TURN_THIS	LAM checkbox tooltip | wraps | appearance per variation
+FURYSARMORY_QUICKSLOTS_2	settings header and summary line | one line, ~40 chars | quickslots
+FURYSARMORY_SAVE_NEW_AND_UPDATE_ALSO_KEEP_2	LAM description | wraps, no limit | quickslot wheel per variation
+FURYSARMORY_SAVE_AND_PUT_BACK_MY_QUICKSLOTS	settings checkbox label | ~45 chars, wraps | quickslots
+FURYSARMORY_AN_ITEM_IS_TAKEN_FROM_YOUR	LAM checkbox tooltip | wraps | quickslot wheel per variation
+FURYSARMORY_SAVED_GEAR	LAM header | one line, ~40 chars | locking saved gear
+FURYSARMORY_FOR_THE_PIECES_SAVED_IN_THIS	LAM description | wraps | locking or marking saved gear
+FURYSARMORY_LOCK_SAVED_GEAR	settings checkbox label and summary line | ~45 chars, wraps | item lock
+FURYSARMORY_EVERY_PIECE_YOU_SAVE_IN_A	LAM checkbox tooltip | wraps | item lock
+FURYSARMORY_MARK_SAVED_GEAR_IN_MY_BAG	settings checkbox label | ~45 chars, wraps | marking saved gear
+FURYSARMORY_SAVED_PIECES_SHOW_A_SMALL_VIOLET	settings tooltip | long, wraps | marking saved gear
+FURYSARMORY_AUTO_LOAD_THE_BASE	settings header and summary line | one line, ~40 chars | armory bases
+FURYSARMORY_WHEN_A_LOAD_WAITS_FOR_ITS	LAM description | wraps, no limit | armory station auto load
+FURYSARMORY_AUTO_LOAD_THE_BASE_AT_THE	settings checkbox label | ~45 chars, wraps | armory bases
+FURYSARMORY_LOADS_ONLY_THE_ARMORY_BUILD_THE	LAM checkbox tooltip | wraps | armory station auto load
+FURYSARMORY_SUMMON_MY_ARMORY_ASSISTANT	settings checkbox label and summary line | ~45 chars, wraps | armory assistant
+FURYSARMORY_WHEN_A_LOAD_WAITS_FOR_AN	LAM checkbox tooltip | wraps | armory assistant summon
+FURYSARMORY_SUMMON_MY_BANKER_ASSISTANT	settings checkbox label and summary line | ~45 chars, wraps | banker assistant
+FURYSARMORY_WHEN_THE_LOAD_CHECKLIST_S_GEAR	LAM checkbox tooltip | wraps | banker assistant summon
+FURYSARMORY_EXTRAS_FOR_THE_GAME_S_OWN	LAM description | wraps, no limit | armory screen extras
+FURYSARMORY_CURRENT_BUILD_ON_THE_ARMORY_SCREEN	LAM checkbox label | ~45 chars, wraps | armory screen extras
+FURYSARMORY_SHOWS_CURRENT_BUILD_WITH_THE_ICON	LAM checkbox tooltip | wraps | armory screen extras
+FURYSARMORY_LOCK_BUTTON_FOR_ARMORY_BUILDS	LAM checkbox label | ~45 chars | armory screen extras
+FURYSARMORY_ADDS_A_LOCK_NEXT_TO_THE	LAM checkbox tooltip | wraps | armory build lock
+FURYSARMORY_SORT_THE_ARMORY_BUILDS	LAM checkbox label | ~45 chars | armory screen extras
+FURYSARMORY_ADDS_SORT_AT_THE_TOP_RIGHT	LAM checkbox tooltip | wraps | armory build sorting
+FURYSARMORY_ADDS_SUGGEST_A_NAME_TO_THE	LAM checkbox tooltip (example names stay English codes) | wraps | armory build names
+FURYSARMORY_COPIES_QUALITY_OF_LIFE_S_ARMORY	LAM button tooltip | wraps | import from addon Quality of Life
+FURYSARMORY_ACCOUNT_SYNC_BUILDS	LAM header | one line, ~40 chars | builds from addon Account Sync
+FURYSARMORY_FURY_S_ACCOUNT_SYNC_USED_TO	LAM description | wraps, no limit | builds from addon Account Sync
+FURYSARMORY_BRINGS_ACCOUNT_SYNC_S_SAVED_BUILDS	LAM button tooltip | wraps | builds from addon Account Sync
+FURYSARMORY_THIS_GUIDE_SHOWS_YOU_EVERY_PART	guide note on the first step | long, wraps | walkthrough
+FURYSARMORY_EVERY_SWITCH_HERE_IS_ALSO_IN	guide note on middle steps | long, wraps | walkthrough
+FURYSARMORY_YOU_CAN_OPEN_THIS_GUIDE_AGAIN	guide note on the last step | long, wraps | walkthrough
+FURYSARMORY_OPEN_FURY_S_ARMORY_TOOLSET	LAM half width button | ~14 chars, English is already longer | main window
+FURYSARMORY_OPENS_THE_FURY_S_ARMORY_TOOLSET_2	tooltip of that button | long, wraps | main window, keybinds
+FURYSARMORY_WELCOME_TO_FURY_S_ARMORY_TOOLSET	guide step title | one line, ~40 chars | walkthrough
+FURYSARMORY_THE_GAME_S_ARMORY_HAS_ONLY	guide intro text | long, wraps | walkthrough
+FURYSARMORY_IT_STARTS_TURNED_OFF_WHILE_IT	guide text | long, wraps | addon on/off
+FURYSARMORY_OFF_IT_DOES_NOTHING_AT_ALL	tooltip of the turn on checkbox | long, wraps | addon on/off
+FURYSARMORY_TWO_WORDS_TO_KNOW_BASE_AND	guide step title | one line, ~40 chars | armory bases and variations
+FURYSARMORY_YOUR_CURSE_CLEAN_VAMPIRE_OR_WEREWOLF	guide box text under the heading Base | long, wraps | curse and mundus
+FURYSARMORY_SAVE_EACH_BASE_WITH_ONLY_THE	guide box text | long, wraps | respec, armory bases
+FURYSARMORY_SAVE_BASES_WITH_NOTHING_SPENT	guide box heading | one line, ~40 chars | armory bases
+FURYSARMORY_EVERYTHING_ELSE_SKILLS_AND_MORPHS_ALL	guide box text under the heading Variation | long, wraps | skills, champion points
+FURYSARMORY_CHANGING_TO_ANOTHER_VARIATION_IS_FREE	guide text | long, wraps | variations
+FURYSARMORY_CHANGING_THE_BASE_TAKES_A_TRIP	guide text | long, wraps | armory station
+FURYSARMORY_DON_T_WORRY_ABOUT_GETTING_ANYTHING	guide box text | long, wraps | walkthrough
+FURYSARMORY_TAKE_THE_SIMPLE_PATH	guide step title | one line, ~40 chars | armory bases plan
+FURYSARMORY_EVERYTHING_EXCEPT_YOUR_CURSE_CAN_BE	guide box text | long, wraps | guild hall, mundus stones
+FURYSARMORY_A_GUILD_HALL_DOES_THE_REST	guide box heading | one line, ~40 chars | guild hall
+FURYSARMORY_SO_ONE_VAMPIRE_BASE_AND_ONE	guide text | long, wraps | vampire/werewolf bases
+FURYSARMORY_MORE_SLOTS_LET_YOU_SKIP_THE	guide text | long, wraps | armory slots
+FURYSARMORY_YOU_HAVE_ARMORY_SLOT_YOUR_PLAN_IS	guide text (colored) (when slots == 1); <<1>> slots | long, wraps | armory slots
+FURYSARMORY_YOU_HAVE_ARMORY_SLOTS_YOUR_PLAN_IS	guide text (colored) (when not slots == 1); <<1>> slots | long, wraps | armory slots
+FURYSARMORY_VAMPIRE_AND_WEREWOLF_EACH_WITH_THE	guide box text | long, wraps | armory bases plan
+FURYSARMORY_N2_SLOTS_1_ROLE_DPS_TANK	guide box heading | one line, ~40 chars | armory bases plan
+FURYSARMORY_THE_2_BASES_ABOVE_PLUS_VAMPIRE	guide box text | long, wraps | armory bases plan
+FURYSARMORY_N4_SLOTS_2_ROLES	guide box heading | one line, ~40 chars | armory bases plan
+FURYSARMORY_THE_4_BASES_ABOVE_PLUS_VAMPIRE	guide box text | long, wraps | armory bases plan
+FURYSARMORY_N6_SLOTS_ALL_3_ROLES	guide box heading | one line, ~40 chars | armory bases plan
+FURYSARMORY_ALL_6_PLUS_ONE_OFF_MUNDUS	guide box text | long, wraps | armory bases plan, trials
+FURYSARMORY_N10_SLOTS_SPECIALTY_BUILDS	guide box heading | one line, ~40 chars | armory bases plan
+FURYSARMORY_THE_FIRST_TWO_SLOTS_ARE_FREE	guide text | long, wraps | armory slots, Crown Store
+FURYSARMORY_THE_NUBER_GUILD_HALL_HAS_AN	guide box text | long, wraps | guild hall, housing, quest
+FURYSARMORY_NO_GUILD_HALL_YET	guide box heading | one line, ~40 chars | guild hall
+FURYSARMORY_TRAVELS_TO_FURY_S_GUILD_HALL_2	tooltip of the guild hall travel button | long, wraps | guild hall travel
+FURYSARMORY_ALREADY_USING_THE_ARMORY	guide step title | one line, ~40 chars | armory import
+FURYSARMORY_YOU_LOSE_NOTHING_TWO_BUTTONS_GET	guide intro text | long, wraps | armory import
+FURYSARMORY_N1_CLICK_BACK_UP_ARMORY_IT	guide text, names the Back up armory button | long, wraps | armory backup
+FURYSARMORY_A_WRITTEN_COPY_OF_EVERY_ARMORY	tooltip of the Back up armory button | long, wraps | armory backup
+FURYSARMORY_N2_CLICK_FROM_ARMORY_IT_MAKES	guide text, names the From armory button | long, wraps | armory import
+FURYSARMORY_ONE_VARIATION_FROM_EACH_ARMORY_BUILD	tooltip of the From armory button | long, wraps | armory import
+FURYSARMORY_THE_GAME_DOESN_T_TELL_ADDONS	guide box text | long, wraps | skill passives, armory
+FURYSARMORY_GOOD_TO_KNOW	guide box heading | one line, ~40 chars | walkthrough
+FURYSARMORY_LOADING_A_BLANK_ARMORY_BUILD_AT	guide warning box text | long, wraps | armory reset
+FURYSARMORY_CAREFUL	guide warning box heading | one line, short | armory reset
+FURYSARMORY_NO_ARMORY_BUILDS_YET_GO_ON	guide text | long, wraps | armory import
+FURYSARMORY_SAVE_YOUR_FIRST_VARIATION	guide step title | one line, ~40 chars | saving a variation
+FURYSARMORY_N1_SET_UP_YOUR_CHARACTER_THE	guide text | long, wraps | saving a variation
+FURYSARMORY_N2_CLICK_OPEN_FURY_S_ARMORY	guide text, names the Open button | long, wraps | saving a variation
+FURYSARMORY_N3_CLICK_SAVE_NEW_AND_GIVE	guide text, names the Save new button | long, wraps | saving a variation
+FURYSARMORY_A_GOOD_START_ONE_DPS_VARIATION	guide text | long, wraps | crafting writs, gear sets
+FURYSARMORY_LOAD_A_VARIATION	guide step title | one line, ~40 chars | loading a variation
+FURYSARMORY_N1_PICK_A_VARIATION_IN_THE	guide text | long, wraps | loading a variation
+FURYSARMORY_N2_CLICK_LOAD_OR_DOUBLE_CLICK	guide text | long, wraps | loading a variation
+FURYSARMORY_N3_A_CHECKLIST_OPENS_WITH_EVERY	guide text, names the checklist steps | long, wraps | load checklist
+FURYSARMORY_N4_SOME_STEPS_WAIT_A_FEW	guide text | long, wraps | load checklist
+FURYSARMORY_SKILLS_YOU_ALREADY_BOUGHT_STAY_BOUGHT	guide box text | long, wraps | skills
+FURYSARMORY_CHANGED_SOMETHING_LATER_LOAD_IT_CHANGE	guide text, names the Update button | long, wraps | updating a variation
+FURYSARMORY_MADE_A_MISTAKE_UNDO_PUTS_BACK	guide text, names the Undo button | long, wraps | loading a variation
+FURYSARMORY_LIKE_ONE_A_LOT_CLICK_THE	guide text | long, wraps | favorites
+FURYSARMORY_KEEP_YOUR_GEAR_IN_THE_BANK	guide step title | one line, ~40 chars | gear storage in the bank
+FURYSARMORY_BAG_FULL_OF_GEAR_SETS_TURN	guide intro text | long, wraps | gear storage in the bank
+FURYSARMORY_LOADING_A_VARIATION_AT_YOUR_BANK	text under a guide switch | long, wraps | gear storage in the bank
+FURYSARMORY_LOAD_AWAY_FROM_THE_BANK_GEAR	guide text | long, wraps | gear storage in the bank
+FURYSARMORY_WANT_A_VARIATION_S_GEAR_TO	guide text, names the Keep in drop-down | long, wraps | gear storage
+FURYSARMORY_A_SMALL_FURY_S_ARMORY_TOOLSET_2	text under a guide switch | long, wraps | inventory side window
+FURYSARMORY_GEAR_SETS_AND_GROUPS	guide step title | one line, ~40 chars | gear sets
+FURYSARMORY_WANT_TO_SWAP_JUST_ONE_SET	guide intro text | long, wraps | gear sets
+FURYSARMORY_N1_OPEN_THE_GEAR_SETS_TAB	guide text, names tab and button | long, wraps | gear sets
+FURYSARMORY_N2_CLICK_WEAR_ONLY_THAT_SET	guide text, names the Wear button | long, wraps | gear sets
+FURYSARMORY_N3_THE_GROUPS_TAB_PUTS_SEVERAL	guide text | long, wraps | gear set groups
+FURYSARMORY_N4_A_VARIATION_CAN_USE_SETS	guide text, names buttons | long, wraps | gear sets in variations
+FURYSARMORY_BEFORE_ANYTHING_MOVES_FURY_S_ARMORY	guide text | long, wraps | gear sets
+FURYSARMORY_YOUR_LOOK_QUICKSLOTS_AND_SAVED_GEAR	guide step title | one line, ~40 chars | look, quickslots, item lock
+FURYSARMORY_EXTRAS_THAT_GO_WITH_EACH_VARIATION	guide intro text | long, wraps | look, quickslots, item lock
+FURYSARMORY_SAVE_NEW_AND_UPDATE_ALSO_KEEP_3	text under a guide switch | long, wraps | appearance (look)
+FURYSARMORY_SAVE_NEW_AND_UPDATE_ALSO_KEEP_4	text under a guide switch | long, wraps | quickslots
+FURYSARMORY_EVERY_PIECE_YOU_SAVE_IN_A_2	text under a guide switch | long, wraps | item lock
+FURYSARMORY_IF_YOU_HAVE_AN_ADDON_THAT	guide text | long, wraps | item lock and marks
+FURYSARMORY_TRIPS_TO_THE_ARMORY	guide step title | one line, ~40 chars | armory trips
+FURYSARMORY_WHEN_A_VARIATION_NEEDS_ANOTHER_BASE	guide intro text | long, wraps | armory trips
+FURYSARMORY_WHEN_A_LOAD_WAITS_FOR_ITS_2	text under a guide switch | long, wraps | armory bases
+FURYSARMORY_WHEN_A_LOAD_WAITS_FOR_AN_2	text under a guide switch | long, wraps | armory assistant
+FURYSARMORY_WHEN_THE_CHECKLIST_S_GEAR_STEP	text under a guide switch | long, wraps | banker assistant
+FURYSARMORY_NEED_TO_BE_CURED_OF_VAMPIRE	guide text | long, wraps | vampire/werewolf cure, Crown Store
+FURYSARMORY_SHARE_BUILDS_AND_USE_ESO_HUB	guide step title | one line, ~40 chars | sharing, ESO-Hub
+FURYSARMORY_PICK_A_VARIATION_AND_CLICK_SHARE	guide box text | long, wraps | sharing builds
+FURYSARMORY_SHARED_BUILDS	guide box heading | one line, ~40 chars | sharing builds
+FURYSARMORY_ON_ESO_HUB_CLICK_COPY_TO	guide box text, ESO-Hub site labels stay English | long, wraps | ESO-Hub import
+FURYSARMORY_ESO_HUB_BUILDS	guide box heading | one line, ~40 chars | ESO-Hub import
+FURYSARMORY_YOU_CAN_ALSO_SEND_A_VARIATION	guide text | long, wraps | ESO-Hub export
+FURYSARMORY_ON_4	whole sentence (when on): colored on prefix, joined as .. setting name in a summary list; <<1>> name | very tight | settings summary
+FURYSARMORY_OFF_4	whole sentence (when not on): colored on prefix, joined as .. setting name in a summary list; <<1>> name | very tight | settings summary
+FURYSARMORY_GEAR_IN_THE_BANK	walkthrough summary line after an on/off mark | one line, ~40 chars | gear storage feature
+FURYSARMORY_MARK_SAVED_GEAR	walkthrough summary line after an on/off mark | one line, ~40 chars | inventory icons on saved gear
+FURYSARMORY_WANT_A_KEY_TO_OPEN_THE	walkthrough step text, wraps | no limit | keybinds, Controls menu
+FURYSARMORY_OPENS_FURY_S_ARMORY_TOOLSET_SETTINGS	button tooltip | long, wraps | addon settings
+FURYSARMORY_OPENS_THE_VIDEO_TUTORIAL_ON_YOUTUBE	button tooltip | long, wraps | help video, opens web browser
+FURYSARMORY_FURY_S_ARMORY_TOOLSET_START_HERE	window title of the walkthrough | one line, ~50 chars | armory setup guide
+FURYSARMORY_LOADING_2	window title placeholder (XML) | one line, ~30 chars | load checklist
+FURYSARMORY_ARMORY_BACKUP_2	window title placeholder (XML) | one line, ~35 chars | armory backup
+FURYSARMORY_GEAR_SET_2	window title of the gear set editor | one line, ~30 chars | gear sets
+FURYSARMORY_GROUP_4	column header (groups mode) and editor window title | w 250 px / one line | gear set groups
+FURYSARMORY_SET_SHORT	word after a count in the type column (1 set) | very tight, w 104 px | gear set groups
+FURYSARMORY_SETS_SHORT	word after a count in the type column (2 sets) | very tight, w 104 px | gear set groups
+FURYSARMORY_SETS_HEAD	column header (groups mode) | very tight, w 104 px | gear set groups
+FURYSARMORY_COUNT_WORDS	count and noun, <<1>> number <<2>> word | short | lists
+FURYSARMORY_VIEW	dropdown prefix, joined with Icons or Text | tight, dropdown min 120 px | side panel view
+FURYSARMORY_VIEW_ICONS	dropdown choice | tight, ~10 chars | side panel view
+FURYSARMORY_VIEW_TEXT	dropdown choice | tight, ~10 chars | side panel view
+FURYSARMORY_VIEW_TIP	dropdown tooltip | long, wraps | side panel view
+FURYSARMORY_ICONS_CHAMPION	section heading in the icons view | one line, ~25 chars | champion bar
+FURYSARMORY_ICONS_SETS	section heading in the icons view | one line, ~25 chars | gear sets
+FURYSARMORY_ICONS_SET_COUNT	right-aligned count beside a set name, pieces worn / max | 128 px | gear sets
+FURYSARMORY_ICONS_SET_COUNT_BACK	right-aligned count, pieces on the back bar / max (128 px, small font) | ~18 chars | gear sets, back bar
+FURYSARMORY_SCRIBED_SHOW_ALL	clickable text link in the side panel, <<1>> count | one line, ~45 chars | scribed skills (Scribing)
+FURYSARMORY_SCRIBED_SHOW_SLOTTED	clickable text link in the side panel | one line, ~45 chars | scribed skills (Scribing)
+FURYSARMORY_SCRIBE_AT_ALTAR	fragment: appended sentence, <<1>> = ink count | no limit | scribing
+FURYSARMORY_SCRIBE_WHY_LOCKED	reason after a skill name in the scribe dialog list | wraps | scribing
+FURYSARMORY_SCRIBE_WHY_COMBO	reason after a skill name in the scribe dialog list | wraps | scribing
+FURYSARMORY_SCRIBE_TITLE	title of the scribe confirm dialog | one line, ~30 chars | scribing
+FURYSARMORY_SCRIBE_ASK	scribe confirm dialog text; <<1>> count with plural forms, <<2>> variation name | wraps | scribing
+FURYSARMORY_SCRIBE_COST	scribe dialog text; <<1>> amount, <<2>> ink name, <<3>> amount owned | wraps | scribing ink
+FURYSARMORY_SCRIBE_BUTTON	confirm button in the scribe dialog | ~14 chars | scribing
+FURYSARMORY_SCRIBE_NONE	scribe dialog text; <<1>> variation name, a list follows | wraps | scribing
+FURYSARMORY_SCRIBE_NO_INK	scribe dialog text; <<1>> variation, <<2>> amount, <<3>> ink name, <<4>> owned | wraps | scribing ink
+FURYSARMORY_SCRIBE_GO	chat line; <<1>> skill name, <<2>> list of scripts | no limit | scribing
+FURYSARMORY_SCRIBE_ALL_DONE	chat line | no limit | scribing
+FURYSARMORY_SCRIBE_FAILED	chat line, followed by the game reason text | no limit | scribing
+FURYSARMORY_SETUP_TITLE	button (half width, font shrinks) and box title in walkthrough | ~30 chars | base setup guide
+FURYSARMORY_SETUP_INTRO	intro label at the top of the base setup window, font 16 | wraps, ~3 lines | armory bases setup
+FURYSARMORY_SETUP_CLOSE	Fury button in setup guide (shrinks to 13) | ~25 chars | setup guide
+FURYSARMORY_SETUP_CLOSE_TIP	button tooltip | wraps | setup guide
+FURYSARMORY_SETUP_S_BACKUP	setup guide step name and page header | one line, ~35 chars | armory backup
+FURYSARMORY_SETUP_S_EARLY	setup guide step name, <<1>> = curse name | one line, ~35 chars | vampire/werewolf curse
+FURYSARMORY_SETUP_S_PASSIVES	setup guide step name and page header | one line, ~35 chars | skill passives
+FURYSARMORY_SETUP_S_PLAN	setup guide step name and page header | one line, ~35 chars | bases (curse + mundus)
+FURYSARMORY_SETUP_S_BASE	setup guide step name, <<1>> = base text | one line, ~40 chars | bases
+FURYSARMORY_SETUP_S_DONE	setup guide step name and page header | one line | setup guide
+FURYSARMORY_SETUP_BACKUP_TEXT	setup guide body text | wraps, no limit | armory backup
+FURYSARMORY_SETUP_BEFORE_NAME	name given to a saved variation | ~25 chars, list row | variations
+FURYSARMORY_SETUP_START	Fury button and dialog button | tight, ~12 chars | setup guide
+FURYSARMORY_SETUP_START_TIP	button tooltip | wraps | setup guide
+FURYSARMORY_SETUP_EARLY_TEXT	setup guide body text, <<1>> curse, <<2>> slot, <<3>> slot name | wraps | vampire/werewolf curse
+FURYSARMORY_SETUP_EARLY_LOST	setup guide text appended to the previous one | wraps | armory slot passives
+FURYSARMORY_SETUP_PASS_TEXT	setup guide body text (addon speaks as I) | wraps | skill passives, armory station
+FURYSARMORY_SETUP_PASS_OPEN	setup guide status line, <<1>> = slot | wraps | armory station
+FURYSARMORY_SETUP_PASS_COOLDOWN	setup guide status line, <<1>> = slot | wraps | respec cooldown
+FURYSARMORY_SETUP_PASS_READING	setup guide status line, <<1>> = slot | wraps | skill passives
+FURYSARMORY_SETUP_PASS_ROW_DONE	setup guide checklist row, <<1>> slot, <<2>> name | one line, ~45 chars | skill passives
+FURYSARMORY_SETUP_PASS_ROW_NEXT	setup guide checklist row, <<1>> slot, <<2>> name | one line, ~45 chars | skill passives
+FURYSARMORY_SETUP_PASS_ROW_WAIT	setup guide checklist row, <<1>> slot, <<2>> name | one line, ~45 chars | skill passives
+FURYSARMORY_SETUP_PASS_ROW_SKIP	setup guide checklist row, <<1>> slot, <<2>> name | one line, ~45 chars | skill passives
+FURYSARMORY_SETUP_SKIP_BUILD	Fury button in setup guide (shrinks to 13) | ~20 chars | skill passives
+FURYSARMORY_SETUP_SKIP_BUILD_TIP	button tooltip | wraps | skill passives
+FURYSARMORY_SETUP_SUMMON_TIP	button tooltip | wraps | armory assistant
+FURYSARMORY_SETUP_PLAN_TEXT	setup guide body text | wraps, no limit | bases (curse + mundus)
+FURYSARMORY_SETUP_PLAN_ROW	setup guide list row: <<1>> base, <<2>> slot, <<3>> slot name, <<4>> variations | wraps | bases
+FURYSARMORY_SETUP_PLAN_NOSLOT	setup guide warning row: <<1>> base, <<2>> variations | wraps | bases, mundus stone
+FURYSARMORY_SETUP_PLAN_NONE	setup guide body text | wraps | bases
+FURYSARMORY_SETUP_USE_BASES	Fury button in setup guide (shrinks to 13) | ~20 chars | bases
+FURYSARMORY_SETUP_USE_BASES_TIP	button tooltip | wraps | bases
+FURYSARMORY_SETUP_KEEP_OFF	Fury toggle button in setup guide | ~35 chars | skill/attribute/CP points in bases
+FURYSARMORY_SETUP_KEEP_OFF_TIP	button tooltip | wraps | skill/attribute/CP points in bases
+FURYSARMORY_SETUP_KEEP_ON	Fury toggle button in setup guide | ~35 chars | skill/attribute/CP points in bases
+FURYSARMORY_SETUP_KEEP_ON_TIP	button tooltip | wraps | respec costs
+FURYSARMORY_SETUP_VAMP_HOW	setup guide help text (NPC, zone, wayshrine, quest names) | wraps, no limit | becoming a vampire
+FURYSARMORY_SETUP_WW_HOW	setup guide help text (NPC, zone, wayshrine, quest names) | wraps, no limit | becoming a werewolf
+FURYSARMORY_SETUP_BASE_TEXT	setup guide body text, <<1>> = slot | wraps | bases
+FURYSARMORY_SETUP_L_CURSE_LOAD	setup checklist line, <<1>> curse, <<2>> slot | wraps | curse, armory
+FURYSARMORY_SETUP_L_CURSE_CURE	setup checklist line | wraps | curse cure, Crown Store
+FURYSARMORY_SETUP_L_CURSE_NEED	setup checklist line, <<1>> = curse | wraps | curse quest
+FURYSARMORY_SETUP_L_MUNDUS_GO	setup checklist line, <<1>> = mundus | wraps | mundus stone, guild hall
+FURYSARMORY_SETUP_L_POINTS_OK	setup checklist line | wraps | spent points
+FURYSARMORY_SETUP_L_POINTS_KEEP	setup checklist line | wraps | spent points
+FURYSARMORY_SETUP_L_POINTS_DO	setup checklist line | wraps | respec of skills, attributes, CP
+FURYSARMORY_SETUP_L_SAVE	setup checklist line, <<1>> = slot | wraps | saving a base to armory
+FURYSARMORY_SETUP_L_SAVE_OK	setup checklist line, <<1>> = slot | wraps | saving a base to armory
+FURYSARMORY_SETUP_LOAD_SLOT_BTN	Fury button, <<1>> = slot number (shrinks to 13) | ~18 chars | armory slots
+FURYSARMORY_SETUP_LOAD_SLOT_TIP	button tooltip | wraps | armory slots
+FURYSARMORY_SETUP_CLEAR_BTN	Fury button in setup guide (shrinks to 13) | ~20 chars | respec points
+FURYSARMORY_SETUP_CLEAR_WAIT	same button while waiting (status) | ~25 chars | respec cooldown
+FURYSARMORY_SETUP_CLEAR_TIP	button tooltip | wraps | respec
+FURYSARMORY_SETUP_CLEAR_ASK	confirm dialog text | wraps | respec of skills, attributes, CP
+FURYSARMORY_SETUP_CLEAR_ASK_CP	confirm dialog text appended, <<1>> = gold | wraps | CP respec cost
+FURYSARMORY_SETUP_CLEAR_YES	confirm dialog button | tight, ~12 chars | respec
+FURYSARMORY_SETUP_CLEAR_DONE	chat line | no limit | respec
+FURYSARMORY_SETUP_CLEAR_SKILLS_FAIL	chat/checklist line, <<1>> = reason (lowercase start) | wraps | skill respec
+FURYSARMORY_SETUP_CLEAR_ATTR_FAIL	chat/checklist line, <<1>> = reason (lowercase start) | wraps | attribute respec
+FURYSARMORY_SETUP_CLEAR_CP_FAIL	chat/checklist line, <<1>> = reason | wraps | CP respec
+FURYSARMORY_SETUP_CANCELED	reason fragment inserted after Skills not cleared: | short | respec
+FURYSARMORY_SETUP_NO_ANSWER	reason fragment inserted after Skills not cleared: | short | respec
+FURYSARMORY_SETUP_SAVE_BTN	Fury button and dialog button, <<1>> = slot | ~25 chars (shrinks to 13) | saving a base to armory
+FURYSARMORY_SETUP_SAVE_TIP	button tooltip | wraps | saving a base to armory
+FURYSARMORY_SETUP_SAVE_ASK	confirm dialog text, <<1>> slot, <<2>> slot name | wraps | saving a base to armory
+FURYSARMORY_SETUP_SAVE_NEED_ARMORY	center screen alert | no hard limit | armory station
+FURYSARMORY_SETUP_SAVED_BASE	chat line after saving a base, <<1>> base name, <<2>> slot number | no limit | armory bases setup
+FURYSARMORY_SETUP_SAVE_FAIL	chat line, <<1>> is the game's own save error text | no limit | armory bases setup
+FURYSARMORY_SETUP_NOT_CLEAR	alert when saving a base with points still spent, <<1>>-<<3>> counts | no limit | armory bases setup
+FURYSARMORY_SETUP_SAVED_NOT_CLEAR	chat line after a base save that still holds points, <<1>> slot, <<2>>-<<4>> counts | no limit | armory bases setup
+FURYSARMORY_SETUP_LOAD_FAIL	chat line, <<1>> slot number, <<2>> game error text | no limit | armory bases setup
+FURYSARMORY_SETUP_SKIP_BASE	button in the base setup guide window | Fury button, font shrinks, ~20 chars | armory bases setup
+FURYSARMORY_SETUP_SKIP_BASE_TIP	tooltip of the Skip this base button | long, wraps | armory bases setup
+FURYSARMORY_SETUP_DONE_TEXT	body text of the last step in the base setup guide window | long, wraps | armory bases setup
+FURYSARMORY_SETUP_DONE_SKIPPED	body text, added after the done text, <<1>> list of skipped bases | long, wraps | armory bases setup
+FURYSARMORY_SETUP_LOAD_BEFORE	setup guide button, quoted part is a variation name | Fury button, ~30 chars | armory bases setup
+FURYSARMORY_SETUP_LOAD_BEFORE_TIP	tooltip of that button | long, wraps | armory bases setup
+FURYSARMORY_SETUP_FINISH	button that closes the base setup guide window | Fury button, short, ~10 chars | armory bases setup
+FURYSARMORY_SETUP_FINISH_TIP	tooltip of the Finish button | long, wraps | armory bases setup
+FURYSARMORY_SETUP_START_OVER	setup guide button and pop-up confirm button | Fury button, ~16 chars | armory bases setup
+FURYSARMORY_SETUP_START_OVER_TIP	tooltip of the Start over button | long, wraps | armory bases setup
+FURYSARMORY_SETUP_START_OVER_ASK	confirm pop-up question | long, wraps | armory bases setup
+FURYSARMORY_SETUP_OFFER_TEXT	confirm pop-up text offered once after install | long, wraps | armory bases setup
+FURYSARMORY_SETUP_STARTHERE_TEXT	walkthrough note box text | long, wraps | base setup: curse, mundus, armory passives
+FURYSARMORY_SETUP_STARTHERE_TIP	button tooltip | long, wraps | base setup guide
+FURYSARMORY_SETUP_L_MUNDUS_LOAD	step line in the setup guide, <<1>> mundus name, <<2>> slot number | long, wraps | mundus stone, armory
+FURYSARMORY_SETUP_GEAR_NO_ROOM	center screen alert, <<1>> number of bag slots | no limit | inventory space before armory save
+FURYSARMORY_SETUP_PLAN_SUGGESTED	fragment: shown in a plan row instead of variation names | one row, ~60 chars | vampire/werewolf curse bases
+FURYSARMORY_SETUP_L_CURSE_SWAP	step line in the setup guide, <<1>> curse name, <<2>> slot number | long, wraps | vampire/werewolf curse
+FURYSARMORY_SETUP_L_CURSE_CURE_FIRST	step line in the setup guide, <<1>> curse name | long, wraps | vampire/werewolf cure, Crown Store
+FURYSARMORY_SETUP_HALL_ARMORY_TIP	tooltip of the Travel to nUber Guild Hall button | long, wraps | guild hall travel, armory station
+FURYSARMORY_SETUP_ARMORY_WHERE	body text appended to setup guide steps | long, wraps | where to find an armory station
+FURYSARMORY_SETUP_ARMORY_REOPEN	chat line | no limit | armory respec, armory window
+FURYSARMORY_SCRIBE_STEP_OK	checklist step text, done | 3 lines max | scribing
+FURYSARMORY_SCRIBE_STEP_TODO	checklist step text; <<1>> list of skills with scripts, <<2>> ink count | 3 lines max | scribing
+FURYSARMORY_SCRIBE_TIP_DIFFERS	extra line in the game skill tooltip on the icon view | wraps | scribing
+FURYSARMORY_GEAR_LIST_BTN	button in load checklist, Gear row | 180 px, font shrinks | missing gear list
+FURYSARMORY_GEAR_LIST_TIP	hover tip on a button | long, wraps | missing gear list
+FURYSARMORY_GEAR_LIST_TITLE	window title; <<1>> variation name | one line | missing gear list
+FURYSARMORY_GEAR_LIST_HINT	hint line under the copy window title | one line, wraps | missing gear list
+FURYSARMORY_GEAR_LIST_NOT_FOUND_HOW	last column of the missing gear list; <<1>> how to get the piece | one line | missing gear list
+FURYSARMORY_GEAR_HOW_CRAFT	how to get a missing piece of a crafted set | one line | missing gear list
+FURYSARMORY_GEAR_HOW_REBUILD	how to get a missing piece; <<1>> cost, <<2>> currency name (Transmute Crystals) | one line | missing gear list
+FURYSARMORY_GEAR_HOW_REBUILD_ANY	how to get a missing piece, cost unknown | one line | missing gear list
+FURYSARMORY_GEAR_HOW_TURN_ON	added to the how-to text when the transmute help is off | wraps | missing gear list
+FURYSARMORY_GEAR_STEP_REBUILD_1	Gear row, added after the step text | wraps | load checklist
+FURYSARMORY_GEAR_STEP_REBUILD_N	Gear row, added after the step text; <<1>> count (2 or more) | wraps | load checklist
+FURYSARMORY_CRAFT_BTN	button on the checklist's bottom line | ~22 chars | crafting
+FURYSARMORY_CRAFT_TIP	button tooltip | wraps | crafting
+FURYSARMORY_CRAFT_QUEUED_1	chat message | one line | crafting
+FURYSARMORY_CRAFT_QUEUED_N	chat message; <<1>> count (2 or more) | one line | crafting
+FURYSARMORY_CRAFT_DONE	chat message | one line | crafting
+FURYSARMORY_CRAFT_CANCEL_BTN	button on the checklist's bottom line | ~22 chars | crafting
+FURYSARMORY_CRAFT_CANCEL_TIP	button tooltip | wraps | crafting
+FURYSARMORY_CRAFT_CANCELLED	chat message; <<1>> count | one line | crafting
+FURYSARMORY_GEAR_STEP_CRAFT_1	Gear row, added after the step text | wraps | crafting
+FURYSARMORY_GEAR_STEP_CRAFT_N	Gear row, added after the step text; <<1>> count (2 or more) | wraps | crafting
+FURYSARMORY_GEAR_LIST_HEAD	header line of the copied list; keep " ·\t" between the 7 columns | no limit | missing gear list
+FURYSARMORY_GEAR_LIST_NOT_FOUND	last column of the list: you have no such piece | short | missing gear list
+FURYSARMORY_GEAR_LIST_CLOSE	last column of the list; <<1>> what differs (other trait, other weapon...), <<2>> the item used | no limit | missing gear list
+FURYSARMORY_GEAR_LIST_STEP	checklist step text, Gear row; <<1>> slot list | 3 lines max | missing gear list
+FURYSARMORY_HUB_NEW_BASE	ESO-Hub import window, summary table status column (orange), mundus row | ~20 chars | mundus, bases
+FURYSARMORY_HUB_BASE_TIP	tooltip on the mundus row of the ESO-Hub import window; <<1>> A.BaseText (curse, mundus), <<2>> mundus name | no limit | mundus, bases
+FURYSARMORY_HUB_MUNDUS_VISIT	side panel line for an imported build when you don't have its mundus; <<1>> mundus name | wraps | mundus
+FURYSARMORY_NEWBASE_BTN	button in load checklist (Armory row) and confirm button | 220 px, font shrinks | new base
+FURYSARMORY_NEWBASE_TIP	hover tip on a button | long, wraps | new base
+FURYSARMORY_NEWBASE_ASK	confirm dialog text; <<1>> slot number, <<2>> armory build name, <<3>> base (curse, mundus) | wraps | new base
+FURYSARMORY_NEWBASE_STEP	checklist step text, Armory row; <<1>> base (curse, mundus), <<2>> slot number | 3 lines max | new base
+FURYSARMORY_NEWBASE_STEP_FULL	checklist step text, Armory row; <<1>> base (curse, mundus), <<2>> slot number | 3 lines max | new base
+FURYSARMORY_NEWBASE_LOAD	button on the last step of the base guide | Fury button, ~20 chars | new base
+FURYSARMORY_NEWBASE_LOAD_TIP	hover tip; <<1>> variation name | wraps | new base
+FURYSARMORY_NEAR_PREFIX	dropdown prefix, joined with Use or Exact only | tight, side panel top left, ~230 px for prefix + choice | near matches
+FURYSARMORY_NEAR_USE	dropdown choice | short | near matches
+FURYSARMORY_NEAR_EXACT	dropdown choice | short | near matches
+FURYSARMORY_NEAR_TIP	dropdown tooltip | long, wraps | near matches
+FURYSARMORY_NEAR_MSG_USE	chat line; <<1>> variation name | no limit | near matches
+FURYSARMORY_NEAR_MSG_EXACT	chat line; <<1>> variation name | no limit | near matches
+FURYSARMORY_DIFF_HAS_WANTS	part of the Missing gear list note and import notes; <<1>> what your piece has (trait, weight or enchant), <<2>> what the build calls for | no limit | close gear matches
+FURYSARMORY_NEWBASE_STEP_ON	checklist step text, Armory row, when you already have the curse and mundus; <<1>> base (curse, mundus), <<2>> slot number | 3 lines max | new base
+FURYSARMORY_NEWBASE_STEP_ON_FULL	checklist step text, Armory row, when you already have the curse and mundus; <<1>> base (curse, mundus), <<2>> slot number | 3 lines max | new base
+FURYSARMORY_NEWBASE_ASK_BASE	confirm dialog text; <<1>> slot number, <<2>> armory build name, <<3>> base (curse, mundus) | wraps | new base
+FURYSARMORY_NEWBASE_ASK_PASSIVES	confirm dialog text, added under the overwrite question; <<1>> armory build name | wraps | new base
+FURYSARMORY_NEWBASE_STEP_BASE	checklist step text, Armory row; <<1>> base (curse, mundus), <<2>> slot number | 3 lines | new base
+FURYSARMORY_NEWBASE_STEP_ON_BASE	checklist step text, Armory row; <<1>> base (curse, mundus), <<2>> slot number | 3 lines | new base
+FURYSARMORY_SLOTS_LINE	chat line of /farmory slots; <<1>> slot, <<2>> build name, <<3>> curse, <<4>> mundus, <<5>> skill points, <<6>> verdict | one line | new base
+FURYSARMORY_SLOTS_BLANK	verdict in /farmory slots | short | new base
+FURYSARMORY_SLOTS_USED	verdict in /farmory slots | short | new base
+FURYSARMORY_SLOTS_BUILD	verdict in /farmory slots | short | new base
+FURYSARMORY_SLOTS_SPARE	verdict in /farmory slots | short | new base
+FURYSARMORY_SETUP_L_POINTS_LOAD	setup checklist line, <<1>> slot number, <<2>> slot name | wraps | free respec by loading an empty base
+FURYSARMORY_TM_TITLE	window title | one line | transmute station
+FURYSARMORY_TM_HINT	text under the title; <<1>> variation name | 2 lines | transmute station
+FURYSARMORY_TM_GROUP_CLOSE	section heading | one line | transmute station
+FURYSARMORY_TM_GROUP_MISSING	section heading | one line | transmute station
+FURYSARMORY_TM_GROUP_CANT	section heading | one line | transmute station
+FURYSARMORY_TM_GROUP_ENCHANT	section heading | one line | glyphs after the transmute
+FURYSARMORY_TM_WANTS	second line of a row; <<1>> trait | short | transmute station
+FURYSARMORY_TM_REBUILD	drop-down choice; <<1>> cost, <<2>> currency name (Transmute Crystals) | one line | reconstruct
+FURYSARMORY_TM_RETRAIT	drop-down choice; <<1>> cost, <<2>> currency name | one line | retrait
+FURYSARMORY_TM_RETRAIT_CHEAPER	drop-down choice; <<1>> cost, <<2>> currency name | one line | retrait
+FURYSARMORY_TM_RETRAIT_MORE	drop-down choice; <<1>> cost, <<2>> currency name | one line | retrait
+FURYSARMORY_TM_SKIP	drop-down choice | one word | transmute station
+FURYSARMORY_TM_PICK_TIP	drop-down tooltip | wraps | transmute station
+FURYSARMORY_TM_WHY_NO_BOOK	reason in a row | wraps | Sticker Book
+FURYSARMORY_TM_WHY_LOCKED	reason in a row | wraps | Sticker Book
+FURYSARMORY_TM_WHY_TRAIT	reason in a row; <<1>> trait | wraps | research
+FURYSARMORY_TM_WHY_NO_TRAIT	reason in a row | wraps | transmute station
+FURYSARMORY_TM_WHY_NO_PIECE	reason in a row | wraps | Sticker Book
+FURYSARMORY_TM_TOTAL	totals line; <<1>> currency name, <<2>> needed, <<3>> you have | one line | transmute station
+FURYSARMORY_TM_GO	button | short | transmute station
+FURYSARMORY_TM_GO_TIP	button tooltip | wraps | transmute station
+FURYSARMORY_TM_NOTHING	chat message | one line | transmute station
+FURYSARMORY_TM_WORKING	text under the title while it works; <<1>> number, <<2>> total, <<3>> piece | one line | transmute station
+FURYSARMORY_TM_STOPPED	chat message; <<1>> piece, <<2>> the game's reason | one line | transmute station
+FURYSARMORY_TM_DONE	chat message; <<1>> done, <<2>> picked | one line | transmute station
+FURYSARMORY_TM_NO_ANSWER	reason in the stopped message | short | transmute station
+FURYSARMORY_TM_STOP_TIP	button tooltip | wraps | transmute station
+FURYSARMORY_TM_STOPPING	text under the title after Stop | one line | transmute station
+FURYSARMORY_TM_STOP_REASON	reason in the stopped message | short | transmute station
+FURYSARMORY_TM_MOVED	reason in the stopped message | short | transmute station
+FURYSARMORY_TM_GLYPH_BAG	enchant row, right side | one line | glyphs
+FURYSARMORY_TM_GLYPH_BANK	enchant row, right side | wraps | glyphs
+FURYSARMORY_TM_GLYPH_MAKE	enchant row, right side | wraps | glyphs
+FURYSARMORY_TM_GLYPH_HAND	enchant row, right side | wraps | glyphs
+FURYSARMORY_TM_GLYPH_ON	chat message; <<1>> enchant, <<2>> piece | one line | glyphs
+FURYSARMORY_TM_GLYPH_QUEUED_1	chat message | one line | glyphs
+FURYSARMORY_TM_GLYPH_QUEUED_N	chat message; <<1>> count (2 or more) | one line | glyphs
+FURYSARMORY_TM_SETTING_HEAD	settings header and summary line | one line | transmute station
+FURYSARMORY_TM_SETTING_DESC	settings description | wraps | transmute station
+FURYSARMORY_TM_SETTING_BOX	settings checkbox label | ~45 chars, wraps | transmute station
+FURYSARMORY_TM_SETTING_TIP	settings checkbox tooltip | wraps | transmute station
+FURYSARMORY_TM_QUALITY	drop-down choice; <<1>> quality name, <<2>> improvement materials (e.g. 2 Hemming, 3 Embroidery) | one line | reconstruct quality
+FURYSARMORY_TM_QUALITY_FREE	drop-down choice; <<1>> quality name | one line | reconstruct quality
+FURYSARMORY_TM_QUALITY_TIP	drop-down tooltip | wraps | reconstruct quality
+FURYSARMORY_TM_ALL_QUALITY	prefix of a drop-down (ends with a space) | short | reconstruct quality
+FURYSARMORY_TM_ALL_MIXED	drop-down value when the pieces have different qualities | one word | reconstruct quality
+FURYSARMORY_TM_ALL_QUALITY_TIP	drop-down tooltip | wraps | reconstruct quality
+FURYSARMORY_NEWBASE_NO_ROOM	checklist Armory row, added after "You are on its base"; <<1>> mundus | 2 lines | new base
+FURYSARMORY_ENCHANT_FIX_TITLE	pop-up title after a load | short | glyphs
+FURYSARMORY_ENCHANT_FIX_ASK_1	pop-up text after a load, one piece | wraps | glyphs
+FURYSARMORY_ENCHANT_FIX_ASK_N	pop-up text after a load; <<1>> count (2 or more) | wraps | glyphs
+FURYSARMORY_ENCHANT_FIX_LINE	pop-up line; <<1>> gear slot, <<2>> enchant it has, <<3>> enchant the build wants | one line | glyphs
+FURYSARMORY_ENCHANT_FIX_YES	pop-up button | ~16 chars | glyphs
+FURYSARMORY_CC_GAPS_NAME	Command Center tile name | ~25 chars | load not complete
+FURYSARMORY_CC_GAPS_LINE	card line; <<1>> build name, <<2>> step names | one line | load not complete
+FURYSARMORY_CC_GAPS_STEP	hover line; <<1>> checklist step name, <<2>> what is left | wraps | load not complete
+FURYSARMORY_CC_GAPS_NONE	card line | one line | load not complete
+FURYSARMORY_CC_GAPS_TIP	tile hover text | wraps | load not complete
+FURYSARMORY_CC_FINISH	Command Center button | ~72 px, font shrinks | load not complete
+FURYSARMORY_CC_FINISH_TIP	button hover text | one line | load not complete
+FURYSARMORY_CC_DISMISS	tile menu item | ~30 chars | load not complete
+FURYSARMORY_CC_BACK_NAME	Command Center tile name | ~25 chars | gear storage
+FURYSARMORY_CC_BACK_LINE	card line; <<1>> count | one line, label form | gear storage
+FURYSARMORY_CC_BACK_NONE	card line | one line | gear storage
+FURYSARMORY_CC_BACK_TIP	tile hover text | wraps | gear storage
+FURYSARMORY_CC_CALL_BANKER	Command Center button | ~72 px, font shrinks | gear storage
+FURYSARMORY_CC_CALL_BANKER_TIP	button hover text | one line | gear storage
+FURYSARMORY_CC_MAKE_NAME	Command Center tile name | ~25 chars | crafting queue
+FURYSARMORY_CC_MAKE_CRAFT	card line part; <<1>> count | short, label form | crafting queue
+FURYSARMORY_CC_MAKE_GLYPHS	card line part; <<1>> count | short, label form | glyph queue
+FURYSARMORY_CC_MAKE_NONE	card line | one line | crafting queue
+FURYSARMORY_CC_MAKE_TIP	tile hover text | wraps | crafting queue
+FURYSARMORY_CC_SETUP_NAME	Command Center tile name | ~25 chars | Set up my bases guide
+FURYSARMORY_CC_SETUP_LINE	card line | one line | Set up my bases guide
+FURYSARMORY_CC_SETUP_NONE	card line | one line | Set up my bases guide
+FURYSARMORY_CC_SETUP_TIP	tile and button hover text | one line | Set up my bases guide
+FURYSARMORY_CC_RESUME	Command Center button | ~72 px, font shrinks | Set up my bases guide
+FURYSARMORY_CC_PASS_NAME	Command Center tile name | ~25 chars | passives never read
+FURYSARMORY_CC_PASS_LINE	card line; <<1>> count, <<2>> build names | one line, label form | passives never read
+FURYSARMORY_CC_PASS_NONE	card line | one line | passives never read
+FURYSARMORY_CC_PASS_TIP	tile hover text | wraps | passives never read
+FURYSARMORY_CC_FIX	Command Center button | ~72 px, font shrinks | passives never read
+FURYSARMORY_CC_PASS_ACTION_TIP	button hover text | one line | passives never read
+FURYSARMORY_CC_ENCH_NAME	Command Center tile name | ~25 chars | glyphs
+FURYSARMORY_CC_ENCH_LINE	card line; <<1>> build name, <<2>> count | one line, label form | glyphs
+FURYSARMORY_CC_ENCH_NONE	card line | one line | glyphs
+FURYSARMORY_CC_ENCH_TIP	tile hover text | wraps | glyphs
+FURYSARMORY_CC_ENCH_ACTION_TIP	button hover text | one line | glyphs
