@@ -643,13 +643,19 @@ function A.HubString(var)
     local points = {}
     for _, e in ipairs(A.Spent(s) or {}) do points[#points + 1] = e.id .. ":" .. e.p end
     f[12] = #points > 0 and table.concat(points, ",") or "0"
+    -- 2026.12.21.29: the enchant goes out as its GLYPH item id, the way ESO-Hub's own codes write
+    -- it (was the enchant id, as Combat Metrics writes it; ESO-Hub and other readers want glyphs)
+    local function Glyph(en)
+        local glyph = A.GlyphFor(EnchantKind(en))
+        return glyph or en or 0
+    end
     local gear = {}
     if s.hubGear then
-        for _, d in ipairs(s.hubGear) do gear[#gear + 1] = table.concat({ d.e, d.t, d.set, d.tr, d.en }, ":") end
+        for _, d in ipairs(s.hubGear) do gear[#gear + 1] = table.concat({ d.e, d.t, d.set, d.tr, Glyph(d.en) }, ":") end
     else
         for _, g in ipairs(s.gear or {}) do
             local d = A.HubPiece(g.e, g.link)
-            gear[#gear + 1] = table.concat({ d.e, d.t, d.set, d.tr, d.en }, ":")
+            gear[#gear + 1] = table.concat({ d.e, d.t, d.set, d.tr, Glyph(d.en) }, ":")
         end
     end
     f[13] = #gear > 0 and table.concat(gear, ",") or "0"

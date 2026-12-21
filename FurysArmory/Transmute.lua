@@ -64,6 +64,11 @@ local GLYPH = {
 
 local function KindName(kind) return Clean(GetString("SI_ENCHANTMENTSEARCHCATEGORYTYPE", kind)) end
 
+-- 2026.12.21.29: the glyph item id for an enchant kind (the ESO-Hub export writes glyph ids)
+function A.GlyphFor(kind)
+    return kind and GLYPH[kind]
+end
+
 -- A piece by its unique id, worn or in the bag (the only places a glyph can go on).
 local function FindByUid(u)
     for _, bag in ipairs({ BAG_WORN, BAG_BACKPACK }) do
