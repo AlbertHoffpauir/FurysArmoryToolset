@@ -180,6 +180,11 @@ local kindCache = {}
 local function EnchantKind(id)
     if not id or id == 0 then return nil end
     if kindCache[id] ~= nil then return kindCache[id] or nil end
+    -- a worn piece with Prismatic Regeneration: its enchant id answers no category either
+    if id == 179 then
+        kindCache[id] = ENCHANTMENT_SEARCH_CATEGORY_PRISMATIC_REGEN
+        return kindCache[id]
+    end
     local kind = GetEnchantSearchCategoryType(id)
     if not kind or kind == ENCHANTMENT_SEARCH_CATEGORY_NONE then
         local enchantId = GetItemLinkDefaultEnchantId(string.format(GLYPH_LINK, id))
@@ -237,9 +242,8 @@ local function Differs(d, link)
     if set ~= d.set then
         -- the perfected and plain versions of a set are close matches
         if d.set == 0 or set == 0 then return nil end
-        local a = (Clean(GetItemSetName(set)):gsub("^Perfected ", ""))
-        local b = (Clean(GetItemSetName(d.set)):gsub("^Perfected ", ""))
-        if a ~= b then return nil end
+        local a, b = GetItemSetUnperfectedSetId(set), GetItemSetUnperfectedSetId(d.set)
+        if (a > 0 and a or set) ~= (b > 0 and b or d.set) then return nil end
     end
     -- 2026.12.21.05 (Albert: yes): another weapon type is no match (an Ice Staff stood in for a
     -- Lightning Staff); it shows as missing in the Missing gear list instead

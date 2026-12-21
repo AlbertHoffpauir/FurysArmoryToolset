@@ -291,6 +291,12 @@ local function BaseLines(base, early)
     local mundusOk = early or #(base.mundus or {}) == 0 or MundusKey(A.LiveMundus()) == MundusKey(base.mundus)
     local spent = not (s.keep and not early) and (SpentSkills() > 0 or SpentAttributes() > 0 or SpentChampion() > 0)
     local empty = spent and EmptySource(base.curse) or nil
+    -- a slot that would bring spent points back is not loaded for its mundus while an empty slot
+    -- clears them: the two loads would undo each other for ever
+    if both and empty and both ~= empty then
+        local sk, at, cp = SlotSpent(both)
+        if (sk or 0) + (at or 0) + (cp or 0) > 0 then both = nil end
+    end
     if live == base.curse then
         out[#out + 1] = { key = "curse", done = true, text = zo_strformat(GetString(SI_ARMORY_CURSE_TYPE_LABEL), curseName) }
     else
@@ -801,13 +807,19 @@ local function Start()
     A.BackupArmory(true)
     A.ArmoryToVariations()
     -- what you have on now, every passive included
+    -- an earlier "Before base setup" is never replaced (a second run would overwrite it with a
+    -- character that has no points left): the new one gets a number
     local name = GetString(FURYSARMORY_SETUP_BEFORE_NAME)
-    for id, var in pairs(c.vars) do
-        if var.name == name then c.vars[id] = nil end
+    local taken = {}
+    for _, var in pairs(c.vars) do taken[var.name] = true end
+    local try, n = name, 1
+    while taken[try] do
+        n = n + 1
+        try = name .. " " .. n
     end
     local id = c.nextId
     c.nextId = id + 1
-    c.vars[id] = { name = name, snap = A.Capture(), at = os.time() }
+    c.vars[id] = { name = try, snap = A.Capture(), at = os.time(), keep = "bag" }
     s.beforeId = id
     -- a curse you carry that no armory build holds: its base comes first
     local live = GetPlayerCurseType()
@@ -1265,6 +1277,8 @@ function A.SetupOneBase(curse, mundus, loadId)
     local function Go()
         Start()
         local s = S()
+        -- one base only: no extra "your curse first" save into the same slot or for the same curse
+        if s.early and (s.early.curse == curse or s.early.slot == slot) then s.early = nil end
         s.oneBase, s.loadId = true, loadId
         s.plan = { { curse = curse, mundus = mundus, slot = slot, names = { (A.Var(loadId) or {}).name } } }
         A.ShowSetup()

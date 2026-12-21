@@ -12,7 +12,7 @@ local built, win, targetId
 local started, finished, lastNotes, closeAt
 local rows = {}
 local nowBtn, travelBtn, bankerBtn, listBtn, newBaseBtn, craftBtn, cancelCraftBtn
-local fixAskedFor  -- 2026.12.21.30: the variation whose wrong enchants were asked about this session
+local fixAsked = {}  -- 2026.12.21.30: the variation whose wrong enchants were asked about this session
 local craftedFor   -- 2026.12.21.21: the variation whose missing crafted pieces were queued this session
 -- 2026.12.21.05: declared up here, so the Missing gear list button reads it (it read a nil global)
 local st, lastLook, lastSigns, lastSignsAt = nil, 0, nil, 0
@@ -681,8 +681,8 @@ local function Draw()
     end
     -- 2026.12.21.30 (Albert: "never asked me to update my enchantments"): once the load is done,
     -- worn pieces with another enchant than the build wants get one question per variation
-    if finished and not load and fixAskedFor ~= targetId and st.gear and st.gear.state == "done" then
-        fixAskedFor = targetId   -- looked at once per variation per session
+    if finished and not load and not fixAsked[targetId] and st.gear and st.gear.state == "done" then
+        fixAsked[targetId] = true   -- looked at once per variation per session
         local fixes = A.EnchantFixes(var.snap)
         if #fixes > 0 then
             local ask = #fixes == 1 and GetString(FURYSARMORY_ENCHANT_FIX_ASK_1) or zo_strformat(GetString(FURYSARMORY_ENCHANT_FIX_ASK_N), #fixes)

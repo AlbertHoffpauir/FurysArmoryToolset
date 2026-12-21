@@ -202,6 +202,7 @@ function A.SharedUpdate(id, done)
         local snap = A.Capture()
         if A.LookOn() then snap.look = A.LookCapture() else snap.look = var.snap.look end
         if A.QuickOn() then snap.quick = A.QuickCapture() else snap.quick = var.snap.quick end
+        snap.noNear = var.snap.noNear
         var.snap, var.at = A.ToShared(snap), os.time()
         var.class, var.who = GetUnitClassId("player"), GetUnitName("player")
         A.Char().current = id

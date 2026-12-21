@@ -82,9 +82,13 @@ end
 -- The best glyph in your bag for a piece: right enchant, fits the piece, the piece's quality first.
 local function FindGlyph(bag, slot, g)
     local best, bestScore
+    -- a glyph's item id is the same at every level: one below the piece's level would replace a
+    -- full-strength enchant with a weak one, so it is never used
+    local pieceCP = GetItemLinkRequiredChampionPoints(GetItemLink(bag, slot))
     for s = 0, GetBagSize(BAG_BACKPACK) - 1 do
         local link = GetItemLink(BAG_BACKPACK, s)
-        if link ~= "" and GetItemLinkItemId(link) == GLYPH[g.k] and CanItemTakeEnchantment(bag, slot, BAG_BACKPACK, s) then
+        local _, glyphCP = GetItemLinkGlyphMinLevels(link)
+        if link ~= "" and GetItemLinkItemId(link) == GLYPH[g.k] and (glyphCP or 0) >= pieceCP and CanItemTakeEnchantment(bag, slot, BAG_BACKPACK, s) then
             local q = GetItemLinkFunctionalQuality(link)
             local score = (q == g.q and 100 or 0) + q
             if not best or score > bestScore then best, bestScore = s, score end
@@ -478,7 +482,7 @@ local function Collect(snap)
             row.opts[#row.opts + 1] = { kind = "retrait", cost = cost, cur = rcur }
         end
         if not piece then row.why = link end
-        row.name = f.item and Clean(GetItemLinkName(f.item.link)) or (link and Clean(GetItemLinkName(link))) or A.HubPieceText(d)
+        row.name = f.item and Clean(GetItemLinkName(f.item.link)) or (piece and Clean(GetItemLinkName(link))) or A.HubPieceText(d)
         if f.item then
             row.want = f.why
         else
@@ -669,6 +673,7 @@ local function Draw_()
                     why:ClearAnchors()
                     why:SetAnchor(TOPLEFT, win, TOPLEFT, 24 + LEFT_W + 12, y + 8)
                     why:SetDimensions(WIN_W - LEFT_W - 60, ROW_H - 10)
+                    why:SetColor(T().BAD:UnpackRGBA())
                     why:SetText(row.why or "")
                     why:SetHidden(false)
                 end
@@ -772,6 +777,7 @@ local function Build()
 end
 
 function A.HideTransmute()
+    if run then run.stop = true end   -- closing the window stops before the next piece
     if win then win:SetHidden(true) end
 end
 
@@ -787,6 +793,7 @@ end
 
 function A.ShowTransmute(quiet)
     if not A.IsOn() then return end
+    if run then return end   -- still working: the list on screen is the one being worked through
     local c = A.Char()
     local var = c.current and A.Var(c.current)
     if not var then
@@ -835,6 +842,7 @@ local function Finish(stopText)
     zo_callLater(function() A.GlyphRun() end, 4000)
 end
 
+local tokenSeq = 0   -- one count for every run, so an old run's 15 s timer never matches a new run
 local Step
 local function Next() zo_callLater(function() Step() end, 400) end
 
@@ -850,7 +858,8 @@ Step = function()
     local job = run.list[run.i]
     if not job then Finish() return end
     if run.stop then Finish(GetString(FURYSARMORY_TM_STOP_REASON)) return end   -- names the first piece not made
-    run.token = (run.token or 0) + 1
+    tokenSeq = tokenSeq + 1
+    run.token = tokenSeq
     Hint(zo_strformat(GetString(FURYSARMORY_TM_WORKING), run.i, #run.list, job.row.name))
     if job.kind == "retrait" then
         local bag, slot = job.row.item.bag, job.row.item.slot
@@ -870,7 +879,7 @@ end
 local function OnRetrait(_, code)
     local job = run and run.list[run.i]
     if not job or job.kind ~= "retrait" then return end
-    run.token = run.token + 1
+    run.token = nil
     if code ~= RETRAIT_RESPONSE_SUCCESS then Finish(Clean(GetString("SI_RETRAITRESPONSE", code))) return end
     run.done = run.done + 1
     EnchantCheck(job.bag, job.slot, job.row.d)
@@ -880,7 +889,7 @@ end
 local function OnRebuild(_, code)
     local job = run and run.list[run.i]
     if not job or job.kind ~= "rebuild" then return end
-    run.token = run.token + 1
+    run.token = nil
     if code ~= RECONSTRUCT_RESPONSE_SUCCESS then Finish(Clean(GetString("SI_RECONSTRUCTRESPONSE", code))) return end
     run.done = run.done + 1
     -- the new piece: in the bag now, not there before, right set and slot

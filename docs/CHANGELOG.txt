@@ -1,3 +1,8 @@
+2026.12.21.32
+- Full code review, fixes: "Set up my bases" no longer deletes an older "Before base setup" variation (it keeps both); a base source with points in it is skipped when an empty one exists (a load could repeat without end); imported builds are matched again when gear is loaded after a transmute or craft; "Exact only" is kept when a variation is updated or shared and is honored by the match at save.
+- Transmute window: a glyph below the piece's level is never used; closing the window stops the run; an answer from an older run can't move the next one; a row with no piece shows its slot.
+- Enchant question asked once per variation (was once per session for all); perfected and plain versions of a set compare as the same set; Delete always removes the variation you clicked; "From armory" in Backup reuses its earlier copy instead of adding another.
+
 2026.12.21.31
 - Variations and Gear sets: each piece shows its enchant after its trait (for example "Spell Power Cure Robe, Divines, Magicka").
 

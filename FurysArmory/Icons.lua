@@ -12,6 +12,7 @@ local function Clean(text) return zo_strformat("<<1>>", text or "") end
 -- the gear and champion columns are each half of it.
 local PANE_W = 330
 local COL = 166
+local pane                -- the container in the side panel's scroll child
 function A.SetIconsWidth(w)
     PANE_W = w
     COL = zo_floor(w / 2)
@@ -24,7 +25,6 @@ local PIECE = 38          -- a gear piece
 local PIECE_ROW = 42
 local HEAD_H = 22
 
-local pane                -- the container in the side panel's scroll child
 local pool = { labels = {}, cells = {} }
 local used = { labels = 0, cells = 0 }
 

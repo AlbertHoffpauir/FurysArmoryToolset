@@ -821,7 +821,7 @@ function A.Describe(s, where, icons, allScribed)
     -- 2026.12.16.01 (EH6): an ESO-Hub variation names its pieces by description; the piece of
     -- yours that fits best is shown under each (orange: a close match)
     if s.hubGear then
-        local _, rows = A.HubMatch(s.hubGear)
+        local _, rows = A.HubMatch(s.hubGear, nil, s.noNear)
         for _, row in ipairs(rows) do
             lines[#lines + 1] = "   " .. A.SlotName(row.d.e) .. ": " .. A.HubPieceText(row.d)
             if not row.item then

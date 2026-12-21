@@ -404,8 +404,8 @@ local function Build()
             rows[i] = r
         end
     end
-    MakeRows(foreignRows, "foreign", GetString(FURYSARMORY_FOREIGN))
-    MakeRows(ownRows, "own", GetString(FURYSARMORY_OWN))
+    MakeRows(foreignRows, "foreign", "Foreign")
+    MakeRows(ownRows, "own", "Own")
     summary = Label("FurysArmoryLinesSummary", T().FONT_BODY, T().TEXT)
     summary:SetWidth(584)
     tipText = Label("FurysArmoryLinesTip", T().FONT_SMALL, T().MUTED)

@@ -409,7 +409,8 @@ end
 DoSkills = function()
     local target, live = job.target, A.Capture()
     local needRespec = A.NeedsRespec(target, live)
-    if target.partial and needRespec then
+    if target.partial and needRespec and not job.partialNoted then
+        job.partialNoted = true
         job.notes[#job.notes + 1] = GetString(FURYSARMORY_MADE_FROM_AN_ARMORY_BUILD_YOUR)
     end
     -- 2026.12.17.07: the game's respec cooldown is still running (an armory load or an earlier
@@ -1193,7 +1194,8 @@ function A.Load(id, skip, startGear)
     c.undo = { snap = A.Capture(), at = os.time(), from = c.current }
     -- 2026.12.15.47: at an open bank or chest the gear goes first. The skill respec opens the Skills
     -- window, which closes the bank, and the pieces in it would have been left waiting.
-    local steps = STEPS
+    local steps = {}   -- a copy: a load reorders its own list, never the shared one
+    for i, step in ipairs(STEPS) do steps[i] = step end
     if A.StorageOn() and #A.OpenBags() > 0 then steps = { "gear", "champion", "skills", "attributes", "role" } end
     -- 2026.12.17.22: a build from Account Sync saved no attributes: yours stay as they are
     if target.noAttr then
@@ -1233,6 +1235,8 @@ function A.LoadGear(id)
     local c = A.Char()
     local var = A.Var(id)
     if not var then return end
+    -- an imported variation picks its pieces again first, so a piece just made or crafted is found
+    if var.snap and var.snap.hubGear then A.HubResolve(var.snap) end
     job = { gearOnly = true, steps = { "gear" }, stepNotes = {}, before = A.Capture(), id = id, name = var.name, target = A.VarSnap(var), step = 0,
             notes = {}, did = {}, started = GetFrameTimeSeconds(), back = (c.pending and c.pending.back) or {} }
     Next()

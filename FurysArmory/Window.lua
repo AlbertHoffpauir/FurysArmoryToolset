@@ -639,6 +639,7 @@ local function SaveOver()
     local added = A.NewPoints(var.snap, now)
     local text = zo_strformat(GetString(FURYSARMORY_UPDATE_WITH_WHAT_YOU_HAVE_ON_NOW), tostring(var.name), table.concat(changes, "\n"))
     T().Confirm(GetString(FURYSARMORY_UPDATE_2), text, GetString(FURYSARMORY_UPDATE_2), function()
+        now.noNear = var.snap.noNear   -- its Near matches choice stays
         var.snap, var.at = now, os.time()
         A.Char().current = id
         A.Msg(zo_strformat(GetString(FURYSARMORY_UPDATED_3), tostring(var.name), table.concat(changes, "; ")))
@@ -691,11 +692,12 @@ local function Delete()
     end
     local var = picked and Vars()[picked]
     if not var then return end
+    local id = picked   -- the one the question names, whatever is picked when you answer
     T().Confirm(GetString(FURYSARMORY_DELETE), zo_strformat(GetString(FURYSARMORY_DELETE_THIS_CANT_BE_UNDONE), tostring(var.name)), GetString(FURYSARMORY_DELETE), function()
-        Vars()[picked] = nil
-        if A.Char().current == picked then A.Char().current = nil end
+        Vars()[id] = nil
+        if A.Char().current == id then A.Char().current = nil end
         A.Msg(zo_strformat(GetString(FURYSARMORY_DELETED_2), tostring(var.name)))
-        picked = nil
+        if picked == id then picked = nil end
         ShowPicked()
         A.RefreshWindow()
     end, nil, "danger")

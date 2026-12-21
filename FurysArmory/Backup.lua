@@ -212,9 +212,18 @@ function A.ArmoryToVariations()
         table.insert(bases[key].names, name)
         local blank = IsBlank(snap)
         if blank then name = GetString(FURYSARMORY_BLANK) end
+        -- the copy made from the armory first (also the "(armory)" one made beside your own
+        -- variation of that name), then any variation of that name
         local found
+        local lower = zo_strlower(name)
         for id, var in pairs(c.vars) do
-            if zo_strlower(var.name) == zo_strlower(name) then found = id break end
+            local vn = zo_strlower(var.name)
+            if var.fromArmory and (vn == lower or vn == lower .. " (armory)") then found = id break end
+        end
+        if not found then
+            for id, var in pairs(c.vars) do
+                if zo_strlower(var.name) == lower then found = id break end
+            end
         end
         if blank and blankDone then
             -- one Blank is enough
