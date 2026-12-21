@@ -1254,3 +1254,8 @@ SafeAddString(FURYSARMORY_GEAR_LIST_HEAD, "Слот ·\tКомплект ·\tВ�
 SafeAddString(FURYSARMORY_GEAR_LIST_NOT_FOUND, "Не найдено", 1)
 SafeAddString(FURYSARMORY_GEAR_LIST_CLOSE, "Используется похожий (<<1>>): <<2>>", 1)
 SafeAddString(FURYSARMORY_GEAR_LIST_STEP, "Не найден предмет для: <<1>>. «Недостающее снаряжение» покажет, что изготовить или найти.", 1)
+
+-- 2026.12.21.03: an import's base holds the build's mundus
+SafeAddString(FURYSARMORY_HUB_NEW_BASE, "Своя основа", 1)
+SafeAddString(FURYSARMORY_HUB_BASE_TIP, "Вариант сохранён на основе <<1>>: ваше проклятие с Камнем Мундуса этой сборки. При загрузке вы узнаете, где получить <<2>>.", 1)
+SafeAddString(FURYSARMORY_HUB_MUNDUS_VISIT, "Камень Мундуса: <<1>>. Посетите этот камень или загрузите сборку из арсенала, в которой он есть.", 1)

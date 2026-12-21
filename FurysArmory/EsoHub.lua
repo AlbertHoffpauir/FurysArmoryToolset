@@ -381,7 +381,14 @@ function A.HubRead(text)
         if n and n ~= 0 then stones[#stones + 1] = StoneOf(GetAbilityName(n)) or Clean(GetAbilityName(n)) end
     end
     table.sort(stones)
-    if #stones > 0 then s.hubMundus = stones end
+    if #stones > 0 then
+        s.hubMundus = stones
+        -- 2026.12.21.03 (Albert: "it is listed under clean lady even though it should have the
+        -- ritual"): the base is your curse with the build's mundus, so the import and the load
+        -- checklist name the same stone
+        s.mundus = {}
+        for i, stone in ipairs(stones) do s.mundus[i] = stone end
+    end
     -- class lines
     for _, id in ipairs(Split(f[7] or "", ",")) do
         local n = Num(id)

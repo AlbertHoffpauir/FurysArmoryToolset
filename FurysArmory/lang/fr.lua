@@ -1254,3 +1254,8 @@ SafeAddString(FURYSARMORY_GEAR_LIST_HEAD, "Emplacement ·\tSet ·\tPoids ou arme
 SafeAddString(FURYSARMORY_GEAR_LIST_NOT_FOUND, "Introuvable", 1)
 SafeAddString(FURYSARMORY_GEAR_LIST_CLOSE, "Équivalent proche utilisé (<<1>>) : <<2>>", 1)
 SafeAddString(FURYSARMORY_GEAR_LIST_STEP, "Aucune pièce trouvée pour : <<1>>. « Équipement manquant » montre quoi fabriquer ou trouver.", 1)
+
+-- 2026.12.21.03: an import's base holds the build's mundus
+SafeAddString(FURYSARMORY_HUB_NEW_BASE, "Sa propre base", 1)
+SafeAddString(FURYSARMORY_HUB_BASE_TIP, "La variante est enregistrée sur la base <<1>> : votre malédiction avec la pierre de Mundus de ce build. Au chargement, on vous indique où obtenir <<2>>.", 1)
+SafeAddString(FURYSARMORY_HUB_MUNDUS_VISIT, "Mundus : <<1>>. Rendez-vous à cette pierre, ou chargez une configuration d'armurerie qui l'a.", 1)

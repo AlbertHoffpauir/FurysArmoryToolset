@@ -97,8 +97,9 @@ local function Lines(b)
     -- mundus
     if s.hubMundus then
         local same = A.MundusText(s.hubMundus) == A.MundusText(live.mundus)
-        Add(GetString(SI_STATS_MUNDUS_TITLE), A.MundusText(s.hubMundus), same and (GetString(FURYSARMORY_SAME_AS_YOUR_BASE)) or GetString(FURYSARMORY_NOT_YOUR_BASE), same and T().GOOD or T().ORANGE,
-            same and nil or (zo_strformat(GetString(FURYSARMORY_THE_VARIATION_IS_SAVED_ON_THE_BASE), tostring(A.BaseText(live)), tostring(A.MundusText(s.hubMundus)))))
+        -- 2026.12.21.03: the variation's base is your curse with this mundus
+        Add(GetString(SI_STATS_MUNDUS_TITLE), A.MundusText(s.hubMundus), same and (GetString(FURYSARMORY_SAME_AS_YOUR_BASE)) or GetString(FURYSARMORY_HUB_NEW_BASE), same and T().GOOD or T().ORANGE,
+            same and nil or (zo_strformat(GetString(FURYSARMORY_HUB_BASE_TIP), tostring(A.BaseText(s)), tostring(A.MundusText(s.hubMundus)))))
     else
         Add(GetString(SI_STATS_MUNDUS_TITLE), GetString(FURYSARMORY_NONE_IN_THE_BUILD), GetString(FURYSARMORY_YOUR_BASE_KEPT), T().MUTED)
     end

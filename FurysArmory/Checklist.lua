@@ -178,7 +178,10 @@ local function Evaluate(target, live)
     st.travel = false
     -- 2026.12.16.01/.02 (EH3, SB6): a build from ESO-Hub or another character names the mundus it
     -- was made with; a reminder only, never in the way of the load
-    if target.hubMundus and not target.anyBase and A.MundusText(live.mundus) ~= A.MundusText(target.hubMundus) then
+    -- 2026.12.21.03: an import's base holds the build's mundus, so this reminder is only for one
+    -- saved on another stone
+    if target.hubMundus and not target.anyBase and A.MundusText(target.mundus) ~= A.MundusText(target.hubMundus)
+        and A.MundusText(live.mundus) ~= A.MundusText(target.hubMundus) then
         st.mundus = { state = "skip", how = zo_strformat(GetString(FURYSARMORY_THIS_BUILD_WAS_MADE_WITH_VISIT_THAT), tostring(A.MundusText(target.hubMundus))) }
     elseif free then
         st.mundus = { state = "done", how = zo_strformat(GetString(FURYSARMORY_ANY_BASE_YOU_HAVE_2), tostring(A.MundusText(live.mundus))) }

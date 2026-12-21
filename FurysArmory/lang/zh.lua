@@ -1254,3 +1254,8 @@ SafeAddString(FURYSARMORY_GEAR_LIST_HEAD, "部位 ·\t套装 ·\t重量或武器
 SafeAddString(FURYSARMORY_GEAR_LIST_NOT_FOUND, "未找到", 1)
 SafeAddString(FURYSARMORY_GEAR_LIST_CLOSE, "正在使用近似装备（<<1>>）：<<2>>", 1)
 SafeAddString(FURYSARMORY_GEAR_LIST_STEP, "未找到装备：<<1>>。“缺少的装备”会显示需要制作或寻找的物品。", 1)
+
+-- 2026.12.21.03: an import's base holds the build's mundus
+SafeAddString(FURYSARMORY_HUB_NEW_BASE, "独立基础", 1)
+SafeAddString(FURYSARMORY_HUB_BASE_TIP, "此变体保存在基础<<1>>上：你的诅咒加上此配置的梦达思。加载时会告诉你在哪里获得<<2>>。", 1)
+SafeAddString(FURYSARMORY_HUB_MUNDUS_VISIT, "梦达思：<<1>>。前往该梦达思石，或加载带有它的军械库配置。", 1)

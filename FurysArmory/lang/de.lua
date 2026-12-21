@@ -1254,3 +1254,8 @@ SafeAddString(FURYSARMORY_GEAR_LIST_HEAD, "Platz ·\tSet ·\tGewicht oder Waffe 
 SafeAddString(FURYSARMORY_GEAR_LIST_NOT_FOUND, "Nicht gefunden", 1)
 SafeAddString(FURYSARMORY_GEAR_LIST_CLOSE, "Ähnliches Teil genutzt (<<1>>): <<2>>", 1)
 SafeAddString(FURYSARMORY_GEAR_LIST_STEP, "Kein Teil gefunden für: <<1>>. „Fehlende Ausrüstung“ zeigt, was herzustellen oder zu finden ist.", 1)
+
+-- 2026.12.21.03: an import's base holds the build's mundus
+SafeAddString(FURYSARMORY_HUB_NEW_BASE, "Eigene Basis", 1)
+SafeAddString(FURYSARMORY_HUB_BASE_TIP, "Die Variante ist auf der Basis <<1>> gespeichert: dein Fluch mit dem Mundus dieses Builds. Beim Laden erfährst du, wo du <<2>> bekommst.", 1)
+SafeAddString(FURYSARMORY_HUB_MUNDUS_VISIT, "Mundus: <<1>>. Besuche diesen Stein oder lade einen Arsenal-Build, der ihn hat.", 1)

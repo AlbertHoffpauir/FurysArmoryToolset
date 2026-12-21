@@ -10,7 +10,7 @@
 
 FurysArmory = {
     name    = "FurysArmory",
-    version = "2026.12.21.02",
+    version = "2026.12.21.03",
 }
 local A = FurysArmory
 local sv
@@ -27,6 +27,17 @@ function A.Char()
         sv.chars[id] = c
     end
     A.Wake(c)   -- 2026.12.15.48: a character is kept as text while it is not in use
+    -- 2026.12.21.03 (Albert): ESO-Hub imports saved before go to their build's mundus, once
+    if not c.hubBase then
+        c.hubBase = true
+        for _, var in pairs(c.vars or {}) do
+            local s = var.snap
+            if s and s.hub and not s.anyBase and s.hubMundus and #s.hubMundus > 0 and A.MundusText(s.mundus) ~= A.MundusText(s.hubMundus) then
+                s.mundus = {}
+                for i, stone in ipairs(s.hubMundus) do s.mundus[i] = stone end
+            end
+        end
+    end
     c.vars = c.vars or {}
     c.nextId = c.nextId or 1
     c.who = GetUnitName("player")

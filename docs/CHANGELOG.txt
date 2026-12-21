@@ -1,3 +1,7 @@
+2026.12.21.03
+- ESO-Hub imports: the new variation's base is your curse with the build's mundus (it used to be the base you were on). The load checklist now sends you to that mundus stone, or loads an armory build that has it, instead of asking for your old one back.
+- Imports saved before this version move to their build's mundus once.
+
 2026.12.21.02
 - Load checklist: the Missing gear list button moved to the bottom line, next to Close (it covered the Gear title).
 

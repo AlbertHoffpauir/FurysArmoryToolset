@@ -1254,3 +1254,8 @@ SafeAddString(FURYSARMORY_GEAR_LIST_HEAD, "部位 ·\tセット ·\t重さまた
 SafeAddString(FURYSARMORY_GEAR_LIST_NOT_FOUND, "見つかりません", 1)
 SafeAddString(FURYSARMORY_GEAR_LIST_CLOSE, "近いものを使用中(<<1>>): <<2>>", 1)
 SafeAddString(FURYSARMORY_GEAR_LIST_STEP, "装備が見つかりません: <<1>>。「不足装備リスト」で作成・入手するものを確認できます。", 1)
+
+-- 2026.12.21.03: an import's base holds the build's mundus
+SafeAddString(FURYSARMORY_HUB_NEW_BASE, "専用のベース", 1)
+SafeAddString(FURYSARMORY_HUB_BASE_TIP, "このバリエーションはベース<<1>>に保存されます: あなたの呪いとこのビルドのムンダスです。読み込むと<<2>>の入手場所が表示されます。", 1)
+SafeAddString(FURYSARMORY_HUB_MUNDUS_VISIT, "ムンダス: <<1>>。その石を訪れるか、それを持つ武装ビルドを読み込んでください。", 1)

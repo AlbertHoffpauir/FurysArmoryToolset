@@ -1260,3 +1260,8 @@ ZO_CreateStringId("FURYSARMORY_GEAR_LIST_HEAD", "Slot ·\tSet ·\tWeight or weap
 ZO_CreateStringId("FURYSARMORY_GEAR_LIST_NOT_FOUND", "Not found") -- last column of the list: you have no such piece | short | missing gear list
 ZO_CreateStringId("FURYSARMORY_GEAR_LIST_CLOSE", "Close match in use (<<1>>): <<2>>") -- last column of the list; <<1>> what differs (other trait, other weapon...), <<2>> the item used | no limit | missing gear list
 ZO_CreateStringId("FURYSARMORY_GEAR_LIST_STEP", "No piece found for: <<1>>. Missing gear list shows what to craft or find.") -- checklist step text, Gear row; <<1>> slot list | 3 lines max | missing gear list
+
+-- 2026.12.21.03: an import's base holds the build's mundus
+ZO_CreateStringId("FURYSARMORY_HUB_NEW_BASE", "Its own base") -- ESO-Hub import window, summary table status column (orange), mundus row | ~20 chars | mundus, bases
+ZO_CreateStringId("FURYSARMORY_HUB_BASE_TIP", "The variation is saved on the base <<1>>: your curse with this build's mundus. Loading it tells you where to get <<2>>.") -- tooltip on the mundus row of the ESO-Hub import window; <<1>> A.BaseText (curse, mundus), <<2>> mundus name | no limit | mundus, bases
+ZO_CreateStringId("FURYSARMORY_HUB_MUNDUS_VISIT", "Mundus: <<1>>. Visit that stone, or load an armory build that has it.") -- side panel line for an imported build when you don't have its mundus; <<1>> mundus name | wraps | mundus

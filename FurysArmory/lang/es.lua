@@ -1254,3 +1254,8 @@ SafeAddString(FURYSARMORY_GEAR_LIST_HEAD, "Ranura ·\tConjunto ·\tPeso o arma �
 SafeAddString(FURYSARMORY_GEAR_LIST_NOT_FOUND, "No encontrado", 1)
 SafeAddString(FURYSARMORY_GEAR_LIST_CLOSE, "Se usa una pieza casi igual (<<1>>): <<2>>", 1)
 SafeAddString(FURYSARMORY_GEAR_LIST_STEP, "No se encontró pieza para: <<1>>. «Equipo que falta» muestra qué fabricar o encontrar.", 1)
+
+-- 2026.12.21.03: an import's base holds the build's mundus
+SafeAddString(FURYSARMORY_HUB_NEW_BASE, "Su propia base", 1)
+SafeAddString(FURYSARMORY_HUB_BASE_TIP, "La variante se guarda en la base <<1>>: tu maldición con el mundus de esta build. Al cargarla se te indica dónde conseguir <<2>>.", 1)
+SafeAddString(FURYSARMORY_HUB_MUNDUS_VISIT, "Mundus: <<1>>. Visita esa piedra o carga una build de la armería que lo tenga.", 1)
