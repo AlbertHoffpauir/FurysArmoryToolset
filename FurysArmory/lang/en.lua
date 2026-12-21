@@ -1265,6 +1265,13 @@ ZO_CreateStringId("FURYSARMORY_GEAR_HOW_REBUILD_ANY", "Reconstruct it at a Trans
 ZO_CreateStringId("FURYSARMORY_GEAR_HOW_TURN_ON", "Turn on Fury's Armory Toolset settings > Transmute station > Help at the transmute station, and it does this for you.") -- added to the how-to text when the transmute help is off | wraps | missing gear list
 ZO_CreateStringId("FURYSARMORY_GEAR_STEP_REBUILD_1", "1 missing piece can be reconstructed at a Transmute Station.") -- Gear row, added after the step text | wraps | load checklist
 ZO_CreateStringId("FURYSARMORY_GEAR_STEP_REBUILD_N", "<<1>> missing pieces can be reconstructed at a Transmute Station.") -- Gear row, added after the step text; <<1>> count (2 or more) | wraps | load checklist
+ZO_CreateStringId("FURYSARMORY_CRAFT_BTN", "Craft missing pieces") -- button on the checklist's bottom line | ~22 chars | crafting
+ZO_CreateStringId("FURYSARMORY_CRAFT_TIP", "Queues the missing pieces of crafted sets: CP160, the build's trait and weight, the saved quality (else Legendary), in the style you have the most style stones for. They are made at the set's crafting stations, then go on by themselves.") -- button tooltip | wraps | crafting
+ZO_CreateStringId("FURYSARMORY_CRAFT_QUEUED_1", "1 missing piece waits for its set's crafting station.") -- chat message | one line | crafting
+ZO_CreateStringId("FURYSARMORY_CRAFT_QUEUED_N", "<<1>> missing pieces wait for their set's crafting stations.") -- chat message; <<1>> count (2 or more) | one line | crafting
+ZO_CreateStringId("FURYSARMORY_CRAFT_DONE", "The crafted pieces are made. They go on now, and their glyphs after them.") -- chat message | one line | crafting
+ZO_CreateStringId("FURYSARMORY_GEAR_STEP_CRAFT_1", "1 missing piece is from a crafted set: Craft missing pieces queues it.") -- Gear row, added after the step text | wraps | crafting
+ZO_CreateStringId("FURYSARMORY_GEAR_STEP_CRAFT_N", "<<1>> missing pieces are from crafted sets: Craft missing pieces queues them.") -- Gear row, added after the step text; <<1>> count (2 or more) | wraps | crafting
 ZO_CreateStringId("FURYSARMORY_GEAR_LIST_HEAD", "Slot ·\tSet ·\tWeight or weapon ·\tTrait ·\tEnchant ·\tQuality ·\tNote") -- header line of the copied list; keep " ·\t" between the 7 columns | no limit | missing gear list
 ZO_CreateStringId("FURYSARMORY_GEAR_LIST_NOT_FOUND", "Not found") -- last column of the list: you have no such piece | short | missing gear list
 ZO_CreateStringId("FURYSARMORY_GEAR_LIST_CLOSE", "Close match in use (<<1>>): <<2>>") -- last column of the list; <<1>> what differs (other trait, other weapon...), <<2>> the item used | no limit | missing gear list

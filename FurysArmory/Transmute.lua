@@ -101,10 +101,23 @@ local function GlyphWhere(kind)
 end
 
 local llc, queued = nil, {}
+local OnCrafted   -- below: a piece Fury's Armory Toolset asked for came out of the station
+-- 2026.12.21.21: every style you know may be used for crafted pieces; LibLazyCrafting picks the
+-- one you have the most style stones for
+local function StyleTable()
+    local t = {}
+    for i = 1, GetNumValidItemStyles() do
+        local id = GetValidItemStyleId(i)
+        if id and id > 0 then t[id] = true end
+    end
+    return t
+end
 local function Crafter()
     if not LibLazyCrafting then return nil end
-    -- registered the first time a glyph is needed, never before (off means off)
-    if not llc then llc = LibLazyCrafting:AddRequestingAddon("FurysArmory", true, function() end) end
+    -- registered the first time a glyph or piece is needed, never before (off means off)
+    if not llc then
+        llc = LibLazyCrafting:AddRequestingAddon("FurysArmory", true, function(...) if OnCrafted then OnCrafted(...) end end, nil, StyleTable)
+    end
     return llc
 end
 
@@ -195,6 +208,95 @@ local function EnchantCheck(bag, slot, d)
     local c = A.Char()
     c.glyphs = c.glyphs or {}
     c.glyphs[#c.glyphs + 1] = { u = Id64ToString(GetItemUniqueId(bag, slot)), k = want, q = GetItemLinkFunctionalQuality(link) }
+end
+
+local crafting = {}   -- reference -> description, for the pieces asked for this session
+local craftCount = 0
+OnCrafted = function(event, _, result)
+    if event ~= LLC_CRAFT_SUCCESS or type(result) ~= "table" or not result.reference then return end
+    local d = crafting[result.reference]
+    if not d then return end
+    crafting[result.reference] = nil
+    if result.bag and result.slot then EnchantCheck(result.bag, result.slot, d) end
+    if next(crafting) == nil then
+        A.Msg(GetString(FURYSARMORY_CRAFT_DONE))
+        local id = A.Char().current
+        if id then zo_callLater(function() A.LoadGear(id) end, 500) end
+        zo_callLater(function() A.GlyphRun() end, 4000)
+    end
+end
+
+------------------------------------------------------------------------------
+-- 2026.12.21.21 (Albert: "I still want to build missing crafted sets if they are missing"; card:
+-- "Fury's own queue"): missing pieces of crafted sets are queued with LibLazyCrafting and made at
+-- the set's crafting stations; they go on when made, and their glyphs after them.
+------------------------------------------------------------------------------
+local ARMOR_PATTERN = {
+    [EQUIP_SLOT_CHEST] = 1, [EQUIP_SLOT_FEET] = 2, [EQUIP_SLOT_HAND] = 3, [EQUIP_SLOT_HEAD] = 4,
+    [EQUIP_SLOT_LEGS] = 5, [EQUIP_SLOT_SHOULDERS] = 6, [EQUIP_SLOT_WAIST] = 7,
+}
+local JEWELRY_PATTERN = { [EQUIP_SLOT_NECK] = 2, [EQUIP_SLOT_RING1] = 1, [EQUIP_SLOT_RING2] = 1 }
+local WEAPON_PATTERN = {
+    [WEAPONTYPE_BOW] = { CRAFTING_TYPE_WOODWORKING, 1 }, [WEAPONTYPE_SHIELD] = { CRAFTING_TYPE_WOODWORKING, 2 },
+    [WEAPONTYPE_FIRE_STAFF] = { CRAFTING_TYPE_WOODWORKING, 3 }, [WEAPONTYPE_FROST_STAFF] = { CRAFTING_TYPE_WOODWORKING, 4 },
+    [WEAPONTYPE_LIGHTNING_STAFF] = { CRAFTING_TYPE_WOODWORKING, 5 }, [WEAPONTYPE_HEALING_STAFF] = { CRAFTING_TYPE_WOODWORKING, 6 },
+    [WEAPONTYPE_AXE] = { CRAFTING_TYPE_BLACKSMITHING, 1 }, [WEAPONTYPE_HAMMER] = { CRAFTING_TYPE_BLACKSMITHING, 2 },
+    [WEAPONTYPE_SWORD] = { CRAFTING_TYPE_BLACKSMITHING, 3 }, [WEAPONTYPE_TWO_HANDED_AXE] = { CRAFTING_TYPE_BLACKSMITHING, 4 },
+    [WEAPONTYPE_TWO_HANDED_HAMMER] = { CRAFTING_TYPE_BLACKSMITHING, 5 }, [WEAPONTYPE_TWO_HANDED_SWORD] = { CRAFTING_TYPE_BLACKSMITHING, 6 },
+    [WEAPONTYPE_DAGGER] = { CRAFTING_TYPE_BLACKSMITHING, 7 },
+}
+
+-- Station and pattern for a description (nil when it can't be crafted: no weight or weapon named).
+local function CraftPattern(d)
+    if JEWELRY_PATTERN[d.e] then return CRAFTING_TYPE_JEWELRYCRAFTING, JEWELRY_PATTERN[d.e] end
+    local base = ARMOR_PATTERN[d.e]
+    if base then
+        -- light chest = robe (pattern 1); other light pieces one up; medium +8; heavy +7
+        if d.t == ARMORTYPE_LIGHT then return CRAFTING_TYPE_CLOTHIER, base == 1 and 1 or base + 1 end
+        if d.t == ARMORTYPE_MEDIUM then return CRAFTING_TYPE_CLOTHIER, base + 8 end
+        if d.t == ARMORTYPE_HEAVY then return CRAFTING_TYPE_BLACKSMITHING, base + 7 end
+        return nil
+    end
+    local w = WEAPON_PATTERN[d.t]
+    if w then return w[1], w[2] end
+end
+
+local function IsCraftedSet(d)
+    return d and d.set and d.set ~= 0 and GetItemSetType(d.set) == ITEM_SET_TYPE_CRAFTED
+end
+
+-- How many missing pieces of the gear list Fury's Armory Toolset can queue for crafting.
+function A.CraftableCount(rows)
+    if not LibLazyCrafting then return 0 end
+    local n = 0
+    for _, r in ipairs(rows or {}) do
+        if r.missing and IsCraftedSet(r.d) and CraftPattern(r.d) then n = n + 1 end
+    end
+    return n
+end
+
+function A.CraftMissing(rows)
+    local crafter = Crafter()
+    if not crafter then return end
+    local made = 0
+    for _, r in ipairs(rows or {}) do
+        local station, pattern = nil, nil
+        if r.missing and IsCraftedSet(r.d) then station, pattern = CraftPattern(r.d) end
+        if station then
+            craftCount = craftCount + 1
+            local ref = "FurysArmoryGear" .. craftCount
+            crafting[ref] = r.d
+            local quality = r.q or ITEM_FUNCTIONAL_QUALITY_LEGENDARY
+            crafter:CraftSmithingItemByLevel(pattern, true, 160, LLC_FREE_STYLE_CHOICE, (r.d.tr or 0) + 1, false, station, r.d.set, quality, true, ref)
+            made = made + 1
+        end
+    end
+    if made == 1 then
+        A.Msg(GetString(FURYSARMORY_CRAFT_QUEUED_1))
+    elseif made > 1 then
+        A.Msg(zo_strformat(GetString(FURYSARMORY_CRAFT_QUEUED_N), made))
+    end
+    return made
 end
 
 ------------------------------------------------------------------------------

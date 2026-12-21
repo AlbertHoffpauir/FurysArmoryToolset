@@ -1,3 +1,6 @@
+2026.12.21.21
+- Load checklist: "Craft missing pieces" queues the missing pieces of crafted sets with LibLazyCrafting (CP160, the build's trait and weight, saved quality else Legendary, the style you have the most stones for). They are made at the set's crafting stations, then go on by themselves, and their glyphs after them. The Gear row says how many can be crafted.
+
 2026.12.21.20
 - Side panel: when "Near matches: Exact only" and View don't fit side by side, Near matches moves to its own line under View (they overlapped).
 

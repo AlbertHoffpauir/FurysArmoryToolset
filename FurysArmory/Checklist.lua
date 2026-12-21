@@ -11,7 +11,8 @@ local T = function() return A.Theme end
 local built, win, targetId
 local started, finished, lastNotes, closeAt
 local rows = {}
-local nowBtn, travelBtn, bankerBtn, listBtn, newBaseBtn
+local nowBtn, travelBtn, bankerBtn, listBtn, newBaseBtn, craftBtn
+local craftedFor   -- 2026.12.21.21: the variation whose missing crafted pieces were queued this session
 -- 2026.12.21.05: declared up here, so the Missing gear list button reads it (it read a nil global)
 local st, lastLook, lastSigns, lastSignsAt = nil, 0, nil, 0
 -- 2026.12.17.05 (Albert: "when it gets to that step on the checklist, I want the store brought up
@@ -353,6 +354,13 @@ local function Evaluate(target, live)
             if not A.TransmuteOn() then add = add .. " " .. GetString(FURYSARMORY_GEAR_HOW_TURN_ON) end
             st.gear.how = st.gear.how .. " " .. add
         end
+        -- 2026.12.21.21 (Albert: "I still want to build missing crafted sets"): pieces of crafted
+        -- sets can be queued for crafting
+        st.craftN = A.CraftableCount(list)
+        if st.craftN > 0 and craftedFor ~= targetId then
+            local add = st.craftN == 1 and GetString(FURYSARMORY_GEAR_STEP_CRAFT_1) or zo_strformat(GetString(FURYSARMORY_GEAR_STEP_CRAFT_N), st.craftN)
+            st.gear.how = st.gear.how .. " " .. add
+        end
     end
     -- 2026.12.18.07 (Albert: "do stop the process and offer a Open your bank or a skip option for
     -- putting stuff back"): after the load, gear you took off that waits for the bank holds the
@@ -517,6 +525,13 @@ local function Build()
     end, GetString(FURYSARMORY_GEAR_LIST_TIP))
     listBtn:SetWidth(180)
     listBtn:SetHidden(true)
+    craftBtn = T().Button("FurysArmoryChecklistCraft", win, GetString(FURYSARMORY_CRAFT_BTN), function()
+        if not (st and st.gearList) or craftedFor == targetId then return end
+        if (A.CraftMissing(st.gearList) or 0) > 0 then craftedFor = targetId end
+        craftBtn:SetHidden(true)
+    end, GetString(FURYSARMORY_CRAFT_TIP))
+    craftBtn:SetWidth(220)
+    craftBtn:SetHidden(true)
     -- 2026.12.18.07: Skip for gear waiting to go back into the bank (after the load)
     backSkipBtn = T().Button("FurysArmoryChecklistBackSkip", win, GetString(FURYSARMORY_SKIP), function()
         A.SkipBack()
@@ -553,6 +568,7 @@ local function Build()
     -- 2026.12.21.02 (Albert's screenshot: it covered the Gear title next to the banker button):
     -- the Missing gear list button sits on the bottom line, left of Close
     listBtn:SetAnchor(BOTTOMRIGHT, stop, BOTTOMLEFT, -8, 0)
+    craftBtn:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 16, -14)   -- where Load the rest now sits; never both
     T().SkinAll(win)
     local spot = A.SV().checklistSpot
     if spot then
@@ -655,6 +671,7 @@ local function Draw()
         gearFill:SetWidth(BAR_W * zo_clamp(load.progressAt, 0, 1))
     end
     nowBtn:SetHidden((st.baseOk and not st.cpWait) or started)
+    craftBtn:SetHidden(not st.gearList or load ~= nil or (st.craftN or 0) == 0 or craftedFor == targetId or not nowBtn:IsHidden())
     local title = win:GetNamedChild("Title")
     if finished then
         title:SetText(all and (zo_strformat(GetString(FURYSARMORY_IS_ON_2), tostring(var.name))) or (zo_strformat(GetString(FURYSARMORY_LOADED_2), tostring(var.name))))
