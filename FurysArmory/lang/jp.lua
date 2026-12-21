@@ -1323,4 +1323,4 @@ SafeAddString(FURYSARMORY_TM_SETTING_TIP, "変性台を使ったとき、読み�
 SafeAddString(FURYSARMORY_TM_QUALITY, "<<1>>: <<2>>", 1)
 SafeAddString(FURYSARMORY_TM_QUALITY_FREE, "<<1>>(改良素材なし)", 1)
 SafeAddString(FURYSARMORY_TM_QUALITY_TIP, "再構築した装備の品質です。高い品質は、製作台と同じく改良素材を使います。", 1)
-SafeAddString(FURYSARMORY_NEWBASE_NO_ROOM, "このベース用の空き武装スロットがありません。次にこのバリエーションを読み込むときに、ムンダスを<<1>>に変えてください(チェックリストが知らせます)。", 1)
+SafeAddString(FURYSARMORY_NEWBASE_NO_ROOM, "すべての武装スロットにベースが入っています。次にこのバリエーションを読み込むときに、ムンダスを<<1>>に変えてください(チェックリストが知らせます)。", 1)

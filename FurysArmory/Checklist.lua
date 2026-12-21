@@ -149,12 +149,13 @@ local function Evaluate(target, live)
         -- game armory yet"): on the right curse and mundus, but no armory slot holds them, so the
         -- next load would cost a champion point respec. Offer to save it as a new base.
         if not slot and not free and skip.base ~= true and not target.anyBase and #(target.mundus or {}) > 0 then
-            -- 2026.12.21.13 (Albert: "if there is no room for another base, don't offer to build it.
-            -- just remind them to change their mundus the next time"): empty armory slots only
+            -- 2026.12.21.14 (Albert: "if there is no room for another base, don't offer to build it.
+            -- just remind them to change their mundus"; "only slots with bases are protected"): an
+            -- empty slot, or one holding a full build (with a confirm); every slot a base = reminder
             local newSlot, full = A.NewBaseSlot()
-            if newSlot and not full then
+            if newSlot then
                 st.newBase = true
-                st.armory = { state = "todo", how = zo_strformat(GetString(FURYSARMORY_NEWBASE_STEP_ON), A.BaseText(target), newSlot) }
+                st.armory = { state = "todo", how = zo_strformat(full and GetString(FURYSARMORY_NEWBASE_STEP_ON_FULL) or GetString(FURYSARMORY_NEWBASE_STEP_ON), A.BaseText(target), newSlot) }
             else
                 st.armory.how = st.armory.how .. " " .. zo_strformat(GetString(FURYSARMORY_NEWBASE_NO_ROOM), A.MundusText(target.mundus))
             end
@@ -172,9 +173,9 @@ local function Evaluate(target, live)
         -- 2026.12.21.05: a slot that can take this base: offer to save it there
         local newSlot, full = nil, false
         if not target.anyBase and #(target.mundus or {}) > 0 then newSlot, full = A.NewBaseSlot() end
-        if newSlot and not full then   -- 2026.12.21.13: empty armory slots only (Albert)
+        if newSlot then
             st.newBase = true
-            st.armory = { state = "todo", how = zo_strformat(GetString(FURYSARMORY_NEWBASE_STEP), A.BaseText(target), newSlot) }
+            st.armory = { state = "todo", how = zo_strformat(full and GetString(FURYSARMORY_NEWBASE_STEP_FULL) or GetString(FURYSARMORY_NEWBASE_STEP), A.BaseText(target), newSlot) }
         end
     end
 
