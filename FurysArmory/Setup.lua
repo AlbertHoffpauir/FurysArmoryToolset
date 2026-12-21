@@ -1285,8 +1285,20 @@ function A.SetupOneBase(curse, mundus, loadId)
     end
     if full then
         local ask = kind == "base" and GetString(FURYSARMORY_NEWBASE_ASK_BASE) or GetString(FURYSARMORY_NEWBASE_ASK)
-        T().Confirm(GetString(FURYSARMORY_SETUP_TITLE), zo_strformat(ask, slot, SlotName(slot), A.BaseText(base)),
-            GetString(FURYSARMORY_NEWBASE_BTN), Go)
+        local text = zo_strformat(ask, slot, SlotName(slot), A.BaseText(base))
+        -- 2026.12.21.33 (Albert: "warn"): the copy kept of a full build has no passives unless
+        -- that build was loaded at the armory once (A.KeepArmoryFull). Say so before it is gone.
+        if kind ~= "base" then
+            local low, hasFull = zo_strlower(SlotName(slot)), false
+            for _, var in pairs(A.Char().vars) do
+                if var.fromArmory and var.snap and not var.snap.partial
+                   and (zo_strlower(var.name) == low or zo_strlower(var.name) == low .. " (armory)") then
+                    hasFull = true
+                end
+            end
+            if not hasFull then text = text .. "\n\n" .. zo_strformat(GetString(FURYSARMORY_NEWBASE_ASK_PASSIVES), SlotName(slot)) end
+        end
+        T().Confirm(GetString(FURYSARMORY_SETUP_TITLE), text, GetString(FURYSARMORY_NEWBASE_BTN), Go)
     else
         Go()
     end
