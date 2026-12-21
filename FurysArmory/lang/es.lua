@@ -1268,3 +1268,11 @@ SafeAddString(FURYSARMORY_NEWBASE_STEP, "Ninguna ranura de armería tiene <<1>> 
 SafeAddString(FURYSARMORY_NEWBASE_STEP_FULL, "Ninguna ranura de armería tiene <<1>> todavía. Guárdala como base nueva en la ranura <<2>> (tiene una build completa; se te pregunta antes) o visita la piedra de mundus de abajo.", 1)
 SafeAddString(FURYSARMORY_NEWBASE_LOAD, "Cargar la variante", 1)
 SafeAddString(FURYSARMORY_NEWBASE_LOAD_TIP, "Cierra esta guía y carga <<1>> en su base nueva.", 1)
+
+-- 2026.12.21.06: Near matches choice
+SafeAddString(FURYSARMORY_NEAR_PREFIX, "Parecidas: ", 1)
+SafeAddString(FURYSARMORY_NEAR_USE, "Usar", 1)
+SafeAddString(FURYSARMORY_NEAR_EXACT, "Solo exactas", 1)
+SafeAddString(FURYSARMORY_NEAR_TIP, "Cuando no se encuentra la pieza exacta de esta variante:\n\nUsar: una pieza casi igual la sustituye (otro encantamiento o calidad; en una build importada también otro rasgo o peso de armadura).\nSolo exactas: sin sustitutos. La pieza aparece en «Equipo que falta».", 1)
+SafeAddString(FURYSARMORY_NEAR_MSG_USE, "<<1>>: piezas casi iguales sustituyen a las que no se encuentran.", 1)
+SafeAddString(FURYSARMORY_NEAR_MSG_EXACT, "<<1>>: solo piezas exactas. Lo que no se encuentre aparece en «Equipo que falta».", 1)

@@ -180,7 +180,9 @@ function A.GearPlan(target, items)
             p.src, kept[g.e] = "worn", true
         else
             -- a near match already in this slot stays, unless an exact copy turns up below
-            if link and A.ItemNear(link) == A.ItemNear(g.link) then p.selfNear, kept[g.e] = true, true end
+            -- 2026.12.21.06 (Albert: "a choice to use near matches for each variation"): not when
+            -- the variation is set to exact pieces only (snap.noNear)
+            if not target.noNear and link and A.ItemNear(link) == A.ItemNear(g.link) then p.selfNear, kept[g.e] = true, true end
             todo[#todo + 1] = p
             wantIds[GetItemLinkItemId(g.link)] = true
         end
@@ -236,8 +238,10 @@ function A.GearPlan(target, items)
     for _, p in ipairs(todo) do
         if not p.src and p.selfNear then p.src, p.near = "worn", true end
     end
-    Pass(REACH, ByNear, true)
-    Pass(AWAY, ByNear, true)
+    if not target.noNear then
+        Pass(REACH, ByNear, true)
+        Pass(AWAY, ByNear, true)
+    end
     for _, p in ipairs(todo) do p.src = p.src or "missing" end
     return plan, pool
 end

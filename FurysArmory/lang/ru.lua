@@ -1268,3 +1268,11 @@ SafeAddString(FURYSARMORY_NEWBASE_STEP, "Ни один слот арсенала
 SafeAddString(FURYSARMORY_NEWBASE_STEP_FULL, "Ни один слот арсенала пока не содержит <<1>>. Сохраните её как новую основу в слот <<2>> (в нём полная сборка; сначала будет вопрос) или посетите Камень Мундуса ниже.", 1)
 SafeAddString(FURYSARMORY_NEWBASE_LOAD, "Загрузить вариант", 1)
 SafeAddString(FURYSARMORY_NEWBASE_LOAD_TIP, "Закрывает это руководство и загружает <<1>> на новой основе.", 1)
+
+-- 2026.12.21.06: Near matches choice
+SafeAddString(FURYSARMORY_NEAR_PREFIX, "Похожие: ", 1)
+SafeAddString(FURYSARMORY_NEAR_USE, "Использовать", 1)
+SafeAddString(FURYSARMORY_NEAR_EXACT, "Только точные", 1)
+SafeAddString(FURYSARMORY_NEAR_TIP, "Если точный предмет этого варианта не найден:\n\nИспользовать: его заменяет похожий (другое зачарование или качество; для импортированной сборки также другая особенность или вес брони).\nТолько точные: без замен. Предмет появится в «Недостающем снаряжении».", 1)
+SafeAddString(FURYSARMORY_NEAR_MSG_USE, "<<1>>: похожие предметы заменяют ненайденные.", 1)
+SafeAddString(FURYSARMORY_NEAR_MSG_EXACT, "<<1>>: только точные предметы. Всё ненайденное появится в «Недостающем снаряжении».", 1)

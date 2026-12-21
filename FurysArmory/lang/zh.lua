@@ -1268,3 +1268,11 @@ SafeAddString(FURYSARMORY_NEWBASE_STEP, "还没有军械库栏位包含<<1>>。�
 SafeAddString(FURYSARMORY_NEWBASE_STEP_FULL, "还没有军械库栏位包含<<1>>。把它另存为新基础到军械库栏位<<2>>（其中有完整配置；会先询问你），或前往下方的梦达思石。", 1)
 SafeAddString(FURYSARMORY_NEWBASE_LOAD, "加载变体", 1)
 SafeAddString(FURYSARMORY_NEWBASE_LOAD_TIP, "关闭此指南并在新基础上加载<<1>>。", 1)
+
+-- 2026.12.21.06: Near matches choice
+SafeAddString(FURYSARMORY_NEAR_PREFIX, "近似装备：", 1)
+SafeAddString(FURYSARMORY_NEAR_USE, "使用", 1)
+SafeAddString(FURYSARMORY_NEAR_EXACT, "仅完全匹配", 1)
+SafeAddString(FURYSARMORY_NEAR_TIP, "找不到此变体的确切装备时：\n\n使用：用近似装备代替（不同附魔或品质；导入的配置还包括不同特性或护甲重量）。\n仅完全匹配：不代替。该装备会显示在“缺少的装备”中。", 1)
+SafeAddString(FURYSARMORY_NEAR_MSG_USE, "<<1>>：找不到的装备由近似装备代替。", 1)
+SafeAddString(FURYSARMORY_NEAR_MSG_EXACT, "<<1>>：仅使用完全匹配的装备。找不到的会显示在“缺少的装备”中。", 1)

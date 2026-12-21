@@ -238,7 +238,8 @@ end
 -- Picks a piece of yours for every described slot: an exact match first (best quality and level),
 -- else a close one (same set and slot). Returns the gear list for a load ({ e, u, link } each) and
 -- one row per description { d, item, why, where }.
-function A.HubMatch(hubGear, items)
+-- noNear (2026.12.21.06): exact matches only (the variation's Near matches choice).
+function A.HubMatch(hubGear, items, noNear)
     items = items or A.OwnedItems()
     local pool = {}
     for _, e in ipairs(A.GEAR) do
@@ -278,7 +279,7 @@ function A.HubMatch(hubGear, items)
         end
     end
     Pass(true)
-    Pass(false)
+    if not noNear then Pass(false) end
     for _, row in ipairs(rows) do
         if row.item then gear[#gear + 1] = { e = row.d.e, u = row.item.u, link = row.item.link } end
     end
@@ -289,7 +290,7 @@ end
 -- have now. Returns the close matches and missing slots as one note (or nil).
 function A.HubResolve(snap)
     if not snap or not snap.hubGear then return nil end
-    local gear, rows = A.HubMatch(snap.hubGear)
+    local gear, rows = A.HubMatch(snap.hubGear, nil, snap.noNear)
     snap.gear = gear
     local close, missing = {}, {}
     for _, row in ipairs(rows) do
@@ -314,7 +315,7 @@ function A.GearToMake(snap)
     local rows, missing = {}, 0
     if not snap then return rows, 0 end
     if snap.hubGear then
-        local _, hubRows = A.HubMatch(snap.hubGear)
+        local _, hubRows = A.HubMatch(snap.hubGear, nil, snap.noNear)
         for _, row in ipairs(hubRows) do
             if not row.item then
                 missing = missing + 1

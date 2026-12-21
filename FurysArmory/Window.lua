@@ -146,6 +146,26 @@ local setsBtn   -- 2026.12.18.18: the picked variation's gear sets
 local wornBtn   -- 2026.12.18.20: From what I wear, while the variation has no sets
 local KEEP_CHOICES = { { id = "bank", label = GetString(FURYSARMORY_BANK) }, { id = "bag", label = GetString(FURYSARMORY_BAG_2) } }
 
+-- 2026.12.21.06 (Albert: "I want a choice to use near matches for each variation"): Use (another
+-- enchant, quality, trait or armor weight may stand in) or Exact only; kept on the variation
+local nearDrop
+local NEAR_CHOICES = { { id = "use", label = GetString(FURYSARMORY_NEAR_USE) }, { id = "exact", label = GetString(FURYSARMORY_NEAR_EXACT) } }
+
+local function ShowNear(var, show)
+    nearDrop:SetHidden(not show)
+    if not show then return end
+    local id = picked
+    T().SetDrop(nearDrop, { prefix = GetString(FURYSARMORY_NEAR_PREFIX), choices = NEAR_CHOICES, value = var.snap.noNear and "exact" or "use", min = 150,
+        tip = GetString(FURYSARMORY_NEAR_TIP),
+        onPick = function(how)
+            local v = A.Var(id)
+            if not v then return end
+            v.snap.noNear = how == "exact" or nil
+            A.Msg(zo_strformat(how == "exact" and GetString(FURYSARMORY_NEAR_MSG_EXACT) or GetString(FURYSARMORY_NEAR_MSG_USE), v.name))
+            if picked == id then A.SidePicked() end
+        end })
+end
+
 local function ShowKeep(var, show)
     local on = show and A.StorageOn() and A.Storage().putBack
     keepDrop:SetHidden(not on)
@@ -185,10 +205,12 @@ local function ShowRole(var)
     setsBtn:SetHidden(not show)
     wornBtn:SetHidden(not show or (var.sets ~= nil and #var.sets > 0))
     ShowKeep(var, show)
+    ShowNear(var, show)
     local scroll = win:GetNamedChild("SideScroll")
     local side = win:GetNamedChild("Side")
     scroll:ClearAnchors()
-    scroll:SetAnchor(TOPLEFT, side, TOPLEFT, 10, 8)
+    -- 2026.12.21.06: the text starts under the top drop-downs (View, Near matches) while they show
+    scroll:SetAnchor(TOPLEFT, side, TOPLEFT, 10, show and 44 or 8)
     scroll:SetAnchor(BOTTOMRIGHT, side, BOTTOMRIGHT, -4, show and -80 or -8)
     if not show then return end
     local id = picked
@@ -291,7 +313,7 @@ end
 
 -- 2026.12.15.36: what the Gear sets page hides while it shows, and the way back
 function A.PageControls()
-    local out = { win:GetNamedChild("Heads"), list, nameBox, search, win:GetNamedChild("Footer"), roleDrop, keepDrop, setsBtn, wornBtn, viewDrop }
+    local out = { win:GetNamedChild("Heads"), list, nameBox, search, win:GetNamedChild("Footer"), roleDrop, keepDrop, setsBtn, wornBtn, viewDrop, nearDrop }
     for _, b in pairs(buttons) do out[#out + 1] = b end
     return out
 end
@@ -915,6 +937,10 @@ local function Build()
     viewDrop:SetHeight(30)
     viewDrop:SetAnchor(TOPRIGHT, win:GetNamedChild("Side"), TOPRIGHT, -8, 7)
     viewDrop:SetHidden(true)
+    nearDrop = T().DropDown("FurysArmoryWindowNear", win)   -- 2026.12.21.06: top left, across from View
+    nearDrop:SetHeight(30)
+    nearDrop:SetAnchor(TOPLEFT, win:GetNamedChild("Side"), TOPLEFT, 8, 7)
+    nearDrop:SetHidden(true)
     roleDrop = T().DropDown("FurysArmoryWindowRole", win)
     roleDrop:SetHeight(30)
     roleDrop:SetAnchor(BOTTOMLEFT, win:GetNamedChild("Side"), BOTTOMLEFT, 8, -7)

@@ -1268,3 +1268,11 @@ SafeAddString(FURYSARMORY_NEWBASE_STEP, "<<1>>を持つ武装スロットはま�
 SafeAddString(FURYSARMORY_NEWBASE_STEP_FULL, "<<1>>を持つ武装スロットはまだありません。武装スロット<<2>>に新しいベースとして保存するか(完全なビルドがあります。先に確認します)、下のムンダスの石を訪れてください。", 1)
 SafeAddString(FURYSARMORY_NEWBASE_LOAD, "バリエーションを読み込む", 1)
 SafeAddString(FURYSARMORY_NEWBASE_LOAD_TIP, "このガイドを閉じ、新しいベースで<<1>>を読み込みます。", 1)
+
+-- 2026.12.21.06: Near matches choice
+SafeAddString(FURYSARMORY_NEAR_PREFIX, "近い装備: ", 1)
+SafeAddString(FURYSARMORY_NEAR_USE, "使う", 1)
+SafeAddString(FURYSARMORY_NEAR_EXACT, "完全一致のみ", 1)
+SafeAddString(FURYSARMORY_NEAR_TIP, "このバリエーションの装備が見つからないとき:\n\n使う: 近い装備で代用します(付呪や品質が違うもの。インポートしたビルドでは特性や防具の重さが違うものも)。\n完全一致のみ: 代用しません。その装備は「不足装備リスト」に表示されます。", 1)
+SafeAddString(FURYSARMORY_NEAR_MSG_USE, "<<1>>: 見つからない装備は近い装備で代用します。", 1)
+SafeAddString(FURYSARMORY_NEAR_MSG_EXACT, "<<1>>: 完全一致の装備のみ。見つからないものは「不足装備リスト」に表示されます。", 1)

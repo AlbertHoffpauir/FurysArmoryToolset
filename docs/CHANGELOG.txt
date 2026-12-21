@@ -1,3 +1,6 @@
+2026.12.21.06
+- Each variation has a "Near matches" choice at the top of the build details panel: Use (a piece with another enchant or quality, or for an imported build another trait or armor weight, stands in when the exact one isn't found) or Exact only (no stand-ins; the piece shows in the Missing gear list). Variations keep using near matches until you change it.
+
 2026.12.21.05
 - Load checklist: the Missing gear list button really opens the list now (it did nothing).
 - Load checklist: when no armory slot holds a variation's base, the Armory row offers "Save as a new base". It opens Set up my bases for that one base in an empty armory slot, or in a slot holding a full build after a confirm that names it (a copy is kept as a variation first). When the base is saved, "Load the variation" carries on with the load.

@@ -1268,3 +1268,11 @@ SafeAddString(FURYSARMORY_NEWBASE_STEP, "Noch kein Arsenal-Platz enthält <<1>>.
 SafeAddString(FURYSARMORY_NEWBASE_STEP_FULL, "Noch kein Arsenal-Platz enthält <<1>>. Speichere sie als neue Basis in Arsenal-Platz <<2>> (er enthält einen vollen Build; du wirst vorher gefragt) oder besuche den Mundusstein unten.", 1)
 SafeAddString(FURYSARMORY_NEWBASE_LOAD, "Variante laden", 1)
 SafeAddString(FURYSARMORY_NEWBASE_LOAD_TIP, "Schließt diese Anleitung und lädt <<1>> auf seiner neuen Basis.", 1)
+
+-- 2026.12.21.06: Near matches choice
+SafeAddString(FURYSARMORY_NEAR_PREFIX, "Ähnliche: ", 1)
+SafeAddString(FURYSARMORY_NEAR_USE, "Nutzen", 1)
+SafeAddString(FURYSARMORY_NEAR_EXACT, "Nur exakt", 1)
+SafeAddString(FURYSARMORY_NEAR_TIP, "Wenn das genaue Teil dieser Variante nicht gefunden wird:\n\nNutzen: Ein ähnliches Teil springt ein (andere Verzauberung oder Qualität; bei einem importierten Build auch andere Eigenschaft oder Rüstungsgewicht).\nNur exakt: kein Ersatz. Das Teil steht stattdessen in „Fehlende Ausrüstung“.", 1)
+SafeAddString(FURYSARMORY_NEAR_MSG_USE, "<<1>>: Ähnliche Teile springen für nicht gefundene Teile ein.", 1)
+SafeAddString(FURYSARMORY_NEAR_MSG_EXACT, "<<1>>: nur exakte Teile. Was nicht gefunden wird, steht in „Fehlende Ausrüstung“.", 1)

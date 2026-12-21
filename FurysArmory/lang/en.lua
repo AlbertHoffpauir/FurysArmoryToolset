@@ -1274,3 +1274,11 @@ ZO_CreateStringId("FURYSARMORY_NEWBASE_STEP", "No armory slot holds <<1>> yet. A
 ZO_CreateStringId("FURYSARMORY_NEWBASE_STEP_FULL", "No armory slot holds <<1>> yet. Save it as a new base in armory slot <<2>> (it holds a full build; you are asked first), or visit the mundus stone below.") -- checklist step text, Armory row; <<1>> base (curse, mundus), <<2>> slot number | 3 lines max | new base
 ZO_CreateStringId("FURYSARMORY_NEWBASE_LOAD", "Load the variation") -- button on the last step of the base guide | Fury button, ~20 chars | new base
 ZO_CreateStringId("FURYSARMORY_NEWBASE_LOAD_TIP", "Closes this guide and loads <<1>> on its new base.") -- hover tip; <<1>> variation name | wraps | new base
+
+-- 2026.12.21.06: Near matches choice per variation (side panel)
+ZO_CreateStringId("FURYSARMORY_NEAR_PREFIX", "Near matches: ") -- dropdown prefix, joined with Use or Exact only | tight, side panel top left, ~230 px for prefix + choice | near matches
+ZO_CreateStringId("FURYSARMORY_NEAR_USE", "Use") -- dropdown choice | short | near matches
+ZO_CreateStringId("FURYSARMORY_NEAR_EXACT", "Exact only") -- dropdown choice | short | near matches
+ZO_CreateStringId("FURYSARMORY_NEAR_TIP", "When this variation's exact piece isn't found:\n\nUse: a near match stands in (another enchant or quality; for an imported build also another trait or armor weight).\nExact only: no stand-ins. The piece shows in the Missing gear list instead.") -- dropdown tooltip | long, wraps | near matches
+ZO_CreateStringId("FURYSARMORY_NEAR_MSG_USE", "<<1>>: near matches stand in for pieces that aren't found.") -- chat line; <<1>> variation name | no limit | near matches
+ZO_CreateStringId("FURYSARMORY_NEAR_MSG_EXACT", "<<1>>: exact pieces only. Anything not found shows in the Missing gear list.") -- chat line; <<1>> variation name | no limit | near matches

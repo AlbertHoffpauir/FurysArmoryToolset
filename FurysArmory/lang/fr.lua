@@ -1268,3 +1268,11 @@ SafeAddString(FURYSARMORY_NEWBASE_STEP, "Aucun emplacement d'armurerie ne contie
 SafeAddString(FURYSARMORY_NEWBASE_STEP_FULL, "Aucun emplacement d'armurerie ne contient encore <<1>>. Enregistrez-la comme nouvelle base dans l'emplacement <<2>> (il contient une configuration complète ; on vous le demande d'abord), ou rendez-vous à la pierre de Mundus ci-dessous.", 1)
 SafeAddString(FURYSARMORY_NEWBASE_LOAD, "Charger la variante", 1)
 SafeAddString(FURYSARMORY_NEWBASE_LOAD_TIP, "Ferme ce guide et charge <<1>> sur sa nouvelle base.", 1)
+
+-- 2026.12.21.06: Near matches choice
+SafeAddString(FURYSARMORY_NEAR_PREFIX, "Équivalents : ", 1)
+SafeAddString(FURYSARMORY_NEAR_USE, "Utiliser", 1)
+SafeAddString(FURYSARMORY_NEAR_EXACT, "Exact seul", 1)
+SafeAddString(FURYSARMORY_NEAR_TIP, "Quand la pièce exacte de cette variante est introuvable :\n\nUtiliser : un équivalent proche la remplace (autre enchantement ou qualité ; pour un build importé, aussi autre trait ou poids d'armure).\nExact seul : aucun remplacement. La pièce apparaît dans « Équipement manquant ».", 1)
+SafeAddString(FURYSARMORY_NEAR_MSG_USE, "<<1>> : des équivalents proches remplacent les pièces introuvables.", 1)
+SafeAddString(FURYSARMORY_NEAR_MSG_EXACT, "<<1>> : pièces exactes seulement. Ce qui est introuvable apparaît dans « Équipement manquant ».", 1)
