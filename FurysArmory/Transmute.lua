@@ -210,20 +210,27 @@ local function EnchantCheck(bag, slot, d)
     c.glyphs[#c.glyphs + 1] = { u = Id64ToString(GetItemUniqueId(bag, slot)), k = want, q = GetItemLinkFunctionalQuality(link) }
 end
 
-local crafting = {}   -- reference -> description, for the pieces asked for this session
-local craftCount = 0
+-- 2026.12.21.25 (Albert: "just send it one piece at a time?"): one piece waits in LibLazyCrafting's
+-- queue at a time; the next goes in when it is made, so Cancel only has one request to take back.
+local crafting = {}   -- reference -> description of the piece in the queue now
+local craftList = {}  -- the pieces still to send, in order
+local craftCount, craftMade = 0, 0
+local SendNextPiece
 OnCrafted = function(event, _, result)
     if event ~= LLC_CRAFT_SUCCESS or type(result) ~= "table" or not result.reference then return end
     local d = crafting[result.reference]
     if not d then return end
     crafting[result.reference] = nil
+    craftMade = craftMade + 1
     if result.bag and result.slot then EnchantCheck(result.bag, result.slot, d) end
-    if next(crafting) == nil then
-        A.Msg(GetString(FURYSARMORY_CRAFT_DONE))
-        local id = A.Char().current
-        if id then zo_callLater(function() A.LoadGear(id) end, 500) end
-        zo_callLater(function() A.GlyphRun() end, 4000)
+    if #craftList > 0 then
+        SendNextPiece()
+        return
     end
+    A.Msg(GetString(FURYSARMORY_CRAFT_DONE))
+    local id = A.Char().current
+    if id then zo_callLater(function() A.LoadGear(id) end, 500) end
+    zo_callLater(function() A.GlyphRun() end, 4000)
 end
 
 ------------------------------------------------------------------------------
@@ -275,27 +282,50 @@ function A.CraftableCount(rows)
     return n
 end
 
-function A.CraftMissing(rows)
+-- 2026.12.21.25 (Albert: "Clearing that queue takes a reload. fix this"): pieces still waiting
+-- for a station, and taking them out of LibLazyCrafting's queue.
+function A.CraftPending()
+    local n = #craftList
+    for _ in pairs(crafting) do n = n + 1 end
+    return n
+end
+
+function A.CancelCrafting()
+    local n = A.CraftPending()
+    if llc then
+        for ref in pairs(crafting) do llc:cancelItemByReference(ref) end
+    end
+    crafting, craftList = {}, {}
+    A.Msg(zo_strformat(GetString(FURYSARMORY_CRAFT_CANCELLED), n))
+end
+
+SendNextPiece = function()
     local crafter = Crafter()
-    if not crafter then return end
-    local made = 0
+    local p = table.remove(craftList, 1)
+    if not (crafter and p) then return end
+    craftCount = craftCount + 1
+    local ref = "FurysArmoryGear" .. craftCount
+    crafting[ref] = p.d
+    crafter:CraftSmithingItemByLevel(p.pattern, true, 160, LLC_FREE_STYLE_CHOICE, (p.d.tr or 0) + 1, false, p.station, p.d.set, p.quality, true, ref)
+end
+
+function A.CraftMissing(rows)
+    if not Crafter() or A.CraftPending() > 0 then return 0 end
     for _, r in ipairs(rows or {}) do
         local station, pattern = nil, nil
         if r.missing and IsCraftedSet(r.d) then station, pattern = CraftPattern(r.d) end
         if station then
-            craftCount = craftCount + 1
-            local ref = "FurysArmoryGear" .. craftCount
-            crafting[ref] = r.d
-            local quality = r.q or ITEM_FUNCTIONAL_QUALITY_LEGENDARY
-            crafter:CraftSmithingItemByLevel(pattern, true, 160, LLC_FREE_STYLE_CHOICE, (r.d.tr or 0) + 1, false, station, r.d.set, quality, true, ref)
-            made = made + 1
+            craftList[#craftList + 1] = { d = r.d, station = station, pattern = pattern, quality = r.q or ITEM_FUNCTIONAL_QUALITY_LEGENDARY }
         end
     end
+    local made = #craftList
+    craftMade = 0
     if made == 1 then
         A.Msg(GetString(FURYSARMORY_CRAFT_QUEUED_1))
     elseif made > 1 then
         A.Msg(zo_strformat(GetString(FURYSARMORY_CRAFT_QUEUED_N), made))
     end
+    SendNextPiece()
     return made
 end
 

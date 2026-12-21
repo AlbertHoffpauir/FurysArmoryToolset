@@ -11,7 +11,7 @@ local T = function() return A.Theme end
 local built, win, targetId
 local started, finished, lastNotes, closeAt
 local rows = {}
-local nowBtn, travelBtn, bankerBtn, listBtn, newBaseBtn, craftBtn
+local nowBtn, travelBtn, bankerBtn, listBtn, newBaseBtn, craftBtn, cancelCraftBtn
 local craftedFor   -- 2026.12.21.21: the variation whose missing crafted pieces were queued this session
 -- 2026.12.21.05: declared up here, so the Missing gear list button reads it (it read a nil global)
 local st, lastLook, lastSigns, lastSignsAt = nil, 0, nil, 0
@@ -532,6 +532,13 @@ local function Build()
     end, GetString(FURYSARMORY_CRAFT_TIP))
     craftBtn:SetWidth(220)
     craftBtn:SetHidden(true)
+    cancelCraftBtn = T().Button("FurysArmoryChecklistCraftCancel", win, GetString(FURYSARMORY_CRAFT_CANCEL_BTN), function()
+        A.CancelCrafting()
+        craftedFor = nil
+        A.RefreshChecklist(true)
+    end, GetString(FURYSARMORY_CRAFT_CANCEL_TIP))
+    cancelCraftBtn:SetWidth(220)
+    cancelCraftBtn:SetHidden(true)
     -- 2026.12.18.07: Skip for gear waiting to go back into the bank (after the load)
     backSkipBtn = T().Button("FurysArmoryChecklistBackSkip", win, GetString(FURYSARMORY_SKIP), function()
         A.SkipBack()
@@ -569,6 +576,7 @@ local function Build()
     -- the Missing gear list button sits on the bottom line, left of Close
     listBtn:SetAnchor(BOTTOMRIGHT, stop, BOTTOMLEFT, -8, 0)
     craftBtn:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 16, -14)   -- where Load the rest now sits; never both
+    cancelCraftBtn:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 16, -14)
     T().SkinAll(win)
     local spot = A.SV().checklistSpot
     if spot then
@@ -672,6 +680,7 @@ local function Draw()
     end
     nowBtn:SetHidden((st.baseOk and not st.cpWait) or started)
     craftBtn:SetHidden(not st.gearList or load ~= nil or (st.craftN or 0) == 0 or craftedFor == targetId or not nowBtn:IsHidden())
+    cancelCraftBtn:SetHidden(craftedFor ~= targetId or A.CraftPending() == 0 or not nowBtn:IsHidden())
     local title = win:GetNamedChild("Title")
     if finished then
         title:SetText(all and (zo_strformat(GetString(FURYSARMORY_IS_ON_2), tostring(var.name))) or (zo_strformat(GetString(FURYSARMORY_LOADED_2), tostring(var.name))))

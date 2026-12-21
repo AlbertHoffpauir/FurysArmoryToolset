@@ -1270,6 +1270,9 @@ ZO_CreateStringId("FURYSARMORY_CRAFT_TIP", "Queues the missing pieces of crafted
 ZO_CreateStringId("FURYSARMORY_CRAFT_QUEUED_1", "1 missing piece waits for its set's crafting station.") -- chat message | one line | crafting
 ZO_CreateStringId("FURYSARMORY_CRAFT_QUEUED_N", "<<1>> missing pieces wait for their set's crafting stations.") -- chat message; <<1>> count (2 or more) | one line | crafting
 ZO_CreateStringId("FURYSARMORY_CRAFT_DONE", "The crafted pieces are made. They go on now, and their glyphs after them.") -- chat message | one line | crafting
+ZO_CreateStringId("FURYSARMORY_CRAFT_CANCEL_BTN", "Cancel crafting") -- button on the checklist's bottom line | ~22 chars | crafting
+ZO_CreateStringId("FURYSARMORY_CRAFT_CANCEL_TIP", "Takes the pieces that are not made yet out of the crafting queue. Nothing is used up.") -- button tooltip | wraps | crafting
+ZO_CreateStringId("FURYSARMORY_CRAFT_CANCELLED", "Crafting cancelled: <<1>> pieces taken out of the queue.") -- chat message; <<1>> count | one line | crafting
 ZO_CreateStringId("FURYSARMORY_GEAR_STEP_CRAFT_1", "1 missing piece is from a crafted set: Craft missing pieces queues it.") -- Gear row, added after the step text | wraps | crafting
 ZO_CreateStringId("FURYSARMORY_GEAR_STEP_CRAFT_N", "<<1>> missing pieces are from crafted sets: Craft missing pieces queues them.") -- Gear row, added after the step text; <<1>> count (2 or more) | wraps | crafting
 ZO_CreateStringId("FURYSARMORY_GEAR_LIST_HEAD", "Slot ·\tSet ·\tWeight or weapon ·\tTrait ·\tEnchant ·\tQuality ·\tNote") -- header line of the copied list; keep " ·\t" between the 7 columns | no limit | missing gear list

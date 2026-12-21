@@ -1,3 +1,7 @@
+2026.12.21.25
+- Craft missing pieces: sends one piece at a time to LibLazyCrafting; the next goes in once the last is made.
+- Load checklist: "Cancel crafting" takes the waiting pieces back out of the queue, no reload needed.
+
 2026.12.21.24
 - Transmute station: a Stop button shows while it works. It stops after the piece being made; nothing after it is made or paid for.
 
