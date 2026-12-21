@@ -1,3 +1,6 @@
+2026.12.21.15
+- Save as a new base never offers an armory slot whose curse and mundus a variation uses as its base, even when points were saved in that slot (it offered B4 WW Thief).
+
 2026.12.21.14
 - Load checklist: "Save as a new base" uses an empty armory slot, or a slot holding a full build after a confirm that names it. Slots holding a base are never offered. When every slot holds a base, the Armory row reminds you to change your mundus the next time you load the variation.
 

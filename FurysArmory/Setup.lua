@@ -1177,11 +1177,25 @@ end
 ------------------------------------------------------------------------------
 -- The armory slot a new base can go into: a never saved slot first, else one holding a full build
 -- (skill points spent; a base holds none). Returns slot, full (true when it holds a build).
+-- 2026.12.21.15 (Albert: "why is it trying to overwrite a base in use for one of my current
+-- variations?"): a slot whose curse and mundus a variation uses as its base is never offered, even
+-- when points were saved in it (B4 WW Thief had skill points).
+local function UsedAsBase(b)
+    local stones = SlotMundus(b)
+    if #stones == 0 then return false end
+    local curse, key = GetArmoryBuildCurseType(b), MundusKey(stones)
+    for _, var in pairs(A.Char().vars) do
+        local snap = var.snap
+        if snap and not snap.anyBase and snap.curse == curse and #(snap.mundus or {}) > 0 and MundusKey(snap.mundus) == key then return true end
+    end
+    return false
+end
+
 function A.NewBaseSlot()
     local full
     for b = 1, GetNumUnlockedArmoryBuilds() do
         if IsBlankSlot(b) then return b, false end
-        if not full and GetArmoryBuildSkillsTotalSpentPoints(b) > 0 then full = b end
+        if not full and GetArmoryBuildSkillsTotalSpentPoints(b) > 0 and not UsedAsBase(b) then full = b end
     end
     if full then return full, true end
 end
