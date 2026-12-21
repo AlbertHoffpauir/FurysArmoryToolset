@@ -1276,3 +1276,6 @@ SafeAddString(FURYSARMORY_NEAR_EXACT, "Solo exactas", 1)
 SafeAddString(FURYSARMORY_NEAR_TIP, "Cuando no se encuentra la pieza exacta de esta variante:\n\nUsar: una pieza casi igual la sustituye (otro encantamiento o calidad; en una build importada también otro rasgo o peso de armadura).\nSolo exactas: sin sustitutos. La pieza aparece en «Equipo que falta».", 1)
 SafeAddString(FURYSARMORY_NEAR_MSG_USE, "<<1>>: piezas casi iguales sustituyen a las que no se encuentran.", 1)
 SafeAddString(FURYSARMORY_NEAR_MSG_EXACT, "<<1>>: solo piezas exactas. Lo que no se encuentre aparece en «Equipo que falta».", 1)
+
+-- 2026.12.21.07
+SafeAddString(FURYSARMORY_DIFF_HAS_WANTS, "tiene <<1>>, se pide <<2>>", 1)

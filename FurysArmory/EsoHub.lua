@@ -220,10 +220,21 @@ local function Differs(d, link)
     if isWeapon and d.t ~= 0 and TypeOf(link) ~= d.t then return nil end
     local why = {}
     if set ~= d.set then why[#why + 1] = GetString(FURYSARMORY_PERFECTED_OR_NOT) end
-    if d.t ~= 0 and TypeOf(link) ~= d.t then why[#why + 1] = GetString(FURYSARMORY_OTHER_WEIGHT) end
-    if d.tr ~= 0 and (GetItemLinkTraitInfo(link)) ~= d.tr then why[#why + 1] = GetString(FURYSARMORY_OTHER_TRAIT) end
+    -- 2026.12.21.07 (Albert: "the close matches need to tell me what trait is different and what is
+    -- called for"): "has Divines, wants Arcane", the same for weight and enchant
+    local function HasWants(has, wants) why[#why + 1] = zo_strformat(GetString(FURYSARMORY_DIFF_HAS_WANTS), has, wants) end
+    if d.t ~= 0 and TypeOf(link) ~= d.t then
+        HasWants(zo_strlower(Clean(GetString("SI_ARMORTYPE", TypeOf(link)))), zo_strlower(Clean(GetString("SI_ARMORTYPE", d.t))))
+    end
+    local trait = GetItemLinkTraitInfo(link)
+    if d.tr ~= 0 and trait ~= d.tr then
+        HasWants(trait ~= 0 and Clean(GetString("SI_ITEMTRAITTYPE", trait)) or GetString(FURYSARMORY_NONE), Clean(GetString("SI_ITEMTRAITTYPE", d.tr)))
+    end
     local want = EnchantKind(d.en)
-    if want and EnchantKind(GetItemLinkFinalEnchantId(link)) ~= want then why[#why + 1] = GetString(FURYSARMORY_OTHER_ENCHANT) end
+    local has = EnchantKind(GetItemLinkFinalEnchantId(link))
+    if want and has ~= want then
+        HasWants(has and Clean(GetString("SI_ENCHANTMENTSEARCHCATEGORYTYPE", has)) or GetString(FURYSARMORY_NONE), Clean(GetString("SI_ENCHANTMENTSEARCHCATEGORYTYPE", want)))
+    end
     return why
 end
 
@@ -298,7 +309,7 @@ function A.HubResolve(snap)
         if not row.item then
             missing[#missing + 1] = slot
         elseif #row.why > 0 then
-            close[#close + 1] = slot .. " (" .. table.concat(row.why, ", ") .. ")"
+            close[#close + 1] = slot .. " (" .. table.concat(row.why, "; ") .. ")"
         end
     end
     local notes = {}
@@ -321,7 +332,7 @@ function A.GearToMake(snap)
                 missing = missing + 1
                 rows[#rows + 1] = { e = row.d.e, d = row.d, note = GetString(FURYSARMORY_GEAR_LIST_NOT_FOUND) }
             elseif #row.why > 0 then
-                rows[#rows + 1] = { e = row.d.e, d = row.d, note = zo_strformat(GetString(FURYSARMORY_GEAR_LIST_CLOSE), table.concat(row.why, ", "), Clean(GetItemLinkName(row.item.link))) }
+                rows[#rows + 1] = { e = row.d.e, d = row.d, note = zo_strformat(GetString(FURYSARMORY_GEAR_LIST_CLOSE), table.concat(row.why, "; "), Clean(GetItemLinkName(row.item.link))) }
             end
         end
     else

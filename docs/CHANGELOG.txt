@@ -1,3 +1,6 @@
+2026.12.21.07
+- Missing gear list and import notes: a close match says what differs, for example "has Divines, wants Arcane" (trait, armor weight and enchant).
+
 2026.12.21.06
 - Each variation has a "Near matches" choice at the top of the build details panel: Use (a piece with another enchant or quality, or for an imported build another trait or armor weight, stands in when the exact one isn't found) or Exact only (no stand-ins; the piece shows in the Missing gear list). Variations keep using near matches until you change it.
 

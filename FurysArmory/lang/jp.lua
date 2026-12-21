@@ -1276,3 +1276,6 @@ SafeAddString(FURYSARMORY_NEAR_EXACT, "完全一致のみ", 1)
 SafeAddString(FURYSARMORY_NEAR_TIP, "このバリエーションの装備が見つからないとき:\n\n使う: 近い装備で代用します(付呪や品質が違うもの。インポートしたビルドでは特性や防具の重さが違うものも)。\n完全一致のみ: 代用しません。その装備は「不足装備リスト」に表示されます。", 1)
 SafeAddString(FURYSARMORY_NEAR_MSG_USE, "<<1>>: 見つからない装備は近い装備で代用します。", 1)
 SafeAddString(FURYSARMORY_NEAR_MSG_EXACT, "<<1>>: 完全一致の装備のみ。見つからないものは「不足装備リスト」に表示されます。", 1)
+
+-- 2026.12.21.07
+SafeAddString(FURYSARMORY_DIFF_HAS_WANTS, "現在<<1>>、必要なのは<<2>>", 1)

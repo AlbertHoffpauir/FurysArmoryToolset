@@ -1276,3 +1276,6 @@ SafeAddString(FURYSARMORY_NEAR_EXACT, "Exact seul", 1)
 SafeAddString(FURYSARMORY_NEAR_TIP, "Quand la pièce exacte de cette variante est introuvable :\n\nUtiliser : un équivalent proche la remplace (autre enchantement ou qualité ; pour un build importé, aussi autre trait ou poids d'armure).\nExact seul : aucun remplacement. La pièce apparaît dans « Équipement manquant ».", 1)
 SafeAddString(FURYSARMORY_NEAR_MSG_USE, "<<1>> : des équivalents proches remplacent les pièces introuvables.", 1)
 SafeAddString(FURYSARMORY_NEAR_MSG_EXACT, "<<1>> : pièces exactes seulement. Ce qui est introuvable apparaît dans « Équipement manquant ».", 1)
+
+-- 2026.12.21.07
+SafeAddString(FURYSARMORY_DIFF_HAS_WANTS, "a <<1>>, il faut <<2>>", 1)

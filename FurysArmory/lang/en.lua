@@ -1282,3 +1282,6 @@ ZO_CreateStringId("FURYSARMORY_NEAR_EXACT", "Exact only") -- dropdown choice | s
 ZO_CreateStringId("FURYSARMORY_NEAR_TIP", "When this variation's exact piece isn't found:\n\nUse: a near match stands in (another enchant or quality; for an imported build also another trait or armor weight).\nExact only: no stand-ins. The piece shows in the Missing gear list instead.") -- dropdown tooltip | long, wraps | near matches
 ZO_CreateStringId("FURYSARMORY_NEAR_MSG_USE", "<<1>>: near matches stand in for pieces that aren't found.") -- chat line; <<1>> variation name | no limit | near matches
 ZO_CreateStringId("FURYSARMORY_NEAR_MSG_EXACT", "<<1>>: exact pieces only. Anything not found shows in the Missing gear list.") -- chat line; <<1>> variation name | no limit | near matches
+
+-- 2026.12.21.07: what a close match has and what the build wants
+ZO_CreateStringId("FURYSARMORY_DIFF_HAS_WANTS", "has <<1>>, wants <<2>>") -- part of the Missing gear list note and import notes; <<1>> what your piece has (trait, weight or enchant), <<2>> what the build calls for | no limit | close gear matches

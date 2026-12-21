@@ -1276,3 +1276,6 @@ SafeAddString(FURYSARMORY_NEAR_EXACT, "Nur exakt", 1)
 SafeAddString(FURYSARMORY_NEAR_TIP, "Wenn das genaue Teil dieser Variante nicht gefunden wird:\n\nNutzen: Ein ähnliches Teil springt ein (andere Verzauberung oder Qualität; bei einem importierten Build auch andere Eigenschaft oder Rüstungsgewicht).\nNur exakt: kein Ersatz. Das Teil steht stattdessen in „Fehlende Ausrüstung“.", 1)
 SafeAddString(FURYSARMORY_NEAR_MSG_USE, "<<1>>: Ähnliche Teile springen für nicht gefundene Teile ein.", 1)
 SafeAddString(FURYSARMORY_NEAR_MSG_EXACT, "<<1>>: nur exakte Teile. Was nicht gefunden wird, steht in „Fehlende Ausrüstung“.", 1)
+
+-- 2026.12.21.07
+SafeAddString(FURYSARMORY_DIFF_HAS_WANTS, "hat <<1>>, braucht <<2>>", 1)
