@@ -251,8 +251,11 @@
 - 勇士点数不够？先分配栏上装配的星座，然后分配其余的，直到点数用完。
 - 装备按描述查找。相近的匹配会被使用并说明名称。
 - **在 ESO-Hub 上打开** 会反向发送一个变体：ESO-Hub 的方案编辑器会打开并填好它（游戏会先询问）。**复制为 ESO-Hub 文本** 会给你方案字符串。
+- **示例配置**：在窗口顶部选择职业和配置，框会自动填好。每个定位都有纯职业和副职业各一个。它们根据公开指南制作一次，从不更新，请把它们当作起点。
 
 ESO-Hub 字符串格式：感谢 Caro's Skill Point Saver（Irniben）和 Combat Metrics（Solinur），我是从那里学到的。Fury's Armory Toolset 的代码是独立编写的。
+
+示例配置来自 Hyperioxes（hyperioxes.com）和 Skinny Cheeks（skinnycheeks.gg）的公开指南。谢谢。
 
 ## 军械库风格
 

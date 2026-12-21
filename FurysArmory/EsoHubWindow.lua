@@ -4,9 +4,11 @@
 --   changes until you load that variation, the same as any variation.
 local A = FurysArmory
 local built, win, paste, nameBox, rows, note, gearText, saveBtn, gearBtn
+local classDrop, buildDrop   -- 2026.12.21.38: example builds
 local current          -- what the pasted text gave: the build, or nil
 local showingGear = false
 local ROW_COUNT = 9
+local TOP = 322         -- first row of What this build holds (2026.12.21.38: was 234, examples above)
 
 local function T() return A.Theme end
 local function Clean(text) return zo_strformat("<<1>>", text or "") end
@@ -164,6 +166,90 @@ local function Draw()
     note:SetText(text)
 end
 
+------------------------------------------------------------------------------
+-- Example builds (2026.12.21.38, Albert: "a pick list that users can try out but I don't want to
+-- upkeep it"): a class and a build; picking fills the paste box as if the code had been pasted.
+------------------------------------------------------------------------------
+local exClass, exPick       -- the class shown, the example picked (index in A.EXAMPLES) or nil
+-- "Tank, pure class": the game's role name, then which kind
+local function KindText(e) return zo_strformat(GetString(e.sub and FURYSARMORY_EX_SUB or FURYSARMORY_EX_PURE), A.RoleName(e.r)) end
+
+local function ClassText(c) return Clean(GetClassName(GetUnitGender("player"), c)) end
+
+local function ExampleTip(e)
+    local f = {}
+    for part in (e.code .. ";"):gmatch("([^;]*);") do f[#f + 1] = part end
+    local names = {}
+    for id in (f[7] or ""):gmatch("%d+") do
+        local name = Clean(GetSkillLineNameById(tonumber(id)))
+        if name ~= "" then names[#names + 1] = name end
+    end
+    local tip = zo_strformat(GetString(FURYSARMORY_EX_TIP_LINES), table.concat(names, ", ")) .. "\n"
+        .. zo_strformat(GetString(FURYSARMORY_EX_TIP_UPDATE), e.u)
+    if e.ad then tip = tip .. "\n" .. GetString(FURYSARMORY_EX_TIP_ADAPTED) end
+    return tip
+end
+
+-- "Example Dragonknight Tank", made unique
+local function ExampleName(e)
+    local base = zo_strformat(GetString(e.sub and FURYSARMORY_EX_NAME_SUB or FURYSARMORY_EX_NAME), ClassText(e.c), A.RoleName(e.r))
+    local taken = {}
+    for _, var in pairs(A.Char().vars) do taken[zo_strlower(var.name)] = true end
+    local name, n = base, 1
+    while taken[zo_strlower(name)] do
+        n = n + 1
+        name = base .. " " .. n
+    end
+    return name
+end
+
+local function DrawExamples()
+    local mine = GetUnitClassId("player")
+    local seen, classes = {}, {}
+    for _, e in ipairs(A.EXAMPLES or {}) do
+        if not seen[e.c] then
+            seen[e.c] = true
+            classes[#classes + 1] = { id = e.c, label = ClassText(e.c) }
+        end
+    end
+    -- yours first, then A to Z
+    table.sort(classes, function(a, b)
+        if (a.id == mine) ~= (b.id == mine) then return a.id == mine end
+        return a.label < b.label
+    end)
+    if not seen[exClass] then exClass = classes[1] and classes[1].id end
+    T().SetDrop(classDrop, { prefix = GetString(FURYSARMORY_EX_CLASS_PREFIX), choices = classes, value = exClass, allId = false, min = 200,
+        tip = GetString(FURYSARMORY_EX_CLASS_TIP),
+        onPick = function(id)
+            if id == exClass then return end
+            exClass, exPick = id, nil
+            DrawExamples()
+        end })
+    local builds = {}
+    for n, e in ipairs(A.EXAMPLES or {}) do
+        if e.c == exClass then builds[#builds + 1] = { id = n, label = KindText(e) } end
+    end
+    table.sort(builds, function(a, b) return a.label < b.label end)
+    table.insert(builds, 1, { id = 0, label = GetString(FURYSARMORY_EX_PICK) })
+    local e = exPick and A.EXAMPLES[exPick]
+    T().SetDrop(buildDrop, { choices = builds, value = exPick or 0, allId = 0, min = 320,
+        tip = e and (ExampleTip(e) .. "\n\n" .. GetString(FURYSARMORY_EX_BUILD_TIP)) or GetString(FURYSARMORY_EX_BUILD_TIP),
+        onPick = function(id)
+            exPick = id ~= 0 and id or nil
+            DrawExamples()
+            local picked = exPick and A.EXAMPLES[exPick]
+            if not picked then return end
+            nameBox.edit:SetText(ExampleName(picked))
+            paste.edit:SetText(A.ExampleCode(picked))   -- read at once, as a paste is
+        end })
+end
+
+-- the example the paste box holds now, if it still holds one unchanged
+local function PastedExample()
+    local e = exPick and A.EXAMPLES[exPick]
+    return e and zo_strtrim(paste.edit:GetText() or "") == A.ExampleCode(e) or false
+end
+
 local function Read()
     local text = paste.edit:GetText() or ""
     showingGear = false
@@ -190,7 +276,7 @@ local function Save()
             return
         end
     end
-    A.HubSave(current, name)
+    A.HubSave(current, name, PastedExample())
     A.HideHubImport()
 end
 
@@ -200,31 +286,45 @@ local function Build()
     win = FurysArmoryHub
     T().Window(win)
     T().CloseTip(win:GetNamedChild("Close"))
+    -- 2026.12.21.38: example builds, with a warning that always shows
+    local exHead = Label("FurysArmoryHubExHead", win, T().FONT_BODY, T().BLUE)
+    exHead:SetText(GetString(FURYSARMORY_EX_HEAD))
+    exHead:SetAnchor(TOPLEFT, win, TOPLEFT, 18, 64)
+    classDrop = T().DropDown("FurysArmoryHubExClass", win)
+    classDrop:SetHeight(30)
+    classDrop:SetAnchor(LEFT, exHead, RIGHT, 12, 0)
+    buildDrop = T().DropDown("FurysArmoryHubExBuild", win)
+    buildDrop:SetHeight(30)
+    buildDrop:SetAnchor(LEFT, classDrop, RIGHT, 10, 0)
+    local warn = Label("FurysArmoryHubExWarn", win, T().FONT_SMALL, T().ORANGE)
+    warn:SetAnchor(TOPLEFT, win, TOPLEFT, 18, 100)
+    warn:SetWidth(744)
+    warn:SetText(GetString(FURYSARMORY_EX_WARN))
     local hint = Label("FurysArmoryHubHint", win, T().FONT_BODY, T().SUB)
-    hint:SetAnchor(TOPLEFT, win, TOPLEFT, 18, 62)
+    hint:SetAnchor(TOPLEFT, win, TOPLEFT, 18, 150)
     hint:SetWidth(744)
     hint:SetText(GetString(FURYSARMORY_ON_ESO_HUB_OPEN_A_BUILD))
     paste = Box("FurysArmoryHubPaste", win, 744, 32)
-    paste:SetAnchor(TOPLEFT, win, TOPLEFT, 18, 112)
+    paste:SetAnchor(TOPLEFT, win, TOPLEFT, 18, 200)
     paste.edit:SetMaxInputChars(8000)
     paste.edit:SetHandler("OnTextChanged", function() Read() end)
     T().Tip(paste, GetString(FURYSARMORY_PASTE_THE_ESO_HUB_BUILD_HERE))
     local nameLabel = Label("FurysArmoryHubNameLabel", win, T().FONT_BODY, T().TEXT)
     nameLabel:SetText(GetString(FURYSARMORY_NAME))
-    nameLabel:SetAnchor(TOPLEFT, win, TOPLEFT, 18, 160)
+    nameLabel:SetAnchor(TOPLEFT, win, TOPLEFT, 18, 248)
     nameBox = Box("FurysArmoryHubName", win, 360, 30)
-    nameBox:SetAnchor(TOPLEFT, win, TOPLEFT, 80, 156)
-    nameBox.edit:SetMaxInputChars(40)
+    nameBox:SetAnchor(TOPLEFT, win, TOPLEFT, 80, 244)
+    nameBox.edit:SetMaxInputChars(60)
     T().Tip(nameBox, GetString(FURYSARMORY_THE_NEW_VARIATION_S_NAME_FILLED))
     local head = Label("FurysArmoryHubHead", win, T().FONT_HEADER, T().BLUE)
     head:SetText(GetString(FURYSARMORY_WHAT_THIS_BUILD_HOLDS))
-    head:SetAnchor(TOPLEFT, win, TOPLEFT, 18, 202)
+    head:SetAnchor(TOPLEFT, win, TOPLEFT, 18, 290)
     local sub = Label("FurysArmoryHubHeadSub", win, T().FONT_SMALL, T().MUTED)
     sub:SetText(GetString(FURYSARMORY_CHECKED_AGAINST_THIS_CHARACTER))
     sub:SetAnchor(BOTTOMLEFT, head, BOTTOMRIGHT, 10, -2)
     rows = {}
     for n = 1, ROW_COUNT do
-        local y = 234 + (n - 1) * 30
+        local y = TOP + (n - 1) * 30
         local r = {}
         r.part = Label("FurysArmoryHubPart" .. n, win, T().FONT_BODY, T().BLUE)
         r.part:SetAnchor(TOPLEFT, win, TOPLEFT, 18, y)
@@ -247,10 +347,10 @@ local function Build()
         rows[n] = r
     end
     note = Label("FurysArmoryHubNote", win, T().FONT_SMALL, T().SUB)
-    note:SetAnchor(TOPLEFT, win, TOPLEFT, 18, 234 + ROW_COUNT * 30 + 8)
+    note:SetAnchor(TOPLEFT, win, TOPLEFT, 18, TOP + ROW_COUNT * 30 + 8)
     note:SetWidth(744)
     gearText = Label("FurysArmoryHubGear", win, T().FONT_SMALL, T().TEXT)
-    gearText:SetAnchor(TOPLEFT, win, TOPLEFT, 18, 234)
+    gearText:SetAnchor(TOPLEFT, win, TOPLEFT, 18, TOP)
     gearText:SetWidth(744)
     saveBtn = T().Button("FurysArmoryHubSave", win, GetString(FURYSARMORY_SAVE_AS_VARIATION), Save,
         GetString(FURYSARMORY_SAVES_THE_BUILD_AS_A_NEW), "main")
@@ -276,7 +376,8 @@ end
 function A.ShowHubImport()
     Build()
     T().SetTitle(win, GetString(FURYSARMORY_IMPORT_FROM_ESO_HUB), A.version)
-    current, showingGear = nil, false
+    current, showingGear, exPick = nil, false, nil
+    DrawExamples()
     paste.edit:SetText("")
     nameBox.edit:SetText("")
     Draw()

@@ -251,8 +251,11 @@ Cliquez sur **ESO-Hub** en haut de la fenêtre.
 - Pas assez de points de champion ? Les étoiles placées passent en premier, puis le reste jusqu'à épuisement de vos points.
 - L'équipement est trouvé par description. Les correspondances proches sont utilisées et nommées.
 - **Ouvrir sur ESO-Hub** envoie une variante dans l'autre sens : l'éditeur de builds d'ESO-Hub s'ouvre avec elle remplie (le jeu demande d'abord). **Copier en texte ESO-Hub** vous donne le texte du build.
+- **Builds d'exemple** : en haut de la fenêtre, choisissez une classe et un build, et la case se remplit toute seule. Il y en a un pour chaque rôle, en classe pure et en sous-classe. Ils ont été faits une fois à partir de guides publics et ne sont jamais tenus à jour : prenez-les comme point de départ.
 
 Le format de texte ESO-Hub : merci à Caro's Skill Point Saver (Irniben) et Combat Metrics (Solinur), où je l'ai appris. Le code de Fury's Armory Toolset est le sien.
+
+Les builds d'exemple viennent des guides publics de Hyperioxes (hyperioxes.com) et de Skinny Cheeks (skinnycheeks.gg). Merci.
 
 ## Style d'armurerie
 

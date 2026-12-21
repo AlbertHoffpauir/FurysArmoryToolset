@@ -251,8 +251,11 @@ Klicke oben im Fenster auf **ESO-Hub**.
 - Zu wenige Championpunkte? Die eingesetzten Sterne kommen zuerst, dann der Rest, bis deine Punkte ausgehen.
 - Ausrüstung wird nach Beschreibung gefunden. Nahe Treffer werden genutzt und genannt.
 - **Auf ESO-Hub öffnen** schickt eine Variante in die andere Richtung: Der Build-Editor von ESO-Hub öffnet sich mit ihr ausgefüllt (das Spiel fragt zuerst). **Als ESO-Hub-Text kopieren** gibt dir den Build-Text.
+- **Beispiel-Builds**: Wähle oben im Fenster eine Klasse und einen Build, und das Feld füllt sich von selbst. Es gibt einen für jede Rolle, als reine Klasse und als Subklasse. Sie wurden einmal aus öffentlichen Guides erstellt und werden nie aktualisiert, nimm sie also als Ausgangspunkt.
 
 Das ESO-Hub-Textformat: Dank an Caro's Skill Point Saver (Irniben) und Combat Metrics (Solinur), wo ich es gelernt habe. Der Code von Fury's Armory Toolset ist sein eigener.
+
+Die Beispiel-Builds stammen aus den öffentlichen Guides von Hyperioxes (hyperioxes.com) und Skinny Cheeks (skinnycheeks.gg). Danke.
 
 ## Arsenal-Stil
 

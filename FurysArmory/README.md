@@ -250,8 +250,11 @@ Click **ESO-Hub** at the top of the window.
 - Short on champion points? The slotted stars go in first, then the rest until your points run out.
 - Gear is found by description. Close matches are used and named.
 - **Open on ESO-Hub** sends a variation the other way: ESO-Hub's build editor opens with it filled in (the game asks first). **Copy as ESO-Hub text** gives you the build string.
+- **Example builds**: at the top of the window, pick a class and a build and the box fills itself in. There is one for each role, pure class and subclass. They were made once from public guides and are never kept up to date, so treat them as a starting point.
 
 The ESO-Hub string format: thanks to Caro's Skill Point Saver (Irniben) and Combat Metrics (Solinur), where I learned it. Fury's Armory Toolset's code is its own.
+
+The example builds come from the public guides of Hyperioxes (hyperioxes.com) and Skinny Cheeks (skinnycheeks.gg). Thank you.
 
 ## Armory style
 
