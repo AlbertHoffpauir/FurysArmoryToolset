@@ -1,3 +1,7 @@
+2026.12.21.19
+- Save as a new base: only the armory slots the Bases list shows for your variations are protected; every other slot is room (an empty one first, others after a confirm).
+- /farmory slots lists each armory slot in chat and whether Save as a new base can use it.
+
 2026.12.21.18
 - Save as a new base: when no empty slot or full-build slot is free, it offers a base slot that none of your variations use, after a confirm that names it.
 

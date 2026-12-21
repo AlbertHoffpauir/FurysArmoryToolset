@@ -1217,24 +1217,35 @@ end
 -- 2026.12.21.15 (Albert: "why is it trying to overwrite a base in use for one of my current
 -- variations?"): a slot whose curse and mundus a variation uses as its base is never offered, even
 -- when points were saved in it (B4 WW Thief had skill points).
-local function UsedAsBase(b)
-    local stones = SlotMundus(b)
-    if #stones == 0 then return false end
-    local curse, key = GetArmoryBuildCurseType(b), MundusKey(stones)
-    for _, var in pairs(A.Char().vars) do
-        local snap = var.snap
-        if snap and not snap.anyBase and snap.curse == curse and #(snap.mundus or {}) > 0 and MundusKey(snap.mundus) == key then return true end
+-- 2026.12.21.19 (Albert: "the addon knows what the bases are and what isn't a base"): protected =
+-- the slots the Bases list shows for your variations' bases (A.ProtectedSlots), nothing else.
+local function UsedAsBase(b, protected)
+    return (protected or A.ProtectedSlots())[b] == true
+end
+
+-- /farmory slots: what "Save as a new base" thinks of each armory slot.
+function A.SlotReport()
+    local protected = A.ProtectedSlots()
+    for b = 1, GetNumUnlockedArmoryBuilds() do
+        local what
+        if IsBlankSlot(b) then what = GetString(FURYSARMORY_SLOTS_BLANK)
+        elseif UsedAsBase(b, protected) then what = GetString(FURYSARMORY_SLOTS_USED)
+        elseif GetArmoryBuildSkillsTotalSpentPoints(b) > 0 then what = GetString(FURYSARMORY_SLOTS_BUILD)
+        else what = GetString(FURYSARMORY_SLOTS_SPARE) end
+        local mundus = SlotMundus(b)
+        A.Msg(zo_strformat(GetString(FURYSARMORY_SLOTS_LINE), b, SlotName(b), A.CurseName(GetArmoryBuildCurseType(b)),
+            #mundus > 0 and A.MundusText(mundus) or GetString(FURYSARMORY_NONE), GetArmoryBuildSkillsTotalSpentPoints(b), what))
     end
-    return false
 end
 
 -- 2026.12.21.18 (Albert picked "Offer unused bases too"): last, a base slot (nothing spent) that
 -- no variation uses, also after a confirm. Third return: "base" for such a slot.
 function A.NewBaseSlot()
     local full, spare
+    local protected = A.ProtectedSlots()
     for b = 1, GetNumUnlockedArmoryBuilds() do
         if IsBlankSlot(b) then return b, false end
-        if not UsedAsBase(b) then
+        if not UsedAsBase(b, protected) then
             if GetArmoryBuildSkillsTotalSpentPoints(b) > 0 then
                 full = full or b
             else
