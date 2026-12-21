@@ -1358,5 +1358,6 @@ FURYSARMORY_EX_SIDE = "Build de ejemplo: hecho una vez a partir de una guía pú
 FURYSARMORY_SLASH_MORE = "/farmory setup, bases, copy, undo, backup, styles  igual que los botones de la ventana",
 FURYSARMORY_ELSEWHERE = "En otro lugar: <<1>>",
 FURYSARMORY_ALSO_ON = "Otros personajes con las líneas de clase de esta build: <<1>>",
+FURYSARMORY_READY_ROLE = "La build <<1>> está guardada como <<2>>, tu rol de grupo es <<3>>",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

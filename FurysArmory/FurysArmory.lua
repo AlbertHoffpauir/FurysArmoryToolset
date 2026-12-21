@@ -10,7 +10,7 @@
 
 FurysArmory = {
     name    = "FurysArmory",
-    version = "2026.12.21.43",
+    version = "2026.12.21.44",
 }
 local A = FurysArmory
 local sv
@@ -232,6 +232,21 @@ function A.BuildNames()
         end
     end)
     return out
+end
+
+-- 2026.12.21.44 (one-product review, C5): "Before the pull" (the role toolsets' Command Center tile) says
+-- when your group role is not the role saved with the build you loaded.
+if LibFury.Ready and LibFury.Ready.Add then
+    LibFury.Ready:Add("FurysArmory.role", function()
+        if not A.IsOn() then return nil end
+        local id = A.Char().current
+        local var = id and A.Var(id)
+        local want = var and var.snap and var.snap.role
+        if not want or want == LFG_ROLE_INVALID then return nil end
+        local have = GetGroupMemberSelectedRole("player")
+        if have == want then return nil end
+        return zo_strformat(GetString(FURYSARMORY_READY_ROLE), tostring(var.name), A.RoleName(want), A.RoleName(have))
+    end)
 end
 
 -- The key does what the Fury menu entry does: the window when the addon is on, else its settings.

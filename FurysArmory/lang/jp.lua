@@ -1358,5 +1358,6 @@ FURYSARMORY_EX_SIDE = "ビルド例: 公開ガイドから一度だけ作成し�
 FURYSARMORY_SLASH_MORE = "/farmory setup, bases, copy, undo, backup, styles  ウィンドウのボタンと同じ",
 FURYSARMORY_ELSEWHERE = "別の場所：<<1>>",
 FURYSARMORY_ALSO_ON = "このビルドのクラススキルラインを持つ他のキャラクター: <<1>>",
+FURYSARMORY_READY_ROLE = "ビルド <<1>> は <<2>> として保存されていますが、グループロールは <<3>> です",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

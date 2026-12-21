@@ -1,3 +1,6 @@
+2026.12.21.44
+- With Fury's Tank or Healer Toolset and Command Center: the Before the pull tile says when your group role is not the role saved with the build you loaded.
+
 2026.12.21.43
 - With Fury's Character Tracker installed: a picked build names your other characters that have its class skill lines.
 - Other Fury addons can read each character's last loaded build (FurysArmory.BuildNames); Character Tracker shows it on its Class tab.

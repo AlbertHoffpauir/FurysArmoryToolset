@@ -1358,5 +1358,6 @@ FURYSARMORY_EX_SIDE = "示例配置：根据公开指南制作一次，不再更
 FURYSARMORY_SLASH_MORE = "/farmory setup, bases, copy, undo, backup, styles  与窗口中的按钮相同",
 FURYSARMORY_ELSEWHERE = "在别处：<<1>>",
 FURYSARMORY_ALSO_ON = "拥有此配装职业技能线的其他角色：<<1>>",
+FURYSARMORY_READY_ROLE = "配装 <<1>> 保存的职责是 <<2>>，你的队伍职责是 <<3>>",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

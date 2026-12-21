@@ -1358,5 +1358,6 @@ FURYSARMORY_EX_SIDE = "Пример билда: составлен один ра
 FURYSARMORY_SLASH_MORE = "/farmory setup, bases, copy, undo, backup, styles  то же, что кнопки в окне",
 FURYSARMORY_ELSEWHERE = "В другом месте: <<1>>",
 FURYSARMORY_ALSO_ON = "Другие персонажи с классовыми ветками этого билда: <<1>>",
+FURYSARMORY_READY_ROLE = "Билд <<1>> сохранён с ролью «<<2>>», ваша роль в группе: <<3>>",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end
