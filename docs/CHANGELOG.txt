@@ -1,3 +1,6 @@
+2026.12.21.20
+- Side panel: when "Near matches: Exact only" and View don't fit side by side, Near matches moves to its own line under View (they overlapped).
+
 2026.12.21.19
 - Save as a new base: only the armory slots the Bases list shows for your variations are protected; every other slot is room (an empty one first, others after a confirm).
 - /farmory slots lists each armory slot in chat and whether Save as a new base can use it.

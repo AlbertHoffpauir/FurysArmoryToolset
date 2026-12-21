@@ -208,9 +208,19 @@ local function ShowRole(var)
     ShowNear(var, show)
     local scroll = win:GetNamedChild("SideScroll")
     local side = win:GetNamedChild("Side")
+    -- 2026.12.21.20 (Albert: "button overlap when I choose use exact matches"): when Near matches
+    -- and View don't fit side by side, Near matches goes on a line of its own under View
+    local top = 44
+    nearDrop:ClearAnchors()
+    if show and nearDrop:GetWidth() + viewDrop:GetWidth() + 24 > side:GetWidth() then
+        nearDrop:SetAnchor(TOPRIGHT, side, TOPRIGHT, -8, 41)
+        top = 78
+    else
+        nearDrop:SetAnchor(TOPLEFT, side, TOPLEFT, 8, 7)
+    end
     scroll:ClearAnchors()
     -- 2026.12.21.06: the text starts under the top drop-downs (View, Near matches) while they show
-    scroll:SetAnchor(TOPLEFT, side, TOPLEFT, 10, show and 44 or 8)
+    scroll:SetAnchor(TOPLEFT, side, TOPLEFT, 10, show and top or 8)
     scroll:SetAnchor(BOTTOMRIGHT, side, BOTTOMRIGHT, -4, show and -80 or -8)
     if not show then return end
     local id = picked
