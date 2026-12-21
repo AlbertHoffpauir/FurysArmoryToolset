@@ -290,7 +290,7 @@ local function Cut(text)
     return out
 end
 
-local AWAKE = { who = true }   -- stays readable while the character is at rest
+local AWAKE = { who = true, cur = true }   -- stays readable while the character is at rest
 
 -- Wakes a character: its text becomes tables again. Damaged text is never thrown away: it is
 -- kept under zBad and the character starts empty.
@@ -313,6 +313,8 @@ end
 -- fails the character simply stays as tables.
 function A.Rest(c)
     if c.z then return end
+    -- 2026.12.21.43: the name of the build last loaded stays readable (A.BuildNames)
+    c.cur = A.BuildNameOf(c)
     for _, var in pairs(c.vars or {}) do A.PackSnap(var.snap) end
     if c.undo then A.PackSnap(c.undo.snap) end
     local body = {}

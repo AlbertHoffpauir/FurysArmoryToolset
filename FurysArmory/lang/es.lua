@@ -1357,5 +1357,6 @@ FURYSARMORY_EX_NAME_SUB = "Ejemplo <<1>> <<2>>, subclase",
 FURYSARMORY_EX_SIDE = "Build de ejemplo: hecho una vez a partir de una guía pública y no actualizado.",
 FURYSARMORY_SLASH_MORE = "/farmory setup, bases, copy, undo, backup, styles  igual que los botones de la ventana",
 FURYSARMORY_ELSEWHERE = "En otro lugar: <<1>>",
+FURYSARMORY_ALSO_ON = "Otros personajes con las líneas de clase de esta build: <<1>>",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

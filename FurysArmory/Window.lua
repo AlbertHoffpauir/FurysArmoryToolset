@@ -260,6 +260,36 @@ function A.ClearSideExtras()
     scribedLink:SetHidden(true)
 end
 
+-- 2026.12.21.43 (one-product review, C2): your other characters that have every class skill line this
+-- build's bars use, from Character Tracker's saved skill lines. "" without that addon or a match.
+local function AlsoOn(snap)
+    local tracker = rawget(_G, "FurysCharacterTracker")
+    if not (tracker and tracker.ClassLineIds) then return "" end
+    local need, any = {}, false
+    for _, bar in pairs(snap.bars or {}) do
+        for _, e in ipairs(bar) do
+            local line = e.l and SKILLS_DATA_MANAGER:GetSkillLineDataById(e.l)
+            if line and line:GetSkillTypeData():GetSkillType() == SKILL_TYPE_CLASS then need[e.l], any = true, true end
+        end
+    end
+    if not any then return "" end
+    local ok, list = pcall(tracker.ClassLineIds)
+    if not ok or type(list) ~= "table" then return "" end
+    local me, names = GetCurrentCharacterId(), {}
+    for _, who in ipairs(list) do
+        local has = who.id ~= me
+        if has then
+            for lineId in pairs(need) do
+                if not who.lines[lineId] then has = false break end
+            end
+        end
+        if has then names[#names + 1] = who.name end
+    end
+    if #names == 0 then return "" end
+    table.sort(names)
+    return zo_strformat(GetString(FURYSARMORY_ALSO_ON), table.concat(names, ", ")) .. "\n"
+end
+
 local function ShowPicked()
     local var = A.Var(picked)
     sideIsPicked = true
@@ -292,6 +322,7 @@ local function ShowPicked()
         end
         if sets ~= "" then sets = GetString(FURYSARMORY_GEAR_SETS) .. sets .. "\n" end
         local snap = A.VarSnap(var)
+        head = head .. AlsoOn(snap)
         local where = A.StorageOn() and A.GearWhere(snap) or nil
         local icons = A.SideView() == "icons"
         local top, rest, more = A.Describe(snap, where, icons, allScribed)

@@ -1375,5 +1375,6 @@ FURYSARMORY_EX_NAME_SUB = "Example <<1>> <<2>>, subclass",
 FURYSARMORY_EX_SIDE = "Example build: made once from a public guide and not kept up to date.",
 FURYSARMORY_SLASH_MORE = "/farmory setup, bases, copy, undo, backup, styles  the same as the buttons in the window",
 FURYSARMORY_ELSEWHERE = "Elsewhere: <<1>>",
+FURYSARMORY_ALSO_ON = "Other characters with this build's class lines: <<1>>",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end

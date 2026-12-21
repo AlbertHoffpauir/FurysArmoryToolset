@@ -1,3 +1,7 @@
+2026.12.21.43
+- With Fury's Character Tracker installed: a picked build names your other characters that have its class skill lines.
+- Other Fury addons can read each character's last loaded build (FurysArmory.BuildNames); Character Tracker shows it on its Class tab.
+
 2026.12.21.42
 - With Fury's Tank, Healer or DPS Toolset installed: their fight reports can name the Armory Toolset build you had loaded (FurysArmory.CurrentBuildName).
 

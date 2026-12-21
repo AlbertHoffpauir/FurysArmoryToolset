@@ -10,7 +10,7 @@
 
 FurysArmory = {
     name    = "FurysArmory",
-    version = "2026.12.21.42",
+    version = "2026.12.21.43",
 }
 local A = FurysArmory
 local sv
@@ -206,6 +206,32 @@ function A.CurrentBuildName()
     end)
     if ok and type(name) == "string" and name ~= "" then return name end
     return nil
+end
+
+-- 2026.12.21.43 (one-product review, C2): the build a saved character last loaded, by its tables.
+function A.BuildNameOf(c)
+    local id = c.current
+    local var
+    if A.IsSharedId(id) then
+        var = A.Shared().vars[tonumber(id:sub(2))]
+    elseif id ~= nil then
+        var = (c.vars or {})[id]
+    end
+    return var and var.name or nil
+end
+
+-- { [character id text] = build name } for every character whose last loaded build is known. A
+-- character saved by an older version has no name until it logs in once. For other Fury addons.
+function A.BuildNames()
+    local out = {}
+    pcall(function()
+        for id, c in pairs(A.SV().chars or {}) do
+            local name
+            if c.z then name = c.cur else name = A.BuildNameOf(c) end
+            if type(name) == "string" and name ~= "" then out[tostring(id)] = name end
+        end
+    end)
+    return out
 end
 
 -- The key does what the Fury menu entry does: the window when the addon is on, else its settings.
