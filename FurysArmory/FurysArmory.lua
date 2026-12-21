@@ -10,7 +10,7 @@
 
 FurysArmory = {
     name    = "FurysArmory",
-    version = "2026.12.21.33",
+    version = "2026.12.21.34",
 }
 local A = FurysArmory
 local sv
@@ -164,6 +164,11 @@ local function OnLoaded(_, name)
     A.Theme.Slash(Slash, "/furyarmory", "/farmory")
     A.InitSettings()
     A.Listen(A.IsOn())
+    -- 2026.12.21.34 (Command Center review A1-A6): this addon's tiles, once every addon has loaded
+    EVENT_MANAGER:RegisterForEvent(A.name .. "CC", EVENT_PLAYER_ACTIVATED, function()
+        EVENT_MANAGER:UnregisterForEvent(A.name .. "CC", EVENT_PLAYER_ACTIVATED)
+        if FurysCommandCenter then A.RegisterTiles(FurysCommandCenter) end
+    end)
     -- 2026.12.17.26: a key in Controls > Keybindings > Fury's Armory Toolset
     -- (its name is in lang/en.lua since 2026.12.19.09)
 end

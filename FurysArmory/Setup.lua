@@ -1343,3 +1343,184 @@ function A.OfferSetup()
         T().Confirm(GetString(FURYSARMORY_SETUP_TITLE), GetString(FURYSARMORY_SETUP_OFFER_TEXT), GetString(FURYSARMORY_SETUP_START), function() A.ShowSetup() end)
     end, 500)
 end
+
+------------------------------------------------------------------------------
+-- 2026.12.21.34 (Albert, Command Center review A1-A6): this addon's tiles in Fury's Command
+-- Center (an optional addon), registered once every addon has loaded. Each counts only while
+-- Armory Toolset is on, for the character you are on.
+--   A1 Build not fully on       steps of the last load you skipped or that couldn't be done
+--   A2 Gear to put back         pieces you took off, waiting in your bag for the bank
+--   A3 Pieces waiting to be made crafted pieces queued for a station, glyphs for an enchanting table
+--   A4 Set up my bases          started and not finished
+--   A5 Builds with no passives  "From armory" builds whose passives were never read (red: loading
+--                               over them, or making a base from their slot, loses those passives)
+--   A6 Enchants still wrong     worn pieces with another enchant than the build you are on wants
+------------------------------------------------------------------------------
+local ENCHANT_EVERY = 30   -- seconds between enchant checks (each one matches the whole build)
+
+-- "From armory" builds that still have no passives (A.KeepArmoryFull fills them in when the
+-- armory build is loaded once).
+function A.PassivesUnread()
+    local list = {}
+    for _, var in pairs(A.Char().vars) do
+        if var.fromArmory and var.snap and var.snap.partial then list[#list + 1] = var.name end
+    end
+    table.sort(list)
+    return list
+end
+
+local function SetupOpen()
+    local s = S()
+    return s ~= nil and s.started == true and not s.finished
+end
+
+local enchantKept = { at = 0 }
+local function WrongEnchants()
+    if A.IsLoading() then return enchantKept.list or {}, enchantKept.name end
+    local now = GetTimeStamp()
+    local c = A.Char()
+    if now - enchantKept.at >= ENCHANT_EVERY or enchantKept.id ~= c.current then
+        local var = c.current and A.Var(c.current)
+        enchantKept = { at = now, id = c.current, name = var and var.name, list = var and A.EnchantFixes(A.VarSnap(var)) or {} }
+    end
+    return enchantKept.list, enchantKept.name
+end
+
+function A.RegisterTiles(cc)
+    if A.tilesDone then return end
+    A.tilesDone = true
+    local ADDON = A.Theme.MENU_NAME
+    local function On() return A.IsOn() end
+
+    cc:RegisterTile({
+        id = "FurysArmory.gaps", addon = ADDON, name = GetString(FURYSARMORY_CC_GAPS_NAME), order = 10,
+        glyph = "EsoUI/Art/Armory/newBuild_Icon.dds", essential = true,
+        action = { name = GetString(FURYSARMORY_CC_FINISH), tip = GetString(FURYSARMORY_CC_FINISH_TIP) },
+        count = function()
+            local g = On() and A.Gaps()
+            return g and #g.steps or 0, "warn"
+        end,
+        line = function()
+            local g = On() and A.Gaps()
+            if not g then return GetString(FURYSARMORY_CC_GAPS_NONE) end
+            local names = {}
+            for _, step in ipairs(g.steps) do names[#names + 1] = step.name end
+            return zo_strformat(GetString(FURYSARMORY_CC_GAPS_LINE), g.name, table.concat(names, ", "))
+        end,
+        tip = function()
+            local g = On() and A.Gaps()
+            if not g then return GetString(FURYSARMORY_CC_GAPS_TIP) end
+            local lines = { g.name }
+            for _, step in ipairs(g.steps) do
+                lines[#lines + 1] = zo_strformat(GetString(FURYSARMORY_CC_GAPS_STEP), step.name, step.how or "")
+            end
+            lines[#lines + 1] = GetString(FURYSARMORY_CC_GAPS_TIP)
+            return table.concat(lines, "\n")
+        end,
+        open = function()
+            local g = A.Gaps()
+            if g then A.ShowChecklist(g.id) else A.ToggleWindow() end
+        end,
+        menu = function()
+            if not A.Gaps() then return {} end
+            return { { GetString(FURYSARMORY_CC_DISMISS), function() A.ForgetGaps() cc:Changed("FurysArmory.gaps") end } }
+        end,
+    })
+
+    cc:RegisterTile({
+        id = "FurysArmory.putBack", addon = ADDON, name = GetString(FURYSARMORY_CC_BACK_NAME), order = 20,
+        glyph = "EsoUI/Art/Icons/servicemappins/servicepin_bank.dds", essential = true,
+        action = {
+            name = function() return A.BankerOwned() and GetString(FURYSARMORY_CC_CALL_BANKER) or GetString(FURYSARMORY_CC_OPEN) end,
+            tip = GetString(FURYSARMORY_CC_CALL_BANKER_TIP),
+        },
+        count = function() return On() and A.StorageOn() and A.BackWaiting() or 0, "warn" end,
+        line = function()
+            local n = On() and A.StorageOn() and A.BackWaiting() or 0
+            if n == 0 then return GetString(FURYSARMORY_CC_BACK_NONE) end
+            return zo_strformat(GetString(FURYSARMORY_CC_BACK_LINE), n)
+        end,
+        tip = GetString(FURYSARMORY_CC_BACK_TIP),
+        open = function()
+            if A.BankerOwned() then A.SummonBanker() else A.ToggleWindow() end
+        end,
+    })
+
+    local function MakeCounts()
+        if not On() then return 0, 0 end
+        return A.CraftPending(), #(A.Char().glyphs or {})
+    end
+    cc:RegisterTile({
+        id = "FurysArmory.toMake", addon = ADDON, name = GetString(FURYSARMORY_CC_MAKE_NAME), order = 30,
+        glyph = "EsoUI/Art/Inventory/inventory_tabIcon_crafting_up.dds",
+        count = function()
+            local craft, glyphs = MakeCounts()
+            return craft + glyphs, "good"
+        end,
+        line = function()
+            local craft, glyphs = MakeCounts()
+            if craft + glyphs == 0 then return GetString(FURYSARMORY_CC_MAKE_NONE) end
+            local parts = {}
+            if craft > 0 then parts[#parts + 1] = zo_strformat(GetString(FURYSARMORY_CC_MAKE_CRAFT), craft) end
+            if glyphs > 0 then parts[#parts + 1] = zo_strformat(GetString(FURYSARMORY_CC_MAKE_GLYPHS), glyphs) end
+            return table.concat(parts, "; ")
+        end,
+        tip = GetString(FURYSARMORY_CC_MAKE_TIP),
+    })
+
+    cc:RegisterTile({
+        id = "FurysArmory.setup", addon = ADDON, name = GetString(FURYSARMORY_CC_SETUP_NAME), order = 40,
+        glyph = "EsoUI/Art/Armory/newBuild_Icon.dds", essential = true,
+        action = { name = GetString(FURYSARMORY_CC_RESUME), tip = GetString(FURYSARMORY_CC_SETUP_TIP) },
+        count = function() return (On() and SetupOpen()) and 1 or 0, "warn" end,
+        line = function()
+            if On() and SetupOpen() then return GetString(FURYSARMORY_CC_SETUP_LINE) end
+            return GetString(FURYSARMORY_CC_SETUP_NONE)
+        end,
+        tip = GetString(FURYSARMORY_CC_SETUP_TIP),
+        open = function() A.ShowSetup() end,
+    })
+
+    cc:RegisterTile({
+        id = "FurysArmory.passives", addon = ADDON, name = GetString(FURYSARMORY_CC_PASS_NAME), order = 5,
+        glyph = "EsoUI/Art/Armory/newBuild_Icon.dds", essential = true,
+        action = { name = GetString(FURYSARMORY_CC_FIX), tip = GetString(FURYSARMORY_CC_PASS_ACTION_TIP) },
+        count = function() return On() and #A.PassivesUnread() or 0, "bad" end,
+        line = function()
+            local list = On() and A.PassivesUnread() or {}
+            if #list == 0 then return GetString(FURYSARMORY_CC_PASS_NONE) end
+            return zo_strformat(GetString(FURYSARMORY_CC_PASS_LINE), #list, table.concat(list, ", "))
+        end,
+        tip = GetString(FURYSARMORY_CC_PASS_TIP),
+        open = function() A.ShowSetup() end,
+    })
+
+    cc:RegisterTile({
+        id = "FurysArmory.enchants", addon = ADDON, name = GetString(FURYSARMORY_CC_ENCH_NAME), order = 50,
+        glyph = "EsoUI/Art/Crafting/enchantment_tabIcon_potency_up.dds",
+        action = { name = GetString(FURYSARMORY_ENCHANT_FIX_YES), tip = GetString(FURYSARMORY_CC_ENCH_ACTION_TIP) },
+        count = function()
+            if not On() then return 0 end
+            return #(WrongEnchants()), "good"
+        end,
+        line = function()
+            local list, name = WrongEnchants()
+            if not On() or #list == 0 then return GetString(FURYSARMORY_CC_ENCH_NONE) end
+            return zo_strformat(GetString(FURYSARMORY_CC_ENCH_LINE), name or "", #list)
+        end,
+        tip = function()
+            local list = WrongEnchants()
+            if not On() or #list == 0 then return GetString(FURYSARMORY_CC_ENCH_TIP) end
+            return A.EnchantFixText(list) .. "\n" .. GetString(FURYSARMORY_CC_ENCH_TIP)
+        end,
+        open = function()
+            local list = WrongEnchants()
+            if #list > 0 then
+                A.FixEnchants(list)
+                enchantKept.at = 0
+            else
+                A.ToggleWindow()
+            end
+        end,
+    })
+end

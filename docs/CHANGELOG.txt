@@ -1,3 +1,6 @@
+2026.12.21.34
+- Fury's Command Center tiles (new): Build not fully on (steps of the last load you skipped or that couldn't be done; Finish opens its checklist again, Shift+click to dismiss), Gear to put back in the bank (Call banker), Pieces waiting to be made (crafting station and enchanting table), Set up my bases not done (Resume), Builds with no saved passives (red; Read them opens Set up my bases), Enchants still wrong (Put on glyphs).
+
 2026.12.21.33
 - Save as a new base: when the armory slot it will overwrite holds a full build whose passives were never read, the question now warns that the copy will not hold them and says how to keep them (load that build at the armory once first).
 

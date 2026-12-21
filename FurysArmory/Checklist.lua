@@ -633,6 +633,7 @@ local function Draw()
     local notes = (load and load.notes) or lastNotes or {}
     local lit = false
     local all = true
+    local gaps = finished and not load and {} or nil
     for _, step in ipairs(STEPS) do
         local r, s = rows[step.key], st[step.key]
         local state, how = s.state, s.how
@@ -650,6 +651,11 @@ local function Draw()
             if state == "done" then state = "todo" end
         end
         if state ~= "done" and state ~= "skip" then all = false end
+        -- 2026.12.21.34 (Albert, Command Center A1): what is left after the load, for its tile
+        if gaps and (state == "todo" or (state == "skip" and s.byYou))
+           and not (step.key == "gear" and st.putBack and not (notes.gear and #notes.gear > 0)) then
+            gaps[#gaps + 1] = { key = step.key, name = step.name, how = how, skipped = state == "skip" }
+        end
         local isLit = false
         if not lit and (state == "run" or (state == "todo" and not load)) then isLit, lit = true, true end
         r.box:SetTexture(state == "done" and CHECKED or UNCHECKED)
@@ -660,6 +666,7 @@ local function Draw()
         r.num:SetColor(color:UnpackRGBA())
         r.how:SetColor((isLit and T().WARN or T().MUTED):UnpackRGBA())
     end
+    if gaps then A.SetGaps(targetId, var.name, gaps) end
     travelBtn:SetHidden(not st.travel)
     storeBtn:SetHidden(not st.cure)
     helperBtn:SetHidden(not st.helper or started or finished)
@@ -914,4 +921,43 @@ function A.AutoBaseListen()
         EVENT_MANAGER:UnregisterForEvent(AUTO_EVENT, EVENT_ARMORY_BUILD_RESTORE_RESPONSE)
         autoSlot = nil
     end
+end
+
+------------------------------------------------------------------------------
+-- 2026.12.21.34 (Albert, Command Center review A1): "Build not fully on". After a load, the steps
+-- you skipped or that couldn't be done are kept per character (c.gaps) for the Command Center's
+-- tile, until a later load of that build is complete, another build is loaded, or you dismiss it.
+------------------------------------------------------------------------------
+function A.StepName(key)
+    for _, step in ipairs(STEPS) do
+        if step.key == key then return step.name end
+    end
+    return key
+end
+
+-- list = { { key, name, how, skipped } }; an empty list clears what was kept for that build.
+function A.SetGaps(id, name, list)
+    if not id then return end
+    local c = A.Char()
+    if #list == 0 then
+        if c.gaps and c.gaps.id == id then c.gaps = nil end
+        return
+    end
+    local sign = {}
+    for _, g in ipairs(list) do sign[#sign + 1] = g.key .. "=" .. tostring(g.how) end
+    sign = table.concat(sign, "|")
+    if c.gaps and c.gaps.id == id and c.gaps.sign == sign then return end
+    c.gaps = { id = id, name = name, at = os.time(), steps = list, sign = sign }
+end
+
+-- What is left of the build you are on, or nil.
+function A.Gaps()
+    local c = A.Char()
+    local g = c.gaps
+    if not g or c.current ~= g.id or not A.Var(g.id) then return nil end
+    return g
+end
+
+function A.ForgetGaps()
+    A.Char().gaps = nil
 end

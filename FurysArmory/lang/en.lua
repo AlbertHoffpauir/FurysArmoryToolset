@@ -1370,3 +1370,39 @@ ZO_CreateStringId("FURYSARMORY_ENCHANT_FIX_ASK_1", "1 piece you wear has another
 ZO_CreateStringId("FURYSARMORY_ENCHANT_FIX_ASK_N", "<<1>> pieces you wear have another enchant than this build wants. Put the build's glyphs on them? Your own glyphs go on first; the ones you don't have wait for your next enchanting table.") -- pop-up text after a load; <<1>> count (2 or more) | wraps | glyphs
 ZO_CreateStringId("FURYSARMORY_ENCHANT_FIX_LINE", "<<1>>: has <<2>>, wants <<3>>") -- pop-up line; <<1>> gear slot, <<2>> enchant it has, <<3>> enchant the build wants | one line | glyphs
 ZO_CreateStringId("FURYSARMORY_ENCHANT_FIX_YES", "Put on glyphs") -- pop-up button | ~16 chars | glyphs
+ZO_CreateStringId("FURYSARMORY_CC_GAPS_NAME", "Build not fully on") -- Command Center tile name | ~25 chars | load not complete
+ZO_CreateStringId("FURYSARMORY_CC_GAPS_LINE", "<<1>>, still to do: <<2>>") -- card line; <<1>> build name, <<2>> step names | one line | load not complete
+ZO_CreateStringId("FURYSARMORY_CC_GAPS_STEP", "<<1>>: <<2>>") -- hover line; <<1>> checklist step name, <<2>> what is left | wraps | load not complete
+ZO_CreateStringId("FURYSARMORY_CC_GAPS_NONE", "The build you are on is fully on") -- card line | one line | load not complete
+ZO_CreateStringId("FURYSARMORY_CC_GAPS_TIP", "After a load: the checklist steps you skipped or that couldn't be done, until that build is fully on. Click to open its checklist again; Shift+click to dismiss.") -- tile hover text | wraps | load not complete
+ZO_CreateStringId("FURYSARMORY_CC_FINISH", "Finish") -- Command Center button | ~72 px, font shrinks | load not complete
+ZO_CreateStringId("FURYSARMORY_CC_FINISH_TIP", "Opens this build's checklist again; it loads what is still missing.") -- button hover text | one line | load not complete
+ZO_CreateStringId("FURYSARMORY_CC_DISMISS", "Dismiss (leave it as it is)") -- tile menu item | ~30 chars | load not complete
+ZO_CreateStringId("FURYSARMORY_CC_BACK_NAME", "Gear to put back in the bank") -- Command Center tile name | ~25 chars | gear storage
+ZO_CreateStringId("FURYSARMORY_CC_BACK_LINE", "Pieces you took off, waiting in your bag: <<1>>") -- card line; <<1>> count | one line, label form | gear storage
+ZO_CreateStringId("FURYSARMORY_CC_BACK_NONE", "No gear waiting to go back") -- card line | one line | gear storage
+ZO_CreateStringId("FURYSARMORY_CC_BACK_TIP", "Gear storage: pieces you took off at a load go back into your bank by themselves when you open it. Click to call your banker assistant.") -- tile hover text | wraps | gear storage
+ZO_CreateStringId("FURYSARMORY_CC_CALL_BANKER", "Call banker") -- Command Center button | ~72 px, font shrinks | gear storage
+ZO_CreateStringId("FURYSARMORY_CC_CALL_BANKER_TIP", "Calls your banker assistant; the pieces go in by themselves.") -- button hover text | one line | gear storage
+ZO_CreateStringId("FURYSARMORY_CC_OPEN", "Open") -- Command Center button | ~72 px | generic
+ZO_CreateStringId("FURYSARMORY_CC_MAKE_NAME", "Pieces waiting to be made") -- Command Center tile name | ~25 chars | crafting queue
+ZO_CreateStringId("FURYSARMORY_CC_MAKE_CRAFT", "For a crafting station: <<1>>") -- card line part; <<1>> count | short, label form | crafting queue
+ZO_CreateStringId("FURYSARMORY_CC_MAKE_GLYPHS", "Glyphs for an enchanting table: <<1>>") -- card line part; <<1>> count | short, label form | glyph queue
+ZO_CreateStringId("FURYSARMORY_CC_MAKE_NONE", "Nothing waiting to be made") -- card line | one line | crafting queue
+ZO_CreateStringId("FURYSARMORY_CC_MAKE_TIP", "Missing crafted pieces you queued, and glyphs your builds need that you don't have. They are made when you use the station.") -- tile hover text | wraps | crafting queue
+ZO_CreateStringId("FURYSARMORY_CC_SETUP_NAME", "Set up my bases: not done") -- Command Center tile name | ~25 chars | Set up my bases guide
+ZO_CreateStringId("FURYSARMORY_CC_SETUP_LINE", "You started Set up my bases and haven't finished it") -- card line | one line | Set up my bases guide
+ZO_CreateStringId("FURYSARMORY_CC_SETUP_NONE", "Set up my bases: nothing open") -- card line | one line | Set up my bases guide
+ZO_CreateStringId("FURYSARMORY_CC_SETUP_TIP", "Click to carry on where you left off.") -- tile and button hover text | one line | Set up my bases guide
+ZO_CreateStringId("FURYSARMORY_CC_RESUME", "Resume") -- Command Center button | ~72 px, font shrinks | Set up my bases guide
+ZO_CreateStringId("FURYSARMORY_CC_PASS_NAME", "Builds with no saved passives") -- Command Center tile name | ~25 chars | passives never read
+ZO_CreateStringId("FURYSARMORY_CC_PASS_LINE", "Passives never read: <<1>> (<<2>>)") -- card line; <<1>> count, <<2>> build names | one line, label form | passives never read
+ZO_CreateStringId("FURYSARMORY_CC_PASS_NONE", "Every build has its passives saved") -- card line | one line | passives never read
+ZO_CreateStringId("FURYSARMORY_CC_PASS_TIP", "These builds came from your armory without their passives. Loading over them, or making a base from their armory slot, loses the passives you picked. Each one needs to be loaded at the armory once; click and Set up my bases does it for you.") -- tile hover text | wraps | passives never read
+ZO_CreateStringId("FURYSARMORY_CC_FIX", "Read them") -- Command Center button | ~72 px, font shrinks | passives never read
+ZO_CreateStringId("FURYSARMORY_CC_PASS_ACTION_TIP", "Opens Set up my bases, which loads each of these builds at the armory once so every passive is read.") -- button hover text | one line | passives never read
+ZO_CreateStringId("FURYSARMORY_CC_ENCH_NAME", "Enchants still wrong") -- Command Center tile name | ~25 chars | glyphs
+ZO_CreateStringId("FURYSARMORY_CC_ENCH_LINE", "<<1>>, pieces with another enchant: <<2>>") -- card line; <<1>> build name, <<2>> count | one line, label form | glyphs
+ZO_CreateStringId("FURYSARMORY_CC_ENCH_NONE", "Your enchants match the build you are on") -- card line | one line | glyphs
+ZO_CreateStringId("FURYSARMORY_CC_ENCH_TIP", "The build you are on wants other enchants on some pieces you wear (you said no when asked after the load, or the glyphs weren't there yet).") -- tile hover text | wraps | glyphs
+ZO_CreateStringId("FURYSARMORY_CC_ENCH_ACTION_TIP", "Puts the build's glyphs on: yours first, the rest wait for your next enchanting table.") -- button hover text | one line | glyphs

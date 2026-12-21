@@ -1117,6 +1117,33 @@ local function Finish()
     local text = first
     if #j.notes > 0 then text = text .. " " .. table.concat(j.notes, " ") end
     A.Msg(text)
+    -- 2026.12.21.34 (Command Center A1): a load without the checklist keeps what is left from its
+    -- notes and skipped steps (with the checklist, the checklist keeps it)
+    if j.id and not A.ChecklistShowing(j.id) then
+        local gaps, c2 = {}, A.Char()
+        if j.gearOnly then
+            for _, g in ipairs((c2.gaps and c2.gaps.id == j.id and c2.gaps.steps) or {}) do
+                if g.key ~= "gear" then gaps[#gaps + 1] = g end
+            end
+        else
+            for key in pairs(j.skip or {}) do
+                -- a build saved with no attributes keeps yours: not something you skipped
+                if not (key == "attributes" and j.target.noAttr) then
+                    local step = key == "base" and "armory" or key
+                    gaps[#gaps + 1] = { key = step, name = A.StepName(step), how = GetString(FURYSARMORY_SKIPPED_LEFT_AS_YOU_HAVE_IT), skipped = true }
+                end
+            end
+            if not (j.skip or {}).base and not A.SameBase(j.target, live) then
+                gaps[#gaps + 1] = { key = "armory", name = A.StepName("armory"), how = zo_strformat(GetString(FURYSARMORY_BASE_THIS_VARIATION_WAS_SAVED_ON_YOU),
+                    tostring(A.BaseText(j.target)), tostring(A.BaseText(live)), tostring(A.BaseHint(j.target))) }
+            end
+        end
+        for key, list in pairs(j.stepNotes) do
+            if #list > 0 then gaps[#gaps + 1] = { key = key, name = A.StepName(key), how = table.concat(list, " ") } end
+        end
+        if j.gearOnly and not (c2.gaps and c2.gaps.id == j.id) then gaps = {} end
+        A.SetGaps(j.id, j.name, gaps)
+    end
     if A.ChecklistShowing(j.id) then
         A.ChecklistFinished(j)
     else
@@ -1209,7 +1236,7 @@ function A.Load(id, skip, startGear)
         end
         steps = kept
     end
-    job = { steps = steps, stepNotes = {}, before = c.undo.snap, id = id ~= "undo" and id or nil, name = name, target = target, step = 0, notes = {}, did = {}, started = GetFrameTimeSeconds(),
+    job = { steps = steps, stepNotes = {}, before = c.undo.snap, id = id ~= "undo" and id or nil, name = name, target = target, step = 0, notes = {}, did = {}, started = GetFrameTimeSeconds(), skip = skip,
             linePicks = id ~= "undo" and A.linePicks and A.linePicks[id] or nil }
     -- Gear storage (2026.12.15.35): what may go back into the bank is the gear of the variation
     -- you are leaving, plus what an earlier load left waiting. Nothing else is ever put back.
