@@ -87,6 +87,8 @@ local function LineUsable(lineId)
     return A.LineTrained(lineId)
 end
 
+local ONE_POINT_PASSIVE = 39248   -- Continuous Attack (Assault)
+
 -- One skill from the string. Returns entry { l, i, k, p }, or nil and why.
 local function ReadSkill(text)
     local parts = Split(text, ":")
@@ -124,7 +126,13 @@ local function ReadSkill(text)
     if not skill then return nil, name, "unknown" end
     if skill:IsPassive() then
         -- passives at their top rank (ESO-Hub keeps no rank)
-        return { l = lineId, i = skillIndex, k = zo_max(skill:GetNumRanks(), rank), p = true, name = name }
+        local top = zo_max(skill:GetNumRanks(), rank)
+        -- 2026.12.21.27 (Albert: "one point only, everything else is worthless in PvP or without
+        -- skills slotted"): Continuous Attack at rank 1 (its mount speed); more is up to you
+        for r = 1, top do
+            if GetSpecificSkillAbilityInfo(skillType, lineIndex, skillIndex, MORPH_SLOT_BASE, r) == ONE_POINT_PASSIVE then top = 1 break end
+        end
+        return { l = lineId, i = skillIndex, k = top, p = true, name = name }
     end
     return { l = lineId, i = skillIndex, k = morph, name = name }
 end

@@ -1,3 +1,6 @@
+2026.12.21.27
+- ESO-Hub import: Continuous Attack (Assault) is bought at one point (its mount speed); more points stay your choice.
+
 2026.12.21.26
 - ESO-Hub import: enchants written as a glyph (ESO-Hub's own strings) are now read, so the gear list, close matches and the transmute window know which enchant a piece wants.
 

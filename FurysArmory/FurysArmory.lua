@@ -10,7 +10,7 @@
 
 FurysArmory = {
     name    = "FurysArmory",
-    version = "2026.12.21.26",
+    version = "2026.12.21.27",
 }
 local A = FurysArmory
 local sv
@@ -63,7 +63,7 @@ local function Slash(args)
     elseif word == "setup" then
         A.ShowSetup()   -- 2026.12.19.16: Set up my bases
     elseif word == "slots" then
-        A.SlotReport()  -- 2026.12.21.26: what Save as a new base thinks of each armory slot
+        A.SlotReport()  -- 2026.12.21.19: what Save as a new base thinks of each armory slot
     elseif word == "backup" then
         A.BackupArmory()
     elseif word == "first" then
