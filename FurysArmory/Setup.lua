@@ -37,6 +37,7 @@ local buttons = {}
 local listening = false
 local busy        -- what the addon is doing right now: "restore", "save" or "clear"
 local restoreSlot, saveSlot, restoreTries = nil, nil, 0
+local checkSlot   -- slot just saved as a base, read back for points
 local job         -- the running clear of points
 local autoFailed = {}   -- armory slots the game refused to load: no more tries by itself (the button still works)
 
@@ -150,6 +151,15 @@ local function SpentChampion()
     local n = 0
     for i = 1, GetNumChampionDisciplines() do n = n + GetNumSpentChampionPoints(GetChampionDisciplineId(i)) end
     return n
+end
+
+-- 2026.12.21.16 (Albert: "make sure you check that everything is clear"): points saved in an
+-- armory slot (skills, attributes, champion)
+local function SlotSpent(b)
+    local attr, cp = 0, 0
+    for _, a in ipairs(A.ATTRS) do attr = attr + GetArmoryBuildAttributeSpentPoints(b, a) end
+    for i = 1, GetNumChampionDisciplines() do cp = cp + GetArmoryBuildChampionSpentPointsByDiscipline(b, GetChampionDisciplineId(i)) end
+    return GetArmoryBuildSkillsTotalSpentPoints(b), attr, cp
 end
 
 ------------------------------------------------------------------------------
@@ -453,6 +463,19 @@ local function OnSaved(_, result, b)
             if base.slot == b and base.saving then base.made, base.saving = true, nil end
         end
         if s.early and s.early.slot == b and s.early.saving then s.early.made, s.early.saving = true, nil end
+        -- 2026.12.21.16: read the saved slot back; a base with points in it is not made
+        if checkSlot == b then
+            checkSlot = nil
+            zo_callLater(function()
+                local sk, at, cp = SlotSpent(b)
+                if sk + at + cp > 0 then
+                    for _, base in ipairs(s.plan or {}) do if base.slot == b then base.made = nil end end
+                    if s.early and s.early.slot == b then s.early.made = nil end
+                    A.Msg(zo_strformat(GetString(FURYSARMORY_SETUP_SAVED_NOT_CLEAR), b, sk, at, cp))
+                    Refresh()
+                end
+            end, 1000)
+        end
         local name = A.SuggestBuildName(b)
         -- 2026.12.19.21 (Albert: "Save failed: You can't save builds when you are not interacting
         -- with an armory" right after "Saved B2 Clean Thief"): the rename looks like the cause when the
@@ -471,6 +494,8 @@ end
 
 local function SaveBase(base)
     if busy then return end
+    local s = S()
+    local clear = not s.keep or (s.early == base)
     if not ArmoryOpen() then
         ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.NEGATIVE_CLICK, GetString(FURYSARMORY_SETUP_SAVE_NEED_ARMORY))
         return
@@ -499,6 +524,18 @@ local function SaveBase(base)
                 -- 2026.12.19.20: wait out the game's armory cooldown (a load just before starts it)
                 local wait = GetArmoryOperationsCooldownRemaining()
                 if wait > 0 then zo_callLater(Save, wait + 200) return end
+                -- 2026.12.21.16 (Albert: "make sure you check that everything is clear"): a base
+                -- holds no points; nothing is saved while any are spent (unless you chose to keep them)
+                if clear then
+                    local sk, at, cp = SpentSkills(), SpentAttributes(), SpentChampion()
+                    if sk + at + cp > 0 then
+                        busy, base.saving = nil, nil
+                        ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.NEGATIVE_CLICK, zo_strformat(GetString(FURYSARMORY_SETUP_NOT_CLEAR), sk, at, cp))
+                        Refresh()
+                        return
+                    end
+                end
+                checkSlot = clear and base.slot or nil
                 SaveArmoryBuild(base.slot)
             end
             if #worn == 0 then

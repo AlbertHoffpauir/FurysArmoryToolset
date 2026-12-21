@@ -1206,6 +1206,8 @@ SafeAddString(FURYSARMORY_SETUP_SAVE_ASK, "Сохранить эту базу в
 SafeAddString(FURYSARMORY_SETUP_SAVE_NEED_ARMORY, "Сначала откройте Вооружение (или вызовите помощника Вооружения).", 1)
 SafeAddString(FURYSARMORY_SETUP_SAVED_BASE, "База <<1>> сохранена в ячейку <<2>>.", 1)
 SafeAddString(FURYSARMORY_SETUP_SAVE_FAIL, "Вооружение не сохранило: <<1>>", 1)
+SafeAddString(FURYSARMORY_SETUP_NOT_CLEAR, "Не сохранено: ещё потрачены очки (навыки <<1>>, характеристики <<2>>, ОГ <<3>>). У базы их нет, сначала сбросьте их.", 1)
+SafeAddString(FURYSARMORY_SETUP_SAVED_NOT_CLEAR, "Ячейка <<1>> сохранена с очками (навыки <<2>>, характеристики <<3>>, ОГ <<4>>). У базы их нет: сбросьте их и сохраните снова.", 1)
 SafeAddString(FURYSARMORY_SETUP_LOAD_FAIL, "Вооружение не загрузило ячейку <<1>>: <<2>>", 1)
 SafeAddString(FURYSARMORY_SETUP_SKIP_BASE, "Пропустить базу", 1)
 SafeAddString(FURYSARMORY_SETUP_SKIP_BASE_TIP, "Пропускает эту базу. Запустите позже ещё раз, чтобы создать её.", 1)

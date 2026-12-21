@@ -1206,6 +1206,8 @@ SafeAddString(FURYSARMORY_SETUP_SAVE_ASK, "Garder cette base dans l'emplacement 
 SafeAddString(FURYSARMORY_SETUP_SAVE_NEED_ARMORY, "Ouvrez d'abord une armurerie (ou appelez votre assistant d'armurerie).", 1)
 SafeAddString(FURYSARMORY_SETUP_SAVED_BASE, "Base <<1>> gardée dans l'emplacement <<2>>.", 1)
 SafeAddString(FURYSARMORY_SETUP_SAVE_FAIL, "L'armurerie n'a pas gardé : <<1>>", 1)
+SafeAddString(FURYSARMORY_SETUP_NOT_CLEAR, "Pas gardé : des points sont encore dépensés (compétences <<1>>, attributs <<2>>, champion <<3>>). Une base n'en a aucun, réinitialisez-les d'abord.", 1)
+SafeAddString(FURYSARMORY_SETUP_SAVED_NOT_CLEAR, "L'emplacement <<1>> a été gardé avec des points (compétences <<2>>, attributs <<3>>, champion <<4>>). Une base n'en a aucun : réinitialisez-les et gardez-le à nouveau.", 1)
 SafeAddString(FURYSARMORY_SETUP_LOAD_FAIL, "L'armurerie n'a pas chargé l'emplacement <<1>> : <<2>>", 1)
 SafeAddString(FURYSARMORY_SETUP_SKIP_BASE, "Ignorer cette base", 1)
 SafeAddString(FURYSARMORY_SETUP_SKIP_BASE_TIP, "Laisse cette base de côté. Relancez plus tard pour la créer.", 1)

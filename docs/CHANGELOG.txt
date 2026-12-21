@@ -1,3 +1,6 @@
+2026.12.21.16
+- Set up my bases: a base is saved only when no skill, attribute or champion points are spent (unless you chose to keep points). After the save, the armory slot is read back; if it still holds points, the base isn't marked done and chat says what's left.
+
 2026.12.21.15
 - Save as a new base never offers an armory slot whose curse and mundus a variation uses as its base, even when points were saved in that slot (it offered B4 WW Thief).
 

@@ -1206,6 +1206,8 @@ SafeAddString(FURYSARMORY_SETUP_SAVE_ASK, "Diese Basis in Arsenalplatz <<1>> (<<
 SafeAddString(FURYSARMORY_SETUP_SAVE_NEED_ARMORY, "Öffne zuerst eine Arsenalstation (oder rufe deinen Arsenal-Gehilfen).", 1)
 SafeAddString(FURYSARMORY_SETUP_SAVED_BASE, "Basis <<1>> in Arsenalplatz <<2>> gespeichert.", 1)
 SafeAddString(FURYSARMORY_SETUP_SAVE_FAIL, "Das Arsenal hat nicht gespeichert: <<1>>", 1)
+SafeAddString(FURYSARMORY_SETUP_NOT_CLEAR, "Nicht gespeichert: Es sind noch Punkte verteilt (Fertigkeiten <<1>>, Attribute <<2>>, Champion <<3>>). Eine Basis hat keine, also setze sie zuerst zurück.", 1)
+SafeAddString(FURYSARMORY_SETUP_SAVED_NOT_CLEAR, "Arsenalplatz <<1>> wurde mit Punkten gespeichert (Fertigkeiten <<2>>, Attribute <<3>>, Champion <<4>>). Eine Basis hat keine: setze sie zurück und speichere erneut.", 1)
 SafeAddString(FURYSARMORY_SETUP_LOAD_FAIL, "Das Arsenal hat Platz <<1>> nicht geladen: <<2>>", 1)
 SafeAddString(FURYSARMORY_SETUP_SKIP_BASE, "Basis überspringen", 1)
 SafeAddString(FURYSARMORY_SETUP_SKIP_BASE_TIP, "Lässt diese Basis aus. Starte das später erneut, um sie zu erstellen.", 1)

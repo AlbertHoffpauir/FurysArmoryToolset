@@ -1206,6 +1206,8 @@ SafeAddString(FURYSARMORY_SETUP_SAVE_ASK, "このベースを武装枠<<1>>(<<2>
 SafeAddString(FURYSARMORY_SETUP_SAVE_NEED_ARMORY, "先に武装を開いてください(または武装助手を呼ぶ)。", 1)
 SafeAddString(FURYSARMORY_SETUP_SAVED_BASE, "ベース<<1>>を武装枠<<2>>に保存しました。", 1)
 SafeAddString(FURYSARMORY_SETUP_SAVE_FAIL, "武装は保存しませんでした: <<1>>", 1)
+SafeAddString(FURYSARMORY_SETUP_NOT_CLEAR, "保存していません: まだポイントが使われています (スキル<<1>>、能力値<<2>>、チャンピオン<<3>>)。ベースはポイントを持たないので、先にリセットしてください。", 1)
+SafeAddString(FURYSARMORY_SETUP_SAVED_NOT_CLEAR, "武装枠<<1>>はポイント入りで保存されました (スキル<<2>>、能力値<<3>>、チャンピオン<<4>>)。ベースはポイントを持ちません: リセットしてもう一度保存してください。", 1)
 SafeAddString(FURYSARMORY_SETUP_LOAD_FAIL, "武装は枠<<1>>を読み込みませんでした: <<2>>", 1)
 SafeAddString(FURYSARMORY_SETUP_SKIP_BASE, "このベースをスキップ", 1)
 SafeAddString(FURYSARMORY_SETUP_SKIP_BASE_TIP, "このベースを外します。後でもう一度実行すれば作れます。", 1)

@@ -1206,6 +1206,8 @@ SafeAddString(FURYSARMORY_SETUP_SAVE_ASK, "¿Guardar esta base en la ranura <<1>
 SafeAddString(FURYSARMORY_SETUP_SAVE_NEED_ARMORY, "Abre primero una armería (o llama a tu ayudante de armería).", 1)
 SafeAddString(FURYSARMORY_SETUP_SAVED_BASE, "Base <<1>> guardada en la ranura <<2>>.", 1)
 SafeAddString(FURYSARMORY_SETUP_SAVE_FAIL, "La armería no guardó: <<1>>", 1)
+SafeAddString(FURYSARMORY_SETUP_NOT_CLEAR, "No guardado: aún hay puntos gastados (habilidades <<1>>, atributos <<2>>, campeón <<3>>). Una base no tiene ninguno, así que quítalos primero.", 1)
+SafeAddString(FURYSARMORY_SETUP_SAVED_NOT_CLEAR, "La ranura <<1>> se guardó con puntos (habilidades <<2>>, atributos <<3>>, campeón <<4>>). Una base no tiene ninguno: quítalos y vuelve a guardarla.", 1)
 SafeAddString(FURYSARMORY_SETUP_LOAD_FAIL, "La armería no cargó la ranura <<1>>: <<2>>", 1)
 SafeAddString(FURYSARMORY_SETUP_SKIP_BASE, "Omitir esta base", 1)
 SafeAddString(FURYSARMORY_SETUP_SKIP_BASE_TIP, "Deja fuera esta base. Vuelve a ejecutarlo luego para crearla.", 1)

@@ -1206,6 +1206,8 @@ SafeAddString(FURYSARMORY_SETUP_SAVE_ASK, "将此基础保存到军械库栏位<
 SafeAddString(FURYSARMORY_SETUP_SAVE_NEED_ARMORY, "请先打开军械库(或召唤军械库助手)。", 1)
 SafeAddString(FURYSARMORY_SETUP_SAVED_BASE, "基础<<1>>已保存到军械库栏位<<2>>。", 1)
 SafeAddString(FURYSARMORY_SETUP_SAVE_FAIL, "军械库未保存:<<1>>", 1)
+SafeAddString(FURYSARMORY_SETUP_NOT_CLEAR, "未保存:仍有已分配的点数(技能<<1>>,属性<<2>>,勇士<<3>>)。基础不含点数,请先重置。", 1)
+SafeAddString(FURYSARMORY_SETUP_SAVED_NOT_CLEAR, "军械库栏位<<1>>保存时带有点数(技能<<2>>,属性<<3>>,勇士<<4>>)。基础不含点数:请重置后再次保存。", 1)
 SafeAddString(FURYSARMORY_SETUP_LOAD_FAIL, "军械库未载入栏位<<1>>:<<2>>", 1)
 SafeAddString(FURYSARMORY_SETUP_SKIP_BASE, "跳过此基础", 1)
 SafeAddString(FURYSARMORY_SETUP_SKIP_BASE_TIP, "略过此基础。稍后再运行即可创建。", 1)

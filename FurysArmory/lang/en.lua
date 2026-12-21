@@ -1212,6 +1212,8 @@ ZO_CreateStringId("FURYSARMORY_SETUP_SAVE_ASK", "Save this base into armory slot
 ZO_CreateStringId("FURYSARMORY_SETUP_SAVE_NEED_ARMORY", "Open an armory station first (or summon your armory assistant).") -- center screen alert | no hard limit | armory station
 ZO_CreateStringId("FURYSARMORY_SETUP_SAVED_BASE", "Saved base <<1>> to armory slot <<2>>.") -- chat line after saving a base, <<1>> base name, <<2>> slot number | no limit | armory bases setup
 ZO_CreateStringId("FURYSARMORY_SETUP_SAVE_FAIL", "The armory didn't save: <<1>>") -- chat line, <<1>> is the game's own save error text | no limit | armory bases setup
+ZO_CreateStringId("FURYSARMORY_SETUP_NOT_CLEAR", "Not saved: points are still spent (skills <<1>>, attributes <<2>>, champion <<3>>). A base holds none, so clear them first.") -- alert when saving a base with points still spent, <<1>>-<<3>> counts | no limit | armory bases setup
+ZO_CreateStringId("FURYSARMORY_SETUP_SAVED_NOT_CLEAR", "Armory slot <<1>> was saved with points in it (skills <<2>>, attributes <<3>>, champion <<4>>). A base holds none: clear them and save it again.") -- chat line after a base save that still holds points, <<1>> slot, <<2>>-<<4>> counts | no limit | armory bases setup
 ZO_CreateStringId("FURYSARMORY_SETUP_LOAD_FAIL", "The armory didn't load slot <<1>>: <<2>>") -- chat line, <<1>> slot number, <<2>> game error text | no limit | armory bases setup
 ZO_CreateStringId("FURYSARMORY_SETUP_SKIP_BASE", "Skip this base") -- button in the base setup guide window | Fury button, font shrinks, ~20 chars | armory bases setup
 ZO_CreateStringId("FURYSARMORY_SETUP_SKIP_BASE_TIP", "Leaves this base out. Run this again later to make it.") -- tooltip of the Skip this base button | long, wraps | armory bases setup
