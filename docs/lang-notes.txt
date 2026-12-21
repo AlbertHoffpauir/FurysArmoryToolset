@@ -1334,3 +1334,17 @@ FURYSARMORY_CC_ENCH_LINE	card line; <<1>> build name, <<2>> count | one line, la
 FURYSARMORY_CC_ENCH_NONE	card line | one line | glyphs
 FURYSARMORY_CC_ENCH_TIP	tile hover text | wraps | glyphs
 FURYSARMORY_CC_ENCH_ACTION_TIP	button hover text | one line | glyphs
+FURYSARMORY_EX_HEAD	Import from ESO-Hub window, label left of two drop-downs | short | example builds
+FURYSARMORY_EX_CLASS_PREFIX	drop-down text before the class name | short, keep the space | class
+FURYSARMORY_EX_CLASS_TIP	drop-down hover text | wraps | class
+FURYSARMORY_EX_PICK	drop-down first entry | ~35 chars | example builds
+FURYSARMORY_EX_BUILD_TIP	drop-down hover text | wraps | example builds; Save as variation = FURYSARMORY_SAVE_AS_VARIATION
+FURYSARMORY_EX_WARN	orange line under the drop-downs, always shown | two lines at most | examples are not kept up to date
+FURYSARMORY_EX_PURE	drop-down entry, <<1>> = the game's role name | short | pure class build
+FURYSARMORY_EX_SUB	drop-down entry, <<1>> = the game's role name | short | subclassing build
+FURYSARMORY_EX_TIP_LINES	hover text, <<1>> = skill line names | wraps | example build
+FURYSARMORY_EX_TIP_UPDATE	hover text, <<1>> = a game update number | one line | example build
+FURYSARMORY_EX_TIP_ADAPTED	hover text | wraps | example healer build
+FURYSARMORY_EX_NAME	variation name, <<1>> = class, <<2>> = role | ~40 chars | example build
+FURYSARMORY_EX_NAME_SUB	variation name, <<1>> = class, <<2>> = role | ~50 chars | example build
+FURYSARMORY_EX_SIDE	side panel, orange, under the variation name | wraps | example build

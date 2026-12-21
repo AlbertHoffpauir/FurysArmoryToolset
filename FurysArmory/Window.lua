@@ -280,6 +280,8 @@ local function ShowPicked()
             if parent then head = zo_strformat(GetString(FURYSARMORY_BASED_ON_2), tostring(head), tostring(parent.name)) end
             head = head .. "\n"
         end
+        -- 2026.12.21.38: an example build still says it isn't kept up to date
+        if var.example then head = head .. "|c" .. A.Theme.HEX.ORANGE .. GetString(FURYSARMORY_EX_SIDE) .. "|r\n" end
         -- 2026.12.18.18: the variation's gear sets, then everything with their pieces on top
         local sets = ""
         local all = A.Sets()

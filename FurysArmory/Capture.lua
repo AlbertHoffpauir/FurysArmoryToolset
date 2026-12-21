@@ -353,6 +353,9 @@ end
 --   - one armory backup: the first. (A later press of Back up armory still keeps a latest one.)
 --   - skills without their names
 function A.TidySaved()
+    -- 2026.12.21.38: the game-id lists read once by /script for the example builds
+    local sv = A.SV()
+    for _, key in ipairs({ "passiveDump", "skillDump", "scribeDump", "setDump", "glyphDump", "miscDump", "craftDump" }) do sv[key] = nil end
     for _, c in pairs(A.SV().chars or {}) do
         if not c.z then
             if c.form ~= 48 then   -- once per character

@@ -567,11 +567,12 @@ function A.HubName(b)
 end
 
 -- EH10: every import makes a new variation.
-function A.HubSave(b, name)
+function A.HubSave(b, name, example)
     local c = A.Char()
     local id = c.nextId
     c.nextId = id + 1
-    c.vars[id] = { name = name, snap = b.snap, at = os.time(), hub = true, keep = "bag" }   -- 2026.12.18.15
+    c.vars[id] = { name = name, snap = b.snap, at = os.time(), hub = true, keep = "bag",   -- 2026.12.18.15
+                   example = example or nil }   -- 2026.12.21.38: from the example builds (not kept up to date)
     A.Msg(zo_strformat(GetString(FURYSARMORY_SAVED_FROM_ESO_HUB_NOTHING_ON_YOUR), tostring(name)))
     A.RefreshWindow()
     return id

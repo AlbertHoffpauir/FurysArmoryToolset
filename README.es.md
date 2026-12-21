@@ -205,8 +205,11 @@ Haz clic en **ESO-Hub** arriba en la ventana.
 - ¿Te faltan puntos de campeón? Primero van las estrellas equipadas y luego el resto hasta que se acaben tus puntos.
 - El equipo se busca por descripción. Las coincidencias cercanas se usan y se nombran.
 - **Abrir en ESO-Hub** envía una variante en sentido contrario: se abre el editor de arquetipos de ESO-Hub con ella rellenada (el juego pregunta primero). **Copiar como texto de ESO-Hub** te da el texto del arquetipo.
+- **Builds de ejemplo**: arriba en la ventana, elige una clase y un build y la casilla se rellena sola. Hay uno para cada rol, en clase pura y en subclase. Se hicieron una vez a partir de guías públicas y nunca se actualizan, así que tómalos como punto de partida.
 
 El formato de texto de ESO-Hub: gracias a Caro's Skill Point Saver (Irniben) y Combat Metrics (Solinur), donde lo aprendí. El código de Fury's Armory Toolset es propio.
+
+Los builds de ejemplo vienen de las guías públicas de Hyperioxes (hyperioxes.com) y Skinny Cheeks (skinnycheeks.gg). Gracias.
 
 ## Estilo de armería
 
