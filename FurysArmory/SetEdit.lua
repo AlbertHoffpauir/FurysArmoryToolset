@@ -266,7 +266,7 @@ local function FillFromWorn()
         local link = GetItemLink(BAG_WORN, e)
         st.none[e] = nil
         if link ~= "" then
-            st.pick[e] = { u = Id64ToString(GetItemUniqueId(BAG_WORN, e)), link = link, how = "picked", where = "Worn" }
+            st.pick[e] = { u = Id64ToString(GetItemUniqueId(BAG_WORN, e)), link = link, how = "picked", where = GetString(FURYSARMORY_WHERE_WORN) }
         else
             st.pick[e] = nil
         end

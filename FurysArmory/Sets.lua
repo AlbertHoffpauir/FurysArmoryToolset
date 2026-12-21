@@ -375,7 +375,7 @@ function A.SetPool()
     for _, e in ipairs(A.SET_SLOTS) do
         local link = GetItemLink(BAG_WORN, e)
         if link ~= "" then
-            pool[#pool + 1] = { kind = "worn", bag = BAG_WORN, slot = e, link = link, where = "Worn",
+            pool[#pool + 1] = { kind = "worn", bag = BAG_WORN, slot = e, link = link, where = GetString(FURYSARMORY_WHERE_WORN),
                                 u = Id64ToString(GetItemUniqueId(BAG_WORN, e)) }
         end
     end

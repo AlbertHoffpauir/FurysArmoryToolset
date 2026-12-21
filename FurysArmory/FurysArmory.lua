@@ -10,7 +10,7 @@
 
 FurysArmory = {
     name    = "FurysArmory",
-    version = "2026.12.21.36",
+    version = "2026.12.21.37",
 }
 local A = FurysArmory
 local sv
@@ -119,6 +119,7 @@ function A.Listen(on)
     A.TransmuteListen() -- 2026.12.21.10: the transmute station window, only once it is ticked
     A.MarksListen()     -- the mark on saved gear, only once that is turned on
     if on then zo_callLater(function() A.LockSaved(true) end, 10000) end
+    if on then zo_callLater(function() A.ResumeMaking() end, 6000) end   -- 2026.12.21.37: after a reload
     -- 2026.12.16.10: Armory style (moved from Quality of Life) runs only while this is on, and
     -- Quality of Life's own copy steps aside while it is
     A.RefreshStyle()

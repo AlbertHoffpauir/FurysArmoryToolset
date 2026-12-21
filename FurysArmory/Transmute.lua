@@ -259,21 +259,50 @@ end
 
 -- 2026.12.21.25 (Albert: "just send it one piece at a time?"): one piece waits in LibLazyCrafting's
 -- queue at a time; the next goes in when it is made, so Cancel only has one request to take back.
-local crafting = {}   -- reference -> description of the piece in the queue now
+local crafting = {}   -- reference -> the piece in the queue now { d, station, pattern, quality }
 local craftList = {}  -- the pieces still to send, in order
 local craftCount, craftMade = 0, 0
 local SendNextPiece
-OnCrafted = function(event, _, result)
+-- 2026.12.21.37: how many pieces still wait, kept in saved data so the next login can say that a
+-- reload emptied the queue (LibLazyCrafting keeps no queue across a reload)
+local function SaveCraftLeft()
+    local n = A.CraftPending()
+    if n > 0 then A.Char().craftLeft = n else A.Char().craftLeft = nil end
+end
+-- 2026.12.21.37: LibLazyCrafting says so when it can make nothing more at a station; a request of
+-- ours still in its queue there could not be made (wrong station, materials, style or trait)
+local function NotMadeHere(station)
+    if not llc then return end
+    if station == CRAFTING_TYPE_ENCHANTING then
+        local n = 0
+        for u in pairs(queued) do
+            if #llc:findItemByReference("FurysArmory" .. u) > 0 then n = n + 1 end
+        end
+        if n > 0 then A.Msg(zo_strformat(GetString(FURYSARMORY_GLYPH_NOT_MADE), n)) end
+        return
+    end
+    for ref, p in pairs(crafting) do
+        if p.station == station and #llc:findItemByReference(ref) > 0 then
+            A.Msg(zo_strformat(GetString(FURYSARMORY_CRAFT_NOT_MADE), A.SlotName(p.d.e), GetItemSetName(p.d.set)))
+        end
+    end
+end
+OnCrafted = function(event, station, result)
+    if event == LLC_NO_FURTHER_CRAFT_POSSIBLE then
+        NotMadeHere(station)
+        return
+    end
     if event ~= LLC_CRAFT_SUCCESS or type(result) ~= "table" or not result.reference then return end
-    local d = crafting[result.reference]
-    if not d then return end
+    local p = crafting[result.reference]
+    if not p then return end
     crafting[result.reference] = nil
     craftMade = craftMade + 1
-    if result.bag and result.slot then EnchantCheck(result.bag, result.slot, d) end
+    if result.bag and result.slot then EnchantCheck(result.bag, result.slot, p.d) end
     if #craftList > 0 then
         SendNextPiece()
         return
     end
+    SaveCraftLeft()
     A.Msg(GetString(FURYSARMORY_CRAFT_DONE))
     local id = A.Char().current
     if id then zo_callLater(function() A.LoadGear(id) end, 500) end
@@ -343,7 +372,20 @@ function A.CancelCrafting()
         for ref in pairs(crafting) do llc:cancelItemByReference(ref) end
     end
     crafting, craftList = {}, {}
+    SaveCraftLeft()
     A.Msg(zo_strformat(GetString(FURYSARMORY_CRAFT_CANCELLED), n))
+end
+
+-- 2026.12.21.37: after a login or /reloadui. Glyphs still to put on are kept in saved data: they
+-- are looked for again and the missing ones queued again. Crafted pieces are not: say so once.
+function A.ResumeMaking()
+    if not A.IsOn() then return end
+    local c = A.Char()
+    if c.craftLeft and A.CraftPending() == 0 then
+        A.Msg(zo_strformat(GetString(FURYSARMORY_CRAFT_LOST), c.craftLeft))
+        c.craftLeft = nil
+    end
+    if c.glyphs then A.GlyphRun() end
 end
 
 SendNextPiece = function()
@@ -352,8 +394,9 @@ SendNextPiece = function()
     if not (crafter and p) then return end
     craftCount = craftCount + 1
     local ref = "FurysArmoryGear" .. craftCount
-    crafting[ref] = p.d
+    crafting[ref] = p
     crafter:CraftSmithingItemByLevel(p.pattern, true, 160, LLC_FREE_STYLE_CHOICE, (p.d.tr or 0) + 1, false, p.station, p.d.set, p.quality, true, ref)
+    SaveCraftLeft()
 end
 
 function A.CraftMissing(rows)

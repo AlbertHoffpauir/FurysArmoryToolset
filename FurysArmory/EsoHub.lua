@@ -287,7 +287,7 @@ function A.HubMatch(hubGear, items, noNear)
     for _, e in ipairs(A.GEAR) do
         local link = GetItemLink(BAG_WORN, e)
         if link ~= "" then
-            pool[#pool + 1] = { bag = BAG_WORN, slot = e, link = link, u = Id64ToString(GetItemUniqueId(BAG_WORN, e)), where = "Worn" }
+            pool[#pool + 1] = { bag = BAG_WORN, slot = e, link = link, u = Id64ToString(GetItemUniqueId(BAG_WORN, e)), where = GetString(FURYSARMORY_WHERE_WORN) }
         end
     end
     for _, it in ipairs(items) do

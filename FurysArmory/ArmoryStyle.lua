@@ -42,11 +42,11 @@ local GAP_MS = 250         -- pause between two collectibles
 
 -- The kinds of collectibles saved: { game constant name, words }.
 local KIND_NAMES = {
-    { "COSTUME", "costume" }, { "HAT", "hat" }, { "HAIR", "hair" }, { "SKIN", "skin" },
-    { "POLYMORPH", "polymorph" }, { "HEAD_MARKING", GetString(LIBFURY_W_HEAD_MARKINGS) }, { "BODY_MARKING", GetString(LIBFURY_W_BODY_MARKINGS) },
+    { "COSTUME", GetString(FURYSARMORY_KIND_COSTUME) }, { "HAT", GetString(FURYSARMORY_KIND_HAT) }, { "HAIR", GetString(FURYSARMORY_KIND_HAIR) }, { "SKIN", GetString(FURYSARMORY_KIND_SKIN) },
+    { "POLYMORPH", GetString(FURYSARMORY_KIND_POLYMORPH) }, { "HEAD_MARKING", GetString(LIBFURY_W_HEAD_MARKINGS) }, { "BODY_MARKING", GetString(LIBFURY_W_BODY_MARKINGS) },
     { "FACIAL_HAIR_HORNS", GetString(LIBFURY_W_FACIAL_HAIR_OR_HORNS) }, { "FACIAL_ACCESSORY", GetString(FURYSARMORY_MAJOR_ADORNMENT) },
-    { "PIERCING_JEWELRY", GetString(FURYSARMORY_MINOR_ADORNMENT) }, { "PERSONALITY", "personality" },
-    { "MOUNT", "mount" }, { "VANITY_PET", "pet" },
+    { "PIERCING_JEWELRY", GetString(FURYSARMORY_MINOR_ADORNMENT) }, { "PERSONALITY", GetString(FURYSARMORY_KIND_PERSONALITY) },
+    { "MOUNT", GetString(FURYSARMORY_KIND_MOUNT) }, { "VANITY_PET", GetString(FURYSARMORY_KIND_PET) },
 }
 local KINDS = {}
 for _, kind in ipairs(KIND_NAMES) do
