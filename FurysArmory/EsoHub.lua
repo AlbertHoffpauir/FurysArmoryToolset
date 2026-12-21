@@ -164,10 +164,28 @@ local function SetOf(link) return (select(6, GetItemLinkSetInfo(link, false))) e
 
 -- Same enchant? ESO-Hub's own exports name a glyph, Combat Metrics an enchant id: only enchant
 -- ids the game knows are compared, by kind (Crushing, Prismatic Defense...).
+-- 2026.12.21.26 (Albert: "it did not say anything about the enchantments"): ESO-Hub's own strings
+-- name the GLYPH's item id (26845 = Glyph of Crushing), which is no enchant id, so those were never
+-- read. A number that is no enchant id is now read as a glyph: its enchant comes from the glyph's
+-- item link (as Caro's Skill Point Saver does).
+local GLYPH_LINK = "|H0:item:%d:369:50:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0:0|h|h"
+local kindCache = {}
 local function EnchantKind(id)
     if not id or id == 0 then return nil end
+    if kindCache[id] ~= nil then return kindCache[id] or nil end
     local kind = GetEnchantSearchCategoryType(id)
-    if not kind or kind == ENCHANTMENT_SEARCH_CATEGORY_NONE then return nil end
+    if not kind or kind == ENCHANTMENT_SEARCH_CATEGORY_NONE then
+        local enchantId = GetItemLinkDefaultEnchantId(string.format(GLYPH_LINK, id))
+        kind = ENCHANTMENT_SEARCH_CATEGORY_NONE
+        if enchantId ~= 0 then kind = GetEnchantSearchCategoryType(enchantId) end
+        -- the Prismatic Regeneration glyph's enchant answers no category (Caro's finding)
+        if enchantId == 179 then kind = ENCHANTMENT_SEARCH_CATEGORY_PRISMATIC_REGEN end
+    end
+    if not kind or kind == ENCHANTMENT_SEARCH_CATEGORY_NONE then
+        kindCache[id] = false
+        return nil
+    end
+    kindCache[id] = kind
     return kind
 end
 
