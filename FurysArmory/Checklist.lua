@@ -334,9 +334,18 @@ local function Evaluate(target, live)
         if notFound > 0 and target.hubGear and st.gear.state == "done" then
             local slots = {}
             for _, r in ipairs(list) do
-                if r.note == GetString(FURYSARMORY_GEAR_LIST_NOT_FOUND) then slots[#slots + 1] = A.SlotName(r.e) end
+                if r.missing then slots[#slots + 1] = A.SlotName(r.e) end
             end
             st.gear = { state = "todo", how = zo_strformat(GetString(FURYSARMORY_GEAR_LIST_STEP), table.concat(slots, ", ")) }
+        end
+        -- 2026.12.21.17 (Albert: "no indication of how to build my missing gear"): how many of the
+        -- missing pieces a Transmute Station can reconstruct
+        local station = 0
+        for _, r in ipairs(list) do if r.station then station = station + 1 end end
+        if station > 0 then
+            local add = station == 1 and GetString(FURYSARMORY_GEAR_STEP_REBUILD_1) or zo_strformat(GetString(FURYSARMORY_GEAR_STEP_REBUILD_N), station)
+            if not A.TransmuteOn() then add = add .. " " .. GetString(FURYSARMORY_GEAR_HOW_TURN_ON) end
+            st.gear.how = st.gear.how .. " " .. add
         end
     end
     -- 2026.12.18.07 (Albert: "do stop the process and offer a Open your bank or a skip option for

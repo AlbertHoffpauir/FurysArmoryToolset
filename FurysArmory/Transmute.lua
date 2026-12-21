@@ -229,6 +229,25 @@ local function PieceFor(d)
     return nil, GetString(FURYSARMORY_TM_WHY_NO_PIECE)
 end
 
+-- 2026.12.21.17 (Albert: "there is no indication of how to build my missing gear"): how to get a
+-- piece you don't have, for the missing gear list and the checklist's Gear row. Returns the text and
+-- true when a Transmute Station can reconstruct it.
+function A.GearHow(d)
+    if not d or not d.set or d.set == 0 then return "" end
+    if GetItemSetType(d.set) == ITEM_SET_TYPE_CRAFTED then return GetString(FURYSARMORY_GEAR_HOW_CRAFT) end
+    local pieceId, why = PieceFor(d)
+    if not pieceId then return why end
+    local cur = Currency()
+    local text
+    if cur then
+        text = zo_strformat(GetString(FURYSARMORY_GEAR_HOW_REBUILD), GetItemReconstructionCurrencyOptionCost(d.set, cur), CurName(cur))
+    else
+        text = GetString(FURYSARMORY_GEAR_HOW_REBUILD_ANY)
+    end
+    if not A.TransmuteOn() then text = text .. " " .. GetString(FURYSARMORY_GEAR_HOW_TURN_ON) end
+    return text, true
+end
+
 -- Can this piece of yours just get the build's trait? (same set, same weight or weapon)
 local RETRAIT_BAGS = { [BAG_BACKPACK] = true, [BAG_WORN] = true, [BAG_BANK] = true, [BAG_SUBSCRIBER_BANK] = true }
 local function CanRetrait(it, d)

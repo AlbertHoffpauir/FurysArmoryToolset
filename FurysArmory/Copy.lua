@@ -4,6 +4,11 @@
 local A = FurysArmory
 local built
 local win, edit, rawText
+-- 2026.12.21.17 (Albert: "The dots are still there in a copy/paste"): a list with tabs shows
+-- " · " between its columns (the box draws a tab as nothing), and the text with only the tabs
+-- sits in a second, unseen box. Select all selects that one for Ctrl+C. (Same as Guild Toolset.)
+local copyBox, copyText
+local SEP_SHOWN = " · "
 local shownBackup, page = nil, 0   -- page 0 = all builds, then one build per page
 -- 2026.12.21.04 (Albert: "missing gear list button doesn't do anything when clicked"): opened from
 -- the load checklist, this window sits above it (the checklist sits above every Fury window)
@@ -63,7 +68,24 @@ local function Build()
     -- 2026.12.14.05: no "read only" handler any more. It put the text back on every change, but the
     -- box never reads back exactly what was put in, so it called itself until the game stopped it
     -- (C stack overflow on Ctrl+A). Typing in the box changes nothing saved; Show it again to reset.
+    copyBox = WINDOW_MANAGER:CreateControl("FurysArmoryCopyTabs", win, CT_EDITBOX)
+    copyBox:SetFont(T.FONT_SMALL)
+    copyBox:SetDimensions(1, 1)
+    copyBox:SetAlpha(0)
+    copyBox:SetAnchor(TOPLEFT, win, TOPLEFT, 0, 0)
+    copyBox:SetMultiLine(true)
+    copyBox:SetNewLineEnabled(true)
+    copyBox:SetMaxInputChars(60000)
+    copyBox:SetHandler("OnFocusGained", function() edit:SetColor(T.VIOLET:UnpackRGBA()) end)
+    copyBox:SetHandler("OnFocusLost", function() edit:SetColor(T.TEXT:UnpackRGBA()) end)
+    copyBox:SetHandler("OnEscape", function(self) self:LoseFocus() end)
     local select = T.Button("FurysArmoryCopySelect", win, GetString(FURYSARMORY_SELECT_ALL), function()
+        if copyText then
+            copyBox:SetText(copyText)
+            copyBox:TakeFocus()
+            copyBox:SelectAll()
+            return
+        end
         edit:TakeFocus()
         edit:SelectAll()
     end, GetString(FURYSARMORY_SELECTS_ALL_THE_TEXT_THEN_PRESS), "main")
@@ -144,6 +166,7 @@ function A.CopyPage(step)
         -- the build's name is the first line of the text; the label only counts
         FurysArmoryCopyPage:SetText(zo_strformat(GetString(FURYSARMORY_BUILD_OF), page, count))
     end
+    copyText = nil
     edit:SetText(rawText)
     edit:SetCursorPosition(0)
 end
@@ -158,6 +181,12 @@ function A.ShowCopyText(title, hint, text, onTop)
     shownBackup = nil
     ShowPager(false)
     rawText = text or ""
+    copyText = nil
+    if rawText:find("\t", 1, true) then
+        copyText = rawText
+        rawText = rawText:gsub("\t", SEP_SHOWN)
+    end
+    if copyBox then copyBox:LoseFocus() end
     edit:SetText(rawText)
     edit:SetCursorPosition(0)
     win:SetHidden(false)

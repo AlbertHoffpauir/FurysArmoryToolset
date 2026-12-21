@@ -332,7 +332,7 @@ function A.GearToMake(snap)
         for _, row in ipairs(hubRows) do
             if not row.item then
                 missing = missing + 1
-                rows[#rows + 1] = { e = row.d.e, d = row.d, note = GetString(FURYSARMORY_GEAR_LIST_NOT_FOUND) }
+                rows[#rows + 1] = { e = row.d.e, d = row.d, missing = true }
             elseif #row.why > 0 then
                 rows[#rows + 1] = { e = row.d.e, d = row.d, note = zo_strformat(GetString(FURYSARMORY_GEAR_LIST_CLOSE), table.concat(row.why, "; "), Clean(GetItemLinkName(row.item.link))) }
             end
@@ -341,22 +341,29 @@ function A.GearToMake(snap)
         for _, p in ipairs(A.GearPlan(snap)) do
             if p.src == "missing" and p.g.link then
                 missing = missing + 1
-                rows[#rows + 1] = { e = p.g.e, d = A.HubPiece(p.g.e, p.g.link), q = GetItemLinkFunctionalQuality(p.g.link),
-                                    note = GetString(FURYSARMORY_GEAR_LIST_NOT_FOUND) }
+                rows[#rows + 1] = { e = p.g.e, d = A.HubPiece(p.g.e, p.g.link), q = GetItemLinkFunctionalQuality(p.g.link), missing = true }
             end
+        end
+    end
+    -- 2026.12.21.17: a missing piece says how to get it (craft, reconstruct, or why not)
+    for _, r in ipairs(rows) do
+        if r.missing then
+            local how, station = A.GearHow(r.d)
+            r.station = station
+            r.note = how ~= "" and zo_strformat(GetString(FURYSARMORY_GEAR_LIST_NOT_FOUND_HOW), how) or GetString(FURYSARMORY_GEAR_LIST_NOT_FOUND)
         end
     end
     return rows, missing
 end
 
 -- The list as text: a header line, then one line per piece, TABS between the columns (pastes into
--- a spreadsheet) and " ·" before each tab so the columns show apart in the copy window.
+-- a spreadsheet); the copy window shows " · " in their place.
 function A.GearToMakeText(rows)
     local lines = { GetString(FURYSARMORY_GEAR_LIST_HEAD) }
     for _, r in ipairs(rows) do
         local set, typeName, trait, enchant = A.HubPieceParts(r.d)
         local quality = r.q and Clean(GetString("SI_ITEMQUALITY", r.q)) or ""
-        lines[#lines + 1] = table.concat({ A.SlotName(r.e), set, typeName, trait, enchant, quality, r.note }, " ·\t")
+        lines[#lines + 1] = table.concat({ A.SlotName(r.e), set, typeName, trait, enchant, quality, r.note }, "\t")
     end
     return table.concat(lines, "\n")
 end

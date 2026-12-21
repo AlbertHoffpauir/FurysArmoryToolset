@@ -1257,7 +1257,14 @@ ZO_CreateStringId("FURYSARMORY_SCRIBE_TIP_DIFFERS", "You have other scripts on t
 ZO_CreateStringId("FURYSARMORY_GEAR_LIST_BTN", "Missing gear list") -- button in load checklist, Gear row | 180 px, font shrinks | missing gear list
 ZO_CreateStringId("FURYSARMORY_GEAR_LIST_TIP", "Lists every piece this variation still needs: slot, set, weight or weapon, trait, enchant and quality, so you can craft or find it. Copies with tabs between the columns.") -- hover tip on a button | long, wraps | missing gear list
 ZO_CreateStringId("FURYSARMORY_GEAR_LIST_TITLE", "Missing gear: <<1>>") -- window title; <<1>> variation name | one line | missing gear list
-ZO_CreateStringId("FURYSARMORY_GEAR_LIST_HINT", "Ctrl+A, then Ctrl+C copies the list. It pastes into a spreadsheet, one column per detail.") -- hint line under the copy window title | one line, wraps | missing gear list
+ZO_CreateStringId("FURYSARMORY_GEAR_LIST_HINT", "Press Select all, then Ctrl+C to copy the list. It pastes into a spreadsheet, one column per detail.") -- hint line under the copy window title | one line, wraps | missing gear list
+ZO_CreateStringId("FURYSARMORY_GEAR_LIST_NOT_FOUND_HOW", "Not found. <<1>>") -- last column of the missing gear list; <<1>> how to get the piece | one line | missing gear list
+ZO_CreateStringId("FURYSARMORY_GEAR_HOW_CRAFT", "Crafted set: make it at this set's crafting station.") -- how to get a missing piece of a crafted set | one line | missing gear list
+ZO_CreateStringId("FURYSARMORY_GEAR_HOW_REBUILD", "Reconstruct it at a Transmute Station (<<1>> <<2>>).") -- how to get a missing piece; <<1>> cost, <<2>> currency name (Transmute Crystals) | one line | missing gear list
+ZO_CreateStringId("FURYSARMORY_GEAR_HOW_REBUILD_ANY", "Reconstruct it at a Transmute Station.") -- how to get a missing piece, cost unknown | one line | missing gear list
+ZO_CreateStringId("FURYSARMORY_GEAR_HOW_TURN_ON", "Turn on Fury's Armory Toolset settings > Transmute station > Help at the transmute station, and it does this for you.") -- added to the how-to text when the transmute help is off | wraps | missing gear list
+ZO_CreateStringId("FURYSARMORY_GEAR_STEP_REBUILD_1", "1 missing piece can be reconstructed at a Transmute Station.") -- Gear row, added after the step text | wraps | load checklist
+ZO_CreateStringId("FURYSARMORY_GEAR_STEP_REBUILD_N", "<<1>> missing pieces can be reconstructed at a Transmute Station.") -- Gear row, added after the step text; <<1>> count (2 or more) | wraps | load checklist
 ZO_CreateStringId("FURYSARMORY_GEAR_LIST_HEAD", "Slot ·\tSet ·\tWeight or weapon ·\tTrait ·\tEnchant ·\tQuality ·\tNote") -- header line of the copied list; keep " ·\t" between the 7 columns | no limit | missing gear list
 ZO_CreateStringId("FURYSARMORY_GEAR_LIST_NOT_FOUND", "Not found") -- last column of the list: you have no such piece | short | missing gear list
 ZO_CreateStringId("FURYSARMORY_GEAR_LIST_CLOSE", "Close match in use (<<1>>): <<2>>") -- last column of the list; <<1>> what differs (other trait, other weapon...), <<2>> the item used | no limit | missing gear list
