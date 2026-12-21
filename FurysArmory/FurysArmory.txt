@@ -5,7 +5,7 @@
 ## AddOnVersion: 2026122005
 ## APIVersion: 101051 101052
 ## SavedVariables: FurysArmory_SV
-## DependsOn: LibAddonMenu-2.0>=43 LibFury>=2026122002
+## DependsOn: LibAddonMenu-2.0>=43 LibFury>=2026122004
 ## OptionalDependsOn: FurysQualityOfLife
 
 lang/en.lua
