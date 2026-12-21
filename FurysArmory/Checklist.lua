@@ -152,10 +152,13 @@ local function Evaluate(target, live)
             -- 2026.12.21.14 (Albert: "if there is no room for another base, don't offer to build it.
             -- just remind them to change their mundus"; "only slots with bases are protected"): an
             -- empty slot, or one holding a full build (with a confirm); every slot a base = reminder
-            local newSlot, full = A.NewBaseSlot()
+            local newSlot, full, kind = A.NewBaseSlot()
             if newSlot then
                 st.newBase = true
-                st.armory = { state = "todo", how = zo_strformat(full and GetString(FURYSARMORY_NEWBASE_STEP_ON_FULL) or GetString(FURYSARMORY_NEWBASE_STEP_ON), A.BaseText(target), newSlot) }
+                local id = FURYSARMORY_NEWBASE_STEP_ON
+                if kind == "base" then id = FURYSARMORY_NEWBASE_STEP_ON_BASE elseif full then id = FURYSARMORY_NEWBASE_STEP_ON_FULL end
+                local text = GetString(id)
+                st.armory = { state = "todo", how = zo_strformat(text, A.BaseText(target), newSlot) }
             else
                 st.armory.how = st.armory.how .. " " .. zo_strformat(GetString(FURYSARMORY_NEWBASE_NO_ROOM), A.MundusText(target.mundus))
             end
@@ -171,11 +174,14 @@ local function Evaluate(target, live)
     else
         st.armory = { state = "skip", how = GetString(FURYSARMORY_NONE_OF_YOUR_ARMORY_BUILDS_HOLDS) }
         -- 2026.12.21.05: a slot that can take this base: offer to save it there
-        local newSlot, full = nil, false
-        if not target.anyBase and #(target.mundus or {}) > 0 then newSlot, full = A.NewBaseSlot() end
+        local newSlot, full, kind = nil, false, nil
+        if not target.anyBase and #(target.mundus or {}) > 0 then newSlot, full, kind = A.NewBaseSlot() end
         if newSlot then
             st.newBase = true
-            st.armory = { state = "todo", how = zo_strformat(full and GetString(FURYSARMORY_NEWBASE_STEP_FULL) or GetString(FURYSARMORY_NEWBASE_STEP), A.BaseText(target), newSlot) }
+            local id = FURYSARMORY_NEWBASE_STEP
+            if kind == "base" then id = FURYSARMORY_NEWBASE_STEP_BASE elseif full then id = FURYSARMORY_NEWBASE_STEP_FULL end
+            local text = GetString(id)
+            st.armory = { state = "todo", how = zo_strformat(text, A.BaseText(target), newSlot) }
         end
     end
 

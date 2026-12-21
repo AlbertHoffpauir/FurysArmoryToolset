@@ -1228,18 +1228,27 @@ local function UsedAsBase(b)
     return false
 end
 
+-- 2026.12.21.18 (Albert picked "Offer unused bases too"): last, a base slot (nothing spent) that
+-- no variation uses, also after a confirm. Third return: "base" for such a slot.
 function A.NewBaseSlot()
-    local full
+    local full, spare
     for b = 1, GetNumUnlockedArmoryBuilds() do
         if IsBlankSlot(b) then return b, false end
-        if not full and GetArmoryBuildSkillsTotalSpentPoints(b) > 0 and not UsedAsBase(b) then full = b end
+        if not UsedAsBase(b) then
+            if GetArmoryBuildSkillsTotalSpentPoints(b) > 0 then
+                full = full or b
+            else
+                spare = spare or b
+            end
+        end
     end
-    if full then return full, true end
+    if full then return full, true, "build" end
+    if spare then return spare, true, "base" end
 end
 
 -- Opens the base guide for this one base (curse + mundus), then back to loading the variation.
 function A.SetupOneBase(curse, mundus, loadId)
-    local slot, full = A.NewBaseSlot()
+    local slot, full, kind = A.NewBaseSlot()
     if not slot then return end
     local base = { curse = curse, mundus = mundus }
     local function Go()
@@ -1250,7 +1259,8 @@ function A.SetupOneBase(curse, mundus, loadId)
         A.ShowSetup()
     end
     if full then
-        T().Confirm(GetString(FURYSARMORY_SETUP_TITLE), zo_strformat(GetString(FURYSARMORY_NEWBASE_ASK), slot, SlotName(slot), A.BaseText(base)),
+        local ask = kind == "base" and GetString(FURYSARMORY_NEWBASE_ASK_BASE) or GetString(FURYSARMORY_NEWBASE_ASK)
+        T().Confirm(GetString(FURYSARMORY_SETUP_TITLE), zo_strformat(ask, slot, SlotName(slot), A.BaseText(base)),
             GetString(FURYSARMORY_NEWBASE_BTN), Go)
     else
         Go()
