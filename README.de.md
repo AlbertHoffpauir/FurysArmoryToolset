@@ -1,3 +1,5 @@
+![Fury's Armory Toolset](docs/images/banner.png)
+
 # Fury's Armory Toolset
 
 [English](README.md) | **Deutsch** | [Français](README.fr.md) | [Español](README.es.md) | [Русский](README.ru.md) | [日本語](README.jp.md) | [简体中文](README.zh.md)
@@ -18,12 +20,14 @@ Und keine Gebühren für die Neuverteilung von Championpunkten\*: Speichere dein
 
 **Video-Anleitung:** Neu bei Fury's Armory Toolset? Sieh in meinem Video, wie es funktioniert. [Auf YouTube ansehen](https://youtube.com/live/IZMRIGZ4n1k) (Englisch).
 
+![Das Hauptfenster](docs/images/main-window.png)
+
 ## Was du brauchst
 
 Du brauchst drei kleine Bibliotheken. Sie sind kostenlos, und ohne sie lädt das Addon nicht. Suche in Minion nach jeder einzelnen und installiere sie.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (Version 43 oder neuer). Sie erstellt die Einstellungsseite.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.20.02 oder neuer). Sie enthält den Look, die Fenster und Einstellungsfenster, die alle Fury-Addons teilen.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.07 oder neuer). Sie enthält den Look, die Fenster und Einstellungsfenster, die alle Fury-Addons teilen.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 oder neuer), von votan, Sharlikran und Dack. LibFury braucht sie.
 
 Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es weder gebaut noch getestet.
@@ -33,7 +37,7 @@ Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es wede
 1. Installiere das Addon und die drei Bibliotheken, dann starte das Spiel.
 2. Gib `/farmory` im Chat ein und drücke Enter. Fury's Armory Toolset ist am Anfang ausgeschaltet, also öffnet sich die Anleitung **Hier starten**.
 3. Setze im ersten Schritt den Haken bei **Fury's Armory Toolset einschalten**.
-4. Du hast schon Arsenal-Zusammenstellungen? Klicke **Arsenal sichern**, dann **Aus dem Arsenal**.
+4. Wenn die Anleitung **Meine Basen einrichten** zeigt, klicke darauf. Es sichert dein Arsenal, behält deine Zusammenstellungen und erstellt deine Basen, Schritt für Schritt (siehe unten).
 5. Richte deinen Charakter so ein, wie du ihn magst, gib `/farmory` ein und klicke **Neu speichern**.
 
 ## Die Anleitung „Hier starten“
@@ -42,12 +46,24 @@ Hier starten ist eine kurze Tour, Schritt für Schritt. Jeder Schritt erklärt e
 
 - Sie öffnet sich, wenn du `/farmory` eingibst, solange Fury's Armory Toolset aus ist.
 - Du kannst jederzeit **Zurück**, **Weiter** oder **Überspringen** wählen.
-- Nichts schaltet sich von selbst ein. Jeder Schalter bleibt aus, bis du ihn anklickst.
-- Mit Knöpfen in der Anleitung probierst du Dinge beim Lesen aus: **Arsenal sichern**, **Aus dem Arsenal**, **Fury's Armory Toolset öffnen** und **Zur nUber-Gildenhalle reisen**, falls du eine Arsenalstation brauchst.
-- Der letzte Schritt zeigt, was eingeschaltet ist.
+- Nichts schaltet sich von selbst ein. Ein Schalter mit **(empfohlen)** ist einer, den die meisten Spieler wollen. Auch er wartet auf deinen Klick.
+- Der letzte Schritt zeigt, was eingeschaltet und was ausgeschaltet ist.
 - Noch einmal? Fury's Armory Toolset-Einstellungen > **Hier starten**, oder gib `/farmory start` ein.
 
-Die Schritte: Einschalten, Basis und Variante, wie viele Arsenalplätze du brauchst, falls du das Arsenal schon nutzt, deine erste Variante speichern, eine laden, Ausrüstung in der Bank lagern, Ausrüstungssets und Gruppen, dein Aussehen, Schnellzugriff und gespeicherte Ausrüstung, Wege zum Arsenal, geteilte Zusammenstellungen und ESO-Hub, und ein letzter Blick darauf, was eingeschaltet ist.
+Die 12 Schritte:
+
+1. **Willkommen**: Fury's Armory Toolset einschalten.
+2. **Zwei Begriffe: Basis und Variante**: was im Arsenal liegt und was Fury's Armory Toolset behält.
+3. **Lass es deine Basen einrichten**: der Knopf **Meine Basen einrichten**, der Plan für deine Anzahl an Arsenal-Plätzen und **Zur nUber-Gildenhalle reisen**, falls du eine Arsenalstation brauchst.
+4. **Speichere deinen ersten Build**: **Neu speichern** und die Symbolansicht eines Builds.
+5. **Einen Build laden**: die Checkliste, **Überspringen**, **Rückgängig**, **Aktualisieren** und Favoriten.
+6. **Wenn ein Build eine andere Basis braucht**: die Basis am Arsenal automatisch laden, dein Arsenal-Gehilfe und **Als neue Basis speichern**.
+7. **Ausrüstung in der Bank lagern**: Bank und Lagertruhen, **Bleibt in: Inventar oder Bank**, dein Bankier-Gehilfe und das Seitenfenster am Inventar.
+8. **Ausrüstungssets**: **Aus dem, was ich trage**, **Tragen** und Gruppen.
+9. **Fehlt dir ein Teil?**: die Liste **Fehlende Ausrüstung** und die Hilfe an der Transmutationsstation.
+10. **Extras, die mit einem Build mitkommen**: Aussehen, Schnellzugriff, Rolle sowie Sperren und Markierungen für gespeicherte Ausrüstung.
+11. **Builds teilen und importieren**: geteilte Builds und ESO-Hub.
+12. **Fertig**: was an ist, was aus ist, und wo du eine Taste festlegst.
 
 ## Basis und Variante
 
@@ -75,7 +91,21 @@ Keine Gildenhalle in der Nähe? Hol dir die Arsenalstation kostenlos im Kronen-S
 
 **Die Basen-Liste** (im Fenster oder mit `/farmory bases`) zeigt, welche Basen deine Varianten nutzen, welche Arsenal-Zusammenstellung jede enthält, welche Plätze du freimachen könntest und ob in einer Basis noch Championpunkte ausgegeben sind. Freie Plätze nehmen auch reine Basen auf, so brauchst du die Heilung aus dem Kronen-Shop und einen Mundusstein erst, wenn dir die Plätze ausgehen.
 
+## Meine Basen einrichten (die Anleitung macht es für dich)
+
+Öffne es in Schritt 3 von Hier starten, mit `/farmory setup`, oder sag Ja, wenn es dir beim ersten Öffnen des Fensters angeboten wird. Das Addon macht jeden Schritt, den das Spiel einem Addon erlaubt. Du machst nur, was es nicht darf: einen Mundusstein benutzen, einen Fluch holen, falls du keinen hast, und Ja sagen, wenn etwas Gold kostet oder einen Arsenal-Platz überschreibt.
+
+1. **Sichern**: eine geschriebene Kopie deines Arsenals, eine Variante aus jeder Arsenal-Zusammenstellung und eine Variante von dem, was du gerade trägst.
+2. **Deinen Fluch behalten**: nur wenn du Vampir oder Werwolf bist und keine Arsenal-Zusammenstellung diesen Fluch enthält. Diese Basis wird zuerst erstellt, weil das Laden deiner anderen Zusammenstellungen den Fluch entfernen würde.
+3. **Die Passiven jeder Zusammenstellung sichern**: Öffne eine Arsenalstation (oder rufe deinen Arsenal-Gehilfen), und das Addon lädt jede Arsenal-Zusammenstellung einmal und kopiert jede Passive.
+4. **Deine Basen wählen**: die Basen, die deine Varianten nutzen, je ein Arsenal-Platz. Mit zwei oder mehr Plätzen kommen eine Vampir-Basis und eine Werwolf-Basis zuerst, damit jede Variante in beide Richtungen kann.
+5. **Jede Basis erstellen**, eine nach der anderen: Das Addon lädt die Arsenal-Zusammenstellung mit dem Fluch. Enthält keine den Fluch, sagt die Anleitung, wo du ihn bekommst, und wartet, solange die Quest dauert. Dann schickt es dich zu einem Mundusstein, setzt deine Fertigkeits-, Attribut- und Championpunkte mit der Neuverteilung des Spiels zurück und speichert die Basis in ihrem Arsenal-Platz.
+
+Schließe es jederzeit; es öffnet sich wieder beim selben Schritt.
+
 ## Du nutzt das Arsenal schon? Du verlierst nichts.
+
+**Meine Basen einrichten** macht all das für dich. So geht es von Hand:
 
 1. Klicke **Arsenal sichern**. Es schreibt jede Arsenal-Zusammenstellung auf, den du hast. Deine erste Kopie wird für immer behalten.
 2. Klicke **Aus dem Arsenal**. Es macht aus jeder Arsenal-Zusammenstellung eine Variante. Leere Plätze werden zu einer Variante namens Leer.
@@ -95,9 +125,11 @@ Ein guter Anfang: eine DPS-Variante und eine Handwerks-Variante (Handwerkspassiv
 
 1. Wähle eine Variante in der Liste.
 2. Klicke **Laden** oder doppelklicke sie.
-3. Eine Checkliste öffnet sich: Arsenal, Fluch, Mundus, Championpunkte, Fertigkeiten und Leisten, Ausrüstung, Attribute.
+3. Eine Checkliste öffnet sich: Arsenal, Fluch, Mundus, Championpunkte, Fertigkeiten und Leisten, Schreibkunst, Ausrüstung, Attribute und Rolle.
 4. Schritte, die schon stimmen, haken sich selbst ab. Der nächste Schritt leuchtet auf und sagt, was zu tun ist.
 5. Der Rest läuft von allein. Wo das Spiel dich zwischen Änderungen warten lässt, siehst du einen Countdown.
+
+![Die Lade-Checkliste](docs/images/checklist.png)
 
 Gut zu wissen:
 
@@ -105,7 +137,9 @@ Gut zu wissen:
 - **Sofortwechsel**: Nutzt eine Variante nur Fertigkeiten, die du schon gekauft hast, ändern sich nur deine Leisten. Keine Neuverteilung. Praktisch zwischen Pulls in Prüfungen.
 - **Genaue Fertigkeiten**: Wenn eine Neuverteilung nötig ist, bekommst du genau die Fertigkeiten der Variante. Die Checkliste sagt, wenn du nicht genug Fertigkeitspunkte hast.
 - **Attribute**: Wenn eine Variante nur deine nicht ausgegebenen Punkte hinzufügt, werden sie ohne Neuverteilung und ohne Wartezeit ausgegeben.
-- **Überspringen**: Jeder Schritt außer Fertigkeiten hat einen Überspringen-Knopf, um den Rest so zu laden, wie er ist.
+- **Überspringen**: Solange die Checkliste wartet, haben die Zeile Arsenal (sie überspringt die ganze Basis), Championpunkte, Ausrüstung, Attribute und Rolle je einen Überspringen-Knopf, um den Rest so zu laden, wie er ist.
+- **Als neue Basis speichern**: Enthält noch kein Arsenal-Platz die Basis einer Variante, speichert dieser Knopf in der Zeile Arsenal der Checkliste die Basis für dich in einem freien Platz und lädt dann die Variante.
+- **Rolle**: Jede Variante merkt sich ihre Gruppenrolle (Tank, Heiler oder Schaden). Beim Laden wird deine Rolle gesetzt. Das Feld Rolle unten in den Details einer Variante ändert sie.
 - **Basis-Prüfung**: Die Checkliste sagt dir, wenn eine Arsenal-Basis mehr als Fluch und Mundus enthält, und was du entfernen solltest.
 - **Heilung**: Braucht eine Variante Rein und keine Arsenal-Zusammenstellung hat das, öffnet die Checkliste den Kronen-Shop bei der kostenlosen Heilung. Du kaufst sie selbst. Addons kaufen nie etwas.
 
@@ -134,13 +168,21 @@ Optional, aus, bis du es einschaltest: Fury's Armory Toolset-Einstellungen > Aus
 
 - **An der Bank** (oder einer Lagertruhe in deinem Haus): Lade eine Variante, und ihre Ausrüstung kommt heraus und wird angelegt. Die Ausrüstung der Variante, die du verlassen hast, wandert zurück.
 - **Weg von der Bank**: Ausrüstung in deinem Inventar wird angelegt, und die Checkliste sagt, was wartet. Wenn du das nächste Mal die Bank öffnest, fragt ein Fenster, ob du fertig machen willst. Nichts bewegt sich, bis du es sagst.
-- **Aufbewahren in**: Stelle unter der Liste eine Variante auf **Inventar**, um ihre Ausrüstung für schnelle Wechsel im Inventar zu behalten, oder auf **Bank**, um sie zurückzulegen. Neue Varianten beginnen mit Inventar.
+- **Bleibt in**: Wähle unten in den Details einer Variante **Inventar**, um ihre Ausrüstung für schnelle Wechsel im Inventar zu behalten, oder **Bank**, um sie in die Bank zurückzulegen. Neue Varianten beginnen mit Inventar.
 - **Seitenfenster an der Bank**: Ein kleines Fury's Armory Toolset-Fenster öffnet sich neben deiner Bank. Wähle dort ein Ausrüstungsset, eine Gruppe oder Variante, und es wird angelegt, ohne die Bank zu verlassen. **Einlagern** legt die Teile eines Sets in die Bank.
 - **Seitenfenster am Inventar** (eigener Schalter, aus): dasselbe kleine Fenster neben deinem Inventar.
 - **Ganzes Fenster** im Seitenfenster öffnet dort das ganze Fury's Armory Toolset-Fenster.
 - **Doppelte Sets**: Behalte so viele Kopien eines Sets in der Bank, wie du willst, damit mehrere Charaktere dieselbe Zusammenstellung nutzen können. Zwei gleiche Ringe brauchen zwei Kopien.
-- **Fast passend**: Keine genaue Kopie? Ein Teil mit demselben Gegenstand und Eigenschaft, aber anderer Verzauberung oder Qualität wird genutzt und genannt.
 - Nur die Ausrüstung der Variante, die du verlassen hast, wird je zurückgelegt. Was nicht passt, bleibt, wo es ist, und wird genannt.
+
+## Fehlende Ausrüstung
+
+Einen Build importiert und dir fehlt Ausrüstung, oder ein Teil ist verschwunden? Die Zeile Ausrüstung der Lade-Checkliste sagt, was fehlt, und hilft dir, es zu bekommen.
+
+- **Fehlende Ausrüstung** (ein Knopf in der Zeile Ausrüstung der Checkliste): jedes Teil, das der Variante noch fehlt, mit Platz, Set, Gewicht oder Waffe, Eigenschaft, Verzauberung und Qualität, und ein Hinweis, wie du es bekommst. Lässt sich in eine Tabelle kopieren.
+- **Fast passend**: Keine genaue Kopie? Ein Teil mit demselben Gegenstand und Eigenschaft, aber anderer Verzauberung oder Qualität wird genutzt und genannt. **Ähnliche: Nutzen / Nur exakt** oben in den Details einer Variante legt das für jede Variante fest. Mit Nur exakt springt nichts ein, und das Teil steht in der Liste Fehlende Ausrüstung.
+- **Transmutationsstation** (eigener Schalter, aus): An einer Transmutationsstation zeigt ein Fenster, was der geladenen Variante noch fehlt und die Station beheben kann. Ein ähnliches Teil mit falscher Eigenschaft kann transmutiert werden, ein fehlendes Teil kann aus deinen Setsammlungen rekonstruiert werden, jeweils mit den Kosten in Transmutationskristallen. Der günstigere Weg ist vorgewählt. Ein Klick erledigt sie nacheinander. Danach bekommen Teile mit anderer Verzauberung die richtige Glyphe aus deinem Inventar, oder eine, die an deinem nächsten Verzauberungstisch hergestellt wird, wenn LibLazyCrafting installiert ist.
+- **Fehlende Teile herstellen**: Stammen die fehlenden Teile einer Variante aus herstellbaren Sets, bietet die Lade-Checkliste an, sie herzustellen (braucht LibLazyCrafting): CP160, Eigenschaft und Gewicht des Builds, die gespeicherte Qualität (sonst Legendär). Sie werden an den Handwerksstationen des Sets hergestellt und von selbst angelegt, ihre Glyphen danach.
 
 ## Ausrüstungssets und Gruppen
 
@@ -149,6 +191,8 @@ Ausrüstungssets sind **eine Liste für alle deine Charaktere**. Erstelle ein Se
 1. **Neues Set**, Schritt 1: Wähle **Rüstung** (Brust, Hände, Taille, Beine, Füße), **Schmuck** (Hals, beide Ringe, Waffen der vorderen und hinteren Leiste), **Monster** (Kopf, Schultern) oder **Eigenes** (hake 1 bis 14 beliebige Plätze an; manche Sets haben mehr als 5 Teile). Entferne den Haken bei jedem Platz, den du nicht willst, auch bei der hinteren Leiste.
 2. Schritt 2: Wähle ein Teil, und die anderen angehakten Plätze füllen sich mit Teilen desselben Sets, die du besitzt. Ändere jeden Platz nach Belieben.
 3. Klicke **Tragen**. Nur dieses Set wird angelegt. Der Rest deiner Ausrüstung bleibt.
+
+![Der Reiter Ausrüstungssets](docs/images/gear-sets.png)
 
 Mehr über Sets:
 
@@ -160,6 +204,8 @@ Mehr über Sets:
 - **Gruppen** (der Reiter Gruppen): mehrere Sets unter einem Namen, wie dein Off-Tank-Outfit. **Tragen** legt sie alle auf einmal an.
 - **DPS-, Heiler- und Tank**-Etiketten halten die Liste in Ordnung.
 - Sets aus früheren Versionen wurden einmal pro Charakter in die gemeinsame Liste verschoben: Ein Set mit denselben Plätzen wie Rüstung, Schmuck oder Monster wurde zu diesem Typ, der Rest wurde zu Eigenes.
+
+![Der Reiter Gruppen](docs/images/groups.png)
 
 ## Dein Aussehen, Schnellzugriff und gespeicherte Ausrüstung
 
@@ -231,14 +277,28 @@ Seine gespeicherten Zusammenstellungen kommen beim ersten Mal von selbst herübe
 
 - `/farmory` öffnet das Fenster. Solange Fury's Armory Toolset aus ist, öffnet es Hier starten.
 - `/farmory start` öffnet die Anleitung Hier starten.
+- `/farmory setup` öffnet Meine Basen einrichten.
 - `/farmory bases` zeigt die Basen-Liste.
+- `/farmory slots` sagt im Chat, was jeder Arsenal-Platz enthält, so wie Als neue Basis speichern es sieht.
 - `/farmory undo` macht das letzte Laden rückgängig.
 - `/farmory backup` sichert dein Arsenal. `/farmory copy` und `/farmory copyfirst` zeigen die Sicherungen als Text.
+- `/farmory first` zeigt deine allererste Sicherung.
 - `/farmory fromarmory` macht Varianten aus deinen Arsenal-Zusammenstellungen.
 - `/farmory armorycheck` und `/farmory styles` sind für den Arsenal-Stil.
 - `/furyarmory` macht dasselbe, falls ein anderes Addon `/farmory` nutzt.
 
 **Taste:** Drücke Esc, klicke **Steuerung**, dann **Fury's Addons**. Unter **Fury's Armory Toolset** kannst du eine Taste zum Öffnen und Schließen des Fensters festlegen.
+
+## Fragen
+
+- **Verliere ich meine Arsenal-Zusammenstellungen?** Nein. Meine Basen einrichten macht eine geschriebene Sicherung und eine Variante aus jeder Arsenal-Zusammenstellung, bevor es etwas ändert. Deine erste Sicherung bleibt für immer.
+- **Kostet es Gold?** Eine Variante zu laden ist kostenlos. Hast du schon Championpunkte ausgegeben, braucht das Einrichten deiner Basen eine Neuverteilung (3.000 Gold). Danach gibt es keine Gebühren für die Neuverteilung von Championpunkten mehr. Das Addon kauft nie etwas.
+- **Schaltet sich etwas von selbst ein?** Nein. Fury's Armory Toolset ist am Anfang ausgeschaltet, und jedes Extra ist ein Schalter, der auf deinen Klick wartet.
+- **Funktioniert es mit Gamepad?** Es ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es weder gebaut noch getestet.
+- **Können meine anderen Charaktere einen Build nutzen?** Ja. Klicke bei ihm auf **Teilen**. Ausrüstungssets sind ohnehin eine Liste für alle deine Charaktere.
+- **Kann ich das Aussehen des Fensters ändern?** Ja. In den Einstellungen von Fury's Armory Toolset kannst du zwischen Furys Design und dem ESO-Design wechseln. Ziehe an einem Rand des Fensters, um es größer oder kleiner zu machen.
+- **Erscheint es in Fury's Command Center?** Ja, mit sechs Kacheln: Zusammenstellung nicht ganz an, Ausrüstung zurück in die Bank, Teile, die hergestellt werden, Meine Basen einrichten: offen, Zusammenstellungen ohne Passive und Verzauberungen noch falsch.
+- **Wo sind meine Daten?** In `SavedVariables\FurysArmory_SV.lua`. Nichts verlässt deinen PC.
 
 ## Andere Build-Addons
 

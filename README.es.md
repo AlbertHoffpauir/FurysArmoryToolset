@@ -1,3 +1,5 @@
+![Fury's Armory Toolset](docs/images/banner.png)
+
 # Fury's Armory Toolset
 
 [English](README.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | **Español** | [Русский](README.ru.md) | [日本語](README.jp.md) | [简体中文](README.zh.md)
@@ -18,12 +20,14 @@ Y sin cargos por redistribuir puntos de campeón\*: guarda tus bases sin puntos 
 
 **Videotutorial:** ¿nuevo en Fury's Armory Toolset? Mira cómo funciona en mi vídeo. [Verlo en YouTube](https://youtube.com/live/IZMRIGZ4n1k) (en inglés).
 
+![La ventana principal](docs/images/main-window.png)
+
 ## Lo que necesitas
 
 Necesitas tres bibliotecas pequeñas. Son gratis, y el addon no carga sin ellas. Busca cada una en Minion e instálala.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (versión 43 o más reciente). Crea la página de ajustes.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.20.02 o más reciente). Contiene el aspecto, las ventanas emergentes y las ventanas de ajustes que comparten todos los addons de Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.07 o más reciente). Contiene el aspecto, las ventanas emergentes y las ventanas de ajustes que comparten todos los addons de Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 o más reciente), de votan, Sharlikran y Dack. LibFury la necesita.
 
 El addon está hecho para teclado y ratón. No está hecho ni probado para el modo mando.
@@ -33,7 +37,7 @@ El addon está hecho para teclado y ratón. No está hecho ni probado para el mo
 1. Instala el addon y las tres bibliotecas, y luego inicia el juego.
 2. Escribe `/farmory` en el chat y pulsa Intro. Fury's Armory Toolset empieza apagado, así que se abre la guía **Empieza aquí**.
 3. En el primer paso, marca **Activar Fury's Armory Toolset**.
-4. ¿Ya tienes arquetipos de armería? Haz clic en **Copiar armería** y luego en **Desde la armería**.
+4. Cuando la guía muestre **Crear mis bases**, haz clic. Hace una copia de tu armería, conserva tus arquetipos y crea tus bases, paso a paso (mira más abajo).
 5. Prepara tu personaje como te guste, escribe `/farmory` y haz clic en **Guardar nueva**.
 
 ## La guía «Empieza aquí»
@@ -42,12 +46,24 @@ Empieza aquí es un recorrido corto, paso a paso. Cada paso explica una parte en
 
 - Se abre cuando escribes `/farmory` mientras Fury's Armory Toolset está apagado.
 - Puedes ir **Atrás**, **Siguiente** o **Saltar** en cualquier momento.
-- Nada se enciende solo. Cada interruptor sigue apagado hasta que haces clic en él.
-- Los botones de la guía te dejan probar mientras lees: **Copiar armería**, **Desde la armería**, **Abrir Fury's Armory Toolset** y **Viajar a la sede de nUber** si necesitas una estación de armería.
-- El último paso lista lo que está encendido.
+- Nada se enciende solo. Un interruptor marcado **(sugerido)** es uno que la mayoría de los jugadores quiere. También espera tu clic.
+- El último paso lista lo que está encendido y lo que está apagado.
 - ¿Otra vez? Ajustes de Fury's Armory Toolset > **Empieza aquí**, o escribe `/farmory start`.
 
-Los pasos: encenderlo, base y variante, cuántas ranuras de armería necesitas, si ya usas la armería, guardar tu primera variante, cargar una, guardar el equipo en el banco, conjuntos de equipo y grupos, tu aspecto, accesos rápidos y equipo guardado, viajes a la armería, arquetipos compartidos y ESO-Hub, y un último repaso de lo que está encendido.
+Los 12 pasos:
+
+1. **Bienvenida**: encender Fury's Armory Toolset.
+2. **Dos palabras: base y variante**: lo que vive en la armería y lo que guarda Fury's Armory Toolset.
+3. **Deja que cree tus bases**: el botón **Crear mis bases**, el plan para tu número de ranuras de armería y **Viajar a la sede de nUber** si necesitas una estación de armería.
+4. **Guarda tu primera build**: **Guardar nueva** y la vista de iconos de una build.
+5. **Cargar una build**: la lista, **Saltar**, **Deshacer**, **Actualizar** y favoritas.
+6. **Cuando una build necesita otra base**: cargar la base sola en la armería, tu ayudante de armería y **Guardar como base nueva**.
+7. **Guarda el equipo en el banco**: el banco y los cofres de almacenamiento, **Guardar en: Bolsa o Banco**, tu ayudante banquero y la ventana lateral del inventario.
+8. **Conjuntos de equipo**: **De lo que llevo**, **Llevar** y grupos.
+9. **¿Te falta una pieza?**: la lista **Equipo que falta** y la ayuda en la estación de transmutación.
+10. **Extras que viajan con una build**: aspecto, accesos rápidos, rol, y bloqueos y marcas en el equipo guardado.
+11. **Compartir e importar builds**: builds compartidas y ESO-Hub.
+12. **Todo listo**: lo que está encendido, lo que está apagado y dónde asignar una tecla.
 
 ## Base y variante
 
@@ -75,7 +91,21 @@ Las dos primeras ranuras son gratis. Las demás se compran en la Tienda de coron
 
 **La lista de bases** (en la ventana, o con `/farmory bases`) muestra qué bases usan tus variantes, qué arquetipo de armería guarda cada una, qué ranuras podrías liberar y si una base aún tiene puntos de campeón gastados. Las ranuras libres también pueden guardar bases limpias, así que solo necesitas la cura de la Tienda de coronas y una piedra de Mundus cuando te quedas sin ranuras.
 
+## Crear mis bases (la guía lo hace por ti)
+
+Ábrelo en el paso 3 de Empieza aquí, con `/farmory setup`, o di que sí cuando se ofrece la primera vez que abres la ventana. El addon hace cada paso que el juego permite a un addon. Tú solo haces lo que no puede: usar una piedra de Mundus, conseguir una maldición si no la tienes, y decir que sí cuando algo cuesta oro o sobrescribe una ranura de armería.
+
+1. **Copia de seguridad**: una copia escrita de tu armería, una variante de cada arquetipo de la armería y una variante de lo que llevas ahora.
+2. **Conservar tu maldición**: solo si eres Vampiro u Hombre lobo y ningún arquetipo de la armería tiene esa maldición. Esa base se crea primero, porque cargar tus otros arquetipos te quitaría la maldición.
+3. **Guardar las pasivas de cada arquetipo**: abre una estación de armería (o invoca a tu ayudante de armería) y el addon carga cada arquetipo una vez y copia cada pasiva.
+4. **Elegir tus bases**: las bases que usan tus variantes, una ranura de armería cada una. Con dos o más ranuras, una base de Vampiro y una de Hombre lobo van primero, para que cualquier variante pueda ir en ambos sentidos.
+5. **Crear cada base**, de una en una: el addon carga el arquetipo que tiene la maldición. Si ninguno la tiene, la guía dice dónde conseguirla y espera lo que dure la misión. Luego te manda a una piedra de Mundus, pone a cero tus puntos de habilidad, de atributo y de campeón con la redistribución del juego, y guarda la base en su ranura de armería.
+
+Ciérralo cuando quieras; se abre de nuevo en el mismo paso.
+
 ## ¿Ya usas la armería? No pierdes nada.
+
+**Crear mis bases** hace todo esto por ti. Para hacerlo a mano:
 
 1. Haz clic en **Copiar armería**. Anota cada arquetipo de armería que tienes. Tu primera copia se guarda para siempre.
 2. Haz clic en **Desde la armería**. Crea una variante de cada arquetipo de armería. Las ranuras vacías crean una variante llamada Vacía.
@@ -95,9 +125,11 @@ Un buen comienzo: una variante de DPS y una de Artesanía (pasivas de artesanía
 
 1. Elige una variante en la lista.
 2. Haz clic en **Cargar**, o haz doble clic en ella.
-3. Se abre una lista de pasos: Armería, Maldición, Mundus, Puntos de campeón, Habilidades y barras, Equipo, Atributos.
+3. Se abre una lista de pasos: Armería, Maldición, Mundus, Puntos de campeón, Habilidades y barras, Escritura, Equipo, Atributos y Rol.
 4. Los pasos que ya están bien se marcan solos. El siguiente paso se ilumina con lo que hay que hacer.
 5. El resto va solo. Donde el juego te hace esperar entre cambios, ves una cuenta atrás.
+
+![La lista de carga](docs/images/checklist.png)
 
 Bueno saber:
 
@@ -105,7 +137,9 @@ Bueno saber:
 - **Cambios al instante**: si una variante solo usa habilidades que ya compraste, solo cambian tus barras. Sin redistribución. Útil entre intentos en las pruebas.
 - **Habilidades exactas**: cuando hace falta redistribuir, obtienes exactamente las habilidades de la variante. La lista te avisa si no tienes suficientes puntos de habilidad.
 - **Atributos**: cuando una variante solo añade tus puntos sin gastar, se gastan sin redistribuir y sin esperar.
-- **Saltar**: cada paso excepto Habilidades tiene un botón Saltar, para cargar el resto tal cual.
+- **Saltar**: mientras la lista espera, la fila Armería (salta toda la base), Puntos de campeón, Equipo, Atributos y Rol tienen cada una un botón Saltar, para cargar el resto tal cual.
+- **Guardar como base nueva**: cuando ninguna ranura de armería tiene aún la base de una variante, este botón de la fila Armería de la lista guarda la base en una ranura libre por ti y luego carga la variante.
+- **Rol**: cada variante guarda su rol de grupo (Tanque, Sanador o Daño). Al cargarla se pone tu rol. La casilla Rol al final de los detalles de una variante lo cambia.
 - **Comprobación de base**: la lista te dice cuándo una base de armería tiene más que una maldición y un Mundus, y qué quitar.
 - **Cura**: cuando una variante necesita Limpio y ningún arquetipo de armería lo tiene, la lista abre la Tienda de coronas en la cura gratuita. La compras tú. Los addons nunca compran nada.
 
@@ -134,13 +168,21 @@ Opcional, apagado hasta que lo enciendas: ajustes de Fury's Armory Toolset > Alm
 
 - **En el banco** (o en un cofre de almacenamiento de tu casa): carga una variante y su equipo sale y se equipa. El equipo de la variante que dejas vuelve dentro.
 - **Lejos del banco**: el equipo de tu bolsa se equipa y la lista dice qué queda pendiente. La próxima vez que abras el banco, una ventana te pregunta si quieres terminar. Nada se mueve hasta que lo digas.
-- **Guardar en**: bajo la lista, pon una variante en **Bolsa** para tener su equipo en la bolsa para cambios rápidos, o en **Banco** para devolverlo. Las variantes nuevas empiezan en Bolsa.
+- **Guardar en**: al final de los detalles de una variante, elige **Bolsa** para tener su equipo en la bolsa para cambios rápidos, o **Banco** para devolverlo al banco. Las variantes nuevas empiezan en Bolsa.
 - **Ventana lateral en el banco**: se abre una pequeña ventana de Fury's Armory Toolset junto a tu banco. Elige ahí un conjunto de equipo, grupo o variante y se equipa sin salir del banco. **Guardar** mete las piezas de un conjunto en el banco.
 - **Ventana lateral en el inventario** (con su propio interruptor, apagado): la misma ventana pequeña junto a tu inventario.
 - **Ventana completa** en la ventana lateral abre ahí mismo toda la ventana de Fury's Armory Toolset.
 - **Conjuntos duplicados**: guarda en el banco tantas copias de un conjunto como quieras, para que varios personajes usen el mismo arquetipo. Dos anillos iguales necesitan dos copias.
-- **Coincidencia cercana**: ¿no hay copia exacta? Se usa una pieza del mismo objeto y rasgo pero con otro encantamiento o calidad, y se nombra.
 - Solo se devuelve el equipo de la variante que dejas. Lo que no cabe se queda donde está, y se nombra.
+
+## Equipo que falta
+
+¿Importaste una build y no tienes todo el equipo, o se perdió una pieza? La fila Equipo de la lista de carga dice lo que falta y te ayuda a conseguirlo.
+
+- **Equipo que falta** (un botón en la fila Equipo de la lista): cada pieza que aún le falta a la variante, con su ranura, conjunto, peso o arma, rasgo, encantamiento y calidad, y una nota sobre cómo conseguirla. Se copia a una hoja de cálculo.
+- **Coincidencia cercana**: ¿no hay copia exacta? Se usa una pieza del mismo objeto y rasgo pero con otro encantamiento o calidad, y se nombra. **Parecidas: Usar / Solo exactas**, arriba en los detalles de una variante, lo ajusta para cada variante. Con Solo exactas nada la sustituye, y la pieza aparece en la lista Equipo que falta.
+- **Estación de transmutación** (su propio interruptor, apagado): en una estación de transmutación, una ventana lista lo que la variante cargada aún necesita y la estación puede arreglar. Una pieza parecida con el rasgo equivocado se puede transmutar, y una pieza que falta se puede reconstruir desde tus colecciones de conjuntos, cada una con su coste en cristales de transmutación. La opción más barata viene elegida. Un clic las hace de una en una. Después, las piezas con otro encantamiento reciben el glifo correcto de tu bolsa, o uno fabricado en tu próxima mesa de encantamiento si LibLazyCrafting está instalado.
+- **Fabricar piezas que faltan**: cuando las piezas que le faltan a una variante son de conjuntos fabricables, la lista de carga ofrece fabricarlas (necesita LibLazyCrafting): CP160, el rasgo y el peso de la build, la calidad guardada (si no, Legendaria). Se fabrican en las estaciones de artesanía del conjunto y se ponen solas, y sus glifos después.
 
 ## Conjuntos de equipo y grupos
 
@@ -149,6 +191,8 @@ Los conjuntos de equipo son **una sola lista para todos tus personajes**. Crea u
 1. **Conjunto nuevo**, paso 1: elige **Armadura** (pecho, manos, cintura, piernas, pies), **Joyería** (cuello, los dos anillos, armas de la barra principal y la secundaria), **Monstruo** (cabeza, hombros) o **Personalizado** (marca de 1 a 14 ranuras; algunos conjuntos pasan de 5 piezas). Desmarca las ranuras que no quieras, también la barra secundaria.
 2. Paso 2: elige una pieza y las demás ranuras marcadas se llenan con piezas del mismo conjunto que tengas. Cambia cualquier ranura a tu gusto.
 3. Haz clic en **Llevar**. Solo se equipa ese conjunto. El resto de tu equipo se queda.
+
+![La pestaña Conjuntos de equipo](docs/images/gear-sets.png)
 
 Más sobre conjuntos:
 
@@ -160,6 +204,8 @@ Más sobre conjuntos:
 - **Grupos** (la pestaña Grupos): varios conjuntos bajo un nombre, como tu atuendo de tanque secundario. **Llevar** los equipa todos a la vez.
 - Las etiquetas **DPS, Sanador y Tanque** mantienen la lista en orden.
 - Los conjuntos creados antes de esta versión se pasaron a la lista común una vez por personaje: un conjunto con las mismas ranuras que Armadura, Joyería o Monstruo pasó a ese tipo, el resto pasó a Personalizado.
+
+![La pestaña Grupos](docs/images/groups.png)
 
 ## Tu aspecto, accesos rápidos y equipo guardado
 
@@ -231,14 +277,28 @@ Sus arquetipos guardados pasan solos la primera vez, como arquetipos compartidos
 
 - `/farmory` abre la ventana. Mientras Fury's Armory Toolset está apagado, abre Empieza aquí.
 - `/farmory start` abre la guía Empieza aquí.
+- `/farmory setup` abre Crear mis bases.
 - `/farmory bases` muestra la lista de bases.
+- `/farmory slots` dice en el chat lo que tiene cada ranura de armería, tal como lo ve Guardar como base nueva.
 - `/farmory undo` deshace la última carga.
 - `/farmory backup` copia tu armería. `/farmory copy` y `/farmory copyfirst` muestran las copias como texto.
+- `/farmory first` muestra tu primera copia de seguridad.
 - `/farmory fromarmory` crea variantes a partir de tus arquetipos de armería.
 - `/farmory armorycheck` y `/farmory styles` son para Estilo de armería.
 - `/furyarmory` hace lo mismo, por si otro addon usa `/farmory`.
 
 **Tecla:** pulsa Esc, haz clic en **Controles** y luego en **Fury's Addons**. Bajo **Fury's Armory Toolset** puedes poner una tecla para abrir y cerrar la ventana.
+
+## Preguntas
+
+- **¿Pierdo mis arquetipos de la armería?** No. Crear mis bases hace una copia escrita y una variante de cada arquetipo de la armería antes de cambiar nada. Tu primera copia se guarda para siempre.
+- **¿Cuesta oro?** Cargar una variante es gratis. Si ya tienes puntos de campeón gastados, crear tus bases requiere una redistribución (3000 de oro). Después no hay más tarifas de redistribución de puntos de campeón. El addon nunca compra nada.
+- **¿Se enciende algo solo?** No. Fury's Armory Toolset empieza apagado, y cada extra es un interruptor que espera tu clic.
+- **¿Funciona con mando?** Está hecho para teclado y ratón. No está creado ni probado para el modo mando.
+- **¿Pueden mis otros personajes usar una build?** Sí. Haz clic en **Compartir**. Los conjuntos de equipo ya son una sola lista para todos tus personajes.
+- **¿Puedo cambiar su aspecto?** Sí. En los ajustes de Fury's Armory Toolset puedes cambiar entre el tema de Fury y el tema de ESO. Arrastra un borde de la ventana para hacerla más grande o más pequeña.
+- **¿Aparece en Fury's Command Center?** Sí, con seis fichas: Arquetipo no cargado del todo, Equipo para devolver al banco, Piezas por fabricar, Crear mis bases: sin terminar, Arquetipos sin pasivas y Encantamientos aún incorrectos.
+- **¿Dónde están mis datos?** En `SavedVariables\FurysArmory_SV.lua`. Nada sale de tu PC.
 
 ## Otros addons de arquetipos
 

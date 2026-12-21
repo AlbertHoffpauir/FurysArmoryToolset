@@ -1,3 +1,5 @@
+![Fury's Armory Toolset](docs/images/banner.png)
+
 # Fury's Armory Toolset
 
 [English](README.md) | [Deutsch](README.de.md) | **Français** | [Español](README.es.md) | [Русский](README.ru.md) | [日本語](README.jp.md) | [简体中文](README.zh.md)
@@ -18,12 +20,14 @@ Et aucun frais de redistribution des points de champion\* : enregistrez vos base
 
 **Vidéo tutoriel :** nouveau sur Fury's Armory Toolset ? Voyez comment il fonctionne dans ma vidéo. [La regarder sur YouTube](https://youtube.com/live/IZMRIGZ4n1k) (en anglais).
 
+![La fenêtre principale](docs/images/main-window.png)
+
 ## Ce qu'il vous faut
 
 Il vous faut trois petites bibliothèques. Elles sont gratuites, et l'addon ne se charge pas sans elles. Cherchez chacune dans Minion et installez-la.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 ou plus récente). Elle crée la page de paramètres.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.20.02 ou plus récente). Elle contient l'apparence, les fenêtres et les fenêtres de paramètres que partagent tous les addons de Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.07 ou plus récente). Elle contient l'apparence, les fenêtres et les fenêtres de paramètres que partagent tous les addons de Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 ou plus récente), par votan, Sharlikran et Dack. LibFury en a besoin.
 
 L'addon est conçu pour le clavier et la souris. Il n'est ni conçu ni testé pour le mode manette.
@@ -33,7 +37,7 @@ L'addon est conçu pour le clavier et la souris. Il n'est ni conçu ni testé po
 1. Installez l'addon et les trois bibliothèques, puis lancez le jeu.
 2. Tapez `/farmory` dans la discussion et appuyez sur Entrée. Fury's Armory Toolset est désactivé au départ, donc le guide **Commencer ici** s'ouvre.
 3. À la première étape, cochez **Activer Fury's Armory Toolset**.
-4. Vous avez déjà des archétypes d'armurerie ? Cliquez sur **Sauvegarder l'armurerie**, puis sur **Depuis l'armurerie**.
+4. Quand le guide montre **Créer mes bases**, cliquez dessus. Il sauvegarde votre armurerie, garde vos archétypes et crée vos bases, une étape à la fois (voir plus bas).
 5. Réglez votre personnage comme vous l'aimez, tapez `/farmory` et cliquez sur **Enregistrer nouv.**
 
 ## Le guide « Commencer ici »
@@ -42,12 +46,24 @@ Commencer ici est une courte visite, une étape à la fois. Chaque étape expliq
 
 - Il s'ouvre quand vous tapez `/farmory` alors que Fury's Armory Toolset est désactivé.
 - Vous pouvez faire **Retour**, **Suivant** ou **Passer** à tout moment.
-- Rien ne s'active tout seul. Chaque interrupteur reste désactivé jusqu'à ce que vous cliquiez dessus.
-- Des boutons dans le guide vous permettent d'essayer en lisant : **Sauvegarder l'armurerie**, **Depuis l'armurerie**, **Ouvrir Fury's Armory Toolset**, et **Aller à la maison de guilde nUber** si vous avez besoin d'une station d'armurerie.
-- La dernière étape liste ce qui est activé.
+- Rien ne s'active tout seul. Un interrupteur marqué **(suggéré)** est un de ceux que la plupart des joueurs veulent. Lui aussi attend votre clic.
+- La dernière étape liste ce qui est activé et ce qui est désactivé.
 - Le revoir ? Paramètres de Fury's Armory Toolset > **Commencer ici**, ou tapez `/farmory start`.
 
-Les étapes : l'activer, base et variante, combien d'emplacements d'armurerie il vous faut, si vous utilisez déjà l'armurerie, enregistrer votre première variante, en charger une, garder l'équipement en banque, ensembles d'équipement et groupes, votre apparence, les raccourcis et l'équipement enregistré, les trajets vers l'armurerie, les archétypes partagés et ESO-Hub, et une dernière vérification de ce qui est activé.
+Les 12 étapes :
+
+1. **Bienvenue** : activer Fury's Armory Toolset.
+2. **Deux mots : base et variante** : ce qui vit dans l'armurerie et ce que Fury's Armory Toolset garde.
+3. **Laissez-le créer vos bases** : le bouton **Créer mes bases**, le plan pour votre nombre d'emplacements d'armurerie, et **Aller à la maison de guilde nUber** si vous avez besoin d'une station d'armurerie.
+4. **Enregistrez votre premier build** : **Enregistrer nouv.**, et la vue en icônes d'un build.
+5. **Charger un build** : la liste, **Passer**, **Annuler**, **Mettre à jour** et les favoris.
+6. **Quand un build a besoin d'une autre base** : le chargement automatique de la base à l'armurerie, votre assistant d'armurerie, et **Enregistrer comme nouvelle base**.
+7. **Gardez l'équipement à la banque** : la banque et les coffres de rangement, **Garder dans : Sac ou Banque**, votre assistant banquier et la fenêtre latérale de l'inventaire.
+8. **Ensembles d'équipement** : **Depuis ce que je porte**, **Porter** et les groupes.
+9. **Il vous manque une pièce ?** : la liste **Équipement manquant** et l'aide à la station de transmutation.
+10. **Les extras qui suivent un build** : apparence, raccourcis, rôle, et verrous et marques sur l'équipement enregistré.
+11. **Partager et importer des builds** : les builds partagés et ESO-Hub.
+12. **C'est prêt** : ce qui est activé, ce qui est désactivé, et où définir une touche.
 
 ## Base et variante
 
@@ -75,7 +91,21 @@ Pas de maison de guilde à portée ? Obtenez la station d'armurerie gratuitement
 
 **La liste des bases** (dans la fenêtre, ou `/farmory bases`) montre quelles bases utilisent vos variantes, quel archétype d'armurerie contient chacune, quels emplacements vous pourriez libérer, et si une base a encore des points de champion dépensés. Les emplacements libres accueillent aussi des bases saines, donc vous n'avez besoin du remède de la boutique à couronnes et d'une pierre de Mundus que quand vous manquez d'emplacements.
 
+## Créer mes bases (le guide le fait pour vous)
+
+Ouvrez-le à l'étape 3 de Commencer ici, avec `/farmory setup`, ou répondez oui quand il est proposé à la première ouverture de la fenêtre. L'addon fait chaque étape que le jeu permet à un addon. Vous ne faites que ce qu'il n'a pas le droit de faire : utiliser une pierre de Mundus, obtenir une malédiction si vous n'en avez pas, et répondre oui quand quelque chose coûte de l'or ou écrase un emplacement d'armurerie.
+
+1. **Sauvegarder** : une copie écrite de votre armurerie, une variante pour chaque archétype d'armurerie, et une variante de ce que vous portez maintenant.
+2. **Garder votre malédiction** : seulement si vous êtes Vampire ou Loup-garou et qu'aucun archétype d'armurerie ne contient cette malédiction. Cette base est créée en premier, car charger vos autres archétypes enlèverait la malédiction.
+3. **Enregistrer les passifs de chaque archétype** : ouvrez une station d'armurerie (ou invoquez votre assistant d'armurerie) et l'addon charge chaque archétype une fois et copie chaque passif.
+4. **Choisir vos bases** : les bases que vos variantes utilisent, un emplacement d'armurerie chacune. Avec deux emplacements ou plus, une base Vampire et une base Loup-garou passent en premier, pour que chaque variante puisse aller dans les deux sens.
+5. **Créer chaque base**, une à la fois : l'addon charge l'archétype qui contient la malédiction. Si aucun ne la contient, le guide dit où l'obtenir et attend le temps que prend la quête. Puis il vous envoie à une pierre de Mundus, remet à zéro vos points de compétence, de caractéristique et de champion avec la redistribution du jeu, et enregistre la base dans son emplacement d'armurerie.
+
+Fermez-le à tout moment ; il se rouvre à la même étape.
+
 ## Vous utilisez déjà l'armurerie ? Vous ne perdez rien.
+
+**Créer mes bases** fait tout cela pour vous. Pour le faire à la main :
 
 1. Cliquez sur **Sauvegarder l'armurerie**. Cela note chaque archétype d'armurerie que vous avez. Votre première copie est gardée pour de bon.
 2. Cliquez sur **Depuis l'armurerie**. Cela crée une variante à partir de chaque archétype d'armurerie. Les emplacements vides donnent une variante appelée Vide.
@@ -95,9 +125,11 @@ Un bon début : une variante DPS et une variante Artisanat (passifs d'artisanat 
 
 1. Choisissez une variante dans la liste.
 2. Cliquez sur **Charger**, ou double-cliquez dessus.
-3. Une liste de contrôle s'ouvre : Armurerie, Malédiction, Mundus, Points de champion, Compétences et barres, Équipement, Caractéristiques.
+3. Une liste de contrôle s'ouvre : Armurerie, Malédiction, Mundus, Points de champion, Compétences et barres, Écriture, Équipement, Caractéristiques et Rôle.
 4. Les étapes déjà correctes se cochent toutes seules. L'étape suivante s'allume avec ce qu'il faut faire.
 5. Le reste se fait tout seul. Là où le jeu vous fait attendre entre deux changements, vous voyez un compte à rebours.
+
+![La liste de chargement](docs/images/checklist.png)
 
 Bon à savoir :
 
@@ -105,7 +137,9 @@ Bon à savoir :
 - **Changements instantanés** : si une variante n'utilise que des compétences déjà achetées, seules vos barres changent. Pas de redistribution. Pratique entre deux pulls en épreuve.
 - **Compétences exactes** : quand une redistribution est nécessaire, vous obtenez exactement les compétences de la variante. La liste de contrôle vous prévient si vous n'avez pas assez de points de compétence.
 - **Caractéristiques** : quand une variante ajoute seulement vos points non dépensés, ils sont dépensés sans redistribution ni attente.
-- **Passer** : chaque étape sauf Compétences a un bouton Passer, pour charger le reste tel quel.
+- **Passer** : tant que la liste attend, la ligne Armurerie (elle passe toute la base), Points de champion, Équipement, Caractéristiques et Rôle ont chacune un bouton Passer, pour charger le reste tel quel.
+- **Enregistrer comme nouvelle base** : quand aucun emplacement d'armurerie ne contient encore la base d'une variante, ce bouton sur la ligne Armurerie de la liste enregistre la base dans un emplacement libre pour vous, puis charge la variante.
+- **Rôle** : chaque variante garde son rôle de groupe (Tank, Soigneur ou Dégâts). La charger règle votre rôle. La case Rôle en bas des détails d'une variante le change.
 - **Vérification de la base** : la liste de contrôle vous dit quand une base d'armurerie contient plus qu'une malédiction et un Mundus, et quoi enlever.
 - **Remède** : quand une variante a besoin de Sain et qu'aucun archétype d'armurerie ne l'a, la liste de contrôle ouvre la boutique à couronnes sur le remède gratuit. Vous l'achetez vous-même. Les addons n'achètent jamais rien.
 
@@ -134,13 +168,21 @@ Facultatif, désactivé jusqu'à ce que vous l'activiez : paramètres de Fury's 
 
 - **À la banque** (ou à un coffre de rangement dans votre maison) : chargez une variante, et son équipement sort et s'équipe. L'équipement de la variante que vous quittez y retourne.
 - **Loin de la banque** : l'équipement dans votre sac s'équipe, et la liste de contrôle dit ce qui attend. La prochaine fois que vous ouvrez la banque, une fenêtre vous demande si vous voulez terminer. Rien ne bouge sans votre accord.
-- **Garder dans** : sous la liste, réglez une variante sur **Sac** pour garder son équipement dans votre sac pour des changements rapides, ou sur **Banque** pour le remettre. Les nouvelles variantes commencent sur Sac.
+- **Garder dans** : en bas des détails d'une variante, choisissez **Sac** pour garder son équipement dans votre sac pour des changements rapides, ou **Banque** pour le remettre à la banque. Les nouvelles variantes commencent sur Sac.
 - **Fenêtre latérale à la banque** : une petite fenêtre Fury's Armory Toolset s'ouvre à côté de votre banque. Choisissez-y un ensemble d'équipement, un groupe ou une variante et il s'équipe sans quitter la banque. **Ranger** met les pièces d'un ensemble en banque.
 - **Fenêtre latérale à l'inventaire** (son propre interrupteur, désactivé) : la même petite fenêtre à côté de votre inventaire.
 - **Fenêtre complète** dans la fenêtre latérale ouvre toute la fenêtre de Fury's Armory Toolset sur place.
 - **Ensembles en double** : gardez autant de copies d'un ensemble en banque que vous voulez, pour que plusieurs personnages utilisent le même archétype. Deux anneaux identiques demandent deux copies.
-- **Correspondance proche** : pas de copie exacte ? Une pièce du même objet et du même trait, mais avec un autre enchantement ou une autre qualité, est utilisée et nommée.
 - Seul l'équipement de la variante que vous quittez est remis en banque. Ce qui ne rentre pas reste où il est, et est nommé.
+
+## Équipement manquant
+
+Vous avez importé un build sans avoir tout l'équipement, ou une pièce a disparu ? La ligne Équipement de la liste de chargement dit ce qui manque et vous aide à l'obtenir.
+
+- **Équipement manquant** (un bouton sur la ligne Équipement de la liste) : chaque pièce qui manque encore à la variante, avec son emplacement, son ensemble, son poids ou son arme, son trait, son enchantement et sa qualité, et une note sur la façon de l'obtenir. Se copie dans un tableur.
+- **Correspondance proche** : pas de copie exacte ? Une pièce du même objet et du même trait, mais avec un autre enchantement ou une autre qualité, est utilisée et nommée. **Équivalents : Utiliser / Exact seul**, en haut des détails d'une variante, règle cela pour chaque variante. Avec Exact seul, rien ne remplace la pièce, et elle apparaît dans la liste Équipement manquant.
+- **Station de transmutation** (son propre interrupteur, désactivé) : à une station de transmutation, une fenêtre liste ce dont la variante chargée a encore besoin et que la station peut régler. Une pièce proche avec le mauvais trait peut être transmutée, et une pièce manquante peut être reconstruite depuis vos collections d'ensembles, chacune avec son coût en cristaux de transmutation. Le moyen le moins cher est choisi d'avance. Un clic les fait une par une. Ensuite, les pièces dont l'enchantement diffère reçoivent le bon glyphe depuis votre sac, ou un glyphe fabriqué à votre prochaine table d'enchantement si LibLazyCrafting est installé.
+- **Fabriquer les pièces** : quand les pièces manquantes d'une variante viennent d'ensembles fabriqués, la liste de chargement propose de les fabriquer (nécessite LibLazyCrafting) : CP160, le trait et le poids du build, la qualité enregistrée (sinon Légendaire). Elles sont fabriquées aux stations d'artisanat de l'ensemble et s'équipent toutes seules, leurs glyphes ensuite.
 
 ## Ensembles d'équipement et groupes
 
@@ -149,6 +191,8 @@ Les ensembles d'équipement forment **une seule liste pour tous vos personnages*
 1. **Nouvel ensemble**, étape 1 : choisissez **Armure** (torse, mains, taille, jambes, pieds), **Bijoux** (cou, les deux anneaux, armes des barres principale et secondaire), **Monstre** (tête, épaules) ou **Personnalisé** (cochez de 1 à 14 emplacements ; certains ensembles dépassent 5 pièces). Décochez les emplacements que vous ne voulez pas, la barre secondaire aussi.
 2. Étape 2 : choisissez une pièce, et les autres emplacements cochés se remplissent avec des pièces du même ensemble que vous possédez. Changez n'importe quel emplacement à votre guise.
 3. Cliquez sur **Porter**. Seul cet ensemble s'équipe. Le reste de votre équipement reste.
+
+![L'onglet Ensembles d'équipement](docs/images/gear-sets.png)
 
 Plus sur les ensembles :
 
@@ -160,6 +204,8 @@ Plus sur les ensembles :
 - **Groupes** (l'onglet Groupes) : plusieurs ensembles sous un même nom, comme votre tenue de tank secondaire. **Porter** les équipe tous d'un coup.
 - Les étiquettes **DPS, Soin et Tank** gardent la liste en ordre.
 - Les ensembles créés avant cette version ont été déplacés dans la liste commune une fois par personnage : un ensemble avec les mêmes emplacements qu'Armure, Bijoux ou Monstre a pris ce type, les autres sont devenus Personnalisé.
+
+![L'onglet Groupes](docs/images/groups.png)
 
 ## Votre apparence, l'accès rapide et l'équipement enregistré
 
@@ -231,14 +277,28 @@ Ses archétypes enregistrés sont repris tout seuls la première fois, comme arc
 
 - `/farmory` ouvre la fenêtre. Tant que Fury's Armory Toolset est désactivé, il ouvre Commencer ici.
 - `/farmory start` ouvre le guide Commencer ici.
+- `/farmory setup` ouvre Créer mes bases.
 - `/farmory bases` montre la liste des bases.
+- `/farmory slots` dit dans le chat ce que contient chaque emplacement d'armurerie, tel que Enregistrer comme nouvelle base le voit.
 - `/farmory undo` annule le dernier chargement.
 - `/farmory backup` sauvegarde votre armurerie. `/farmory copy` et `/farmory copyfirst` montrent les sauvegardes en texte.
+- `/farmory first` montre votre toute première sauvegarde.
 - `/farmory fromarmory` crée des variantes à partir de vos archétypes d'armurerie.
 - `/farmory armorycheck` et `/farmory styles` servent au Style d'armurerie.
 - `/furyarmory` fait la même chose, au cas où un autre addon utilise `/farmory`.
 
 **Touche :** appuyez sur Échap, cliquez sur **Commandes**, puis sur **Fury's Addons**. Sous **Fury's Armory Toolset**, vous pouvez définir une touche pour ouvrir et fermer la fenêtre.
+
+## Questions
+
+- **Est-ce que je perds mes archétypes d'armurerie ?** Non. Créer mes bases fait une sauvegarde écrite et une variante de chaque archétype d'armurerie avant de changer quoi que ce soit. Votre première sauvegarde est gardée pour toujours.
+- **Est-ce que ça coûte de l'or ?** Charger une variante est gratuit. Si vous avez déjà dépensé des points de champion, créer vos bases demande une redistribution (3 000 pièces d'or). Ensuite, plus aucun frais de redistribution des points de champion. L'addon n'achète jamais rien.
+- **Est-ce que quelque chose s'active tout seul ?** Non. Fury's Armory Toolset démarre désactivé, et chaque extra est un interrupteur qui attend votre clic.
+- **Est-ce que ça marche à la manette ?** Il est fait pour le clavier et la souris. Il n'est ni conçu ni testé pour le mode manette.
+- **Mes autres personnages peuvent-ils utiliser un build ?** Oui. Cliquez sur **Partager**. Les ensembles d'équipement sont déjà une seule liste pour tous vos personnages.
+- **Puis-je changer son apparence ?** Oui. Dans les paramètres de Fury's Armory Toolset, vous pouvez passer du thème de Fury au thème d'ESO. Faites glisser un bord de la fenêtre pour l'agrandir ou la réduire.
+- **Apparaît-il dans Fury's Command Center ?** Oui, avec six tuiles : Archétype pas entièrement chargé, Équipement à remettre en banque, Pièces en attente de fabrication, Créer mes bases : pas fini, Archétypes sans passives et Enchantements toujours erronés.
+- **Où sont mes données ?** Dans `SavedVariables\FurysArmory_SV.lua`. Rien ne quitte votre PC.
 
 ## Autres addons de builds
 

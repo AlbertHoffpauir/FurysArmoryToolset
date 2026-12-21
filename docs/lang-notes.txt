@@ -969,94 +969,26 @@ FURYSARMORY_THIS_GUIDE_SHOWS_YOU_EVERY_PART	guide note on the first step | long,
 FURYSARMORY_EVERY_SWITCH_HERE_IS_ALSO_IN	guide note on middle steps | long, wraps | walkthrough
 FURYSARMORY_YOU_CAN_OPEN_THIS_GUIDE_AGAIN	guide note on the last step | long, wraps | walkthrough
 FURYSARMORY_OPEN_FURY_S_ARMORY_TOOLSET	LAM half width button | ~14 chars, English is already longer | main window
-FURYSARMORY_OPENS_THE_FURY_S_ARMORY_TOOLSET_2	tooltip of that button | long, wraps | main window, keybinds
 FURYSARMORY_WELCOME_TO_FURY_S_ARMORY_TOOLSET	guide step title | one line, ~40 chars | walkthrough
 FURYSARMORY_THE_GAME_S_ARMORY_HAS_ONLY	guide intro text | long, wraps | walkthrough
 FURYSARMORY_IT_STARTS_TURNED_OFF_WHILE_IT	guide text | long, wraps | addon on/off
 FURYSARMORY_OFF_IT_DOES_NOTHING_AT_ALL	tooltip of the turn on checkbox | long, wraps | addon on/off
-FURYSARMORY_TWO_WORDS_TO_KNOW_BASE_AND	guide step title | one line, ~40 chars | armory bases and variations
-FURYSARMORY_YOUR_CURSE_CLEAN_VAMPIRE_OR_WEREWOLF	guide box text under the heading Base | long, wraps | curse and mundus
-FURYSARMORY_SAVE_EACH_BASE_WITH_ONLY_THE	guide box text | long, wraps | respec, armory bases
-FURYSARMORY_SAVE_BASES_WITH_NOTHING_SPENT	guide box heading | one line, ~40 chars | armory bases
-FURYSARMORY_EVERYTHING_ELSE_SKILLS_AND_MORPHS_ALL	guide box text under the heading Variation | long, wraps | skills, champion points
-FURYSARMORY_CHANGING_TO_ANOTHER_VARIATION_IS_FREE	guide text | long, wraps | variations
-FURYSARMORY_CHANGING_THE_BASE_TAKES_A_TRIP	guide text | long, wraps | armory station
-FURYSARMORY_DON_T_WORRY_ABOUT_GETTING_ANYTHING	guide box text | long, wraps | walkthrough
-FURYSARMORY_TAKE_THE_SIMPLE_PATH	guide step title | one line, ~40 chars | armory bases plan
-FURYSARMORY_EVERYTHING_EXCEPT_YOUR_CURSE_CAN_BE	guide box text | long, wraps | guild hall, mundus stones
-FURYSARMORY_A_GUILD_HALL_DOES_THE_REST	guide box heading | one line, ~40 chars | guild hall
-FURYSARMORY_SO_ONE_VAMPIRE_BASE_AND_ONE	guide text | long, wraps | vampire/werewolf bases
-FURYSARMORY_MORE_SLOTS_LET_YOU_SKIP_THE	guide text | long, wraps | armory slots
-FURYSARMORY_YOU_HAVE_ARMORY_SLOT_YOUR_PLAN_IS	guide text (colored) (when slots == 1); <<1>> slots | long, wraps | armory slots
-FURYSARMORY_YOU_HAVE_ARMORY_SLOTS_YOUR_PLAN_IS	guide text (colored) (when not slots == 1); <<1>> slots | long, wraps | armory slots
-FURYSARMORY_VAMPIRE_AND_WEREWOLF_EACH_WITH_THE	guide box text | long, wraps | armory bases plan
-FURYSARMORY_N2_SLOTS_1_ROLE_DPS_TANK	guide box heading | one line, ~40 chars | armory bases plan
-FURYSARMORY_THE_2_BASES_ABOVE_PLUS_VAMPIRE	guide box text | long, wraps | armory bases plan
-FURYSARMORY_N4_SLOTS_2_ROLES	guide box heading | one line, ~40 chars | armory bases plan
-FURYSARMORY_THE_4_BASES_ABOVE_PLUS_VAMPIRE	guide box text | long, wraps | armory bases plan
-FURYSARMORY_N6_SLOTS_ALL_3_ROLES	guide box heading | one line, ~40 chars | armory bases plan
-FURYSARMORY_ALL_6_PLUS_ONE_OFF_MUNDUS	guide box text | long, wraps | armory bases plan, trials
-FURYSARMORY_N10_SLOTS_SPECIALTY_BUILDS	guide box heading | one line, ~40 chars | armory bases plan
-FURYSARMORY_THE_FIRST_TWO_SLOTS_ARE_FREE	guide text | long, wraps | armory slots, Crown Store
-FURYSARMORY_THE_NUBER_GUILD_HALL_HAS_AN	guide box text | long, wraps | guild hall, housing, quest
-FURYSARMORY_NO_GUILD_HALL_YET	guide box heading | one line, ~40 chars | guild hall
 FURYSARMORY_TRAVELS_TO_FURY_S_GUILD_HALL_2	tooltip of the guild hall travel button | long, wraps | guild hall travel
-FURYSARMORY_ALREADY_USING_THE_ARMORY	guide step title | one line, ~40 chars | armory import
-FURYSARMORY_YOU_LOSE_NOTHING_TWO_BUTTONS_GET	guide intro text | long, wraps | armory import
-FURYSARMORY_N1_CLICK_BACK_UP_ARMORY_IT	guide text, names the Back up armory button | long, wraps | armory backup
-FURYSARMORY_A_WRITTEN_COPY_OF_EVERY_ARMORY	tooltip of the Back up armory button | long, wraps | armory backup
-FURYSARMORY_N2_CLICK_FROM_ARMORY_IT_MAKES	guide text, names the From armory button | long, wraps | armory import
-FURYSARMORY_ONE_VARIATION_FROM_EACH_ARMORY_BUILD	tooltip of the From armory button | long, wraps | armory import
-FURYSARMORY_THE_GAME_DOESN_T_TELL_ADDONS	guide box text | long, wraps | skill passives, armory
-FURYSARMORY_GOOD_TO_KNOW	guide box heading | one line, ~40 chars | walkthrough
-FURYSARMORY_LOADING_A_BLANK_ARMORY_BUILD_AT	guide warning box text | long, wraps | armory reset
-FURYSARMORY_CAREFUL	guide warning box heading | one line, short | armory reset
-FURYSARMORY_NO_ARMORY_BUILDS_YET_GO_ON	guide text | long, wraps | armory import
-FURYSARMORY_SAVE_YOUR_FIRST_VARIATION	guide step title | one line, ~40 chars | saving a variation
 FURYSARMORY_N1_SET_UP_YOUR_CHARACTER_THE	guide text | long, wraps | saving a variation
 FURYSARMORY_N2_CLICK_OPEN_FURY_S_ARMORY	guide text, names the Open button | long, wraps | saving a variation
 FURYSARMORY_N3_CLICK_SAVE_NEW_AND_GIVE	guide text, names the Save new button | long, wraps | saving a variation
-FURYSARMORY_A_GOOD_START_ONE_DPS_VARIATION	guide text | long, wraps | crafting writs, gear sets
-FURYSARMORY_LOAD_A_VARIATION	guide step title | one line, ~40 chars | loading a variation
-FURYSARMORY_N1_PICK_A_VARIATION_IN_THE	guide text | long, wraps | loading a variation
 FURYSARMORY_N2_CLICK_LOAD_OR_DOUBLE_CLICK	guide text | long, wraps | loading a variation
-FURYSARMORY_N3_A_CHECKLIST_OPENS_WITH_EVERY	guide text, names the checklist steps | long, wraps | load checklist
-FURYSARMORY_N4_SOME_STEPS_WAIT_A_FEW	guide text | long, wraps | load checklist
-FURYSARMORY_SKILLS_YOU_ALREADY_BOUGHT_STAY_BOUGHT	guide box text | long, wraps | skills
-FURYSARMORY_CHANGED_SOMETHING_LATER_LOAD_IT_CHANGE	guide text, names the Update button | long, wraps | updating a variation
-FURYSARMORY_MADE_A_MISTAKE_UNDO_PUTS_BACK	guide text, names the Undo button | long, wraps | loading a variation
-FURYSARMORY_LIKE_ONE_A_LOT_CLICK_THE	guide text | long, wraps | favorites
-FURYSARMORY_KEEP_YOUR_GEAR_IN_THE_BANK	guide step title | one line, ~40 chars | gear storage in the bank
-FURYSARMORY_BAG_FULL_OF_GEAR_SETS_TURN	guide intro text | long, wraps | gear storage in the bank
-FURYSARMORY_LOADING_A_VARIATION_AT_YOUR_BANK	text under a guide switch | long, wraps | gear storage in the bank
-FURYSARMORY_LOAD_AWAY_FROM_THE_BANK_GEAR	guide text | long, wraps | gear storage in the bank
-FURYSARMORY_WANT_A_VARIATION_S_GEAR_TO	guide text, names the Keep in drop-down | long, wraps | gear storage
 FURYSARMORY_A_SMALL_FURY_S_ARMORY_TOOLSET_2	text under a guide switch | long, wraps | inventory side window
-FURYSARMORY_GEAR_SETS_AND_GROUPS	guide step title | one line, ~40 chars | gear sets
 FURYSARMORY_WANT_TO_SWAP_JUST_ONE_SET	guide intro text | long, wraps | gear sets
-FURYSARMORY_N1_OPEN_THE_GEAR_SETS_TAB	guide text, names tab and button | long, wraps | gear sets
-FURYSARMORY_N2_CLICK_WEAR_ONLY_THAT_SET	guide text, names the Wear button | long, wraps | gear sets
-FURYSARMORY_N3_THE_GROUPS_TAB_PUTS_SEVERAL	guide text | long, wraps | gear set groups
-FURYSARMORY_N4_A_VARIATION_CAN_USE_SETS	guide text, names buttons | long, wraps | gear sets in variations
-FURYSARMORY_BEFORE_ANYTHING_MOVES_FURY_S_ARMORY	guide text | long, wraps | gear sets
-FURYSARMORY_YOUR_LOOK_QUICKSLOTS_AND_SAVED_GEAR	guide step title | one line, ~40 chars | look, quickslots, item lock
-FURYSARMORY_EXTRAS_THAT_GO_WITH_EACH_VARIATION	guide intro text | long, wraps | look, quickslots, item lock
 FURYSARMORY_SAVE_NEW_AND_UPDATE_ALSO_KEEP_3	text under a guide switch | long, wraps | appearance (look)
 FURYSARMORY_SAVE_NEW_AND_UPDATE_ALSO_KEEP_4	text under a guide switch | long, wraps | quickslots
 FURYSARMORY_EVERY_PIECE_YOU_SAVE_IN_A_2	text under a guide switch | long, wraps | item lock
 FURYSARMORY_IF_YOU_HAVE_AN_ADDON_THAT	guide text | long, wraps | item lock and marks
-FURYSARMORY_TRIPS_TO_THE_ARMORY	guide step title | one line, ~40 chars | armory trips
-FURYSARMORY_WHEN_A_VARIATION_NEEDS_ANOTHER_BASE	guide intro text | long, wraps | armory trips
 FURYSARMORY_WHEN_A_LOAD_WAITS_FOR_ITS_2	text under a guide switch | long, wraps | armory bases
 FURYSARMORY_WHEN_A_LOAD_WAITS_FOR_AN_2	text under a guide switch | long, wraps | armory assistant
 FURYSARMORY_WHEN_THE_CHECKLIST_S_GEAR_STEP	text under a guide switch | long, wraps | banker assistant
-FURYSARMORY_NEED_TO_BE_CURED_OF_VAMPIRE	guide text | long, wraps | vampire/werewolf cure, Crown Store
-FURYSARMORY_SHARE_BUILDS_AND_USE_ESO_HUB	guide step title | one line, ~40 chars | sharing, ESO-Hub
-FURYSARMORY_PICK_A_VARIATION_AND_CLICK_SHARE	guide box text | long, wraps | sharing builds
 FURYSARMORY_SHARED_BUILDS	guide box heading | one line, ~40 chars | sharing builds
-FURYSARMORY_ON_ESO_HUB_CLICK_COPY_TO	guide box text, ESO-Hub site labels stay English | long, wraps | ESO-Hub import
 FURYSARMORY_ESO_HUB_BUILDS	guide box heading | one line, ~40 chars | ESO-Hub import
-FURYSARMORY_YOU_CAN_ALSO_SEND_A_VARIATION	guide text | long, wraps | ESO-Hub export
 FURYSARMORY_ON_4	whole sentence (when on): colored on prefix, joined as .. setting name in a summary list; <<1>> name | very tight | settings summary
 FURYSARMORY_OFF_4	whole sentence (when not on): colored on prefix, joined as .. setting name in a summary list; <<1>> name | very tight | settings summary
 FURYSARMORY_GEAR_IN_THE_BANK	walkthrough summary line after an on/off mark | one line, ~40 chars | gear storage feature
@@ -1179,7 +1111,6 @@ FURYSARMORY_SETUP_START_OVER	setup guide button and pop-up confirm button | Fury
 FURYSARMORY_SETUP_START_OVER_TIP	tooltip of the Start over button | long, wraps | armory bases setup
 FURYSARMORY_SETUP_START_OVER_ASK	confirm pop-up question | long, wraps | armory bases setup
 FURYSARMORY_SETUP_OFFER_TEXT	confirm pop-up text offered once after install | long, wraps | armory bases setup
-FURYSARMORY_SETUP_STARTHERE_TEXT	walkthrough note box text | long, wraps | base setup: curse, mundus, armory passives
 FURYSARMORY_SETUP_STARTHERE_TIP	button tooltip | long, wraps | base setup guide
 FURYSARMORY_SETUP_L_MUNDUS_LOAD	step line in the setup guide, <<1>> mundus name, <<2>> slot number | long, wraps | mundus stone, armory
 FURYSARMORY_SETUP_GEAR_NO_ROOM	center screen alert, <<1>> number of bag slots | no limit | inventory space before armory save
@@ -1334,3 +1265,53 @@ FURYSARMORY_CC_ENCH_LINE	card line; <<1>> build name, <<2>> count | one line, la
 FURYSARMORY_CC_ENCH_NONE	card line | one line | glyphs
 FURYSARMORY_CC_ENCH_TIP	tile hover text | wraps | glyphs
 FURYSARMORY_CC_ENCH_ACTION_TIP	button hover text | one line | glyphs
+FURYSARMORY_SH_OPEN_TIP	Start here: tooltip of the Open window button | wraps | open the addon window, key binding path
+FURYSARMORY_SH_WORDS_TITLE	Start here step 2 title | ~45 chars | base and variation
+FURYSARMORY_SH_WORDS_BASE	Start here step 2, box under the title Base | wraps, keep short | what a base is
+FURYSARMORY_SH_WORDS_VAR	Start here step 2, box under the title Variation | wraps, keep short | what a variation is (a saved build)
+FURYSARMORY_SH_WORDS_FREE	Start here step 2 line | wraps | variation is free, base needs the armory
+FURYSARMORY_SH_WORDS_ZERO	Start here step 2 green box | wraps | bases saved with no points spent, no champion point respec
+FURYSARMORY_SH_SETUP_TITLE	Start here step 3 title | ~45 chars | Set up my bases
+FURYSARMORY_SH_SETUP_INTRO	Start here step 3 intro | one line | Set up my bases
+FURYSARMORY_SH_SETUP_1	Start here step 3 numbered line; the button name must match FURYSARMORY_SETUP_TITLE | one line | Set up my bases
+FURYSARMORY_SH_SETUP_2	Start here step 3 numbered line | one line | armory backup, builds kept
+FURYSARMORY_SH_SETUP_3	Start here step 3 numbered line | wraps | bases, mundus stone
+FURYSARMORY_SH_PLAN_TITLE	Start here step 3, title of the plan box | short | base plan
+FURYSARMORY_SH_PLAN_SLOT	Start here step 3 plan box, first sentence, one slot; <<1>> number of armory slots | one line | armory slots
+FURYSARMORY_SH_PLAN_SLOTS	Start here step 3 plan box, first sentence, several slots; <<1>> number of armory slots | one line | armory slots
+FURYSARMORY_SH_PLAN_2	Start here step 3 plan box, second sentence with 2 or 3 armory slots | wraps | base plan
+FURYSARMORY_SH_PLAN_4	Start here step 3 plan box, second sentence with 4 or 5 armory slots | wraps | base plan
+FURYSARMORY_SH_PLAN_6	Start here step 3 plan box, second sentence with 6 to 9 armory slots | wraps | base plan
+FURYSARMORY_SH_PLAN_10	Start here step 3 plan box, second sentence with 10 or more armory slots | wraps | base plan
+FURYSARMORY_SH_SETUP_LATER	Start here step 3 line; the button name must match FURYSARMORY_SETUP_CLOSE | wraps | stopping Set up my bases
+FURYSARMORY_SH_FIRST_TITLE	Start here step 4 title | ~45 chars | first saved build
+FURYSARMORY_SH_FIRST_ICONS	Start here step 4 green box; View must match FURYSARMORY_VIEW | wraps | icon view of a build
+FURYSARMORY_SH_LOAD_TITLE	Start here step 5 title | ~45 chars | loading
+FURYSARMORY_SH_LOAD_1	Start here step 5 numbered line | one line | loading
+FURYSARMORY_SH_LOAD_3	Start here step 5 numbered line | one line | load checklist
+FURYSARMORY_SH_LOAD_SKIP	Start here step 5 green box; Skip and Undo must match FURYSARMORY_SKIP and FURYSARMORY_UNDO | wraps | Skip on a checklist row, Undo
+FURYSARMORY_SH_LOAD_AFTER	Start here step 5 line; Update must match FURYSARMORY_UPDATE_2 | wraps | Update, favorites
+FURYSARMORY_SH_TRIPS_TITLE	Start here step 6 title | ~45 chars | armory trips
+FURYSARMORY_SH_TRIPS_INTRO	Start here step 6 intro, above two switches | wraps | armory trips
+FURYSARMORY_SH_TRIPS_NEWBASE	Start here step 6 line; the button name must match FURYSARMORY_NEWBASE_BTN | wraps | Save as a new base
+FURYSARMORY_SH_BANK_TITLE	Start here step 7 title | ~45 chars | gear storage
+FURYSARMORY_SH_BANK_INTRO	Start here step 7 intro | wraps | gear storage
+FURYSARMORY_SH_BANK_TIP	Start here step 7, tooltip of the bank switch; Bank must match the Keep in choice | wraps | gear storage
+FURYSARMORY_SH_BANK_KEEP	Start here step 7 line; Keep in, Bag and Bank must match FURYSARMORY_KEEP_IN, FURYSARMORY_BAG_2 and the game word for Bank | wraps | Keep in per build
+FURYSARMORY_SH_BANK_MORE	Start here step 7 pointer line; the section must match FURYSARMORY_GEAR_STORAGE | one line | settings path
+FURYSARMORY_SH_SETS_1	Start here step 8 numbered line; tab and button must match FURYSARMORY_GEAR_SETS_2 and FURYSARMORY_FROM_WHAT_I_WEAR | wraps | gear sets
+FURYSARMORY_SH_SETS_2	Start here step 8 numbered line; Wear must match FURYSARMORY_WEAR | wraps | gear sets
+FURYSARMORY_SH_SETS_MORE	Start here step 8 line; Groups and New set must match FURYSARMORY_GROUPS_3 and FURYSARMORY_NEW_SET | wraps | groups, new set
+FURYSARMORY_SH_MISSING_TITLE	Start here step 9 title | ~45 chars | missing gear
+FURYSARMORY_SH_MISSING_INTRO	Start here step 9 intro | wraps | missing gear
+FURYSARMORY_SH_MISSING_1	Start here step 9 numbered line; the button must match FURYSARMORY_GEAR_LIST_BTN | wraps | Missing gear list
+FURYSARMORY_SH_MISSING_2	Start here step 9 numbered line; retrait and reconstruct are the game words of the transmute station | wraps | transmute station
+FURYSARMORY_SH_MORE_TITLE	Start here step 9, title of the pointer box | short | settings pointer
+FURYSARMORY_SH_MISSING_MORE	Start here step 9 pointer box; the section must match FURYSARMORY_TM_SETTING_HEAD. Do not name another addon or library here | wraps | near matches, crafting, settings path
+FURYSARMORY_SH_EXTRAS_TITLE	Start here step 10 title | ~45 chars | look, quickslots, saved gear
+FURYSARMORY_SH_EXTRAS_INTRO	Start here step 10 intro | wraps | look, quickslots, group role
+FURYSARMORY_SH_EXTRAS_GEAR	Start here step 10 line above the lock and mark switches | wraps | locks and marks
+FURYSARMORY_SH_SHARE_TITLE	Start here step 11 title | ~45 chars | sharing, ESO-Hub import
+FURYSARMORY_SH_SHARE_TEXT	Start here step 11 box; Share must match FURYSARMORY_SHARE | wraps | shared builds
+FURYSARMORY_SH_HUB_TEXT	Start here step 11 box; Addon Export is the English label on the ESO-Hub website, keep it | wraps | ESO-Hub import
+FURYSARMORY_SH_DONE_STYLE	Start here last step pointer line | wraps | Armory style settings path
