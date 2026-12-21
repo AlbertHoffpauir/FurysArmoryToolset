@@ -261,7 +261,7 @@ local function Collect(snap)
         end
     else
         for _, p in ipairs(A.GearPlan(snap)) do
-            if p.src == "missing" and p.g.link then found[#found + 1] = { d = A.HubPiece(p.g.e, p.g.link) } end
+            if p.src == "missing" and p.g.link then found[#found + 1] = { d = A.HubPiece(p.g.e, p.g.link), q = GetItemLinkFunctionalQuality(p.g.link) } end
         end
     end
     local cur = Currency()
@@ -272,7 +272,12 @@ local function Collect(snap)
         local piece, link = PieceFor(d)
         local rebuild = piece and cur and GetItemReconstructionCurrencyOptionCost(d.set, cur)
         if rebuild then
-            row.opts[#row.opts + 1] = { kind = "rebuild", cost = rebuild, cur = cur, piece = piece, link = link }
+            row.opts[#row.opts + 1] = { kind = "rebuild", cost = rebuild, cur = cur, piece = piece, link = link,
+                                        min = GetItemLinkFunctionalQuality(link), skill = GetItemLinkCraftingSkillType(link) }
+            -- 2026.12.21.11 (Albert: "you can make any quality at the station. make that a choice"):
+            -- the saved piece's quality when known, else the lowest (no improvement materials)
+            local min = row.opts[#row.opts].min
+            row.q = (f.q and f.q > min and f.q <= ITEM_FUNCTIONAL_QUALITY_LEGENDARY) and f.q or min
         end
         if f.item and CanRetrait(f.item, d) then
             local cost, rcur = GetItemRetraitCost()
@@ -308,13 +313,13 @@ end
 ------------------------------------------------------------------------------
 local win, rows, varName, run
 local built = false
-local pool = { label = {}, drop = {}, why = {}, head = {} }
+local pool = { label = {}, drop = {}, qdrop = {}, why = {}, head = {} }
 
 local function Ctl(kind, n)
     local c = pool[kind][n]
     if c then return c end
     local name = "FurysArmoryTransmute" .. kind .. n
-    if kind == "drop" then
+    if kind == "drop" or kind == "qdrop" then
         c = T().DropDown(name, win)
         c:SetHeight(30)
     else
@@ -325,6 +330,25 @@ local function Ctl(kind, n)
     end
     pool[kind][n] = c
     return c
+end
+
+-- Improvement materials to reach quality q from the piece's lowest: { { name, count, have } }
+local function Mats(o, q)
+    local list = {}
+    for step = o.min, q - 1 do
+        local name, _, have = GetSmithingImprovementItemInfo(o.skill, step)
+        list[#list + 1] = { name = Clean(name), count = GetSmithingGuaranteedImprovementItemAmount(o.skill, step), have = have }
+    end
+    return list
+end
+
+local function QualityText(o, q)
+    local quality = Clean(GetString("SI_ITEMQUALITY", q))
+    local mats = Mats(o, q)
+    if #mats == 0 then return zo_strformat(GetString(FURYSARMORY_TM_QUALITY_FREE), quality) end
+    local parts = {}
+    for _, m in ipairs(mats) do parts[#parts + 1] = m.count .. " " .. m.name end
+    return zo_strformat(GetString(FURYSARMORY_TM_QUALITY), quality, table.concat(parts, ", "))
 end
 
 local function OptText(row, o)
@@ -375,7 +399,7 @@ local function Draw_()
         { head = GetString(FURYSARMORY_TM_GROUP_MISSING), test = function(r) return not r.item and #r.opts > 0 end },
         { head = GetString(FURYSARMORY_TM_GROUP_CANT), test = function(r) return #r.opts == 0 end },
     }
-    local need = {}
+    local need, mats = {}, {}
     for _, g in ipairs(groups) do
         local any = false
         for _, row in ipairs(rows) do
@@ -398,6 +422,26 @@ local function Draw_()
                     drop:SetHidden(run ~= nil)
                     local o = Picked(row)
                     if o then need[o.cur] = (need[o.cur] or 0) + o.cost end
+                    if o and o.kind == "rebuild" then
+                        local qd = Ctl("qdrop", i)
+                        local qs = {}
+                        for q = o.min, ITEM_FUNCTIONAL_QUALITY_LEGENDARY do qs[#qs + 1] = { id = q, label = QualityText(o, q) } end
+                        qd:ClearAnchors()
+                        qd:SetAnchor(TOPLEFT, win, TOPLEFT, 24 + LEFT_W + 12, y + 38)
+                        T().SetDrop(qd, { choices = qs, value = row.q, allId = -1, min = WIN_W - LEFT_W - 60,
+                            tip = GetString(FURYSARMORY_TM_QUALITY_TIP),
+                            onPick = function(v)
+                                row.q = v
+                                Draw()
+                            end })
+                        qd:SetHidden(run ~= nil)
+                        for _, m in ipairs(Mats(o, row.q)) do
+                            local key = m.name
+                            mats[key] = mats[key] or { count = 0, have = m.have }
+                            mats[key].count = mats[key].count + m.count
+                        end
+                        y = y + 34
+                    end
                 else
                     local why = Ctl("why", i)
                     why:ClearAnchors()
@@ -447,13 +491,19 @@ local function Draw_()
         if amount > have then short = true end
         parts[#parts + 1] = zo_strformat(GetString(FURYSARMORY_TM_TOTAL), CurName(cur), amount, have)
     end
+    -- improvement materials for the qualities picked
+    for name, m in pairs(mats) do
+        if m.count > m.have then short = true end
+        parts[#parts + 1] = zo_strformat(GetString(FURYSARMORY_TM_TOTAL), name, m.count, m.have)
+    end
     local tot = win:GetNamedChild("Total")
     tot:ClearAnchors()
     tot:SetAnchor(TOPLEFT, win, TOPLEFT, 20, y + 8)
     tot:SetText(table.concat(parts, "    "))
+    tot:SetWidth(WIN_W - 40)
     tot:SetColor((short and T().BAD or T().SUB):UnpackRGBA())
     FurysArmoryTransmuteGo:SetEnabled(any and not short and run == nil)
-    win:SetHeight(y + 100)
+    win:SetHeight(y + 130)
 end
 Draw = Draw_
 
@@ -566,7 +616,7 @@ Step = function()
         RequestItemTraitChange(bag, slot, job.row.d.tr)
     else
         job.before = BagUids()
-        RequestItemReconstruction(job.o.piece, job.row.d.tr, GetItemLinkFunctionalQuality(job.o.link), job.o.cur)
+        RequestItemReconstruction(job.o.piece, job.row.d.tr, job.row.q or job.o.min, job.o.cur)
     end
     Timeout(run.token)
 end

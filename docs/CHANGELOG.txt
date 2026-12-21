@@ -1,3 +1,6 @@
+2026.12.21.11
+- Transmute station: a reconstructed piece has a quality choice under its row, from the lowest the station offers up to Legendary, with the improvement materials each one uses. It starts at the saved piece's quality when the variation has one, else the lowest. Materials needed show with the totals; Transmute stays off when you don't have enough.
+
 2026.12.21.10
 - New: Transmute station help (Armory Toolset settings > Transmute station, off until ticked). At a transmute station, a window lists what the loaded variation still needs that the station can fix: retrait a close match with the wrong trait, or reconstruct a missing piece unlocked in your Sticker Book, each with its cost in Transmute Crystals. The cheaper way is picked for each piece; a retrait that costs more than reconstructing is never picked for you, and every row can be changed or skipped. One click does them one at a time, then the new pieces go on.
 - After the transmute, pieces whose enchant differs from the build get the right glyph: one from your bag goes on at once, one in your bank goes on once you take it out, and with LibLazyCrafting installed (optional) missing glyphs are made at your next enchanting table and go on by themselves.
