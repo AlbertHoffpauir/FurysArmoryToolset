@@ -1,3 +1,6 @@
+2026.12.21.42
+- With Fury's Tank, Healer or DPS Toolset installed: their fight reports can name the Armory Toolset build you had loaded (FurysArmory.CurrentBuildName).
+
 2026.12.21.41
 - With Fury's Inventory Ledger installed: a missing piece of a build now says where the Ledger last saw a copy (another character, a storage chest, a house), in place of Not found.
 

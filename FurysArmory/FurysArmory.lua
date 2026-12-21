@@ -10,7 +10,7 @@
 
 FurysArmory = {
     name    = "FurysArmory",
-    version = "2026.12.21.41",
+    version = "2026.12.21.42",
 }
 local A = FurysArmory
 local sv
@@ -192,6 +192,20 @@ local function OnLoaded(_, name)
     end)
     -- 2026.12.17.26: a key in Controls > Keybindings > Fury's Armory Toolset
     -- (its name is in lang/en.lua since 2026.12.19.09)
+end
+
+-- 2026.12.21.42 (one-product review, C3): the name of the build this character last loaded, or nil. For
+-- other Fury addons (the role toolsets stamp a fight report with it). Never errors: nil while the
+-- addon is off or its saved data is not read yet.
+function A.CurrentBuildName()
+    local ok, name = pcall(function()
+        if not A.IsOn() then return nil end
+        local id = A.Char().current
+        local var = id and A.Var(id)
+        return var and var.name
+    end)
+    if ok and type(name) == "string" and name ~= "" then return name end
+    return nil
 end
 
 -- The key does what the Fury menu entry does: the window when the addon is on, else its settings.
