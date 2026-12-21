@@ -434,13 +434,13 @@ end
 ------------------------------------------------------------------------------
 local win, rows, varName, run
 local built = false
-local pool = { label = {}, drop = {}, qdrop = {}, why = {}, head = {} }
+local pool = { label = {}, drop = {}, qdrop = {}, why = {}, head = {}, all = {} }
 
 local function Ctl(kind, n)
     local c = pool[kind][n]
     if c then return c end
     local name = "FurysArmoryTransmute" .. kind .. n
-    if kind == "drop" or kind == "qdrop" then
+    if kind == "drop" or kind == "qdrop" or kind == "all" then
         c = T().DropDown(name, win)
         c:SetHeight(30)
     else
@@ -520,6 +520,34 @@ local function Draw_()
         { head = GetString(FURYSARMORY_TM_GROUP_MISSING), test = function(r) return not r.item and #r.opts > 0 end },
         { head = GetString(FURYSARMORY_TM_GROUP_CANT), test = function(r) return #r.opts == 0 end },
     }
+    -- 2026.12.21.23 (Albert: "there should be a change all qualities dropdown"): one drop-down sets
+    -- the quality of every reconstructed piece (each stays at least at its own lowest)
+    local rebuilds, common = {}, nil
+    for _, row in ipairs(rows) do
+        local o = Picked(row)
+        if o and o.kind == "rebuild" then
+            rebuilds[#rebuilds + 1] = { row = row, o = o }
+            if common == nil then common = row.q elseif common ~= row.q then common = false end
+        end
+    end
+    local all = Ctl("all", 1)
+    if #rebuilds > 1 then
+        local qs = { { id = 0, label = GetString(FURYSARMORY_TM_ALL_MIXED) } }
+        for q = ITEM_FUNCTIONAL_QUALITY_NORMAL, ITEM_FUNCTIONAL_QUALITY_LEGENDARY do
+            qs[#qs + 1] = { id = q, label = Clean(GetString("SI_ITEMQUALITY", q)) }
+        end
+        all:ClearAnchors()
+        all:SetAnchor(TOPLEFT, win, TOPLEFT, 24 + LEFT_W + 12, y - 2)
+        T().SetDrop(all, { prefix = GetString(FURYSARMORY_TM_ALL_QUALITY), choices = qs, value = common or 0, allId = 0, min = 200,
+            tip = GetString(FURYSARMORY_TM_ALL_QUALITY_TIP),
+            onPick = function(v)
+                if v == 0 then return end
+                for _, r in ipairs(rebuilds) do r.row.q = zo_max(v, r.o.min) end
+                Draw()
+            end })
+        all:SetHidden(run ~= nil)
+        y = y + 38
+    end
     local need, mats = {}, {}
     for _, g in ipairs(groups) do
         local any = false
@@ -617,11 +645,24 @@ local function Draw_()
         if m.count > m.have then short = true end
         parts[#parts + 1] = zo_strformat(GetString(FURYSARMORY_TM_TOTAL), name, m.count, m.have)
     end
+    -- 2026.12.21.23 (Albert's screenshot: drop-downs ran past the window's edge): every drop-down
+    -- gets the widest one's width, and the window grows to hold them
+    local dropW = WIN_W - LEFT_W - 60
+    for _, kind in ipairs({ "drop", "qdrop" }) do
+        for _, c in pairs(pool[kind]) do
+            if not c:IsControlHidden() then dropW = zo_max(dropW, c:GetWidth()) end
+        end
+    end
+    for _, kind in ipairs({ "drop", "qdrop" }) do
+        for _, c in pairs(pool[kind]) do c:SetWidth(dropW) end
+    end
+    local width = zo_max(WIN_W, 24 + LEFT_W + 12 + dropW + 24)
+    win:SetWidth(width)
     local tot = win:GetNamedChild("Total")
     tot:ClearAnchors()
     tot:SetAnchor(TOPLEFT, win, TOPLEFT, 20, y + 8)
     tot:SetText(table.concat(parts, "    "))
-    tot:SetWidth(WIN_W - 40)
+    tot:SetWidth(width - 40)
     tot:SetColor((short and T().BAD or T().SUB):UnpackRGBA())
     FurysArmoryTransmuteGo:SetEnabled(any and not short and run == nil)
     win:SetHeight(y + 130)

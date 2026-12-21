@@ -1353,4 +1353,7 @@ ZO_CreateStringId("FURYSARMORY_TM_SETTING_TIP", "Opens the transmute window by i
 ZO_CreateStringId("FURYSARMORY_TM_QUALITY", "<<1>>: <<2>>") -- drop-down choice; <<1>> quality name, <<2>> improvement materials (e.g. 2 Hemming, 3 Embroidery) | one line | reconstruct quality
 ZO_CreateStringId("FURYSARMORY_TM_QUALITY_FREE", "<<1>> (no improvement materials)") -- drop-down choice; <<1>> quality name | one line | reconstruct quality
 ZO_CreateStringId("FURYSARMORY_TM_QUALITY_TIP", "The quality the reconstructed piece comes in. Higher qualities use improvement materials, the same as at a crafting station.") -- drop-down tooltip | wraps | reconstruct quality
+ZO_CreateStringId("FURYSARMORY_TM_ALL_QUALITY", "All qualities: ") -- prefix of a drop-down (ends with a space) | short | reconstruct quality
+ZO_CreateStringId("FURYSARMORY_TM_ALL_MIXED", "mixed") -- drop-down value when the pieces have different qualities | one word | reconstruct quality
+ZO_CreateStringId("FURYSARMORY_TM_ALL_QUALITY_TIP", "Sets the quality of every reconstructed piece at once. A piece that can't come that low keeps its lowest.") -- drop-down tooltip | wraps | reconstruct quality
 ZO_CreateStringId("FURYSARMORY_NEWBASE_NO_ROOM", "Every armory slot holds a base, so the next time you load this variation, change your mundus to <<1>> (the checklist reminds you).") -- checklist Armory row, added after "You are on its base"; <<1>> mundus | 2 lines | new base

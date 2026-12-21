@@ -1347,4 +1347,7 @@ SafeAddString(FURYSARMORY_TM_SETTING_TIP, "使用蜕变站且已载入变体仍�
 SafeAddString(FURYSARMORY_TM_QUALITY, "<<1>>:<<2>>", 1)
 SafeAddString(FURYSARMORY_TM_QUALITY_FREE, "<<1>>(无需改良材料)", 1)
 SafeAddString(FURYSARMORY_TM_QUALITY_TIP, "重建装备的品质。更高品质会像在制作台一样消耗改良材料。", 1)
+SafeAddString(FURYSARMORY_TM_ALL_QUALITY, "全部品质:", 1)
+SafeAddString(FURYSARMORY_TM_ALL_MIXED, "不一", 1)
+SafeAddString(FURYSARMORY_TM_ALL_QUALITY_TIP, "一次设置所有重建装备的品质。无法低于其最低品质的装备保持最低品质。", 1)
 SafeAddString(FURYSARMORY_NEWBASE_NO_ROOM, "每个军械库栏位都已有基础,所以下次加载这个变体时,请把梦达思石换成<<1>>(清单会提醒你)。", 1)

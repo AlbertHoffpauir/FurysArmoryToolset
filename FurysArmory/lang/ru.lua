@@ -1347,4 +1347,7 @@ SafeAddString(FURYSARMORY_TM_SETTING_TIP, "Открывает окно тран�
 SafeAddString(FURYSARMORY_TM_QUALITY, "<<1>>: <<2>>", 1)
 SafeAddString(FURYSARMORY_TM_QUALITY_FREE, "<<1>> (без материалов улучшения)", 1)
 SafeAddString(FURYSARMORY_TM_QUALITY_TIP, "Качество воссозданной вещи. Более высокое качество требует материалов улучшения, как на станции ремесла.", 1)
+SafeAddString(FURYSARMORY_TM_ALL_QUALITY, "Всё качество: ", 1)
+SafeAddString(FURYSARMORY_TM_ALL_MIXED, "разное", 1)
+SafeAddString(FURYSARMORY_TM_ALL_QUALITY_TIP, "Задаёт качество всех восстанавливаемых предметов сразу. Предмет, который не может быть ниже, остаётся на своём минимальном.", 1)
 SafeAddString(FURYSARMORY_NEWBASE_NO_ROOM, "Каждый слот арсенала занят основой, поэтому при следующей загрузке этого варианта смените мундус на <<1>> (список напомнит).", 1)

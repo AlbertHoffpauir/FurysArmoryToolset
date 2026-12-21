@@ -1,3 +1,7 @@
+2026.12.21.23
+- Transmute station: an "All qualities" drop-down sets the quality of every reconstructed piece at once.
+- Transmute station: the drop-downs all get the same width and the window grows to hold them (they ran past its right edge).
+
 2026.12.21.22
 - Transmute station: the window opened with an error (its Close button had the same name as the title bar's close button).
 
