@@ -177,6 +177,17 @@ function A.InitSettings()
           setFunc = function(v) A.SV().autoBanker = v end,
           default = false, disabled = function() return not A.IsOn() end,
           tooltip = GetString(FURYSARMORY_WHEN_THE_LOAD_CHECKLIST_S_GEAR) },
+        -- 2026.12.21.10 (Albert): help at a transmute station, off until ticked
+        { type = "header", name = GetString(FURYSARMORY_TM_SETTING_HEAD), state = function() return A.SV().transmute == true end },
+        { type = "description", text = GetString(FURYSARMORY_TM_SETTING_DESC) },
+        { type = "checkbox", name = GetString(FURYSARMORY_TM_SETTING_BOX),
+          getFunc = function() return A.SV().transmute == true end,
+          setFunc = function(v)
+              A.SV().transmute = v
+              A.TransmuteListen()
+          end,
+          default = false, disabled = function() return not A.IsOn() end,
+          tooltip = GetString(FURYSARMORY_TM_SETTING_TIP) },
         -- 2026.12.16.10: Armory style, moved here from Quality of Life with the same switches
         { type = "header", name = GetString(FURYSARMORY_ARMORY_STYLE), state = function()
               local st = A.StyleSV()

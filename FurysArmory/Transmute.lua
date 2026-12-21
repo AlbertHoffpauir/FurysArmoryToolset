@@ -1,0 +1,640 @@
+-- Fury's Armory Toolset: help at a transmute station (2026.12.21.09).
+--   Albert: "How do we hook into the transmute station?", "Never retrait unless it is cheaper than
+--   creating new. Transmute crystals are hard to come by", "also give the user the choice in the
+--   confirmation window", "when it is reconstructed you have to check the enchantment and if it is
+--   different, have lazy set crafter make new ones and put them on the pieces".
+--   At a transmute station, a window lists every piece the loaded variation still needs that the
+--   station can fix: a close match with the wrong trait (retrait or reconstruct) or a missing piece
+--   (reconstruct from the Sticker Book). The cheaper way is picked; a retrait that costs more than
+--   reconstructing is never picked for you. One click runs them one at a time.
+--   Afterwards every touched piece whose enchant differs from the build waits for a glyph: one you
+--   have in your bag goes on at once; with LibLazyCrafting installed (it comes with Lazy Set
+--   Crafter) the missing glyphs are made at your next enchanting table and go on by themselves.
+-- Off until "Help at the transmute station" is ticked (FurysArmory_SV.transmute).
+local A = FurysArmory
+local function T() return A.Theme end
+local function Clean(text) return zo_strformat("<<1>>", text or "") end
+
+local EVENT_NAME = A.name .. "Transmute"
+local GLYPH_EVENT = A.name .. "Glyphs"
+local ROW_H, LEFT_W, WIN_W = 52, 380, 780
+
+------------------------------------------------------------------------------
+-- Glyphs: the glyph item for each enchant (LibLazyCrafting's glyph ids, the same at every level)
+------------------------------------------------------------------------------
+local GLYPH = {
+    [ENCHANTMENT_SEARCH_CATEGORY_ABSORB_HEALTH] = 43573,
+    [ENCHANTMENT_SEARCH_CATEGORY_ABSORB_MAGICKA] = 45868,
+    [ENCHANTMENT_SEARCH_CATEGORY_ABSORB_STAMINA] = 45867,
+    [ENCHANTMENT_SEARCH_CATEGORY_DAMAGE_HEALTH] = 45869,
+    [ENCHANTMENT_SEARCH_CATEGORY_HEALTH] = 26580,
+    [ENCHANTMENT_SEARCH_CATEGORY_MAGICKA] = 26582,
+    [ENCHANTMENT_SEARCH_CATEGORY_STAMINA] = 26588,
+    [ENCHANTMENT_SEARCH_CATEGORY_HEALTH_REGEN] = 26581,
+    [ENCHANTMENT_SEARCH_CATEGORY_MAGICKA_REGEN] = 26583,
+    [ENCHANTMENT_SEARCH_CATEGORY_STAMINA_REGEN] = 26589,
+    [ENCHANTMENT_SEARCH_CATEGORY_REDUCE_SPELL_COST] = 45870,
+    [ENCHANTMENT_SEARCH_CATEGORY_REDUCE_FEAT_COST] = 45871,
+    [ENCHANTMENT_SEARCH_CATEGORY_POISON_RESISTANT] = 26586,
+    [ENCHANTMENT_SEARCH_CATEGORY_POISONED_WEAPON] = 26587,
+    [ENCHANTMENT_SEARCH_CATEGORY_FIRE_RESISTANT] = 26849,
+    [ENCHANTMENT_SEARCH_CATEGORY_FIERY_WEAPON] = 26848,
+    [ENCHANTMENT_SEARCH_CATEGORY_FROST_RESISTANT] = 5364,
+    [ENCHANTMENT_SEARCH_CATEGORY_FROZEN_WEAPON] = 5365,
+    [ENCHANTMENT_SEARCH_CATEGORY_SHOCK_RESISTANT] = 43570,
+    [ENCHANTMENT_SEARCH_CATEGORY_CHARGED_WEAPON] = 26844,
+    [ENCHANTMENT_SEARCH_CATEGORY_DISEASE_RESISTANT] = 26847,
+    [ENCHANTMENT_SEARCH_CATEGORY_BEFOULED_WEAPON] = 26841,
+    [ENCHANTMENT_SEARCH_CATEGORY_REDUCE_ARMOR] = 26845,
+    [ENCHANTMENT_SEARCH_CATEGORY_DAMAGE_SHIELD] = 5366,
+    [ENCHANTMENT_SEARCH_CATEGORY_REDUCE_POWER] = 26591,
+    [ENCHANTMENT_SEARCH_CATEGORY_BERSERKER] = 54484,
+    [ENCHANTMENT_SEARCH_CATEGORY_REDUCE_POTION_COOLDOWN] = 45875,
+    [ENCHANTMENT_SEARCH_CATEGORY_INCREASE_POTION_EFFECTIVENESS] = 45874,
+    [ENCHANTMENT_SEARCH_CATEGORY_DECREASE_PHYSICAL_DAMAGE] = 45885,
+    [ENCHANTMENT_SEARCH_CATEGORY_INCREASE_PHYSICAL_DAMAGE] = 45883,
+    [ENCHANTMENT_SEARCH_CATEGORY_DECREASE_SPELL_DAMAGE] = 45886,
+    [ENCHANTMENT_SEARCH_CATEGORY_INCREASE_SPELL_DAMAGE] = 45884,
+    [ENCHANTMENT_SEARCH_CATEGORY_REDUCE_BLOCK_AND_BASH] = 45873,
+    [ENCHANTMENT_SEARCH_CATEGORY_INCREASE_BASH_DAMAGE] = 45872,
+    [ENCHANTMENT_SEARCH_CATEGORY_PRISMATIC_ONSLAUGHT] = 68344,
+    [ENCHANTMENT_SEARCH_CATEGORY_PRISMATIC_DEFENSE] = 68343,
+    [ENCHANTMENT_SEARCH_CATEGORY_PRISMATIC_REGEN] = 166047,
+}
+
+local function KindName(kind) return Clean(GetString("SI_ENCHANTMENTSEARCHCATEGORYTYPE", kind)) end
+
+-- A piece by its unique id, worn or in the bag (the only places a glyph can go on).
+local function FindByUid(u)
+    for _, bag in ipairs({ BAG_WORN, BAG_BACKPACK }) do
+        for slot = 0, GetBagSize(bag) - 1 do
+            if GetItemLink(bag, slot) ~= "" and Id64ToString(GetItemUniqueId(bag, slot)) == u then return bag, slot end
+        end
+    end
+    return nil
+end
+
+-- The best glyph in your bag for a piece: right enchant, fits the piece, the piece's quality first.
+local function FindGlyph(bag, slot, g)
+    local best, bestScore
+    for s = 0, GetBagSize(BAG_BACKPACK) - 1 do
+        local link = GetItemLink(BAG_BACKPACK, s)
+        if link ~= "" and GetItemLinkItemId(link) == GLYPH[g.k] and CanItemTakeEnchantment(bag, slot, BAG_BACKPACK, s) then
+            local q = GetItemLinkFunctionalQuality(link)
+            local score = (q == g.q and 100 or 0) + q
+            if not best or score > bestScore then best, bestScore = s, score end
+        end
+    end
+    return best
+end
+
+-- Where a glyph for this enchant is: "bag", "bank" or nil.
+local function GlyphWhere(kind)
+    local id = GLYPH[kind]
+    for _, bag in ipairs({ BAG_BACKPACK, BAG_BANK, BAG_SUBSCRIBER_BANK }) do
+        for slot = 0, GetBagSize(bag) - 1 do
+            local link = GetItemLink(bag, slot)
+            if link ~= "" and GetItemLinkItemId(link) == id then return bag == BAG_BACKPACK and "bag" or "bank" end
+        end
+    end
+    return nil
+end
+
+local llc, queued = nil, {}
+local function Crafter()
+    if not LibLazyCrafting then return nil end
+    -- registered the first time a glyph is needed, never before (off means off)
+    if not llc then llc = LibLazyCrafting:AddRequestingAddon("FurysArmory", true, function() end) end
+    return llc
+end
+
+-- Glyphs that no bag holds: made at the next enchanting table (LibLazyCrafting, when installed).
+local function QueueGlyphs(list)
+    local made = 0
+    for _, g in ipairs(list) do
+        if not queued[g.u] and not GlyphWhere(g.k) then
+            local bag, slot = FindByUid(g.u)
+            local crafter = bag and Crafter()
+            if crafter then
+                local link = GetItemLink(bag, slot)
+                local cp = GetItemLinkRequiredChampionPoints(link)
+                local isCP = cp > 0
+                local level = LibLazyCrafting.closestGlyphLevel(isCP, isCP and cp or GetItemLinkRequiredLevel(link))
+                crafter:CraftEnchantingGlyphDesiredResult(isCP, level, GLYPH[g.k], g.q, true, "FurysArmory" .. g.u, 1)
+                queued[g.u] = true
+                made = made + 1
+            end
+        end
+    end
+    if made == 1 then
+        A.Msg(GetString(FURYSARMORY_TM_GLYPH_QUEUED_1))
+    elseif made > 1 then
+        A.Msg(zo_strformat(GetString(FURYSARMORY_TM_GLYPH_QUEUED_N), made))
+    end
+end
+
+local glyphListening, glyphSoon = false, false
+local function GlyphListen(on)
+    if on == glyphListening then return end
+    glyphListening = on
+    if on then
+        EVENT_MANAGER:RegisterForEvent(GLYPH_EVENT, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, function(_, bag, slot, isNew)
+            if not isNew or glyphSoon or not IsItemEnchantment(bag, slot) then return end
+            glyphSoon = true
+            zo_callLater(function()
+                glyphSoon = false
+                A.GlyphRun()
+            end, 500)
+        end)
+        EVENT_MANAGER:AddFilterForEvent(GLYPH_EVENT, EVENT_INVENTORY_SINGLE_SLOT_UPDATE, REGISTER_FILTER_BAG_ID, BAG_BACKPACK)
+    else
+        EVENT_MANAGER:UnregisterForEvent(GLYPH_EVENT, EVENT_INVENTORY_SINGLE_SLOT_UPDATE)
+    end
+end
+
+-- Puts glyphs on the pieces that wait for one, one at a time; queues the ones you don't have.
+function A.GlyphRun()
+    if not A.IsOn() then return end
+    local c = A.Char()
+    local list = c.glyphs
+    if not list or #list == 0 then
+        c.glyphs = nil
+        GlyphListen(false)
+        return
+    end
+    for i = #list, 1, -1 do
+        local g = list[i]
+        local bag, slot = FindByUid(g.u)
+        if bag then
+            if A.EnchantKind(GetItemLinkFinalEnchantId(GetItemLink(bag, slot))) == g.k then
+                table.remove(list, i)
+            else
+                local glyph = FindGlyph(bag, slot, g)
+                if glyph then
+                    EnchantItem(bag, slot, BAG_BACKPACK, glyph)
+                    table.remove(list, i)
+                    A.Msg(zo_strformat(GetString(FURYSARMORY_TM_GLYPH_ON), KindName(g.k), Clean(GetItemLinkName(GetItemLink(bag, slot)))))
+                    -- the next one once the game has answered this one
+                    zo_callLater(function() A.GlyphRun() end, 700)
+                    return
+                end
+            end
+        end
+    end
+    QueueGlyphs(list)
+    if #list == 0 then c.glyphs = nil end
+    GlyphListen(#list > 0)
+end
+
+-- After the station: a piece whose enchant differs from the build waits for a glyph.
+local function EnchantCheck(bag, slot, d)
+    local want = A.EnchantKind(d.en)
+    if not want or not GLYPH[want] then return end
+    local link = GetItemLink(bag, slot)
+    if A.EnchantKind(GetItemLinkFinalEnchantId(link)) == want then return end
+    local c = A.Char()
+    c.glyphs = c.glyphs or {}
+    c.glyphs[#c.glyphs + 1] = { u = Id64ToString(GetItemUniqueId(bag, slot)), k = want, q = GetItemLinkFunctionalQuality(link) }
+end
+
+------------------------------------------------------------------------------
+-- What the station can fix
+------------------------------------------------------------------------------
+local function TypeOf(link)
+    if GetItemLinkItemType(link) == ITEMTYPE_WEAPON then return GetItemLinkWeaponType(link) end
+    return GetItemLinkArmorType(link)
+end
+
+local function Currency()
+    if GetNumItemReconstructionCurrencyOptions() < 1 then return nil end
+    return GetItemReconstructionCurrencyOptionType(1)
+end
+local function Have(cur) return GetCurrencyAmount(cur, GetCurrencyPlayerStoredLocation(cur)) end
+local function CurName(cur) return Clean(GetCurrencyName(cur, false, false)) end
+local function TraitName(tr) return Clean(GetString("SI_ITEMTRAITTYPE", tr)) end
+
+-- The Sticker Book piece for a description: pieceId, its link; or nil and why not.
+local function PieceFor(d)
+    if not d.set or d.set == 0 or GetNumItemSetCollectionPieces(d.set) == 0 then return nil, GetString(FURYSARMORY_TM_WHY_NO_BOOK) end
+    for i = 1, GetNumItemSetCollectionPieces(d.set) do
+        local pieceId = GetItemSetCollectionPieceInfo(d.set, i)
+        local link = GetItemSetCollectionPieceItemLink(pieceId, LINK_STYLE_DEFAULT, ITEM_TRAIT_TYPE_NONE)
+        if A.PieceFits(link, d.e) and (d.t == 0 or TypeOf(link) == d.t) then
+            if not IsItemSetCollectionPieceUnlocked(pieceId) then return nil, GetString(FURYSARMORY_TM_WHY_LOCKED) end
+            if d.tr == 0 then return nil, GetString(FURYSARMORY_TM_WHY_NO_TRAIT) end
+            if not IsTraitKnownForItem(pieceId, d.tr) then return nil, zo_strformat(GetString(FURYSARMORY_TM_WHY_TRAIT), TraitName(d.tr)) end
+            return pieceId, link
+        end
+    end
+    return nil, GetString(FURYSARMORY_TM_WHY_NO_PIECE)
+end
+
+-- Can this piece of yours just get the build's trait? (same set, same weight or weapon)
+local RETRAIT_BAGS = { [BAG_BACKPACK] = true, [BAG_WORN] = true, [BAG_BANK] = true, [BAG_SUBSCRIBER_BANK] = true }
+local function CanRetrait(it, d)
+    if not it.slot or not RETRAIT_BAGS[it.bag] or d.tr == 0 then return false end
+    local link = it.link
+    if GetItemLinkTraitInfo(link) == d.tr then return false end
+    if (select(6, GetItemLinkSetInfo(link, false))) ~= d.set then return false end
+    if d.t ~= 0 and TypeOf(link) ~= d.t then return false end
+    return CanItemBeRetraited(it.bag, it.slot) and IsItemTraitKnownForRetraitResult(it.bag, it.slot, d.tr)
+end
+
+-- Only the enchant differs: nothing for the station (a glyph is enough).
+local function EnchantOnly(it, d)
+    local link = it.link
+    return (d.tr == 0 or GetItemLinkTraitInfo(link) == d.tr) and (d.t == 0 or TypeOf(link) == d.t)
+        and (select(6, GetItemLinkSetInfo(link, false))) == d.set
+end
+
+-- One row per piece: { d, item, name, want, opts = { { kind, cost, cur, piece, link } }, pick, why }
+local function Collect(snap)
+    local found = {}
+    if snap.hubGear then
+        local _, hubRows = A.HubMatch(snap.hubGear, nil, snap.noNear)
+        for _, r in ipairs(hubRows) do
+            if not r.item then
+                found[#found + 1] = { d = r.d }
+            elseif #r.why > 0 and not EnchantOnly(r.item, r.d) then
+                found[#found + 1] = { d = r.d, item = r.item, why = table.concat(r.why, "; ") }
+            end
+        end
+    else
+        for _, p in ipairs(A.GearPlan(snap)) do
+            if p.src == "missing" and p.g.link then found[#found + 1] = { d = A.HubPiece(p.g.e, p.g.link) } end
+        end
+    end
+    local cur = Currency()
+    local rows = {}
+    for _, f in ipairs(found) do
+        local d = f.d
+        local row = { d = d, item = f.item, opts = {} }
+        local piece, link = PieceFor(d)
+        local rebuild = piece and cur and GetItemReconstructionCurrencyOptionCost(d.set, cur)
+        if rebuild then
+            row.opts[#row.opts + 1] = { kind = "rebuild", cost = rebuild, cur = cur, piece = piece, link = link }
+        end
+        if f.item and CanRetrait(f.item, d) then
+            local cost, rcur = GetItemRetraitCost()
+            row.opts[#row.opts + 1] = { kind = "retrait", cost = cost, cur = rcur }
+        end
+        if not piece then row.why = link end
+        row.name = f.item and Clean(GetItemLinkName(f.item.link)) or (link and Clean(GetItemLinkName(link))) or A.HubPieceText(d)
+        if f.item then
+            row.want = f.why
+        else
+            row.want = d.tr ~= 0 and zo_strformat(GetString(FURYSARMORY_TM_WANTS), TraitName(d.tr)) or ""
+        end
+        -- the cheaper way; a retrait only when it costs less than making the piece new
+        local re, rt
+        for _, o in ipairs(row.opts) do
+            if o.kind == "rebuild" then re = o else rt = o end
+        end
+        row.retraitMore = rt and re and rt.cost >= re.cost
+        if re and rt and rt.cur == re.cur and rt.cost < re.cost then
+            row.pick = "retrait"
+        elseif re then
+            row.pick = "rebuild"
+        else
+            row.pick = "skip"
+        end
+        rows[#rows + 1] = row
+    end
+    return rows
+end
+
+------------------------------------------------------------------------------
+-- The window
+------------------------------------------------------------------------------
+local win, rows, varName, run
+local built = false
+local pool = { label = {}, drop = {}, why = {}, head = {} }
+
+local function Ctl(kind, n)
+    local c = pool[kind][n]
+    if c then return c end
+    local name = "FurysArmoryTransmute" .. kind .. n
+    if kind == "drop" then
+        c = T().DropDown(name, win)
+        c:SetHeight(30)
+    else
+        c = WINDOW_MANAGER:CreateControl(name, win, CT_LABEL)
+        c:SetFont(kind == "head" and T().FONT_HEADER or (kind == "label" and T().FONT_BODY or T().FONT_SMALL))
+        c:SetColor((kind == "head" and T().BLUE or (kind == "why" and T().BAD or T().TEXT)):UnpackRGBA())
+        c:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)
+    end
+    pool[kind][n] = c
+    return c
+end
+
+local function OptText(row, o)
+    if o.kind == "rebuild" then return zo_strformat(GetString(FURYSARMORY_TM_REBUILD), o.cost, CurName(o.cur)) end
+    if row.retraitMore then return zo_strformat(GetString(FURYSARMORY_TM_RETRAIT_MORE), o.cost, CurName(o.cur)) end
+    for _, x in ipairs(row.opts) do
+        if x.kind == "rebuild" then return zo_strformat(GetString(FURYSARMORY_TM_RETRAIT_CHEAPER), o.cost, CurName(o.cur)) end
+    end
+    return zo_strformat(GetString(FURYSARMORY_TM_RETRAIT), o.cost, CurName(o.cur))
+end
+
+local function Picked(row)
+    for _, o in ipairs(row.opts) do
+        if o.kind == row.pick then return o end
+    end
+    return nil
+end
+
+local Draw
+local function Draw_()
+    for _, list in pairs(pool) do
+        for _, c in pairs(list) do c:SetHidden(true) end
+    end
+    local muted = T().HEX and T().HEX.MUTED or "8A86B0"
+    local y, n, heads = 96, 0, 0
+    local function Head(text)
+        heads = heads + 1
+        local h = Ctl("head", heads)
+        h:ClearAnchors()
+        h:SetAnchor(TOPLEFT, win, TOPLEFT, 20, y)
+        h:SetText(text)
+        h:SetHidden(false)
+        y = y + 30
+    end
+    local function Left(text, want)
+        n = n + 1
+        local l = Ctl("label", n)
+        l:ClearAnchors()
+        l:SetAnchor(TOPLEFT, win, TOPLEFT, 24, y)
+        l:SetDimensions(LEFT_W, ROW_H - 4)
+        l:SetText(text .. ((want and want ~= "") and ("\n|c" .. muted .. want .. "|r") or ""))
+        l:SetHidden(false)
+        return n
+    end
+    -- fixable rows first (close matches, then missing pieces), then the ones the station can't do
+    local groups = {
+        { head = GetString(FURYSARMORY_TM_GROUP_CLOSE), test = function(r) return r.item and #r.opts > 0 end },
+        { head = GetString(FURYSARMORY_TM_GROUP_MISSING), test = function(r) return not r.item and #r.opts > 0 end },
+        { head = GetString(FURYSARMORY_TM_GROUP_CANT), test = function(r) return #r.opts == 0 end },
+    }
+    local need = {}
+    for _, g in ipairs(groups) do
+        local any = false
+        for _, row in ipairs(rows) do
+            if g.test(row) then
+                if not any then Head(g.head) any = true end
+                local i = Left(row.name, row.want)
+                if #row.opts > 0 then
+                    local drop = Ctl("drop", i)
+                    local choices = {}
+                    for _, o in ipairs(row.opts) do choices[#choices + 1] = { id = o.kind, label = OptText(row, o) } end
+                    choices[#choices + 1] = { id = "skip", label = GetString(FURYSARMORY_TM_SKIP) }
+                    drop:ClearAnchors()
+                    drop:SetAnchor(TOPLEFT, win, TOPLEFT, 24 + LEFT_W + 12, y + 4)
+                    T().SetDrop(drop, { choices = choices, value = row.pick, allId = "", min = WIN_W - LEFT_W - 60,
+                        tip = GetString(FURYSARMORY_TM_PICK_TIP),
+                        onPick = function(v)
+                            row.pick = v
+                            Draw()
+                        end })
+                    drop:SetHidden(run ~= nil)
+                    local o = Picked(row)
+                    if o then need[o.cur] = (need[o.cur] or 0) + o.cost end
+                else
+                    local why = Ctl("why", i)
+                    why:ClearAnchors()
+                    why:SetAnchor(TOPLEFT, win, TOPLEFT, 24 + LEFT_W + 12, y + 8)
+                    why:SetDimensions(WIN_W - LEFT_W - 60, ROW_H - 10)
+                    why:SetText(row.why or "")
+                    why:SetHidden(false)
+                end
+                y = y + ROW_H
+            end
+        end
+    end
+    -- the enchants these pieces will need
+    local enchants = {}
+    for _, row in ipairs(rows) do
+        local o = Picked(row)
+        local want = A.EnchantKind(row.d.en)
+        if o and want and GLYPH[want] then
+            local link = row.item and row.item.link
+            if o.kind == "rebuild" then link = GetItemSetCollectionPieceItemLink(o.piece, LINK_STYLE_DEFAULT, row.d.tr) end
+            local has = A.EnchantKind(GetItemLinkFinalEnchantId(link))
+            if has ~= want then enchants[#enchants + 1] = { row = row, has = has, want = want } end
+        end
+    end
+    if #enchants > 0 then
+        Head(GetString(FURYSARMORY_TM_GROUP_ENCHANT))
+        for _, e in ipairs(enchants) do
+            local i = Left(e.row.name, zo_strformat(GetString(FURYSARMORY_DIFF_HAS_WANTS), e.has and KindName(e.has) or GetString(FURYSARMORY_NONE), KindName(e.want)))
+            local where = GlyphWhere(e.want)
+            local text = where == "bag" and GetString(FURYSARMORY_TM_GLYPH_BAG) or (where == "bank" and GetString(FURYSARMORY_TM_GLYPH_BANK)
+                or (LibLazyCrafting and GetString(FURYSARMORY_TM_GLYPH_MAKE) or GetString(FURYSARMORY_TM_GLYPH_HAND)))
+            local w = Ctl("why", i)
+            w:ClearAnchors()
+            w:SetAnchor(TOPLEFT, win, TOPLEFT, 24 + LEFT_W + 12, y + 8)
+            w:SetDimensions(WIN_W - LEFT_W - 60, ROW_H - 10)
+            w:SetColor(((where or LibLazyCrafting) and T().TEXT or T().WARN):UnpackRGBA())
+            w:SetText(text)
+            w:SetHidden(false)
+            y = y + ROW_H
+        end
+    end
+    -- totals: Transmute Crystals needed against what you have
+    local parts, short, any = {}, false, false
+    for cur, amount in pairs(need) do
+        any = true
+        local have = Have(cur)
+        if amount > have then short = true end
+        parts[#parts + 1] = zo_strformat(GetString(FURYSARMORY_TM_TOTAL), CurName(cur), amount, have)
+    end
+    local tot = win:GetNamedChild("Total")
+    tot:ClearAnchors()
+    tot:SetAnchor(TOPLEFT, win, TOPLEFT, 20, y + 8)
+    tot:SetText(table.concat(parts, "    "))
+    tot:SetColor((short and T().BAD or T().SUB):UnpackRGBA())
+    FurysArmoryTransmuteGo:SetEnabled(any and not short and run == nil)
+    win:SetHeight(y + 100)
+end
+Draw = Draw_
+
+local function Hint(text) win:GetNamedChild("Hint"):SetText(text) end
+
+local function Build()
+    if built then return end
+    built = true
+    win = FurysArmoryTransmute
+    T().Window(win)
+    T().CloseTip(win:GetNamedChild("Close"))
+    local tot = WINDOW_MANAGER:CreateControl("FurysArmoryTransmuteTotal", win, CT_LABEL)
+    tot:SetFont(T().FONT_BODY)
+    local go = T().Button("FurysArmoryTransmuteGo", win, GetString(FURYSARMORY_TM_GO), function() A.TransmuteGo() end,
+        GetString(FURYSARMORY_TM_GO_TIP), "main")
+    go:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 16, -14)
+    local close = T().Button("FurysArmoryTransmuteClose", win, GetString(FURYSARMORY_CLOSE), function() A.HideTransmute() end,
+        GetString(FURYSARMORY_CLOSES_THIS_WINDOW))
+    close:SetAnchor(LEFT, go, RIGHT, 8, 0)
+    T().SkinAll(win)
+end
+
+function A.HideTransmute()
+    if win then win:SetHidden(true) end
+end
+
+-- Closes by itself when you leave the station (unless it is still working).
+local function WatchStation()
+    if not win or win:IsHidden() then return end
+    if GetInteractionType() ~= INTERACTION_RETRAIT and not run then
+        win:SetHidden(true)
+        return
+    end
+    zo_callLater(WatchStation, 1000)
+end
+
+function A.ShowTransmute(quiet)
+    if not A.IsOn() then return end
+    local c = A.Char()
+    local var = c.current and A.Var(c.current)
+    if not var then
+        if not quiet then A.Msg(GetString(FURYSARMORY_TM_NOTHING)) end
+        return
+    end
+    local found = Collect(A.VarSnap(var))
+    if #found == 0 then
+        if not quiet then A.Msg(GetString(FURYSARMORY_TM_NOTHING)) end
+        return
+    end
+    Build()
+    rows, varName = found, var.name
+    A.Theme.SetTitle(win, GetString(FURYSARMORY_TM_TITLE), A.version)
+    Hint(zo_strformat(GetString(FURYSARMORY_TM_HINT), varName))
+    Draw()
+    win:SetHidden(false)
+    if A.Theme.OnTop then A.Theme.OnTop(win) end
+    zo_callLater(WatchStation, 1000)
+end
+
+------------------------------------------------------------------------------
+-- Running: one piece at a time, each waits for the game's answer
+------------------------------------------------------------------------------
+local function BagUids()
+    local seen = {}
+    for slot = 0, GetBagSize(BAG_BACKPACK) - 1 do
+        if GetItemLink(BAG_BACKPACK, slot) ~= "" then seen[Id64ToString(GetItemUniqueId(BAG_BACKPACK, slot))] = true end
+    end
+    return seen
+end
+
+local function Finish(stopText)
+    local r = run
+    run = nil
+    EVENT_MANAGER:UnregisterForEvent(EVENT_NAME .. "Run", EVENT_RETRAIT_RESPONSE)
+    EVENT_MANAGER:UnregisterForEvent(EVENT_NAME .. "Run", EVENT_RECONSTRUCT_RESPONSE)
+    if stopText then
+        A.Msg(zo_strformat(GetString(FURYSARMORY_TM_STOPPED), r.list[r.i] and r.list[r.i].row.name or "", stopText))
+    end
+    A.Msg(zo_strformat(GetString(FURYSARMORY_TM_DONE), r.done, #r.list))
+    A.HideTransmute()
+    -- the new pieces go on, and the glyphs after them
+    local id = A.Char().current
+    if r.done > 0 and id then zo_callLater(function() A.LoadGear(id) end, 500) end
+    zo_callLater(function() A.GlyphRun() end, 4000)
+end
+
+local Step
+local function Next() zo_callLater(function() Step() end, 400) end
+
+local function Timeout(token)
+    zo_callLater(function()
+        if run and run.token == token then Finish(GetString(FURYSARMORY_TM_NO_ANSWER)) end
+    end, 15000)
+end
+
+Step = function()
+    if not run then return end
+    run.i = run.i + 1
+    local job = run.list[run.i]
+    if not job then Finish() return end
+    run.token = (run.token or 0) + 1
+    Hint(zo_strformat(GetString(FURYSARMORY_TM_WORKING), run.i, #run.list, job.row.name))
+    if job.kind == "retrait" then
+        local bag, slot = job.row.item.bag, job.row.item.slot
+        if Id64ToString(GetItemUniqueId(bag, slot)) ~= job.row.item.u then
+            bag, slot = FindByUid(job.row.item.u)
+        end
+        if not bag then Finish(GetString(FURYSARMORY_TM_MOVED)) return end
+        job.bag, job.slot = bag, slot
+        RequestItemTraitChange(bag, slot, job.row.d.tr)
+    else
+        job.before = BagUids()
+        RequestItemReconstruction(job.o.piece, job.row.d.tr, GetItemLinkFunctionalQuality(job.o.link), job.o.cur)
+    end
+    Timeout(run.token)
+end
+
+local function OnRetrait(_, code)
+    local job = run and run.list[run.i]
+    if not job or job.kind ~= "retrait" then return end
+    run.token = run.token + 1
+    if code ~= RETRAIT_RESPONSE_SUCCESS then Finish(Clean(GetString("SI_RETRAITRESPONSE", code))) return end
+    run.done = run.done + 1
+    EnchantCheck(job.bag, job.slot, job.row.d)
+    Next()
+end
+
+local function OnRebuild(_, code)
+    local job = run and run.list[run.i]
+    if not job or job.kind ~= "rebuild" then return end
+    run.token = run.token + 1
+    if code ~= RECONSTRUCT_RESPONSE_SUCCESS then Finish(Clean(GetString("SI_RECONSTRUCTRESPONSE", code))) return end
+    run.done = run.done + 1
+    -- the new piece: in the bag now, not there before, right set and slot
+    zo_callLater(function()
+        for slot = 0, GetBagSize(BAG_BACKPACK) - 1 do
+            local link = GetItemLink(BAG_BACKPACK, slot)
+            if link ~= "" and not job.before[Id64ToString(GetItemUniqueId(BAG_BACKPACK, slot))]
+                and (select(6, GetItemLinkSetInfo(link, false))) == job.row.d.set and A.PieceFits(link, job.row.d.e) then
+                EnchantCheck(BAG_BACKPACK, slot, job.row.d)
+                break
+            end
+        end
+        if run then Step() end
+    end, 400)
+end
+
+function A.TransmuteGo()
+    if run or not rows then return end
+    local list = {}
+    for _, row in ipairs(rows) do
+        local o = Picked(row)
+        if o then list[#list + 1] = { row = row, kind = o.kind, o = o } end
+    end
+    if #list == 0 then return end
+    run = { list = list, i = 0, done = 0 }
+    EVENT_MANAGER:RegisterForEvent(EVENT_NAME .. "Run", EVENT_RETRAIT_RESPONSE, OnRetrait)
+    EVENT_MANAGER:RegisterForEvent(EVENT_NAME .. "Run", EVENT_RECONSTRUCT_RESPONSE, OnRebuild)
+    Draw()
+    Step()
+end
+
+------------------------------------------------------------------------------
+-- Switches
+------------------------------------------------------------------------------
+function A.TransmuteOn() return A.IsOn() and A.SV().transmute == true end
+
+local stationListening = false
+function A.TransmuteListen()
+    local on = A.TransmuteOn()
+    if on ~= stationListening then
+        stationListening = on
+        if on then
+            EVENT_MANAGER:RegisterForEvent(EVENT_NAME, EVENT_RETRAIT_STATION_INTERACT_START, function()
+                zo_callLater(function() A.ShowTransmute(true) end, 300)
+            end)
+        else
+            EVENT_MANAGER:UnregisterForEvent(EVENT_NAME, EVENT_RETRAIT_STATION_INTERACT_START)
+            A.HideTransmute()
+        end
+    end
+    -- pieces still waiting for a glyph from before a reload
+    if A.IsOn() and A.Char().glyphs then GlyphListen(true) else GlyphListen(false) end
+end

@@ -10,7 +10,7 @@
 
 FurysArmory = {
     name    = "FurysArmory",
-    version = "2026.12.21.09",
+    version = "2026.12.21.10",
 }
 local A = FurysArmory
 local sv
@@ -114,6 +114,7 @@ function A.Listen(on)
     A.BagSideListen()   -- and the inventory only while its side window is on
     A.AutoBaseListen()  -- 2026.12.17.02: Auto load the base at the armory, only while it is on
     A.ScribeListen(on)  -- 2026.12.19.14: scribing at an altar, only while the addon is on
+    A.TransmuteListen() -- 2026.12.21.10: the transmute station window, only once it is ticked
     A.MarksListen()     -- the mark on saved gear, only once that is turned on
     if on then zo_callLater(function() A.LockSaved(true) end, 10000) end
     -- 2026.12.16.10: Armory style (moved from Quality of Life) runs only while this is on, and

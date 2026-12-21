@@ -1288,3 +1288,41 @@ ZO_CreateStringId("FURYSARMORY_DIFF_HAS_WANTS", "has <<1>>, wants <<2>>") -- par
 ZO_CreateStringId("FURYSARMORY_NEWBASE_STEP_ON", "You are on its base (<<1>>), but no armory slot holds it yet. Armory slot <<2>> is empty: save the base there, and loading this variation later needs no 3,000 gold champion point respec.") -- checklist step text, Armory row, when you already have the curse and mundus; <<1>> base (curse, mundus), <<2>> slot number | 3 lines max | new base
 ZO_CreateStringId("FURYSARMORY_NEWBASE_STEP_ON_FULL", "You are on its base (<<1>>), but no armory slot holds it yet. Save it as a new base in armory slot <<2>> (it holds a full build; you are asked first), and loading this variation later needs no 3,000 gold champion point respec.") -- checklist step text, Armory row, when you already have the curse and mundus; <<1>> base (curse, mundus), <<2>> slot number | 3 lines max | new base
 ZO_CreateStringId("FURYSARMORY_SETUP_L_POINTS_LOAD", "Points: at the armory I load slot <<1>> (<<2>>). It has nothing spent, so your skill, attribute and champion points come off for free. Then the mundus.") -- setup checklist line, <<1>> slot number, <<2>> slot name | wraps | free respec by loading an empty base
+ZO_CreateStringId("FURYSARMORY_TM_TITLE", "Transmute station: fix my gear") -- window title | one line | transmute station
+ZO_CreateStringId("FURYSARMORY_TM_HINT", "Gear for <<1>>. The cheaper way is picked for each piece. Change any row, then press Transmute.") -- text under the title; <<1>> variation name | 2 lines | transmute station
+ZO_CreateStringId("FURYSARMORY_TM_GROUP_CLOSE", "Close matches in use") -- section heading | one line | transmute station
+ZO_CreateStringId("FURYSARMORY_TM_GROUP_MISSING", "Missing pieces") -- section heading | one line | transmute station
+ZO_CreateStringId("FURYSARMORY_TM_GROUP_CANT", "Can't be fixed at this station") -- section heading | one line | transmute station
+ZO_CreateStringId("FURYSARMORY_TM_GROUP_ENCHANT", "Enchants after the transmute") -- section heading | one line | glyphs after the transmute
+ZO_CreateStringId("FURYSARMORY_TM_WANTS", "wants <<1>>") -- second line of a row; <<1>> trait | short | transmute station
+ZO_CreateStringId("FURYSARMORY_TM_REBUILD", "Reconstruct: <<1>> <<2>>") -- drop-down choice; <<1>> cost, <<2>> currency name (Transmute Crystals) | one line | reconstruct
+ZO_CreateStringId("FURYSARMORY_TM_RETRAIT", "Retrait: <<1>> <<2>>") -- drop-down choice; <<1>> cost, <<2>> currency name | one line | retrait
+ZO_CreateStringId("FURYSARMORY_TM_RETRAIT_CHEAPER", "Retrait (cheaper): <<1>> <<2>>") -- drop-down choice; <<1>> cost, <<2>> currency name | one line | retrait
+ZO_CreateStringId("FURYSARMORY_TM_RETRAIT_MORE", "Retrait (costs more): <<1>> <<2>>") -- drop-down choice; <<1>> cost, <<2>> currency name | one line | retrait
+ZO_CreateStringId("FURYSARMORY_TM_SKIP", "Skip") -- drop-down choice | one word | transmute station
+ZO_CreateStringId("FURYSARMORY_TM_PICK_TIP", "How to fix this piece. A retrait that costs more than reconstructing is never picked for you.") -- drop-down tooltip | wraps | transmute station
+ZO_CreateStringId("FURYSARMORY_TM_WHY_NO_BOOK", "This set isn't in the Sticker Book.") -- reason in a row | wraps | Sticker Book
+ZO_CreateStringId("FURYSARMORY_TM_WHY_LOCKED", "Not unlocked in your Sticker Book.") -- reason in a row | wraps | Sticker Book
+ZO_CreateStringId("FURYSARMORY_TM_WHY_TRAIT", "<<1>> isn't researched for this piece.") -- reason in a row; <<1>> trait | wraps | research
+ZO_CreateStringId("FURYSARMORY_TM_WHY_NO_TRAIT", "The build names no trait for this piece.") -- reason in a row | wraps | transmute station
+ZO_CreateStringId("FURYSARMORY_TM_WHY_NO_PIECE", "The Sticker Book has no piece of this set for that slot.") -- reason in a row | wraps | Sticker Book
+ZO_CreateStringId("FURYSARMORY_TM_TOTAL", "<<1>>: <<2>> of <<3>>") -- totals line; <<1>> currency name, <<2>> needed, <<3>> you have | one line | transmute station
+ZO_CreateStringId("FURYSARMORY_TM_GO", "Transmute") -- button | short | transmute station
+ZO_CreateStringId("FURYSARMORY_TM_GO_TIP", "Does the picked rows one at a time. Pieces get bound, as at any transmute station.") -- button tooltip | wraps | transmute station
+ZO_CreateStringId("FURYSARMORY_TM_NOTHING", "Transmute station: nothing for the loaded variation to fix.") -- chat message | one line | transmute station
+ZO_CreateStringId("FURYSARMORY_TM_WORKING", "Working on <<1>> of <<2>>: <<3>>") -- text under the title while it works; <<1>> number, <<2>> total, <<3>> piece | one line | transmute station
+ZO_CreateStringId("FURYSARMORY_TM_STOPPED", "Transmute station stopped at <<1>>: <<2>>") -- chat message; <<1>> piece, <<2>> the game's reason | one line | transmute station
+ZO_CreateStringId("FURYSARMORY_TM_DONE", "Transmute station: <<1>> of <<2>> pieces done. They go on now.") -- chat message; <<1>> done, <<2>> picked | one line | transmute station
+ZO_CreateStringId("FURYSARMORY_TM_NO_ANSWER", "the station didn't answer") -- reason in the stopped message | short | transmute station
+ZO_CreateStringId("FURYSARMORY_TM_MOVED", "the piece is no longer in your bag or worn") -- reason in the stopped message | short | transmute station
+ZO_CreateStringId("FURYSARMORY_TM_GLYPH_BAG", "Glyph in your bag: goes on after the transmute") -- enchant row, right side | one line | glyphs
+ZO_CreateStringId("FURYSARMORY_TM_GLYPH_BANK", "Glyph in your bank: take it out and it goes on by itself") -- enchant row, right side | wraps | glyphs
+ZO_CreateStringId("FURYSARMORY_TM_GLYPH_MAKE", "Gets made at your next enchanting table, then goes on by itself") -- enchant row, right side | wraps | glyphs
+ZO_CreateStringId("FURYSARMORY_TM_GLYPH_HAND", "Make this glyph at an enchanting table: it goes on by itself once it is in your bag") -- enchant row, right side | wraps | glyphs
+ZO_CreateStringId("FURYSARMORY_TM_GLYPH_ON", "Put a <<1>> glyph on <<2>>.") -- chat message; <<1>> enchant, <<2>> piece | one line | glyphs
+ZO_CreateStringId("FURYSARMORY_TM_GLYPH_QUEUED_1", "1 glyph waits for your next enchanting table.") -- chat message | one line | glyphs
+ZO_CreateStringId("FURYSARMORY_TM_GLYPH_QUEUED_N", "<<1>> glyphs wait for your next enchanting table.") -- chat message; <<1>> count (2 or more) | one line | glyphs
+ZO_CreateStringId("FURYSARMORY_TM_SETTING_HEAD", "Transmute station") -- settings header and summary line | one line | transmute station
+ZO_CreateStringId("FURYSARMORY_TM_SETTING_DESC", "At a transmute station, a window lists what the loaded variation still needs that the station can fix: retrait a close match or reconstruct a missing piece, with the cost of each. The cheaper way is picked, and you can change any row. Afterwards, pieces whose enchant differs from the build get the right glyph: one from your bag, or made at your next enchanting table when LibLazyCrafting is installed.") -- settings description | wraps | transmute station
+ZO_CreateStringId("FURYSARMORY_TM_SETTING_BOX", "Help at the transmute station") -- settings checkbox label | ~45 chars, wraps | transmute station
+ZO_CreateStringId("FURYSARMORY_TM_SETTING_TIP", "Opens the transmute window by itself when you use a transmute station and the loaded variation still needs gear.") -- settings checkbox tooltip | wraps | transmute station

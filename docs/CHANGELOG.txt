@@ -1,3 +1,7 @@
+2026.12.21.10
+- New: Transmute station help (Armory Toolset settings > Transmute station, off until ticked). At a transmute station, a window lists what the loaded variation still needs that the station can fix: retrait a close match with the wrong trait, or reconstruct a missing piece unlocked in your Sticker Book, each with its cost in Transmute Crystals. The cheaper way is picked for each piece; a retrait that costs more than reconstructing is never picked for you, and every row can be changed or skipped. One click does them one at a time, then the new pieces go on.
+- After the transmute, pieces whose enchant differs from the build get the right glyph: one from your bag goes on at once, one in your bank goes on once you take it out, and with LibLazyCrafting installed (optional) missing glyphs are made at your next enchanting table and go on by themselves.
+
 2026.12.21.09
 - Save as a new base (and Set up my bases): when you have points spent and an armory slot holds the same curse with nothing spent, the walk-through loads that slot first. Your skill, attribute and champion points come off for free (no 3,000 gold champion point respec), then you change the mundus, then the base is saved.
 

@@ -171,6 +171,8 @@ local function EnchantKind(id)
     return kind
 end
 
+A.EnchantKind = EnchantKind   -- 2026.12.21.10: the transmute window compares enchants the same way
+
 -- The description of a piece you have, the way ESO-Hub writes it.
 function A.HubPiece(e, link)
     local trait = GetItemLinkTraitInfo(link)
