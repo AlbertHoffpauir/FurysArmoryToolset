@@ -1,3 +1,6 @@
+2026.12.21.41
+- With Fury's Inventory Ledger installed: a missing piece of a build now says where the Ledger last saw a copy (another character, a storage chest, a house), in place of Not found.
+
 2026.12.21.40
 - Chat messages box in the settings, like every Fury addon (All / Important only / None for all Fury addons or only this one).
 - /farmory settings opens the settings, /farmory help lists the commands, /farmory move unlocks every Fury window on the game screen. They work while the addon is turned off too.

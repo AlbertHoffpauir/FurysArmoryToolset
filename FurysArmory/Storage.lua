@@ -271,6 +271,25 @@ function A.GearWhere(target)
         if p.near then text = zo_strformat(GetString(FURYSARMORY_NEAR_MATCH_2), tostring(text)) end
         where[p.g.e] = text
     end
+    -- 2026.12.21.41 (one-product review, C1): with Fury's Inventory Ledger installed, a missing piece
+    -- says where the Ledger last saw a copy (another character, a storage chest, a house).
+    local ledger = rawget(_G, "FurysInventoryLedger")
+    if ledger and ledger.WhereIds then
+        local ids, any = {}, false
+        for _, p in ipairs(plan) do
+            local id = p.src == "missing" and GetItemLinkItemId(p.g.link)
+            if id and id > 0 then ids[id], any = true, true end
+        end
+        if any then
+            local places = ledger.WhereIds(ids)
+            for _, p in ipairs(plan) do
+                local at = p.src == "missing" and places[GetItemLinkItemId(p.g.link)]
+                if at then
+                    where[p.g.e] = "|c" .. A.Theme.HEX.WARN .. zo_strformat(GetString(FURYSARMORY_ELSEWHERE), at) .. "|r"
+                end
+            end
+        end
+    end
     return where
 end
 

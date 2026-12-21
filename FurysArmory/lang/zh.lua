@@ -1356,5 +1356,6 @@ FURYSARMORY_EX_NAME = "示例 <<1>> <<2>>",
 FURYSARMORY_EX_NAME_SUB = "示例 <<1>> <<2>>，副职业",
 FURYSARMORY_EX_SIDE = "示例配置：根据公开指南制作一次，不再更新。",
 FURYSARMORY_SLASH_MORE = "/farmory setup, bases, copy, undo, backup, styles  与窗口中的按钮相同",
+FURYSARMORY_ELSEWHERE = "在别处：<<1>>",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

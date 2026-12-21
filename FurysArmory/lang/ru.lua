@@ -1356,5 +1356,6 @@ FURYSARMORY_EX_NAME = "Пример <<1>> <<2>>",
 FURYSARMORY_EX_NAME_SUB = "Пример <<1>> <<2>>, подкласс",
 FURYSARMORY_EX_SIDE = "Пример билда: составлен один раз по открытому гайду и не обновляется.",
 FURYSARMORY_SLASH_MORE = "/farmory setup, bases, copy, undo, backup, styles  то же, что кнопки в окне",
+FURYSARMORY_ELSEWHERE = "В другом месте: <<1>>",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end
