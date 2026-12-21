@@ -501,6 +501,9 @@ local function Build()
         GetString(FURYSARMORY_CLOSES_THE_CHECKLIST_A_LOAD_ALREADY))
     stop:SetWidth(110)
     stop:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -16, -14)
+    -- 2026.12.21.02 (Albert's screenshot: it covered the Gear title next to the banker button):
+    -- the Missing gear list button sits on the bottom line, left of Close
+    listBtn:SetAnchor(BOTTOMRIGHT, stop, BOTTOMLEFT, -8, 0)
     T().SkinAll(win)
     local spot = A.SV().checklistSpot
     if spot then
@@ -593,13 +596,6 @@ local function Draw()
     end
     local progress = load and load.step == "gear" and load.progress
     bankerBtn:SetHidden(not st.banker or load ~= nil)
-    -- left of the banker button when that shows, else in its place
-    listBtn:ClearAnchors()
-    if bankerBtn:IsHidden() then
-        listBtn:SetAnchor(TOPRIGHT, rows.gear.box, TOPLEFT, RIGHT - 90 - 8, -4)
-    else
-        listBtn:SetAnchor(TOPRIGHT, bankerBtn, TOPLEFT, -8, 0)
-    end
     listBtn:SetHidden(not st.gearList or load ~= nil)
     backSkipBtn:SetHidden(not st.putBack or load ~= nil)
     gearCount:SetHidden(not progress)

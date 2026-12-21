@@ -1,3 +1,6 @@
+2026.12.21.02
+- Load checklist: the Missing gear list button moved to the bottom line, next to Close (it covered the Gear title).
+
 2026.12.21.01
 - Load checklist: a "Missing gear list" button on the Gear row lists every piece the variation still needs: slot, set, weight or weapon, trait, enchant and quality, so you can craft or find it. For an imported ESO-Hub build it also lists the close matches in use (another trait, weapon or enchant). The list copies with tabs, ready for a spreadsheet.
 - Imported builds: a slot with no matching piece at all now keeps the Gear step open and names the slot (it used to stay quiet).
