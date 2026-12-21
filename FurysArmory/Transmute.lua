@@ -641,7 +641,7 @@ local function Build()
     local go = T().Button("FurysArmoryTransmuteGo", win, GetString(FURYSARMORY_TM_GO), function() A.TransmuteGo() end,
         GetString(FURYSARMORY_TM_GO_TIP), "main")
     go:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 16, -14)
-    local close = T().Button("FurysArmoryTransmuteClose", win, GetString(FURYSARMORY_CLOSE), function() A.HideTransmute() end,
+    local close = T().Button("FurysArmoryTransmuteDone", win, GetString(FURYSARMORY_CLOSE), function() A.HideTransmute() end,
         GetString(FURYSARMORY_CLOSES_THIS_WINDOW))
     close:SetAnchor(LEFT, go, RIGHT, 8, 0)
     T().SkinAll(win)
