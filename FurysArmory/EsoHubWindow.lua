@@ -186,7 +186,6 @@ local function ExampleTip(e)
     end
     local tip = zo_strformat(GetString(FURYSARMORY_EX_TIP_LINES), table.concat(names, ", ")) .. "\n"
         .. zo_strformat(GetString(FURYSARMORY_EX_TIP_UPDATE), e.u)
-    if e.ad then tip = tip .. "\n" .. GetString(FURYSARMORY_EX_TIP_ADAPTED) end
     return tip
 end
 

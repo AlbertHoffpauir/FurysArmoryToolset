@@ -1,3 +1,6 @@
+2026.12.21.45
+- Behind the scenes: the links to Fury's other addons (loaded build name, Character Tracker's class lines) use plain checks in place of protected calls. Nothing changes on screen.
+
 2026.12.21.44
 - With Fury's Tank or Healer Toolset and Command Center: the Before the pull tile says when your group role is not the role saved with the build you loaded.
 

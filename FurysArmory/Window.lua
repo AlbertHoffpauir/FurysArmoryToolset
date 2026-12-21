@@ -273,8 +273,8 @@ local function AlsoOn(snap)
         end
     end
     if not any then return "" end
-    local ok, list = pcall(tracker.ClassLineIds)
-    if not ok or type(list) ~= "table" then return "" end
+    local list = tracker.ClassLineIds()   -- 2026.12.21.45: called plainly (no pcall, a code rule)
+    if type(list) ~= "table" then return "" end
     local me, names = GetCurrentCharacterId(), {}
     for _, who in ipairs(list) do
         local has = who.id ~= me

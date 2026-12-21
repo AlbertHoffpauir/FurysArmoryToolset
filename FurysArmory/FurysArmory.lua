@@ -10,7 +10,7 @@
 
 FurysArmory = {
     name    = "FurysArmory",
-    version = "2026.12.21.44",
+    version = "2026.12.21.45",
 }
 local A = FurysArmory
 local sv
@@ -198,13 +198,12 @@ end
 -- other Fury addons (the role toolsets stamp a fight report with it). Never errors: nil while the
 -- addon is off or its saved data is not read yet.
 function A.CurrentBuildName()
-    local ok, name = pcall(function()
-        if not A.IsOn() then return nil end
-        local id = A.Char().current
-        local var = id and A.Var(id)
-        return var and var.name
-    end)
-    if ok and type(name) == "string" and name ~= "" then return name end
+    -- 2026.12.21.45: plain checks in place of a protected call (no pcall, a code rule)
+    if not sv or sv.on ~= true then return nil end
+    local id = A.Char().current
+    local var = id and A.Var(id)
+    local name = var and var.name
+    if type(name) == "string" and name ~= "" then return name end
     return nil
 end
 
@@ -224,13 +223,15 @@ end
 -- character saved by an older version has no name until it logs in once. For other Fury addons.
 function A.BuildNames()
     local out = {}
-    pcall(function()
-        for id, c in pairs(A.SV().chars or {}) do
+    -- 2026.12.21.45: plain checks in place of a protected call (no pcall, a code rule)
+    if not sv or type(sv.chars) ~= "table" then return out end
+    for id, c in pairs(sv.chars) do
+        if type(c) == "table" then
             local name
             if c.z then name = c.cur else name = A.BuildNameOf(c) end
             if type(name) == "string" and name ~= "" then out[tostring(id)] = name end
         end
-    end)
+    end
     return out
 end
 
