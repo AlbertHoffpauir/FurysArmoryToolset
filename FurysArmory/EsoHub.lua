@@ -87,14 +87,17 @@ local function LineUsable(lineId)
     return A.LineTrained(lineId)
 end
 
-local ONE_POINT_PASSIVE = 39248   -- Continuous Attack (Assault)
-
 -- One skill from the string. Returns entry { l, i, k, p }, or nil and why.
 local function ReadSkill(text)
     local parts = Split(text, ":")
     local abilityId = Num(parts[1])
     if not abilityId or abilityId == 0 then return nil end
-    if #parts > 1 then
+    -- 2026.12.21.28 (Albert's card: "Rank in the code"): a passive may say its rank as "id:rank"
+    -- (e.g. 39248:1 = Continuous Attack at one point); a plain id stays the top rank
+    local wantRank
+    if #parts == 2 and GetAbilityCraftedAbilityId(abilityId) == 0 then
+        wantRank = Num(parts[2])
+    elseif #parts > 1 then
         -- a scribed skill: the skill itself, and the scripts ESO-Hub has on it
         local craftedId = GetAbilityCraftedAbilityId(abilityId)
         local where = craftedId and craftedId ~= 0 and ScribedSkill(craftedId)
@@ -127,11 +130,7 @@ local function ReadSkill(text)
     if skill:IsPassive() then
         -- passives at their top rank (ESO-Hub keeps no rank)
         local top = zo_max(skill:GetNumRanks(), rank)
-        -- 2026.12.21.27 (Albert: "one point only, everything else is worthless in PvP or without
-        -- skills slotted"): Continuous Attack at rank 1 (its mount speed); more is up to you
-        for r = 1, top do
-            if GetSpecificSkillAbilityInfo(skillType, lineIndex, skillIndex, MORPH_SLOT_BASE, r) == ONE_POINT_PASSIVE then top = 1 break end
-        end
+        if wantRank and wantRank >= 1 then top = zo_min(top, wantRank) end
         return { l = lineId, i = skillIndex, k = top, p = true, name = name }
     end
     return { l = lineId, i = skillIndex, k = morph, name = name }
@@ -623,6 +622,10 @@ function A.HubString(var)
         local skillType = GetSkillLineIndicesFromSkillLineId(e.l)
         if e.p and skillType ~= SKILL_TYPE_TRADESKILL then
             local text = SkillText(e.l, e.i, e.k)
+            -- 2026.12.21.28: below its top rank a passive says so ("id:rank"), so it comes back
+            -- at the same rank; at its top rank it stays a plain id, as ESO-Hub writes it
+            local skill = A.SkillData(e.l, e.i)
+            if text ~= "0" and skill and (e.k or 1) < skill:GetNumRanks() then text = text .. ":" .. zo_max(1, e.k or 1) end
             if text ~= "0" then passives[#passives + 1] = text end
         end
     end
