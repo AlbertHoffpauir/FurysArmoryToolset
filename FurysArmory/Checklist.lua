@@ -145,6 +145,16 @@ local function Evaluate(target, live)
         -- 2026.12.17.15: say so when the base holds more than curse and mundus
         local extra = slot and A.ArmoryExtrasText(slot)
         if extra then st.armory.how = st.armory.how .. " " .. extra end
+        -- 2026.12.21.08 (Albert: "it shows that I am on it's base ... but I don't have that base in my
+        -- game armory yet"): on the right curse and mundus, but no armory slot holds them, so the
+        -- next load would cost a champion point respec. Offer to save it as a new base.
+        if not slot and not free and skip.base ~= true and not target.anyBase and #(target.mundus or {}) > 0 then
+            local newSlot, full = A.NewBaseSlot()
+            if newSlot then
+                st.newBase = true
+                st.armory = { state = "todo", how = zo_strformat(full and GetString(FURYSARMORY_NEWBASE_STEP_ON_FULL) or GetString(FURYSARMORY_NEWBASE_STEP_ON), A.BaseText(target), newSlot) }
+            end
+        end
     elseif slot then
         st.armorySlot = slot.slot   -- 2026.12.17.02: for Auto load the base at the armory
         local extra = A.ArmoryExtrasText(slot)
@@ -608,7 +618,7 @@ local function Draw()
     travelBtn:SetHidden(not st.travel)
     storeBtn:SetHidden(not st.cure)
     helperBtn:SetHidden(not st.helper or started or finished)
-    newBaseBtn:SetHidden(not st.newBase or started or finished)
+    newBaseBtn:SetHidden(not st.newBase or started)   -- 2026.12.21.08: also after the load finished
     for what, b in pairs(skipBtns) do
         b:SetHidden(started or finished)
         b:SetText(skip[what] and (what == "base" and (GetString(FURYSARMORY_UNDO_SKIP)) or GetString(FURYSARMORY_UNDO)) or (what == "base" and (GetString(FURYSARMORY_SKIP_BASE)) or GetString(FURYSARMORY_SKIP)))

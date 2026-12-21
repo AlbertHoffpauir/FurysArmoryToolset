@@ -1279,3 +1279,5 @@ SafeAddString(FURYSARMORY_NEAR_MSG_EXACT, "<<1>> : pièces exactes seulement. Ce
 
 -- 2026.12.21.07
 SafeAddString(FURYSARMORY_DIFF_HAS_WANTS, "a <<1>>, il faut <<2>>", 1)
+SafeAddString(FURYSARMORY_NEWBASE_STEP_ON, "Vous êtes sur sa base (<<1>>), mais aucun emplacement d'armurerie ne la contient encore. L'emplacement <<2>> est vide : enregistrez-y la base, et charger cette variante plus tard ne demandera pas de redistribution des points de champion à 3 000 or.", 1)
+SafeAddString(FURYSARMORY_NEWBASE_STEP_ON_FULL, "Vous êtes sur sa base (<<1>>), mais aucun emplacement d'armurerie ne la contient encore. Enregistrez-la comme nouvelle base dans l'emplacement <<2>> (il contient une configuration complète ; on vous le demande d'abord), et charger cette variante plus tard ne demandera pas de redistribution des points de champion à 3 000 or.", 1)

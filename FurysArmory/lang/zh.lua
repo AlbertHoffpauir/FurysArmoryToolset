@@ -1279,3 +1279,5 @@ SafeAddString(FURYSARMORY_NEAR_MSG_EXACT, "<<1>>：仅使用完全匹配的装�
 
 -- 2026.12.21.07
 SafeAddString(FURYSARMORY_DIFF_HAS_WANTS, "现有<<1>>，需要<<2>>", 1)
+SafeAddString(FURYSARMORY_NEWBASE_STEP_ON, "你已在它的基础上(<<1>>),但还没有军械库栏位包含它。军械库栏位<<2>>是空的:把基础保存到那里,以后加载这个变体就不需要花3000金币重新分配勇士点数。", 1)
+SafeAddString(FURYSARMORY_NEWBASE_STEP_ON_FULL, "你已在它的基础上(<<1>>),但还没有军械库栏位包含它。把它作为新基础保存到军械库栏位<<2>>(那里有完整配置;会先询问你),以后加载这个变体就不需要花3000金币重新分配勇士点数。", 1)

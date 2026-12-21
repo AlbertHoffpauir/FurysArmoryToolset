@@ -1279,3 +1279,5 @@ SafeAddString(FURYSARMORY_NEAR_MSG_EXACT, "<<1>>: nur exakte Teile. Was nicht ge
 
 -- 2026.12.21.07
 SafeAddString(FURYSARMORY_DIFF_HAS_WANTS, "hat <<1>>, braucht <<2>>", 1)
+SafeAddString(FURYSARMORY_NEWBASE_STEP_ON, "Du bist auf ihrer Basis (<<1>>), aber noch kein Arsenal-Platz enthält sie. Arsenal-Platz <<2>> ist leer: Speichere die Basis dort, dann braucht das spätere Laden dieser Variante keine Champion-Neuverteilung für 3.000 Gold.", 1)
+SafeAddString(FURYSARMORY_NEWBASE_STEP_ON_FULL, "Du bist auf ihrer Basis (<<1>>), aber noch kein Arsenal-Platz enthält sie. Speichere sie als neue Basis in Arsenal-Platz <<2>> (er enthält einen vollen Build; du wirst vorher gefragt), dann braucht das spätere Laden dieser Variante keine Champion-Neuverteilung für 3.000 Gold.", 1)
