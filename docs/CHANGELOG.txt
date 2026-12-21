@@ -1,3 +1,6 @@
+2026.12.21.09
+- Save as a new base (and Set up my bases): when you have points spent and an armory slot holds the same curse with nothing spent, the walk-through loads that slot first. Your skill, attribute and champion points come off for free (no 3,000 gold champion point respec), then you change the mundus, then the base is saved.
+
 2026.12.21.08
 - Load checklist: when you already have a variation's curse and mundus but no armory slot holds that base, the Armory row no longer says you are done. It offers "Save as a new base" (also after the load has finished), so the next load of the variation needs no 3,000 gold champion point respec.
 

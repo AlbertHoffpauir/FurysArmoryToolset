@@ -1281,3 +1281,4 @@ SafeAddString(FURYSARMORY_NEAR_MSG_EXACT, "<<1>>: solo piezas exactas. Lo que no
 SafeAddString(FURYSARMORY_DIFF_HAS_WANTS, "tiene <<1>>, se pide <<2>>", 1)
 SafeAddString(FURYSARMORY_NEWBASE_STEP_ON, "Estás en su base (<<1>>), pero ningún ranura de armería la guarda todavía. La ranura <<2>> está vacío: guarda la base ahí y cargar esta variante más tarde no necesitará redistribuir los PC por 3000 de oro.", 1)
 SafeAddString(FURYSARMORY_NEWBASE_STEP_ON_FULL, "Estás en su base (<<1>>), pero ningún ranura de armería la guarda todavía. Guárdala como base nueva en la ranura <<2>> (tiene una build completa; se te preguntará antes) y cargar esta variante más tarde no necesitará redistribuir los PC por 3000 de oro.", 1)
+SafeAddString(FURYSARMORY_SETUP_L_POINTS_LOAD, "Puntos: en la armería cargo la ranura <<1>> (<<2>>). No tiene nada gastado, así que tus puntos de habilidad, de atributo y de campeón se quitan gratis. Después, el mundus.", 1)

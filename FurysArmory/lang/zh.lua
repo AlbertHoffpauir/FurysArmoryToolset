@@ -1281,3 +1281,4 @@ SafeAddString(FURYSARMORY_NEAR_MSG_EXACT, "<<1>>：仅使用完全匹配的装�
 SafeAddString(FURYSARMORY_DIFF_HAS_WANTS, "现有<<1>>，需要<<2>>", 1)
 SafeAddString(FURYSARMORY_NEWBASE_STEP_ON, "你已在它的基础上(<<1>>),但还没有军械库栏位包含它。军械库栏位<<2>>是空的:把基础保存到那里,以后加载这个变体就不需要花3000金币重新分配勇士点数。", 1)
 SafeAddString(FURYSARMORY_NEWBASE_STEP_ON_FULL, "你已在它的基础上(<<1>>),但还没有军械库栏位包含它。把它作为新基础保存到军械库栏位<<2>>(那里有完整配置;会先询问你),以后加载这个变体就不需要花3000金币重新分配勇士点数。", 1)
+SafeAddString(FURYSARMORY_SETUP_L_POINTS_LOAD, "点数:在军械库我会载入栏位<<1>>(<<2>>)。它没有花任何点数,所以你的技能点、属性点和勇士点数会免费清空。然后是梦达思石。", 1)

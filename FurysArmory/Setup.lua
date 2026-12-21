@@ -113,6 +113,22 @@ local function BothSource(base)
     end
 end
 
+-- 2026.12.21.09 (Albert: "If it has me load the Clean Lady base, all my points will be wiped for
+-- free"): an armory slot with this curse and nothing spent. Loading it clears skills, attributes
+-- and champion points at no cost (a respec from the addon costs gold for champion points).
+local function EmptySource(curse)
+    for b = 1, GetNumUnlockedArmoryBuilds() do
+        if GetArmoryBuildCurseType(b) == curse and GetArmoryBuildSkillsTotalSpentPoints(b) == 0 then
+            local spent = 0
+            for _, attr in ipairs(A.ATTRS) do spent = spent + GetArmoryBuildAttributeSpentPoints(b, attr) end
+            for i = 1, GetNumChampionDisciplines() do
+                spent = spent + GetArmoryBuildChampionSpentPointsByDiscipline(b, GetChampionDisciplineId(i))
+            end
+            if spent == 0 then return b end
+        end
+    end
+end
+
 local function SpentAttributes()
     local n = 0
     for _, attr in ipairs(A.ATTRS) do n = n + GetAttributeSpentPoints(attr) end
@@ -263,10 +279,13 @@ local function BaseLines(base, early)
     -- the curse and the mundus both is loaded for both
     local both = not early and BothSource(base)
     local mundusOk = early or #(base.mundus or {}) == 0 or MundusKey(A.LiveMundus()) == MundusKey(base.mundus)
+    local spent = not (s.keep and not early) and (SpentSkills() > 0 or SpentAttributes() > 0 or SpentChampion() > 0)
+    local empty = spent and EmptySource(base.curse) or nil
     if live == base.curse then
         out[#out + 1] = { key = "curse", done = true, text = zo_strformat(GetString(SI_ARMORY_CURSE_TYPE_LABEL), curseName) }
     else
-        local src = both or CurseSource(base.curse)
+        -- a slot with this curse and nothing spent first: it clears the points for free too
+        local src = empty or both or CurseSource(base.curse)
         if src then
             out[#out + 1] = { key = "curse", src = src, text = zo_strformat(GetString(FURYSARMORY_SETUP_L_CURSE_LOAD), curseName, src) }
         elseif base.curse == CURSE_TYPE_NONE then
@@ -285,6 +304,11 @@ local function BaseLines(base, early)
             out[#out + 1] = { key = "curse", need = base.curse, text = zo_strformat(GetString(FURYSARMORY_SETUP_L_CURSE_NEED), curseName) }
         end
     end
+    -- on the curse already, points spent: load the empty base first, then the mundus (loading it
+    -- brings that slot's mundus), then save
+    if live == base.curse and empty then
+        out[#out + 1] = { key = "points", src = empty, text = zo_strformat(GetString(FURYSARMORY_SETUP_L_POINTS_LOAD), empty, SlotName(empty)) }
+    end
     if not early then
         local want = A.MundusText(base.mundus)
         if mundusOk then
@@ -295,7 +319,9 @@ local function BaseLines(base, early)
             out[#out + 1] = { key = "mundus", text = zo_strformat(GetString(FURYSARMORY_SETUP_L_MUNDUS_GO), want) }
         end
     end
-    if s.keep and not early then
+    if live == base.curse and empty then
+        -- the points line is above, before the mundus
+    elseif s.keep and not early then
         out[#out + 1] = { key = "points", done = true, text = GetString(FURYSARMORY_SETUP_L_POINTS_KEEP) }
     -- 2026.12.19.25 (Albert: "it keeps asking me to clear ... even after loading a clean base ...
     -- put in a check to see if they are already clear"): nothing spent counts, however it got there
@@ -880,6 +906,14 @@ local function DrawBase(step)
     elseif now and now.key == "mundus" then
         specs[#specs + 1] = { text = GetString(FURYSARMORY_TRAVEL_TO_NUBER_GUILD_HALL), tip = GetString(FURYSARMORY_TRAVELS_TO_FURY_S_GUILD_HALL),
                               click = function() HOUSING_SOCIAL_MANAGER:VisitHouse(GUILD_HALL_HOUSE, GUILD_HALL_OWNER) end }
+    elseif now and now.key == "points" and now.src then
+        if ArmoryOpen() then
+            specs[#specs + 1] = { text = zo_strformat(GetString(FURYSARMORY_SETUP_LOAD_SLOT_BTN), now.src), tip = GetString(FURYSARMORY_SETUP_LOAD_SLOT_TIP),
+                                  click = function() autoFailed[now.src] = nil Restore(now.src) end, enabled = not busy }
+        else
+            ArmoryWays(specs)
+            text = text .. "\n\n" .. GetString(FURYSARMORY_SETUP_ARMORY_WHERE)
+        end
     elseif now and now.key == "points" then
         local label = GetString(FURYSARMORY_SETUP_CLEAR_BTN)
         if job and job.waitUntil then label = GetString(FURYSARMORY_SETUP_CLEAR_WAIT) end
@@ -1020,7 +1054,7 @@ local function AutoAct(step)
         end
     elseif step.key == "base" or step.key == "early" then
         for _, l in ipairs(BaseLines(step.base, step.key == "early")) do
-            if l.now and (l.key == "curse" or l.key == "mundus") and l.src and not autoFailed[l.src] then Restore(l.src) end
+            if l.now and (l.key == "curse" or l.key == "mundus" or l.key == "points") and l.src and not autoFailed[l.src] then Restore(l.src) end
         end
     end
 end
