@@ -1,3 +1,6 @@
+2026.12.21.12
+- Load checklist: the "Save as a new base" button really shows on the Armory row after a load has finished (the row said to save the base, but the button stayed hidden).
+
 2026.12.21.11
 - Transmute station: a reconstructed piece has a quality choice under its row, from the lowest the station offers up to Legendary, with the improvement materials each one uses. It starts at the saved piece's quality when the variation has one, else the lowest. Materials needed show with the totals; Transmute stays off when you don't have enough.
 

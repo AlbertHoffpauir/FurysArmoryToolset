@@ -618,7 +618,7 @@ local function Draw()
     travelBtn:SetHidden(not st.travel)
     storeBtn:SetHidden(not st.cure)
     helperBtn:SetHidden(not st.helper or started or finished)
-    newBaseBtn:SetHidden(not st.newBase or started)   -- 2026.12.21.08: also after the load finished
+    newBaseBtn:SetHidden(not st.newBase or A.IsLoading())   -- 2026.12.21.12: "started" stays true once a load finished, so it hid the button
     for what, b in pairs(skipBtns) do
         b:SetHidden(started or finished)
         b:SetText(skip[what] and (what == "base" and (GetString(FURYSARMORY_UNDO_SKIP)) or GetString(FURYSARMORY_UNDO)) or (what == "base" and (GetString(FURYSARMORY_SKIP_BASE)) or GetString(FURYSARMORY_SKIP)))
