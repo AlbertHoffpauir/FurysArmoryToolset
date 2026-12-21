@@ -10,7 +10,7 @@
 
 FurysArmory = {
     name    = "FurysArmory",
-    version = "2026.12.21.29",
+    version = "2026.12.21.30",
 }
 local A = FurysArmory
 local sv

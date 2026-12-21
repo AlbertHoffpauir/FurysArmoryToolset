@@ -1,3 +1,6 @@
+2026.12.21.30
+- Load checklist: after an imported build is on, worn pieces with another enchant than the build wants get one question per variation. Yes puts your own glyphs on and queues the rest for your next enchanting table.
+
 2026.12.21.29
 - ESO-Hub export: enchants are written as glyph item ids, the way ESO-Hub writes them (they were enchant ids).
 

@@ -1364,3 +1364,8 @@ ZO_CreateStringId("FURYSARMORY_TM_ALL_QUALITY", "All qualities: ") -- prefix of 
 ZO_CreateStringId("FURYSARMORY_TM_ALL_MIXED", "mixed") -- drop-down value when the pieces have different qualities | one word | reconstruct quality
 ZO_CreateStringId("FURYSARMORY_TM_ALL_QUALITY_TIP", "Sets the quality of every reconstructed piece at once. A piece that can't come that low keeps its lowest.") -- drop-down tooltip | wraps | reconstruct quality
 ZO_CreateStringId("FURYSARMORY_NEWBASE_NO_ROOM", "Every armory slot holds a base, so the next time you load this variation, change your mundus to <<1>> (the checklist reminds you).") -- checklist Armory row, added after "You are on its base"; <<1>> mundus | 2 lines | new base
+ZO_CreateStringId("FURYSARMORY_ENCHANT_FIX_TITLE", "Wrong enchants") -- pop-up title after a load | short | glyphs
+ZO_CreateStringId("FURYSARMORY_ENCHANT_FIX_ASK_1", "1 piece you wear has another enchant than this build wants. Put the build's glyph on it? Your own glyph goes on first; one you don't have waits for your next enchanting table.") -- pop-up text after a load, one piece | wraps | glyphs
+ZO_CreateStringId("FURYSARMORY_ENCHANT_FIX_ASK_N", "<<1>> pieces you wear have another enchant than this build wants. Put the build's glyphs on them? Your own glyphs go on first; the ones you don't have wait for your next enchanting table.") -- pop-up text after a load; <<1>> count (2 or more) | wraps | glyphs
+ZO_CreateStringId("FURYSARMORY_ENCHANT_FIX_LINE", "<<1>>: has <<2>>, wants <<3>>") -- pop-up line; <<1>> gear slot, <<2>> enchant it has, <<3>> enchant the build wants | one line | glyphs
+ZO_CreateStringId("FURYSARMORY_ENCHANT_FIX_YES", "Put on glyphs") -- pop-up button | ~16 chars | glyphs

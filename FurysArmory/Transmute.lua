@@ -212,7 +212,45 @@ local function EnchantCheck(bag, slot, d)
     if A.EnchantKind(GetItemLinkFinalEnchantId(link)) == want then return end
     local c = A.Char()
     c.glyphs = c.glyphs or {}
-    c.glyphs[#c.glyphs + 1] = { u = Id64ToString(GetItemUniqueId(bag, slot)), k = want, q = GetItemLinkFunctionalQuality(link) }
+    local u = Id64ToString(GetItemUniqueId(bag, slot))
+    for _, g in ipairs(c.glyphs) do
+        if g.u == u then g.k = want return end
+    end
+    c.glyphs[#c.glyphs + 1] = { u = u, k = want, q = GetItemLinkFunctionalQuality(link) }
+end
+
+-- 2026.12.21.30 (Albert: "armory toolset never asked me to update my enchantments on my gear"):
+-- worn pieces of an imported build whose enchant isn't the one the build wants, for any piece,
+-- not only the ones just made. Returns rows { bag, slot, d, has }.
+function A.EnchantFixes(snap)
+    local out = {}
+    if not snap or not snap.hubGear then return out end
+    local _, rows = A.HubMatch(snap.hubGear, nil, snap.noNear)
+    for _, r in ipairs(rows or {}) do
+        local it = r.item
+        local want = A.EnchantKind(r.d.en)
+        if it and it.bag == BAG_WORN and want and GLYPH[want] then
+            local has = A.EnchantKind(GetItemLinkFinalEnchantId(it.link))
+            if has ~= want then out[#out + 1] = { bag = it.bag, slot = it.slot, d = r.d, has = has } end
+        end
+    end
+    return out
+end
+
+-- The lines of the question: "Chest: has Health, wants Magicka".
+function A.EnchantFixText(list)
+    local lines = {}
+    for _, f in ipairs(list) do
+        local has = f.has and KindName(f.has) or GetString(FURYSARMORY_NONE)
+        lines[#lines + 1] = zo_strformat(GetString(FURYSARMORY_ENCHANT_FIX_LINE), A.SlotName(f.slot), has, KindName(A.EnchantKind(f.d.en)))
+    end
+    return table.concat(lines, "\n")
+end
+
+-- Puts the build's glyphs on those pieces: yours first, the rest queued for an enchanting table.
+function A.FixEnchants(list)
+    for _, f in ipairs(list) do EnchantCheck(f.bag, f.slot, f.d) end
+    A.GlyphRun()
 end
 
 -- 2026.12.21.25 (Albert: "just send it one piece at a time?"): one piece waits in LibLazyCrafting's
