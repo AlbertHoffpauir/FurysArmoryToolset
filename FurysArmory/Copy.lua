@@ -5,6 +5,14 @@ local A = FurysArmory
 local built
 local win, edit, rawText
 local shownBackup, page = nil, 0   -- page 0 = all builds, then one build per page
+-- 2026.12.21.04 (Albert: "missing gear list button doesn't do anything when clicked"): opened from
+-- the load checklist, this window sits above it (the checklist sits above every Fury window)
+local above = false
+local function Raise(self)
+    if not above then return end
+    self:SetDrawTier(DT_HIGH)
+    self:SetDrawLevel(130)
+end
 
 local function Clean(text) return zo_strformat("<<1>>", text or "") end
 
@@ -39,6 +47,9 @@ local function Build()
     local T = A.Theme
     win = FurysArmoryCopy
     T.Window(win)
+    -- after the window's own "bring to front" handlers, so these win
+    win:SetHandler("OnEffectivelyShown", Raise, "FurysArmoryAbove")
+    win:SetHandler("OnMouseDown", Raise, "FurysArmoryAbove")
     T.CloseTip(win:GetNamedChild("Close"))
     local box = win:GetNamedChild("Box")
     edit = box:GetNamedChild("Edit")
@@ -105,6 +116,7 @@ function A.ShowCopy(which)
         return
     end
     Build()
+    above = false
     local title = which == "first" and (GetString(FURYSARMORY_ARMORY_BACKUP_FIRST_COPY)) or GetString(FURYSARMORY_ARMORY_BACKUP_LATEST)
     A.Theme.SetTitle(win, title, A.version)
     win:GetNamedChild("Hint"):SetText(zo_strformat(GetString(FURYSARMORY_SAVED_ON_THE_FIRST_PAGE_HOLDS),
@@ -137,8 +149,10 @@ function A.CopyPage(step)
 end
 
 -- Any text in the copy window, one page, no arrows (2026.12.15.04: Bases).
-function A.ShowCopyText(title, hint, text)
+-- onTop: above the load checklist (opened from it)
+function A.ShowCopyText(title, hint, text, onTop)
     Build()
+    above = onTop == true
     A.Theme.SetTitle(win, title, A.version)
     win:GetNamedChild("Hint"):SetText(hint or "")
     shownBackup = nil
@@ -147,4 +161,6 @@ function A.ShowCopyText(title, hint, text)
     edit:SetText(rawText)
     edit:SetCursorPosition(0)
     win:SetHidden(false)
+    -- already open: still to the front (and above the checklist when asked)
+    if above then Raise(win) elseif A.Theme.OnTop then A.Theme.OnTop(win) end
 end

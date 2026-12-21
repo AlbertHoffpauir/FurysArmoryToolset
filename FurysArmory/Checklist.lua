@@ -467,7 +467,7 @@ local function Build()
     listBtn = T().Button("FurysArmoryChecklistGearList", win, GetString(FURYSARMORY_GEAR_LIST_BTN), function()
         local var = targetId and A.Var(targetId)
         if not (var and st and st.gearList) then return end
-        A.ShowCopyText(zo_strformat(GetString(FURYSARMORY_GEAR_LIST_TITLE), tostring(var.name)), GetString(FURYSARMORY_GEAR_LIST_HINT), A.GearToMakeText(st.gearList))
+        A.ShowCopyText(zo_strformat(GetString(FURYSARMORY_GEAR_LIST_TITLE), tostring(var.name)), GetString(FURYSARMORY_GEAR_LIST_HINT), A.GearToMakeText(st.gearList), true)
     end, GetString(FURYSARMORY_GEAR_LIST_TIP))
     listBtn:SetWidth(180)
     listBtn:SetHidden(true)
