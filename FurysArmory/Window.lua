@@ -529,14 +529,26 @@ end
 -- 2026.12.15.11 (Albert: "these are class masteries so can only go to pure class builds"): a
 -- skill from a class line only goes to variations that have that line on, and a Class Mastery
 -- passive only to pure class variations (all class lines your own class).
+-- 2026.12.21.36 (ESO Profiler: the first open asked the game for the same skill lines 1,908 times):
+-- each skill line is looked up once a session.
+local lineData = {}
+local function LineData(lineId)
+    local line = lineData[lineId]
+    if line == nil then
+        line = SKILLS_DATA_MANAGER:GetSkillLineDataById(lineId) or false
+        lineData[lineId] = line
+    end
+    return line or nil
+end
+
 local function ClassLine(e)
-    local line = SKILLS_DATA_MANAGER:GetSkillLineDataById(e.l)
+    local line = LineData(e.l)
     if line and line.IsClassSkillLine and line:IsClassSkillLine() then return line end
 end
 
 local function IsPure(snap)
     for _, lineId in ipairs(snap.lines or {}) do
-        local line = SKILLS_DATA_MANAGER:GetSkillLineDataById(lineId)
+        local line = LineData(lineId)
         if line and not (line.IsClassMastery and line:IsClassMastery())
            and line.IsPlayerClassSkillLine and not line:IsPlayerClassSkillLine() then
             return false
@@ -894,9 +906,11 @@ local function OpenOver()
     end)
 end
 
-local function Build()
-    if built then return end
-    built = true
+-- 2026.12.21.36 (ESO Profiler: the first open took about 0.4 s): the window is built in steps, ahead
+-- of time, by LibFury.Prebuild (one step at a time while you stand idle after login). Opening it
+-- before that runs the steps left. `built` means every step ran.
+local buildSteps = {}
+buildSteps[#buildSteps + 1] = function()
     win = FurysArmoryWindow
     T().Window(win)
     T().SetTitle(win, "Fury's Armory Toolset", A.version)
@@ -910,7 +924,8 @@ local function Build()
     local gear = T().Gear(win, close, function() A.OpenSettings() end,
         GetString(FURYSARMORY_OPENS_SETTINGS_ADDONS_FURY_S_ARMORY))
     T().TitleIcons(win, gear, start)
-
+end
+buildSteps[#buildSteps + 1] = function()
     list = win:GetNamedChild("List")
     ZO_ScrollList_AddDataType(list, ROW_TYPE, "FurysArmoryRow", ROW_H, SetupRow)
     ZO_ScrollList_AddDataType(list, GROUP_TYPE, "FurysArmoryGroup", GROUP_H, SetupGroup)
@@ -944,6 +959,8 @@ local function Build()
             ShowPicked()
         end
     end)
+end
+buildSteps[#buildSteps + 1] = function()
     -- 2026.12.19.14: Icons or Text; 2026.12.19.17: inside the side panel's top right corner
     viewDrop = T().DropDown("FurysArmoryWindowView", win)
     viewDrop:SetHeight(30)
@@ -984,14 +1001,21 @@ local function Build()
     wornBtn:SetDimensions(160, 30)
     wornBtn:SetAnchor(LEFT, setsBtn, RIGHT, 8, 0)
     wornBtn:SetHidden(true)
-
+end
+buildSteps[#buildSteps + 1] = function()
     MakeHeads()
     MakeNameBox()
     search = T().SearchBox("FurysArmoryWindowSearch", win, 192, GetString(LIBFURY_W_SEARCH), function() A.RefreshWindow() end,
         GetString(FURYSARMORY_TYPE_PART_OF_A_VARIATION_S))
     search:SetAnchor(TOPLEFT, win, TOPLEFT, 330, 96)
+end
+buildSteps[#buildSteps + 1] = function()
     MakeButtons()
+end
+buildSteps[#buildSteps + 1] = function()
     A.BuildSetsPage(win)   -- 2026.12.15.36: the Gear sets tab
+end
+buildSteps[#buildSteps + 1] = function()
     T().SkinAll(win)
     -- 2026.12.20.04 (Voracity: "Option to resize full window will be welcomed, because it will be
     -- easier to read build details"): any edge or corner drags it bigger, like the small window.
@@ -1026,6 +1050,14 @@ local function Build()
     local scene = ZO_Scene:New(A.SCENE, SCENE_MANAGER)
     scene:AddFragmentGroup(FRAGMENT_GROUP.MOUSE_DRIVEN_UI_WINDOW)
     scene:AddFragment(fragment)
+end
+for _, step in ipairs(A.IconSteps()) do buildSteps[#buildSteps + 1] = step end
+local finishBuild = LibFury.Prebuild(buildSteps)
+
+local function Build()
+    if built then return end
+    finishBuild()
+    built = true
 end
 
 -- Closes the window, wherever it shows (2026.12.16.03: before the game's own pop-ups).
