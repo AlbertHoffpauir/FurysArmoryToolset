@@ -829,7 +829,7 @@ function A.Describe(s, where, icons, allScribed)
             elseif #row.why > 0 then
                 lines[#lines + 1] = "      |c" .. A.Theme.HEX.ORANGE .. Clean(GetItemLinkName(row.item.link)) .. " (" .. table.concat(row.why, ", ") .. "), " .. (row.where or "") .. "|r"
             else
-                lines[#lines + 1] = "      |c" .. A.Theme.HEX.GOOD .. Clean(GetItemLinkName(row.item.link)) .. ", " .. (row.where or "") .. "|r"
+                lines[#lines + 1] = "      |c" .. A.Theme.HEX.GOOD .. A.PieceText(row.item.link) .. ", " .. (row.where or "") .. "|r"
             end
         end
         if s.hubMundus then lines[#lines + 1] = "" lines[#lines + 1] = zo_strformat(GetString(FURYSARMORY_ESO_HUBS_MUNDUS), tostring(A.MundusText(s.hubMundus))) end
@@ -839,7 +839,7 @@ function A.Describe(s, where, icons, allScribed)
         return table.concat(lines, "\n"), nil, 0
     end
     for _, g in ipairs(icons and {} or s.gear or {}) do
-        lines[#lines + 1] = "   " .. Clean(GetString("SI_EQUIPSLOT", g.e)) .. ": " .. Clean(GetItemLinkName(g.link))
+        lines[#lines + 1] = "   " .. Clean(GetString("SI_EQUIPSLOT", g.e)) .. ": " .. A.PieceText(g.link)   -- 2026.12.21.31: trait and enchant too
             .. (where and where[g.e] and ("  " .. where[g.e]) or "")
     end
     if where and not icons then

@@ -322,6 +322,9 @@ function A.PieceInfo(link)
              quality = GetItemLinkFunctionalQuality(link), trait = "",
              mythic = GetItemLinkDisplayQuality(link) == ITEM_DISPLAY_QUALITY_MYTHIC_OVERRIDE }
     if trait ~= ITEM_TRAIT_TYPE_NONE then info.trait = Clean(GetString("SI_ITEMTRAITTYPE", trait)) end
+    -- 2026.12.21.31 (Albert: "where do I see the enchantments on my gear?"): the enchant's name
+    local kind = A.EnchantKind(GetItemLinkFinalEnchantId(link))
+    info.enchant = kind and Clean(GetString("SI_ENCHANTMENTSEARCHCATEGORYTYPE", kind)) or ""
     if hasSet then
         info.set = (Clean(setName):gsub("^Perfected ", ""))
         info.max = maxEquipped
@@ -338,11 +341,13 @@ function A.PieceFits(link, e)
     return false
 end
 
--- "Turning Tide Cuirass, Divines"
+-- "Turning Tide Cuirass, Divines, Magicka" (2026.12.21.31: with the enchant)
 function A.PieceText(link)
     local info = A.PieceInfo(link)
-    if info.trait ~= "" then return info.name .. ", " .. info.trait end
-    return info.name
+    local text = info.name
+    if info.trait ~= "" then text = text .. ", " .. info.trait end
+    if info.enchant ~= "" then text = text .. ", " .. info.enchant end
+    return text
 end
 
 -- 2026.12.18.22 (Albert: "show when I mouse over it ... I don't know which is which"): each piece
@@ -355,6 +360,7 @@ function A.SetPieceLines(set)
         local weight = WEIGHT_WORD[GetItemLinkArmorType(g.link)]
         lines[#lines + 1] = A.SlotName(g.e) .. ": " .. info.name .. (weight and (" (" .. weight .. ")") or "")
             .. (info.trait ~= "" and (", " .. info.trait) or "")
+            .. (info.enchant ~= "" and (", " .. info.enchant) or "")
     end
     return lines
 end

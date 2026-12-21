@@ -1,3 +1,6 @@
+2026.12.21.31
+- Variations and Gear sets: each piece shows its enchant after its trait (for example "Spell Power Cure Robe, Divines, Magicka").
+
 2026.12.21.30
 - Load checklist: after an imported build is on, worn pieces with another enchant than the build wants get one question per variation. Yes puts your own glyphs on and queues the rest for your next enchanting table.
 
