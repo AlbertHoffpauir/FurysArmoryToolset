@@ -159,7 +159,7 @@ end
 -- the variation needs (free). Only removing points costs gold.
 function A.ZeroBaseAdvice()
     return zo_strformat(GetString(FURYSARMORY_SAVE_EVERY_BASE_AT_THE_ARMORY),
-        ZO_CommaDelimitNumber(GetChampionRespecCost()))
+        LibFury.Num(GetChampionRespecCost()))
 end
 
 -- Champion points spent in an armory build, all trees (2026.12.15.28).
@@ -306,7 +306,7 @@ function A.StarsAdvice(need)
     end
     table.sort(short)
     return zo_strformat(GetString(FURYSARMORY_NOT_ENOUGH_UNSPENT_POINTS_FOR_YOUR),
-        A.StarNames(need), table.concat(short, "; "), ZO_CommaDelimitNumber(GetChampionRespecCost()))
+        A.StarNames(need), table.concat(short, "; "), LibFury.Num(GetChampionRespecCost()))
 end
 
 function A.BasesText()

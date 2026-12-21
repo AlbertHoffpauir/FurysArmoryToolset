@@ -38,7 +38,7 @@ end
 ------------------------------------------------------------------------------
 -- What the build holds
 ------------------------------------------------------------------------------
-local function Count(n, one, many) return n == 1 and ("1 " .. one) or (ZO_CommaDelimitNumber(n) .. " " .. many) end
+local function Count(n, one, many) return n == 1 and ("1 " .. one) or (LibFury.Num(n) .. " " .. many) end
 
 -- One line per part: { part, value, status, color, tip }
 local function Lines(b)
@@ -83,8 +83,8 @@ local function Lines(b)
     -- champion
     local earned = 0
     if IsChampionSystemUnlocked() then earned = GetPlayerChampionPointsEarned() end
-    Add(GetString(FURYSARMORY_CHAMPION), zo_strformat(GetString(FURYSARMORY_POINTS_2), Count(b.slotted, GetString(FURYSARMORY_SLOTTED_STAR), GetString(FURYSARMORY_SLOTTED_STARS)), ZO_CommaDelimitNumber(b.need)),
-        b.need <= earned and (GetString(FURYSARMORY_FITS)) or (zo_strformat(GetString(FURYSARMORY_YOU_HAVE_4), tostring(ZO_CommaDelimitNumber(earned)))), b.need <= earned and T().GOOD or T().ORANGE)
+    Add(GetString(FURYSARMORY_CHAMPION), zo_strformat(GetString(FURYSARMORY_POINTS_2), Count(b.slotted, GetString(FURYSARMORY_SLOTTED_STAR), GetString(FURYSARMORY_SLOTTED_STARS)), LibFury.Num(b.need)),
+        b.need <= earned and (GetString(FURYSARMORY_FITS)) or (zo_strformat(GetString(FURYSARMORY_YOU_HAVE_4), tostring(LibFury.Num(earned)))), b.need <= earned and T().GOOD or T().ORANGE)
     -- gear
     local _, matches = A.HubMatch(s.hubGear)
     local found, close, missing = 0, 0, 0
@@ -161,7 +161,7 @@ local function Draw()
     local text = GetString(FURYSARMORY_SAVE_ONLY_ADDS_A_VARIATION_NOTHING)
     if current.need > earned and earned > 0 then
         text = zo_strformat(GetString(FURYSARMORY_YOU_ARE_CHAMPION_POINTS_SHORT_THE),
-            ZO_CommaDelimitNumber(current.need - earned)) .. "\n" .. text
+            LibFury.Num(current.need - earned)) .. "\n" .. text
     end
     note:SetText(text)
 end

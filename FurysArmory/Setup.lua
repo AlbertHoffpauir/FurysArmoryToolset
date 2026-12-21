@@ -603,7 +603,7 @@ local function OnSkillStart()
             cost = GetSkillRespecCost(SKILLS_AND_ACTION_BAR_MANAGER:GetSkillPointAllocationMode())
         end
         if cost > 0 then
-            T().Confirm(GetString(FURYSARMORY_SKILL_RESPEC), zo_strformat(GetString(FURYSARMORY_THIS_RESPEC_COSTS_GOLD_PAY_IT), ZO_CommaDelimitNumber(cost)),
+            T().Confirm(GetString(FURYSARMORY_SKILL_RESPEC), zo_strformat(GetString(FURYSARMORY_THIS_RESPEC_COSTS_GOLD_PAY_IT), LibFury.Num(cost)),
                 GetString(FURYSARMORY_PAY), Apply, function()
                     Unlisten(EVENT_SKILL_RESPEC_RESULT)
                     if SCENE_MANAGER:IsShowing("skills") then SCENE_MANAGER:Hide("skills") end
@@ -653,7 +653,7 @@ local function OnAttrStart(_, _, paymentType)
         local function Send() SendAttributePointAllocationRequest(paymentType, d[1], d[2], d[3]) end
         local cost = GetAttributeRespecGoldCost()
         if paymentType == RESPEC_PAYMENT_TYPE_GOLD and cost > 0 then
-            T().Confirm(GetString(FURYSARMORY_CHANGE_ATTRIBUTES), zo_strformat(GetString(FURYSARMORY_THE_GAME_ASKS_GOLD_TO_MOVE), ZO_CommaDelimitNumber(cost)),
+            T().Confirm(GetString(FURYSARMORY_CHANGE_ATTRIBUTES), zo_strformat(GetString(FURYSARMORY_THE_GAME_ASKS_GOLD_TO_MOVE), LibFury.Num(cost)),
                 GetString(FURYSARMORY_PAY), Send, function()
                     Unlisten(EVENT_ATTRIBUTE_RESPEC_RESULT)
                     EndAttributeRespec()
@@ -788,7 +788,7 @@ local function ClearPoints()
     if busy or job then return end
     local text = GetString(FURYSARMORY_SETUP_CLEAR_ASK)
     if SpentChampion() > 0 then
-        text = text .. "\n\n" .. zo_strformat(GetString(FURYSARMORY_SETUP_CLEAR_ASK_CP), ZO_CommaDelimitNumber(GetChampionRespecCost()))
+        text = text .. "\n\n" .. zo_strformat(GetString(FURYSARMORY_SETUP_CLEAR_ASK_CP), LibFury.Num(GetChampionRespecCost()))
     end
     T().Confirm(GetString(FURYSARMORY_SETUP_TITLE), text, GetString(FURYSARMORY_SETUP_CLEAR_YES), function()
         if busy or job then return end

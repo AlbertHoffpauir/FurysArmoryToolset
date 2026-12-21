@@ -298,7 +298,7 @@ local function FillSkills()
     if SKILLS_AND_ACTION_BAR_MANAGER:DoPendingChangesIncurCost() then cost = GetSkillRespecCost(mode) end
     if cost > 0 then
         job.short = true
-        A.Theme.Confirm(GetString(FURYSARMORY_SKILL_RESPEC), zo_strformat(GetString(FURYSARMORY_THIS_RESPEC_COSTS_GOLD_PAY_IT), ZO_CommaDelimitNumber(cost)), GetString(FURYSARMORY_PAY), Apply, function()
+        A.Theme.Confirm(GetString(FURYSARMORY_SKILL_RESPEC), zo_strformat(GetString(FURYSARMORY_THIS_RESPEC_COSTS_GOLD_PAY_IT), LibFury.Num(cost)), GetString(FURYSARMORY_PAY), Apply, function()
             if SCENE_MANAGER:IsShowing("skills") then SCENE_MANAGER:Hide("skills") end
         end)
     else
@@ -500,7 +500,7 @@ local function OnAttributeRespecStart(_, _, paymentType)
         local function Send() SendAttributePointAllocationRequest(paymentType, d[1], d[2], d[3]) end
         local cost = GetAttributeRespecGoldCost()
         if paymentType == RESPEC_PAYMENT_TYPE_GOLD and cost > 0 then
-            A.Theme.Confirm(GetString(FURYSARMORY_CHANGE_ATTRIBUTES), zo_strformat(GetString(FURYSARMORY_THE_GAME_ASKS_GOLD_TO_MOVE), ZO_CommaDelimitNumber(cost)),
+            A.Theme.Confirm(GetString(FURYSARMORY_CHANGE_ATTRIBUTES), zo_strformat(GetString(FURYSARMORY_THE_GAME_ASKS_GOLD_TO_MOVE), LibFury.Num(cost)),
                 GetString(FURYSARMORY_PAY), Send, function()
                     Unlisten(EVENT_ATTRIBUTE_RESPEC_RESULT)
                     job.wait = nil
