@@ -1323,3 +1323,4 @@ SafeAddString(FURYSARMORY_TM_SETTING_TIP, "Öffnet das Transmutationsfenster von
 SafeAddString(FURYSARMORY_TM_QUALITY, "<<1>>: <<2>>", 1)
 SafeAddString(FURYSARMORY_TM_QUALITY_FREE, "<<1>> (keine Aufwertungsmaterialien)", 1)
 SafeAddString(FURYSARMORY_TM_QUALITY_TIP, "Die Qualität des rekonstruierten Teils. Höhere Qualitäten brauchen Aufwertungsmaterialien, wie an einer Handwerksstation.", 1)
+SafeAddString(FURYSARMORY_NEWBASE_NO_ROOM, "Für diese Basis ist kein Arsenal-Platz frei. Wechsle also beim nächsten Laden dieser Variante deinen Mundus zu <<1>> (die Checkliste erinnert dich).", 1)

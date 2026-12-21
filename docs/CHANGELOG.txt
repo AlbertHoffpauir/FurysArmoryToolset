@@ -1,3 +1,6 @@
+2026.12.21.13
+- Load checklist: "Save as a new base" is only offered when an armory slot is empty. With no empty slot, the Armory row reminds you to change your mundus the next time you load the variation, and no full build is overwritten.
+
 2026.12.21.12
 - Load checklist: the "Save as a new base" button really shows on the Armory row after a load has finished (the row said to save the base, but the button stayed hidden).
 

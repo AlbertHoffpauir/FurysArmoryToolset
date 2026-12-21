@@ -1323,3 +1323,4 @@ SafeAddString(FURYSARMORY_TM_SETTING_TIP, "Abre la ventana de transmutación sol
 SafeAddString(FURYSARMORY_TM_QUALITY, "<<1>>: <<2>>", 1)
 SafeAddString(FURYSARMORY_TM_QUALITY_FREE, "<<1>> (sin materiales de mejora)", 1)
 SafeAddString(FURYSARMORY_TM_QUALITY_TIP, "La calidad con la que sale la pieza reconstruida. Las calidades altas usan materiales de mejora, como en una estación de artesanía.", 1)
+SafeAddString(FURYSARMORY_NEWBASE_NO_ROOM, "No hay ninguna ranura de armería libre para esta base, así que la próxima vez que cargues esta variante, cambia tu mundus a <<1>> (la lista te lo recuerda).", 1)

@@ -1323,3 +1323,4 @@ SafeAddString(FURYSARMORY_TM_SETTING_TIP, "Ouvre la fenêtre de transmutation to
 SafeAddString(FURYSARMORY_TM_QUALITY, "<<1>> : <<2>>", 1)
 SafeAddString(FURYSARMORY_TM_QUALITY_FREE, "<<1>> (aucun matériau d'amélioration)", 1)
 SafeAddString(FURYSARMORY_TM_QUALITY_TIP, "La qualité de la pièce reconstruite. Les qualités supérieures utilisent des matériaux d'amélioration, comme à un atelier d'artisanat.", 1)
+SafeAddString(FURYSARMORY_NEWBASE_NO_ROOM, "Aucun emplacement d'armurerie n'est libre pour cette base : la prochaine fois que vous chargez cette variante, changez votre Mundus pour <<1>> (la liste vous le rappelle).", 1)

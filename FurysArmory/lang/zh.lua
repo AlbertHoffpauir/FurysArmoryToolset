@@ -1323,3 +1323,4 @@ SafeAddString(FURYSARMORY_TM_SETTING_TIP, "使用蜕变站且已载入变体仍�
 SafeAddString(FURYSARMORY_TM_QUALITY, "<<1>>:<<2>>", 1)
 SafeAddString(FURYSARMORY_TM_QUALITY_FREE, "<<1>>(无需改良材料)", 1)
 SafeAddString(FURYSARMORY_TM_QUALITY_TIP, "重建装备的品质。更高品质会像在制作台一样消耗改良材料。", 1)
+SafeAddString(FURYSARMORY_NEWBASE_NO_ROOM, "没有空的军械库栏位可放这个基础,所以下次加载这个变体时,请把梦达思石换成<<1>>(清单会提醒你)。", 1)
