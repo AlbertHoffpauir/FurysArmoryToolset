@@ -1338,6 +1338,10 @@ ZO_CreateStringId("FURYSARMORY_TM_WORKING", "Working on <<1>> of <<2>>: <<3>>") 
 ZO_CreateStringId("FURYSARMORY_TM_STOPPED", "Transmute station stopped at <<1>>: <<2>>") -- chat message; <<1>> piece, <<2>> the game's reason | one line | transmute station
 ZO_CreateStringId("FURYSARMORY_TM_DONE", "Transmute station: <<1>> of <<2>> pieces done. They go on now.") -- chat message; <<1>> done, <<2>> picked | one line | transmute station
 ZO_CreateStringId("FURYSARMORY_TM_NO_ANSWER", "the station didn't answer") -- reason in the stopped message | short | transmute station
+ZO_CreateStringId("FURYSARMORY_TM_STOP", "Stop") -- button, shows while the station works | one word | transmute station
+ZO_CreateStringId("FURYSARMORY_TM_STOP_TIP", "Stops after the piece being made now. Nothing after it is made or paid for.") -- button tooltip | wraps | transmute station
+ZO_CreateStringId("FURYSARMORY_TM_STOPPING", "Stopping after this piece.") -- text under the title after Stop | one line | transmute station
+ZO_CreateStringId("FURYSARMORY_TM_STOP_REASON", "you pressed Stop") -- reason in the stopped message | short | transmute station
 ZO_CreateStringId("FURYSARMORY_TM_MOVED", "the piece is no longer in your bag or worn") -- reason in the stopped message | short | transmute station
 ZO_CreateStringId("FURYSARMORY_TM_GLYPH_BAG", "Glyph in your bag: goes on after the transmute") -- enchant row, right side | one line | glyphs
 ZO_CreateStringId("FURYSARMORY_TM_GLYPH_BANK", "Glyph in your bank: take it out and it goes on by itself") -- enchant row, right side | wraps | glyphs

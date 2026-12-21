@@ -665,6 +665,7 @@ local function Draw_()
     tot:SetWidth(width - 40)
     tot:SetColor((short and T().BAD or T().SUB):UnpackRGBA())
     FurysArmoryTransmuteGo:SetEnabled(any and not short and run == nil)
+    FurysArmoryTransmuteStop:SetHidden(run == nil)
     win:SetHeight(y + 130)
 end
 Draw = Draw_
@@ -685,6 +686,15 @@ local function Build()
     local close = T().Button("FurysArmoryTransmuteDone", win, GetString(FURYSARMORY_CLOSE), function() A.HideTransmute() end,
         GetString(FURYSARMORY_CLOSES_THIS_WINDOW))
     close:SetAnchor(LEFT, go, RIGHT, 8, 0)
+    -- 2026.12.21.24 (Albert: "there is a stop button?"): stops after the piece being made now
+    local stop = T().Button("FurysArmoryTransmuteStop", win, GetString(FURYSARMORY_TM_STOP), function()
+        if run then
+            run.stop = true
+            Hint(GetString(FURYSARMORY_TM_STOPPING))
+        end
+    end, GetString(FURYSARMORY_TM_STOP_TIP))
+    stop:SetAnchor(LEFT, close, RIGHT, 8, 0)
+    stop:SetHidden(true)
     T().SkinAll(win)
 end
 
@@ -766,6 +776,7 @@ Step = function()
     run.i = run.i + 1
     local job = run.list[run.i]
     if not job then Finish() return end
+    if run.stop then Finish(GetString(FURYSARMORY_TM_STOP_REASON)) return end   -- names the first piece not made
     run.token = (run.token or 0) + 1
     Hint(zo_strformat(GetString(FURYSARMORY_TM_WORKING), run.i, #run.list, job.row.name))
     if job.kind == "retrait" then

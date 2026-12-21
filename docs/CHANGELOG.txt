@@ -1,3 +1,6 @@
+2026.12.21.24
+- Transmute station: a Stop button shows while it works. It stops after the piece being made; nothing after it is made or paid for.
+
 2026.12.21.23
 - Transmute station: an "All qualities" drop-down sets the quality of every reconstructed piece at once.
 - Transmute station: the drop-downs all get the same width and the window grows to hold them (they ran past its right edge).
