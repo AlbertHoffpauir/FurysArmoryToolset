@@ -214,11 +214,13 @@ local function Differs(d, link)
         local b = (Clean(GetItemSetName(d.set)):gsub("^Perfected ", ""))
         if a ~= b then return nil end
     end
+    -- 2026.12.21.05 (Albert: yes): another weapon type is no match (an Ice Staff stood in for a
+    -- Lightning Staff); it shows as missing in the Missing gear list instead
+    local isWeapon = GetItemLinkItemType(link) == ITEMTYPE_WEAPON
+    if isWeapon and d.t ~= 0 and TypeOf(link) ~= d.t then return nil end
     local why = {}
     if set ~= d.set then why[#why + 1] = GetString(FURYSARMORY_PERFECTED_OR_NOT) end
-    if d.t ~= 0 and TypeOf(link) ~= d.t then
-        why[#why + 1] = GetItemLinkItemType(link) == ITEMTYPE_WEAPON and (GetString(FURYSARMORY_OTHER_WEAPON)) or GetString(FURYSARMORY_OTHER_WEIGHT)
-    end
+    if d.t ~= 0 and TypeOf(link) ~= d.t then why[#why + 1] = GetString(FURYSARMORY_OTHER_WEIGHT) end
     if d.tr ~= 0 and (GetItemLinkTraitInfo(link)) ~= d.tr then why[#why + 1] = GetString(FURYSARMORY_OTHER_TRAIT) end
     local want = EnchantKind(d.en)
     if want and EnchantKind(GetItemLinkFinalEnchantId(link)) ~= want then why[#why + 1] = GetString(FURYSARMORY_OTHER_ENCHANT) end

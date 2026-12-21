@@ -1259,3 +1259,12 @@ SafeAddString(FURYSARMORY_GEAR_LIST_STEP, "Kein Teil gefunden für: <<1>>. „Fe
 SafeAddString(FURYSARMORY_HUB_NEW_BASE, "Eigene Basis", 1)
 SafeAddString(FURYSARMORY_HUB_BASE_TIP, "Die Variante ist auf der Basis <<1>> gespeichert: dein Fluch mit dem Mundus dieses Builds. Beim Laden erfährst du, wo du <<2>> bekommst.", 1)
 SafeAddString(FURYSARMORY_HUB_MUNDUS_VISIT, "Mundus: <<1>>. Besuche diesen Stein oder lade einen Arsenal-Build, der ihn hat.", 1)
+
+-- 2026.12.21.05: Save as a new base
+SafeAddString(FURYSARMORY_NEWBASE_BTN, "Als neue Basis speichern", 1)
+SafeAddString(FURYSARMORY_NEWBASE_TIP, "Öffnet „Meine Basen einrichten“ für diese eine Basis: Es setzt deine Punkte zurück, speichert die Basis in einen freien Arsenal-Platz und lädt dann diese Variante.", 1)
+SafeAddString(FURYSARMORY_NEWBASE_ASK, "Arsenal-Platz <<1>> enthält den Build <<2>>. Die neue Basis <<3>> dort zu speichern, überschreibt ihn. Eine Kopie von <<2>> wird vorher als Variante behalten. Weiter?", 1)
+SafeAddString(FURYSARMORY_NEWBASE_STEP, "Noch kein Arsenal-Platz enthält <<1>>. Arsenal-Platz <<2>> ist leer: Speichere die Basis dort oder besuche den Mundusstein unten.", 1)
+SafeAddString(FURYSARMORY_NEWBASE_STEP_FULL, "Noch kein Arsenal-Platz enthält <<1>>. Speichere sie als neue Basis in Arsenal-Platz <<2>> (er enthält einen vollen Build; du wirst vorher gefragt) oder besuche den Mundusstein unten.", 1)
+SafeAddString(FURYSARMORY_NEWBASE_LOAD, "Variante laden", 1)
+SafeAddString(FURYSARMORY_NEWBASE_LOAD_TIP, "Schließt diese Anleitung und lädt <<1>> auf seiner neuen Basis.", 1)

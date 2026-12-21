@@ -11,7 +11,9 @@ local T = function() return A.Theme end
 local built, win, targetId
 local started, finished, lastNotes, closeAt
 local rows = {}
-local nowBtn, travelBtn, bankerBtn, listBtn
+local nowBtn, travelBtn, bankerBtn, listBtn, newBaseBtn
+-- 2026.12.21.05: declared up here, so the Missing gear list button reads it (it read a nil global)
+local st, lastLook, lastSigns, lastSignsAt = nil, 0, nil, 0
 -- 2026.12.17.05 (Albert: "when it gets to that step on the checklist, I want the store brought up
 -- to the cure"): the Crown Store opens once per load, searched for the cure. Addons can't buy or
 -- claim there: you press the button yourself.
@@ -153,6 +155,13 @@ local function Evaluate(target, live)
         st.armory = { state = "todo", how = zo_strformat(GetString(FURYSARMORY_LOAD_ARMORY_BUILD_SLOT_AT_AN_2), mundusSlot.name, mundusSlot.slot) }
     else
         st.armory = { state = "skip", how = GetString(FURYSARMORY_NONE_OF_YOUR_ARMORY_BUILDS_HOLDS) }
+        -- 2026.12.21.05: a slot that can take this base: offer to save it there
+        local newSlot, full = nil, false
+        if not target.anyBase and #(target.mundus or {}) > 0 then newSlot, full = A.NewBaseSlot() end
+        if newSlot then
+            st.newBase = true
+            st.armory = { state = "todo", how = zo_strformat(full and GetString(FURYSARMORY_NEWBASE_STEP_FULL) or GetString(FURYSARMORY_NEWBASE_STEP), A.BaseText(target), newSlot) }
+        end
     end
 
     -- curse: getting one from the armory is far easier than getting bitten again
@@ -453,6 +462,13 @@ local function Build()
     helperBtn:SetWidth(220)
     helperBtn:SetAnchor(TOPRIGHT, rows.armory.box, TOPLEFT, RIGHT - 110 - 8, -4)   -- left of Skip base
     helperBtn:SetHidden(true)
+    newBaseBtn = T().Button("FurysArmoryChecklistNewBase", win, GetString(FURYSARMORY_NEWBASE_BTN), function()
+        local var = targetId and A.Var(targetId)
+        if var then A.SetupOneBase(var.snap.curse, var.snap.mundus, targetId) end
+    end, GetString(FURYSARMORY_NEWBASE_TIP))
+    newBaseBtn:SetWidth(220)
+    newBaseBtn:SetAnchor(TOPRIGHT, rows.armory.box, TOPLEFT, RIGHT - 110 - 8, -4)   -- left of Skip base
+    newBaseBtn:SetHidden(true)
     storeBtn = T().Button("FurysArmoryChecklistStore", win, GetString(FURYSARMORY_OPEN_CROWN_STORE), function()
         ShowMarketAndSearch(CURE_SEARCH, MARKET_OPEN_OPERATION_DIRECT)
     end, GetString(FURYSARMORY_OPENS_THE_CROWN_STORE_SEARCHED_FOR))
@@ -523,7 +539,6 @@ function A.ChecklistShowing(id)
     return built and id ~= nil and targetId == id and not win:IsHidden()
 end
 
-local st, lastLook, lastSigns, lastSignsAt = nil, 0, nil, 0
 
 -- Cheap to read, and they change with everything the window waits for you to do by hand: the
 -- curse, the mundus, an armory load (skill points), the bank opening, and gear going on.
@@ -593,6 +608,7 @@ local function Draw()
     travelBtn:SetHidden(not st.travel)
     storeBtn:SetHidden(not st.cure)
     helperBtn:SetHidden(not st.helper or started or finished)
+    newBaseBtn:SetHidden(not st.newBase or started or finished)
     for what, b in pairs(skipBtns) do
         b:SetHidden(started or finished)
         b:SetText(skip[what] and (what == "base" and (GetString(FURYSARMORY_UNDO_SKIP)) or GetString(FURYSARMORY_UNDO)) or (what == "base" and (GetString(FURYSARMORY_SKIP_BASE)) or GetString(FURYSARMORY_SKIP)))

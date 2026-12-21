@@ -1259,3 +1259,12 @@ SafeAddString(FURYSARMORY_GEAR_LIST_STEP, "未找到装备：<<1>>。“缺少�
 SafeAddString(FURYSARMORY_HUB_NEW_BASE, "独立基础", 1)
 SafeAddString(FURYSARMORY_HUB_BASE_TIP, "此变体保存在基础<<1>>上：你的诅咒加上此配置的梦达思。加载时会告诉你在哪里获得<<2>>。", 1)
 SafeAddString(FURYSARMORY_HUB_MUNDUS_VISIT, "梦达思：<<1>>。前往该梦达思石，或加载带有它的军械库配置。", 1)
+
+-- 2026.12.21.05: Save as a new base
+SafeAddString(FURYSARMORY_NEWBASE_BTN, "另存为新基础", 1)
+SafeAddString(FURYSARMORY_NEWBASE_TIP, "为这一个基础打开“设置我的基础”：重置你的点数，把基础保存到空闲的军械库栏位，然后加载此变体。", 1)
+SafeAddString(FURYSARMORY_NEWBASE_ASK, "军械库栏位<<1>>中有配置<<2>>。在那里保存新基础<<3>>会覆盖它。会先把<<2>>的副本保留为变体。继续吗？", 1)
+SafeAddString(FURYSARMORY_NEWBASE_STEP, "还没有军械库栏位包含<<1>>。栏位<<2>>是空的：把基础保存到那里，或前往下方的梦达思石。", 1)
+SafeAddString(FURYSARMORY_NEWBASE_STEP_FULL, "还没有军械库栏位包含<<1>>。把它另存为新基础到军械库栏位<<2>>（其中有完整配置；会先询问你），或前往下方的梦达思石。", 1)
+SafeAddString(FURYSARMORY_NEWBASE_LOAD, "加载变体", 1)
+SafeAddString(FURYSARMORY_NEWBASE_LOAD_TIP, "关闭此指南并在新基础上加载<<1>>。", 1)

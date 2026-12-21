@@ -326,7 +326,8 @@ local function Steps()
         Add({ key = "early", name = zo_strformat(GetString(FURYSARMORY_SETUP_S_EARLY), A.CurseName(s.early.curse)),
               base = s.early, done = s.early.made or s.early.skip })
     end
-    local passDone = s and s.started and NextPassive() == nil
+    -- 2026.12.21.05: one new base (from the load checklist) doesn't read the other slots' passives
+    local passDone = s and s.started and (s.oneBase or NextPassive() == nil)
     Add({ key = "passives", name = GetString(FURYSARMORY_SETUP_S_PASSIVES), done = passDone })
     Add({ key = "plan", name = GetString(FURYSARMORY_SETUP_S_PLAN), done = s and s.plan ~= nil })
     if s and s.plan then
@@ -985,6 +986,11 @@ local function DrawDone()
     body:SetText(text)
     lines:SetText("")
     local specs = {}
+    -- 2026.12.21.05: one new base made from the load checklist: back to that load
+    if s.oneBase and s.loadId and A.Var(s.loadId) then
+        specs[#specs + 1] = { text = GetString(FURYSARMORY_NEWBASE_LOAD), tip = zo_strformat(GetString(FURYSARMORY_NEWBASE_LOAD_TIP), A.Var(s.loadId).name),
+                              click = function() s.finished = true A.HideSetup() A.TryLoad(s.loadId) end }
+    end
     if s.beforeId and A.Var(s.beforeId) then
         specs[#specs + 1] = { text = GetString(FURYSARMORY_SETUP_LOAD_BEFORE), tip = GetString(FURYSARMORY_SETUP_LOAD_BEFORE_TIP),
                               click = function() A.Load(s.beforeId) end }
@@ -1127,6 +1133,42 @@ local function Build()
     if spot then
         win:ClearAnchors()
         win:SetAnchor(TOPLEFT, GuiRoot, TOPLEFT, spot.x, spot.y)
+    end
+end
+
+------------------------------------------------------------------------------
+-- 2026.12.21.05 (Albert: "I want to be able to save a new base if I import a new build that needs
+-- a new base and I have the armory slots free for it (non base slots)"; "also slots holding a full
+-- build, with a confirm naming what gets overwritten")
+------------------------------------------------------------------------------
+-- The armory slot a new base can go into: a never saved slot first, else one holding a full build
+-- (skill points spent; a base holds none). Returns slot, full (true when it holds a build).
+function A.NewBaseSlot()
+    local full
+    for b = 1, GetNumUnlockedArmoryBuilds() do
+        if IsBlankSlot(b) then return b, false end
+        if not full and GetArmoryBuildSkillsTotalSpentPoints(b) > 0 then full = b end
+    end
+    if full then return full, true end
+end
+
+-- Opens the base guide for this one base (curse + mundus), then back to loading the variation.
+function A.SetupOneBase(curse, mundus, loadId)
+    local slot, full = A.NewBaseSlot()
+    if not slot then return end
+    local base = { curse = curse, mundus = mundus }
+    local function Go()
+        Start()
+        local s = S()
+        s.oneBase, s.loadId = true, loadId
+        s.plan = { { curse = curse, mundus = mundus, slot = slot, names = { (A.Var(loadId) or {}).name } } }
+        A.ShowSetup()
+    end
+    if full then
+        T().Confirm(GetString(FURYSARMORY_SETUP_TITLE), zo_strformat(GetString(FURYSARMORY_NEWBASE_ASK), slot, SlotName(slot), A.BaseText(base)),
+            GetString(FURYSARMORY_NEWBASE_BTN), Go)
+    else
+        Go()
     end
 end
 

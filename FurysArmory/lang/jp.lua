@@ -1259,3 +1259,12 @@ SafeAddString(FURYSARMORY_GEAR_LIST_STEP, "装備が見つかりません: <<1>>
 SafeAddString(FURYSARMORY_HUB_NEW_BASE, "専用のベース", 1)
 SafeAddString(FURYSARMORY_HUB_BASE_TIP, "このバリエーションはベース<<1>>に保存されます: あなたの呪いとこのビルドのムンダスです。読み込むと<<2>>の入手場所が表示されます。", 1)
 SafeAddString(FURYSARMORY_HUB_MUNDUS_VISIT, "ムンダス: <<1>>。その石を訪れるか、それを持つ武装ビルドを読み込んでください。", 1)
+
+-- 2026.12.21.05: Save as a new base
+SafeAddString(FURYSARMORY_NEWBASE_BTN, "新しいベースとして保存", 1)
+SafeAddString(FURYSARMORY_NEWBASE_TIP, "このベースだけのために「ベースを作成」を開きます: ポイントをリセットし、空いている武装スロットにベースを保存してから、このバリエーションを読み込みます。", 1)
+SafeAddString(FURYSARMORY_NEWBASE_ASK, "武装スロット<<1>>にはビルド<<2>>があります。そこに新しいベース<<3>>を保存すると上書きされます。先に<<2>>のコピーをバリエーションとして残します。続けますか?", 1)
+SafeAddString(FURYSARMORY_NEWBASE_STEP, "<<1>>を持つ武装スロットはまだありません。スロット<<2>>は空です: そこにベースを保存するか、下のムンダスの石を訪れてください。", 1)
+SafeAddString(FURYSARMORY_NEWBASE_STEP_FULL, "<<1>>を持つ武装スロットはまだありません。武装スロット<<2>>に新しいベースとして保存するか(完全なビルドがあります。先に確認します)、下のムンダスの石を訪れてください。", 1)
+SafeAddString(FURYSARMORY_NEWBASE_LOAD, "バリエーションを読み込む", 1)
+SafeAddString(FURYSARMORY_NEWBASE_LOAD_TIP, "このガイドを閉じ、新しいベースで<<1>>を読み込みます。", 1)

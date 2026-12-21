@@ -1259,3 +1259,12 @@ SafeAddString(FURYSARMORY_GEAR_LIST_STEP, "No se encontró pieza para: <<1>>. «
 SafeAddString(FURYSARMORY_HUB_NEW_BASE, "Su propia base", 1)
 SafeAddString(FURYSARMORY_HUB_BASE_TIP, "La variante se guarda en la base <<1>>: tu maldición con el mundus de esta build. Al cargarla se te indica dónde conseguir <<2>>.", 1)
 SafeAddString(FURYSARMORY_HUB_MUNDUS_VISIT, "Mundus: <<1>>. Visita esa piedra o carga una build de la armería que lo tenga.", 1)
+
+-- 2026.12.21.05: Save as a new base
+SafeAddString(FURYSARMORY_NEWBASE_BTN, "Guardar como base nueva", 1)
+SafeAddString(FURYSARMORY_NEWBASE_TIP, "Abre «Crear mis bases» solo para esta base: reinicia tus puntos, guarda la base en una ranura libre de la armería y luego carga esta variante.", 1)
+SafeAddString(FURYSARMORY_NEWBASE_ASK, "La ranura de armería <<1>> tiene la build <<2>>. Guardar ahí la base nueva <<3>> la sobrescribe. Antes se guarda una copia de <<2>> como variante. ¿Continuar?", 1)
+SafeAddString(FURYSARMORY_NEWBASE_STEP, "Ninguna ranura de armería tiene <<1>> todavía. La ranura <<2>> está vacía: guarda ahí la base o visita la piedra de mundus de abajo.", 1)
+SafeAddString(FURYSARMORY_NEWBASE_STEP_FULL, "Ninguna ranura de armería tiene <<1>> todavía. Guárdala como base nueva en la ranura <<2>> (tiene una build completa; se te pregunta antes) o visita la piedra de mundus de abajo.", 1)
+SafeAddString(FURYSARMORY_NEWBASE_LOAD, "Cargar la variante", 1)
+SafeAddString(FURYSARMORY_NEWBASE_LOAD_TIP, "Cierra esta guía y carga <<1>> en su base nueva.", 1)

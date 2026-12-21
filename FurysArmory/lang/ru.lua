@@ -1259,3 +1259,12 @@ SafeAddString(FURYSARMORY_GEAR_LIST_STEP, "Не найден предмет дл
 SafeAddString(FURYSARMORY_HUB_NEW_BASE, "Своя основа", 1)
 SafeAddString(FURYSARMORY_HUB_BASE_TIP, "Вариант сохранён на основе <<1>>: ваше проклятие с Камнем Мундуса этой сборки. При загрузке вы узнаете, где получить <<2>>.", 1)
 SafeAddString(FURYSARMORY_HUB_MUNDUS_VISIT, "Камень Мундуса: <<1>>. Посетите этот камень или загрузите сборку из арсенала, в которой он есть.", 1)
+
+-- 2026.12.21.05: Save as a new base
+SafeAddString(FURYSARMORY_NEWBASE_BTN, "Сохранить как новую основу", 1)
+SafeAddString(FURYSARMORY_NEWBASE_TIP, "Открывает «Настроить мои базы» для одной этой основы: сбрасывает ваши очки, сохраняет основу в свободный слот арсенала и затем загружает этот вариант.", 1)
+SafeAddString(FURYSARMORY_NEWBASE_ASK, "В слоте арсенала <<1>> сборка <<2>>. Сохранение туда новой основы <<3>> перезапишет её. Сначала копия <<2>> сохраняется как вариант. Продолжить?", 1)
+SafeAddString(FURYSARMORY_NEWBASE_STEP, "Ни один слот арсенала пока не содержит <<1>>. Слот <<2>> пуст: сохраните основу туда или посетите Камень Мундуса ниже.", 1)
+SafeAddString(FURYSARMORY_NEWBASE_STEP_FULL, "Ни один слот арсенала пока не содержит <<1>>. Сохраните её как новую основу в слот <<2>> (в нём полная сборка; сначала будет вопрос) или посетите Камень Мундуса ниже.", 1)
+SafeAddString(FURYSARMORY_NEWBASE_LOAD, "Загрузить вариант", 1)
+SafeAddString(FURYSARMORY_NEWBASE_LOAD_TIP, "Закрывает это руководство и загружает <<1>> на новой основе.", 1)

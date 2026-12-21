@@ -1265,3 +1265,12 @@ ZO_CreateStringId("FURYSARMORY_GEAR_LIST_STEP", "No piece found for: <<1>>. Miss
 ZO_CreateStringId("FURYSARMORY_HUB_NEW_BASE", "Its own base") -- ESO-Hub import window, summary table status column (orange), mundus row | ~20 chars | mundus, bases
 ZO_CreateStringId("FURYSARMORY_HUB_BASE_TIP", "The variation is saved on the base <<1>>: your curse with this build's mundus. Loading it tells you where to get <<2>>.") -- tooltip on the mundus row of the ESO-Hub import window; <<1>> A.BaseText (curse, mundus), <<2>> mundus name | no limit | mundus, bases
 ZO_CreateStringId("FURYSARMORY_HUB_MUNDUS_VISIT", "Mundus: <<1>>. Visit that stone, or load an armory build that has it.") -- side panel line for an imported build when you don't have its mundus; <<1>> mundus name | wraps | mundus
+
+-- 2026.12.21.05: Save as a new base (load checklist, Armory row)
+ZO_CreateStringId("FURYSARMORY_NEWBASE_BTN", "Save as a new base") -- button in load checklist (Armory row) and confirm button | 220 px, font shrinks | new base
+ZO_CreateStringId("FURYSARMORY_NEWBASE_TIP", "Opens Set up my bases for this one base: it clears your points, saves the base into a free armory slot, then loads this variation.") -- hover tip on a button | long, wraps | new base
+ZO_CreateStringId("FURYSARMORY_NEWBASE_ASK", "Armory slot <<1>> holds the build <<2>>. Saving the new base <<3>> there overwrites it. A copy of <<2>> is kept as a variation first. Go on?") -- confirm dialog text; <<1>> slot number, <<2>> armory build name, <<3>> base (curse, mundus) | wraps | new base
+ZO_CreateStringId("FURYSARMORY_NEWBASE_STEP", "No armory slot holds <<1>> yet. Armory slot <<2>> is empty: save the base there, or visit the mundus stone below.") -- checklist step text, Armory row; <<1>> base (curse, mundus), <<2>> slot number | 3 lines max | new base
+ZO_CreateStringId("FURYSARMORY_NEWBASE_STEP_FULL", "No armory slot holds <<1>> yet. Save it as a new base in armory slot <<2>> (it holds a full build; you are asked first), or visit the mundus stone below.") -- checklist step text, Armory row; <<1>> base (curse, mundus), <<2>> slot number | 3 lines max | new base
+ZO_CreateStringId("FURYSARMORY_NEWBASE_LOAD", "Load the variation") -- button on the last step of the base guide | Fury button, ~20 chars | new base
+ZO_CreateStringId("FURYSARMORY_NEWBASE_LOAD_TIP", "Closes this guide and loads <<1>> on its new base.") -- hover tip; <<1>> variation name | wraps | new base
