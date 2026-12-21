@@ -1,3 +1,7 @@
+2026.12.21.40
+- Chat messages box in the settings, like every Fury addon (All / Important only / None for all Fury addons or only this one).
+- /farmory settings opens the settings, /farmory help lists the commands, /farmory move unlocks every Fury window on the game screen. They work while the addon is turned off too.
+
 2026.12.21.39
 - Start here, rebuilt in the order a new player meets things (still 12 steps). Set up my bases now has its own step near the start, with the plan for your own number of armory slots only. New step "Missing a piece?": the Missing gear list and the Help at the transmute station switch. "When a build needs another base" now names Save as a new base. The gear sets step leads with From what I wear. The first build step points to the icon view, and the load step to Skip, Undo, Update and favorites.
 - Start here, fixed: the Keep in line was backwards (new builds start at Bag; pick Bank for builds you want put away, at the bottom of a build's details). The step that told you to click Back up armory and From armory is gone, because Set up my bases does both itself. The last step now also lists Help at the transmute station, and four switches most players want carry a (suggested) tag. Nothing turns on by itself.

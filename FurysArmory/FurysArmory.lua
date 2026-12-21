@@ -10,7 +10,7 @@
 
 FurysArmory = {
     name    = "FurysArmory",
-    version = "2026.12.21.39",
+    version = "2026.12.21.40",
 }
 local A = FurysArmory
 local sv
@@ -52,12 +52,32 @@ function A.ShowBases()
     A.ShowCopyText(GetString(FURYSARMORY_BASES), GetString(FURYSARMORY_THE_BASES_YOUR_VARIATIONS_NEED_WHERE), A.BasesCopyText())
 end
 
+-- 2026.12.21.40 (one-product review, B2): /farmory help, the list every Fury addon has.
+local function Help()
+    local T = A.Theme
+    A.Msg(zo_strformat(GetString(LIBFURY_W_N_VN_COMMANDS), GetString(FURYSARMORY_FURY_S_ARMORY_TOOLSET), A.version))
+    T.SlashHelp("/farmory", "open", "start", "settings")
+    A.Msg(GetString(FURYSARMORY_SLASH_MORE))
+    T.SlashHelp("/farmory", "move", "help")
+end
+
 local function Slash(args)
+    local word = zo_strlower(zo_strtrim(args or ""))
+    -- 2026.12.21.40 (one-product review, B2): the same words after every Fury command: settings,
+    -- help and move (LibFury) work here too, also while the addon is turned off.
+    if word == "settings" then
+        A.OpenSettings()
+        return
+    elseif word == "help" then
+        Help()
+        return
+    elseif A.Theme.SlashWord(word) then
+        return
+    end
     if not A.IsOn() then
         A.StartHere()
         return
     end
-    local word = zo_strlower(zo_strtrim(args or ""))
     if word == "start" then
         A.ShowWalkthrough()
     elseif word == "setup" then

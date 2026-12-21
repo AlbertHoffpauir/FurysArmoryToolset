@@ -1373,5 +1373,6 @@ FURYSARMORY_EX_TIP_ADAPTED = "No public guide covers this class as a pure healer
 FURYSARMORY_EX_NAME = "Example <<1>> <<2>>",
 FURYSARMORY_EX_NAME_SUB = "Example <<1>> <<2>>, subclass",
 FURYSARMORY_EX_SIDE = "Example build: made once from a public guide and not kept up to date.",
+FURYSARMORY_SLASH_MORE = "/farmory setup, bases, copy, undo, backup, styles  the same as the buttons in the window",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end

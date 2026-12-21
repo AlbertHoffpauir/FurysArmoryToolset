@@ -1355,5 +1355,6 @@ FURYSARMORY_EX_TIP_ADAPTED = "Aucun guide public ne couvre cette classe en soign
 FURYSARMORY_EX_NAME = "Exemple <<1>> <<2>>",
 FURYSARMORY_EX_NAME_SUB = "Exemple <<1>> <<2>>, sous-classe",
 FURYSARMORY_EX_SIDE = "Build d'exemple : fait une fois à partir d'un guide public et pas tenu à jour.",
+FURYSARMORY_SLASH_MORE = "/farmory setup, bases, copy, undo, backup, styles  comme les boutons de la fenêtre",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

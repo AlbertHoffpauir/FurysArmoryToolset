@@ -1355,5 +1355,6 @@ FURYSARMORY_EX_TIP_ADAPTED = "このクラスの純ヒーラーを扱う公開�
 FURYSARMORY_EX_NAME = "例 <<1>> <<2>>",
 FURYSARMORY_EX_NAME_SUB = "例 <<1>> <<2>>、サブクラス",
 FURYSARMORY_EX_SIDE = "ビルド例: 公開ガイドから一度だけ作成し、更新していません。",
+FURYSARMORY_SLASH_MORE = "/farmory setup, bases, copy, undo, backup, styles  ウィンドウのボタンと同じ",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end
