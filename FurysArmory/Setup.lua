@@ -460,6 +460,42 @@ local function OnRestored(_, result, b)
     Refresh()
 end
 
+-- 2026.12.21.52 (Albert: "it should rename the base to B1 curse mundus"; his slot kept its old
+-- name): the name was set the moment the save answered, while the game's armory cooldown was
+-- still running, and the game dropped it. Now it waits the cooldown out, sets the name, looks
+-- again and tries up to three times. Bases the guide made earlier get their name the same way
+-- the next time the guide shows at an armory.
+local naming = {}
+local function NameBase(b, tries)
+    tries = tries or 1
+    if tries > 12 or not ArmoryOpen() then naming[b] = nil return end
+    local wait = GetArmoryOperationsCooldownRemaining()
+    if wait > 0 or ZO_ARMORY_MANAGER:IsBuildOperationInProgress() then
+        zo_callLater(function() NameBase(b, tries + 1) end, wait + 300)
+        return
+    end
+    local name = A.SuggestBuildName(b)
+    if Clean(GetArmoryBuildName(b)) == name or #{ IsValidArmoryBuildName(name) } ~= 0 or tries > 9 then
+        naming[b] = nil
+        return
+    end
+    SetArmoryBuildName(b, name)
+    zo_callLater(function() NameBase(b, tries + 3) end, 1500)
+end
+
+local function NameBases()
+    local s = S()
+    if not s or busy or not ArmoryOpen() then return end
+    local function One(base)
+        if base and base.made and base.slot and not naming[base.slot] then
+            naming[base.slot] = true
+            NameBase(base.slot)
+        end
+    end
+    for _, base in ipairs(s.plan or {}) do One(base) end
+    One(s.early)
+end
+
 local function OnSaved(_, result, b)
     if busy ~= "save" or b ~= saveSlot then return end
     busy = nil
@@ -486,8 +522,9 @@ local function OnSaved(_, result, b)
         -- 2026.12.19.21 (Albert: "Save failed: You can't save builds when you are not interacting
         -- with an armory" right after "Saved B2 Clean Thief"): the rename looks like the cause when the
         -- slot already had that name, so a slot keeps a name that is already right
-        if Clean(GetArmoryBuildName(b)) ~= name and #{ IsValidArmoryBuildName(name) } == 0 then   -- no naming errors
-            SetArmoryBuildName(b, name)
+        if not naming[b] then
+            naming[b] = true
+            NameBase(b)   -- 2026.12.21.52: after the game's cooldown, checked and tried again
         end
         A.Msg(zo_strformat(GetString(SI_FURYSARMORY_SETUP_SAVED_BASE), name, b))
     else
@@ -1151,6 +1188,7 @@ end
 
 Refresh = function()
     if not built or win:IsHidden() then return end
+    NameBases()
     -- an armory list with no armory behind it: close it, so opening it again links it back
     if ArmoryStale() and not busy then
         SCENE_MANAGER:Hide("armoryKeyboard")

@@ -1,3 +1,6 @@
+2026.12.21.52
+- Set up my bases: a base it saves now really gets its name (B1 Vamp Thief, B2 WW Thief, ...). The name was set while the armory was still on cooldown and the game dropped it; it now waits, checks and tries again. Bases made earlier are named the next time the guide shows at an armory.
+
 2026.12.21.51
 - A build copied from an armory slot whose passives were never read now has a red name in the list. Its hover note and its details say why and what to do: load that build at the armory once.
 
