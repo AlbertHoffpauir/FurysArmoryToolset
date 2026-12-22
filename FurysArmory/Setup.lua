@@ -16,6 +16,43 @@
 --        points cleared with the game's respec where you stand, then saved to its armory slot.
 --   The place is kept per character (c.setup); /farmory setup and Start here open it again.
 local A = FurysArmory
+
+------------------------------------------------------------------------------
+-- A name for a base in an armory slot: "B3 Vamp Thief". (Until 2026.12.22.01 this sat in
+-- ArmoryStyle.lua; Armory style itself lives in Fury's Quality of Life, which asks for this name
+-- when both addons are on.)
+------------------------------------------------------------------------------
+local CURSE_SHORT = { [CURSE_TYPE_VAMPIRE] = GetString(SI_FURYSARMORY_VAMP), [CURSE_TYPE_WEREWOLF] = "WW" }
+local function BaseNumber(buildIndex)
+    local own = tonumber(string.match(GetArmoryBuildName(buildIndex) .. " ", "^B(%d+) "))
+    if own then return own end
+    local used = {}
+    for b = 1, GetNumUnlockedArmoryBuilds() do
+        if b ~= buildIndex then
+            local n = tonumber(string.match(GetArmoryBuildName(b) .. " ", "^B(%d+) "))
+            if n then used[n] = true end
+        end
+    end
+    local n = 1
+    while used[n] do n = n + 1 end
+    return n
+end
+
+function A.SuggestBuildName(buildIndex)
+    local limit = MAX_ARMORY_BUILD_NAME_LENGTH or 20
+    local parts = { "B" .. BaseNumber(buildIndex), CURSE_SHORT[GetArmoryBuildCurseType(buildIndex)] or GetString(SI_FURYSARMORY_CLEAN) }
+    local stones = {}
+    for _, stone in ipairs({ GetArmoryBuildPrimaryMundusStone(buildIndex), GetArmoryBuildSecondaryMundusStone(buildIndex) }) do
+        if stone and stone ~= MUNDUS_STONE_INVALID then
+            local name = string.gsub(A.StoneName(stone), "^[Tt]he ", "")
+            stones[#stones + 1] = name
+        end
+    end
+    if #stones > 0 then parts[#parts + 1] = table.concat(stones, "/") end
+    local text = table.concat(parts, " ")
+    if ZoUTF8StringLength(text) > limit then text = string.sub(text, 1, limit) end
+    return text
+end
 local function T() return A.Theme end
 local function Clean(text) return zo_strformat("<<1>>", text or "") end
 

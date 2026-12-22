@@ -259,18 +259,9 @@ Les builds d'exemple viennent des guides publics de Hyperioxes (hyperioxes.com) 
 
 ## Style d'armurerie
 
-Facultatif, désactivé jusqu'à ce que vous l'activiez. Des extras pour l'écran d'armurerie du jeu, chacun avec son propre interrupteur :
+Style d'armurerie (votre apparence enregistrée avec chaque archétype d'armurerie et, sur l'écran d'armurerie du jeu, l'archétype actuel, un verrou, un ordre de tri et la suggestion de nom) se trouve dans [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html). Fury's Armory Toolset en a eu sa propre copie du 2026.12.16 au 2026.12.22 et ne l'a plus. Si vous l'utilisiez ici, vos paramètres et apparences enregistrées retournent tout seuls dans Quality of Life la première fois que les deux extensions sont activées. Dans Minion, cherchez Fury's Quality of Life.
 
-- **Archétype actuel** : montre quel archétype d'armurerie vous portez maintenant (ou UNK).
-- **Verrou** : un archétype ne peut pas être écrasé par erreur.
-- **Ordre de tri** de la liste.
-- **Suggérer un nom** quand vous enregistrez.
-
-`/farmory armorycheck` dit pourquoi un archétype compte ou non comme celui que vous portez. `/farmory styles` liste les apparences.
-
-Cela se trouvait avant dans Fury's Quality of Life. La première fois que Fury's Armory Toolset est activé, ces paramètres sont repris tout seuls.
-
-Idée tirée d'[Armory Style Manager](https://www.esoui.com/downloads/info3949-ArmoryStyleManagerforUpdate44.html) par @CyberOnEso, @Dekakaruk et loosej. Le code de Fury's Armory Toolset est le sien.
+Avec les deux extensions activées, la suggestion de nom nomme toujours une base à la façon d'Armory Toolset, par exemple « B3 Vamp Thief ».
 
 ## Vous venez de Fury's Account Sync ?
 
@@ -287,7 +278,6 @@ Ses archétypes enregistrés sont repris tout seuls la première fois, comme arc
 - `/farmory backup` sauvegarde votre armurerie. `/farmory copy` et `/farmory copyfirst` montrent les sauvegardes en texte.
 - `/farmory first` montre votre toute première sauvegarde.
 - `/farmory fromarmory` crée des variantes à partir de vos archétypes d'armurerie.
-- `/farmory armorycheck` et `/farmory styles` servent au Style d'armurerie.
 - `/furyarmory` fait la même chose, au cas où un autre addon utilise `/farmory`.
 
 **Touche :** appuyez sur Échap, cliquez sur **Commandes**, puis sur **Fury's Addons**. Sous **Fury's Armory Toolset**, vous pouvez définir une touche pour ouvrir et fermer la fenêtre.

@@ -261,18 +261,9 @@ Click [B]ESO-Hub[/B] at the top of the window.
 The ESO-Hub string format: thanks to Caro's Skill Point Saver (Irniben) and Combat Metrics (Solinur), where I learned it. Fury's Armory Toolset's code is its own.
 
 [COLOR="#5CC2FF"][B]Armory style[/B][/COLOR]
-Optional, off until you turn it on. Extras for the game's own armory screen, each with its own switch:
-[LIST]
-[*][B]Current build[/B]: shows which armory build you have on now (or UNK).
-[*][B]Lock[/B]: a build can't be saved over by accident.
-[*][B]Sort order[/B] for the list.
-[*][B]Suggest a name[/B] when you save.
-[/LIST]
-[FONT="Courier New"][B]/farmory armorycheck[/B][/FONT] says why a build does or doesn't count as the one you have on. [FONT="Courier New"][B]/farmory styles[/B][/FONT] lists the looks.
+Armory style (your look saved with each armory build, and on the game's armory screen the current build, a lock, a sort order and Suggest a name) lives in [URL="https://www.esoui.com/downloads/info5115.html"]Fury's Quality of Life[/URL]. Fury's Armory Toolset had its own copy from 2026.12.16 to 2026.12.22 and no longer does. If you used it here, your settings and saved looks go back to Quality of Life by themselves the first time both addons are on. In Minion, search for Fury's Quality of Life.
 
-This used to be in Fury's Quality of Life. The first time Fury's Armory Toolset is on, those settings come over by themselves.
-
-Idea from [URL="https://www.esoui.com/downloads/info3949-ArmoryStyleManagerforUpdate44.html"]Armory Style Manager[/URL] by @CyberOnEso, @Dekakaruk and loosej. Fury's Armory Toolset's code is its own.
+With both addons on, Suggest a name still names a base the Armory Toolset way, for example "B3 Vamp Thief".
 
 [COLOR="#5CC2FF"][B]Coming from Fury's Account Sync?[/B][/COLOR]
 Its saved builds come over by themselves the first time, as shared builds (bars, champion bar, quickslots, gear by description; attributes aren't in them). Fury's Armory Toolset settings > Account Sync builds > [B]Import from Account Sync[/B] runs it again.[/SPOILER]
@@ -286,7 +277,6 @@ Its saved builds come over by themselves the first time, as shared builds (bars,
 [*][FONT="Courier New"][B]/farmory undo[/B][/FONT] undoes the last load.
 [*][FONT="Courier New"][B]/farmory backup[/B][/FONT] backs up your armory. [FONT="Courier New"][B]/farmory first[/B][/FONT] shows your very first backup. [FONT="Courier New"][B]/farmory copy[/B][/FONT] and [FONT="Courier New"][B]/farmory copyfirst[/B][/FONT] show the backups as text to copy.
 [*][FONT="Courier New"][B]/farmory fromarmory[/B][/FONT] makes variations from your armory builds.
-[*][FONT="Courier New"][B]/farmory armorycheck[/B][/FONT] and [FONT="Courier New"][B]/farmory styles[/B][/FONT] are for Armory style.
 [*][FONT="Courier New"][B]/furyarmory[/B][/FONT] does the same, in case another addon uses [FONT="Courier New"][B]/farmory[/B][/FONT].
 [/LIST]
 [B]Key:[/B] press Esc, click [B]Controls[/B], then click [B]Fury's Addons[/B]. Under [B]Fury's Armory Toolset[/B] you can set a key to open and close the window.[/SPOILER]

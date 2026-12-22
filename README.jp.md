@@ -259,18 +259,9 @@ ESO-Hub の文字列形式: Caro's Skill Point Saver（Irniben）と Combat Metr
 
 ## 武装スタイル
 
-オプションで、オンにするまでオフです。ゲーム自体の武装画面に追加する機能で、それぞれにスイッチがあります:
+武装スタイル (武装ビルドごとに保存する外見と、ゲームの武装画面の現在のビルド、ロック、並べ替え、名前の提案) は [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html) にあります。Fury's Armory Toolset は 2026.12.16 から 2026.12.22 まで独自のコピーを持っていましたが、今はありません。ここで使っていた場合、両方のアドオンが初めてオンになったときに、設定と保存した外見は自動で Quality of Life に戻ります。Minion で Fury's Quality of Life を検索してください。
 
-- **現在のビルド**: 今身に着けている武装ビルドを表示します（または UNK）。
-- **ロック**: うっかりビルドを上書きできないようにします。
-- リストの **並べ替え**。
-- 保存時に **名前を提案**。
-
-`/farmory armorycheck` は、ビルドが着用中とみなされる（またはみなされない）理由を表示します。`/farmory styles` は外見の一覧を出します。
-
-これは以前 Fury's Quality of Life にありました。Fury's Armory Toolset を初めてオンにしたとき、その設定は自動で引き継がれます。
-
-アイデアは @CyberOnEso、@Dekakaruk、loosej による [Armory Style Manager](https://www.esoui.com/downloads/info3949-ArmoryStyleManagerforUpdate44.html) から。Fury's Armory Toolset のコードは独自のものです。
+両方のアドオンがオンのとき、名前の提案は引き続き Armory Toolset の方式でベースに名前を付けます (例: 「B3 Vamp Thief」)。
 
 ## Fury's Account Sync から移ってきた？
 
@@ -287,7 +278,6 @@ ESO-Hub の文字列形式: Caro's Skill Point Saver（Irniben）と Combat Metr
 - `/farmory backup` 武装をバックアップします。`/farmory copy` と `/farmory copyfirst` でバックアップをテキストで表示します。
 - `/farmory first` 最初のバックアップを表示します。
 - `/farmory fromarmory` 武装ビルドからバリエーションを作ります。
-- `/farmory armorycheck` と `/farmory styles` は武装スタイル用です。
 - `/furyarmory` も同じ働きです。ほかのアドオンが `/farmory` を使っている場合に。
 
 **キー:** Esc を押して **操作** をクリックし、次に **Fury's Addons** をクリックします。**Fury's Armory Toolset** の下で、ウィンドウを開閉するキーを設定できます。

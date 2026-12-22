@@ -11,9 +11,9 @@ function A.SetOn(on)
     A.Listen(on)
     if on then
         A.Msg(GetString(SI_FURYSARMORY_FURY_S_ARMORY_TOOLSET_IS_ON))
-        -- the first time on: bring over Quality of Life's Armory style now (2026.12.16.13)
+        -- the one-time notes, right away
         if IsPlayerActivated() then
-            if not A.AutoImportStyle() and not A.MoveLooks() then A.AutoImportAs() end
+            if not A.StyleGone() and not A.MoveLooks() then A.AutoImportAs() end
         end
         return
     end
@@ -26,17 +26,6 @@ end
 -- Start here opens the first-time guide (2026.12.15.27); its first step turns Fury's Armory Toolset on.
 function A.StartHere()
     A.ShowWalkthrough()
-end
-
--- 2026.12.16.10: one Armory style switch (kept in FurysArmory_SV.style, the names Quality of Life used)
-local function StyleSwitch(field, name, tooltip)
-    return { type = "checkbox", name = name, tooltip = tooltip, default = false,
-        getFunc = function() return A.StyleSV()[field] == true end,
-        setFunc = function(v)
-            A.StyleSV()[field] = v
-            A.RefreshStyle()
-        end,
-        disabled = function() return not A.IsOn() end }
 end
 
 function A.InitSettings()
@@ -188,26 +177,6 @@ function A.InitSettings()
           end,
           default = false, disabled = function() return not A.IsOn() end,
           tooltip = GetString(SI_FURYSARMORY_TM_SETTING_TIP) },
-        -- 2026.12.16.10: Armory style, moved here from Quality of Life with the same switches
-        { type = "header", name = GetString(SI_LIBFURY_W_ARMORY_STYLE), state = function()
-              local st = A.StyleSV()
-              return st.armoryLoaded or st.armoryLock or st.armorySort or st.armoryNames or false
-          end },
-        { type = "description",
-          text = GetString(SI_FURYSARMORY_EXTRAS_FOR_THE_GAME_S_OWN) },
-        StyleSwitch("armoryLoaded", GetString(SI_FURYSARMORY_CURRENT_BUILD_ON_THE_ARMORY_SCREEN),
-            GetString(SI_FURYSARMORY_SHOWS_CURRENT_BUILD_WITH_THE_ICON)),
-        StyleSwitch("armoryLock", GetString(SI_FURYSARMORY_LOCK_BUTTON_FOR_ARMORY_BUILDS),
-            GetString(SI_FURYSARMORY_ADDS_A_LOCK_NEXT_TO_THE)),
-        StyleSwitch("armorySort", GetString(SI_FURYSARMORY_SORT_THE_ARMORY_BUILDS),
-            GetString(SI_FURYSARMORY_ADDS_SORT_AT_THE_TOP_RIGHT)),
-        StyleSwitch("armoryNames", GetString(SI_LIBFURY_W_SUGGEST_BUILD_NAMES),
-            GetString(SI_FURYSARMORY_ADDS_SUGGEST_A_NAME_TO_THE)),
-        { type = "button", name = GetString(SI_FURYSARMORY_IMPORT_FROM_QUALITY_OF_LIFE), width = "half",
-          func = function() A.ImportStyle() end, disabled = function() return not A.IsOn() end,
-          tooltip = GetString(SI_FURYSARMORY_COPIES_QUALITY_OF_LIFE_S_ARMORY) },
-        { type = "description", text = function() return A.StyleImportedText() end },
-        A.Theme.ChatLines("style"),
         -- 2026.12.17.22: Account Sync's character builds move here, the same way as Armory style
         { type = "header", name = GetString(SI_FURYSARMORY_ACCOUNT_SYNC_BUILDS) },
         { type = "description",

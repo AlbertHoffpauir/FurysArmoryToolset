@@ -1,3 +1,8 @@
+2026.12.22.02
+- Armory style has moved back to Fury's Quality of Life, where it started, so nobody needs Armory Toolset just for it. Armory Toolset no longer has the Armory style box, its import button, or /farmory styles and /farmory armorycheck (they say where to type them now).
+- If you used it here: with Fury's Quality of Life on (2026.12.22.02 or newer), your settings and saved looks go back by themselves, with one pop-up. Without Quality of Life, one pop-up says where it went. In Minion, search for Fury's Quality of Life.
+- Unchanged: looks saved with your variations (Look), and "B3 Vamp Thief" style names from Suggest a name when both addons are on. Nothing is removed from your saved file.
+
 2026.12.22.01
 - Behind the scenes: two small code cleanups from a review (glyph level lookup in Change traits, and the redraw of the game's Armory list after a rename). Nothing changes on screen.
 

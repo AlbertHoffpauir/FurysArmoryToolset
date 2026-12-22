@@ -259,18 +259,9 @@ ESO-Hub 字符串格式：感谢 Caro's Skill Point Saver（Irniben）和 Combat
 
 ## 军械库风格
 
-可选，在你开启前保持关闭。为游戏自带的军械库界面添加的功能，每项都有自己的开关：
+军械库风格（随每个军械库方案保存的外观，以及游戏军械库界面上的当前方案、锁定、排序和名称建议）在 [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html) 中。Fury's Armory Toolset 在 2026.12.16 到 2026.12.22 期间有过自己的副本，现在已经没有了。如果你在这里用过，两个插件第一次同时开启时，你的设置和保存的外观会自动回到 Quality of Life。在 Minion 中搜索 Fury's Quality of Life。
 
-- **当前方案**：显示你现在穿的是哪个军械库方案（或 UNK）。
-- **锁定**：方案不会被意外覆盖。
-- 列表的 **排序**。
-- 保存时 **建议名称**。
-
-`/farmory armorycheck` 会说明为什么某个方案算或不算你当前穿的那个。`/farmory styles` 列出各种外观。
-
-这原本在 Fury's Quality of Life 里。Fury's Armory Toolset 第一次开启时，这些设置会自动迁移过来。
-
-创意来自 @CyberOnEso、@Dekakaruk 和 loosej 的 [Armory Style Manager](https://www.esoui.com/downloads/info3949-ArmoryStyleManagerforUpdate44.html)。Fury's Armory Toolset 的代码是独立编写的。
+两个插件都开启时，名称建议仍按 Armory Toolset 的方式为基础方案命名，例如“B3 Vamp Thief”。
 
 ## 从 Fury's Account Sync 过来的？
 
@@ -287,7 +278,6 @@ ESO-Hub 字符串格式：感谢 Caro's Skill Point Saver（Irniben）和 Combat
 - `/farmory backup` 备份你的军械库。`/farmory copy` 和 `/farmory copyfirst` 以文本形式显示备份。
 - `/farmory first` 显示你的第一份备份。
 - `/farmory fromarmory` 从你的军械库方案生成变体。
-- `/farmory armorycheck` 和 `/farmory styles` 用于军械库风格。
 - `/furyarmory` 作用相同，以防其他插件占用了 `/farmory`。
 
 **按键：** 按 Esc，点击 **控制**，然后点击 **Fury's Addons**。在 **Fury's Armory Toolset** 下可以设置一个打开和关闭窗口的按键。

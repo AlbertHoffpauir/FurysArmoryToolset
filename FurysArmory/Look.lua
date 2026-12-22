@@ -271,3 +271,121 @@ function A.LookPut(look, name)
     EVENT_MANAGER:RegisterForEvent(STEP, EVENT_COLLECTIBLE_UPDATED, OnCollectibleUpdated)
     Later(GAP_MS)
 end
+
+------------------------------------------------------------------------------
+-- 2026.12.22.02 (Albert: "taking the feature out of armory entirely"): Armory style lives in
+-- Fury's Quality of Life again and this addon has no copy of it. What stays here:
+--   FurysArmory_SV.style: the settings and armory looks from the days this addon ran it
+--     (2026.12.16 to 2026.12.22). Never changed again. Quality of Life copies it back once.
+--   A.MoveLooks: each character's armory looks go onto its variations the first time it logs in
+--     (2026.12.16.14). Characters that haven't logged in since still get that, from the kept data.
+--   A.StyleGone: one pop-up for people who used the armory screen extras here and don't have
+--     Quality of Life.
+------------------------------------------------------------------------------
+function A.StyleSV()
+    local sv = A.SV()
+    sv.style = sv.style or {}
+    return sv.style
+end
+
+-- Fury's Quality of Life is still putting an armory build's look back on (see Checklist.lua)
+function A.StyleBusyElsewhere()
+    local qol = FurysQualityOfLife
+    return qol ~= nil and qol.ArmoryBusy ~= nil and qol.ArmoryBusy() == true
+end
+
+function A.StyleGone()
+    local sv = A.SV()
+    if sv.styleGone or not A.IsOn() then return false end
+    sv.styleGone = os.time()
+    if FurysQualityOfLife ~= nil then return false end   -- its own pop-up says what came back
+    local st = A.StyleSV()
+    if not (st.armoryLoaded or st.armoryLock or st.armorySort or st.armoryNames) then return false end
+    A.Theme.Confirm(GetString(SI_LIBFURY_W_ARMORY_STYLE), GetString(SI_FURYSARMORY_STYLE_GONE), GetString(SI_FURYSARMORY_GOT_IT), function() end, nil, "info")
+    return true
+end
+
+local LOOK_SWITCHES = { "armoryStyle", "armoryShowLook", "armoryTitle", "armoryRole", "armorySkillStyles" }
+
+function A.LookSwitchesOff()
+    local st = A.StyleSV()
+    for _, key in ipairs(LOOK_SWITCHES) do st[key] = false end
+end
+
+local function SlotFor(var, armory)
+    local low = zo_strlower(var.name or "")
+    if var.fromArmory then
+        for _, base in ipairs(armory) do
+            local name = zo_strlower(base.name)
+            if low == name or low == name .. " (armory)" then return base.slot end
+        end
+    end
+    if var.snap.anyBase then return nil end   -- a shared build goes on any base
+    for _, base in ipairs(armory) do
+        if A.SameBase(base, var.snap) then return base.slot end
+    end
+end
+
+local function VarLook(old, snap, slot)
+    local look = { c = {}, random = old.randomMount, title = old.title, styles = {} }
+    for kindType, id in pairs(old.collectibles or {}) do look.c[kindType] = id end
+    look.outfit = GetArmoryBuildEquippedOutfitIndex(slot) or 0
+    if old.styles then
+        local has = {}
+        for _, e in ipairs(A.Skills(snap)) do
+            local skill = not e.p and A.SkillData(e.l, e.i)
+            if skill and skill.progressionId then has[skill.progressionId] = true end
+        end
+        for pid, id in pairs(old.styles) do
+            if has[pid] then look.styles[pid] = id end
+        end
+    end
+    return look
+end
+
+-- quiet = true: returns the words for a pop-up instead of showing one (nil when nothing moved).
+function A.MoveLooks(quiet)
+    local sv = A.SV()
+    if not A.IsOn() then return nil end
+    if not sv.looksMoved then
+        sv.looksWere = {}
+        local st = A.StyleSV()
+        for _, key in ipairs(LOOK_SWITCHES) do sv.looksWere[key] = st[key] end
+        A.LookSwitchesOff()
+        sv.look = true
+        sv.looksMoved = os.time()
+        A.RefreshSettings()
+    end
+    local char = GetCurrentCharacterId()
+    sv.looksMovedChars = sv.looksMovedChars or {}
+    if sv.looksMovedChars[char] then return nil end
+    sv.looksMovedChars[char] = true
+    local store = (A.StyleSV().armory or {})[char] or {}
+    if next(store) == nil then return nil end
+    local armory = A.ArmoryBases()
+    local vars = {}
+    for _, var in pairs(A.Char().vars) do vars[#vars + 1] = var end
+    for _, var in pairs(A.Shared().vars) do vars[#vars + 1] = var end
+    local moved, roles = 0, 0
+    for _, var in ipairs(vars) do
+        if var.snap and not var.snap.look then
+            local slot = SlotFor(var, armory)
+            local old = slot and store[slot]
+            if old then
+                var.snap.look = VarLook(old, var.snap, slot)
+                moved = moved + 1
+                if var.snap.role == nil and old.role and old.role ~= LFG_ROLE_INVALID then
+                    var.snap.role = old.role
+                    roles = roles + 1
+                end
+            end
+        end
+    end
+    if moved == 0 then return nil end
+    A.RefreshWindow()
+    local text = ((moved == 1) and zo_strformat(GetString(SI_FURYSARMORY_LOOKS_NOW_GO_WITH_YOUR_VARIATIONS_1), moved) or zo_strformat(GetString(SI_FURYSARMORY_LOOKS_NOW_GO_WITH_YOUR_VARIATIONS_1_2), moved))
+    if roles > 0 then text = text .. zo_strformat(GetString(SI_FURYSARMORY_ALSO_GOT_ITS_GROUP_FINDER_ROLE), roles) end
+    if quiet then return text end
+    A.Theme.Confirm(GetString(SI_FURYSARMORY_LOOKS_MOVED_TO_YOUR_VARIATIONS), text, GetString(SI_FURYSARMORY_GOT_IT), function() end, nil, "info")
+    return text
+end

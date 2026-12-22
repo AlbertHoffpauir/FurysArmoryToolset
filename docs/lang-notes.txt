@@ -567,7 +567,6 @@ SI_FURYSARMORY_OPEN_ON_ESO_HUB	whole sentence: menu item .. variation name .. on
 SI_FURYSARMORY_MATCHES_YOU	ESO-Hub import window, summary table status column (green) | tight, ~16 chars | character class
 SI_FURYSARMORY_NOT_YOUR_CLASS	ESO-Hub import window, summary table status column (orange) | tight, ~18 chars | character class
 SI_FURYSARMORY_CLASS_SKILLS_OF_ANOTHER_CLASS_LOAD	tooltip on the class row | wraps, no limit | subclassing, skills
-SI_FURYSARMORY_AND	fragment: joins counts or list items, X and Y | -- | generic
 SI_FURYSARMORY_PASSIVE	count word singular, 1 passive (passive skill) | short | skills
 SI_FURYSARMORY_PASSIVES	count word plural, N passives (passive skills) | short | skills
 SI_FURYSARMORY_ALL_ON_YOUR_LINES	ESO-Hub import window, summary table status column (green): all skills are on lines you have | ~20 chars | skills
@@ -701,7 +700,6 @@ SI_FURYSARMORY_ANY_BASE_YOU_HAVE_2	whole sentence: mundus names .. period; <<1>>
 SI_FURYSARMORY_SAVED_WITH_NO_MUNDUS	status text in load checklist row | long, wraps | mundus stone
 SI_FURYSARMORY_VISIT_THE_MUNDUS_STONES_MOST_GUILD_HALLS	whole sentence (when #target.mundus > 1): mundus names .. stone(s) .. Y; <<1>> stones | long, wraps | mundus stone
 SI_FURYSARMORY_VISIT_THE_MUNDUS_STONE_MOST_GUILD_HALLS	whole sentence (when not #target.mundus > 1): mundus names .. stone(s) .. Y; <<1>> stones | long, wraps | mundus stone
-SI_FURYSARMORY_PLURAL_S	plural suffix, empty in German on purpose | none | grammar helper
 SI_FURYSARMORY_POINTS_ARE_ON_STARS_THIS_VARIATION	status text in load checklist row | long, wraps | champion points, <<1>> = tree name
 SI_FURYSARMORY_NEEDS_YOU_HAVE_IN_ALL_NOT	status text in load checklist row | long, wraps | champion points, <<1>> = tree name
 SI_FURYSARMORY_ARMORY_BUILD_SLOT	whole sentence: load .. .. build name .. (slot N); <<1>> slot.name, <<2>> slot.slot | long, wraps | armory builds
@@ -827,79 +825,7 @@ SI_FURYSARMORY_QUICKSLOTS_FOR_SET	chat line; <<1>> variation name, <<2>> 1 slot 
 SI_FURYSARMORY_N1_SLOT	count inside <<2>> of Quickslots for X: N set | short | quickslots
 SI_FURYSARMORY_SLOTS_4	whole sentence: number .. , inside Quickslots for : N set; <<1>> done | short | quickslots
 SI_FURYSARMORY_NOT_IN_YOUR_BAG_4	whole sentence: chat line .. .. comma list of missing items; <<1>> text, <<2>> table.concat(missing, ", ") | no limit | quickslots
-SI_FURYSARMORY_BUILD_3	whole sentence: build .. number, fallback name of an unnamed armory build; <<1>> buildIndex | short | armory builds
-SI_FURYSARMORY_FRONT_BAR_ULTIMATE	whole sentence (when barNumber == 1): front/back .. bar ultimate (the ultimate skill slot) | chat | armory build check
-SI_FURYSARMORY_BACK_BAR_ULTIMATE	whole sentence (when not barNumber == 1): front/back .. bar ultimate (the ultimate skill slot) | chat | armory build check
-SI_FURYSARMORY_FRONT_BAR_SLOT	whole sentence (when barNumber == 1): front/back .. bar, slot .. N; <<1>> (slot - ACTION_BAR_FIRST_NORMAL_SLOT_INDEX) | chat | armory build check, skill bar slot
-SI_FURYSARMORY_BACK_BAR_SLOT	whole sentence (when not barNumber == 1): front/back .. bar, slot .. N; <<1>> (slot - ACTION_BAR_FIRST_NORMAL_SLOT_INDEX) | chat | armory build check, skill bar slot
-SI_FURYSARMORY_THE_BUILD_HAS_YOU_HAVE	whole sentence: slot place .. the build has .. skill .. you have .. skill; <<1>> where, <<2>> SkillWords(saved), <<3>> SkillWords(now) | chat | armory build check
-SI_FURYSARMORY_THE_BUILDS_PIECE_IS_NOT_WORN_IT	whole sentence: gear slot name .. this; <<1>> the game's slot name (English lower-cases it with z:) | chat | armory build check, gear
-SI_FURYSARMORY_THE_BUILDS_PIECE_IS_WORN_IN_ANOTHER	whole sentence: gear slot name .. this; <<1>> the game's slot name (English lower-cases it with z:) | chat | armory build check, gear
-SI_FURYSARMORY_EMPTY_IN_THE_BUILD_YOU_WEAR_SOMETHING	whole sentence: gear slot name .. this; <<1>> the game's slot name (English lower-cases it with z:) | chat | armory build check, gear
-SI_FURYSARMORY_THE_BUILDS_PIECE_IS_MISSING_OR_OUT	whole sentence: gear slot name .. this; <<1>> the game's slot name (English lower-cases it with z:) | chat | armory build check, gear
-SI_FURYSARMORY_THIS_CHARACTER_HAS_NO_ARMORY_BUILDS	chat line | no limit | armory build check
-SI_FURYSARMORY_MATCHES_WHAT_YOU_HAVE_ON_2	whole sentence: build name .. this, chat line; <<1>> BuildName(buildIndex) | no limit | armory build check
-SI_FURYSARMORY_CURRENT_BUILD	label at top of the game Armory window, followed by icon and build name | ~20 chars | current armory build
-SI_FURYSARMORY_FURY_S_ARMORY_TOOLSET_THE_ARMORY	hover tooltip of the current build label | wraps, no limit | current armory build
-SI_FURYSARMORY_SKILL_STYLE_3	fragment inside the saved look chat line: count of skill styles + plural suffix | chat | armory look
-SI_FURYSARMORY_SAVED_YOUR_LOOK_WITH_COLLECTIBLES	chat line: build name, collectible count, then title/role/skill style fragments | no limit | armory look
-SI_FURYSARMORY_TITLE_4	whole sentence: title .. title name, inside saved look chat line; <<1>> look.title | chat | armory look
-SI_FURYSARMORY_NO_TITLE	fragment inside saved look chat line | chat | armory look
-SI_FURYSARMORY_THE_GAME_HIDES_HERE_BUT_IT	chat line: collectible name | no limit | armory look, collectibles
-SI_FURYSARMORY_IS_LOCKED_SO_IT_CANT_BE_SAVED	whole sentence: build name .. this, chat or dialog; <<1>> BuildName(buildIndex) | no limit | armory build lock
-SI_FURYSARMORY_MOUNT	tooltip prefix: Mount: .. random mount type | wraps | armory look, mounts
-SI_FURYSARMORY_GROUP_FINDER_ROLE	tooltip prefix: .. role name (Tank/Healer/DPS) | wraps | armory look, group finder
-SI_FURYSARMORY_SKILL_STYLES_2	tooltip prefix: .. list of skill style names | wraps | armory look, skill styles
-SI_FURYSARMORY_OTHER_SKILL_WITHOUT_A_STYLE	fragment appended to skill styles tooltip: count + plural suffix | wraps | armory look, skill styles
-SI_FURYSARMORY_SKILL_STYLES_SAVED_NONE_OF_THE	icon tooltip | wraps | armory look, skill styles
-SI_FURYSARMORY_FURY_S_ARMORY_TOOLSET_THIS_BUILD	hover tooltip of the lock icon on an armory build | wraps, no limit | armory build lock
-SI_FURYSARMORY_FURY_S_ARMORY_TOOLSET_LOCK_THIS	hover tooltip of the lock icon on an armory build | wraps, no limit | armory build lock
-SI_FURYSARMORY_NO_LOOK_SAVED_YET	label at right of an armory build header in the game Armory window | tight, ~20 chars | armory look
-SI_FURYSARMORY_FURY_S_ARMORY_TOOLSET_THIS_BUILD_2	hover tooltip of the no look label | wraps, no limit | armory look
-SI_FURYSARMORY_SAVED_WITH_THIS_BUILD	label in an armory build header before look icons | ~25 chars, shares line with icons | armory look
-SI_FURYSARMORY_SAVED_WITH_THIS_BUILD_TITLE_2	whole sentence: title name .. ): label before look icons; <<1>> look.title | ~30 chars | armory look
-SI_FURYSARMORY_LOOK_SAVED_NOTHING_OUT	label at right of an armory build header | tight, ~25 chars | armory look
-SI_FURYSARMORY_ALSO_SAVED_WITH_THIS_BUILD	tooltip head of the +N icon, list follows | wraps | armory look
-SI_FURYSARMORY_THE_GAME_S_OWN_ORDER_BUILD	tooltip of the sort menu entry | wraps | sorting armory builds
-SI_FURYSARMORY_BY_THE_BUILD_S_NAME_A	tooltip of the sort menu entry | wraps | sorting armory builds
-SI_FURYSARMORY_OLDEST_FIRST_BY_THE_FIRST_TIME	tooltip of the sort menu entry | wraps | sorting armory builds
-SI_FURYSARMORY_NEWEST_FIRST_BY_THE_LAST_TIME	tooltip of the sort menu entry | wraps | sorting armory builds
-SI_FURYSARMORY_NEWEST_FIRST_BY_THE_LAST_TIME_2	tooltip of the sort menu entry | wraps | sorting armory builds
-SI_FURYSARMORY_TANK_THEN_HEALER_THEN_DAMAGE_THE	tooltip of the sort menu entry | wraps | sorting armory builds
-SI_FURYSARMORY_SORT	clickable label prefix: Sort: .. sort name + arrow icon, in the Armory window | ~30 chars total | sorting
-SI_FURYSARMORY_FURY_S_ARMORY_TOOLSET_CLICK_TO	tooltip start of the sort label, sort name and its tip follow | wraps | sorting armory builds
-SI_FURYSARMORY_ONLY_THE_LIST_ORDER_CHANGES_BUILD	tooltip end of the sort label (starts with a line break) | wraps | sorting armory builds
 SI_FURYSARMORY_VAMP	short word for vampire inside a suggested build name (20 char limit) | very tight, ~4 chars | curse
-SI_FURYSARMORY_NOTHING_TO_NAME_THIS_BUILD_BY	on-screen alert | no limit | build names
-SI_FURYSARMORY_FURY_S_ARMORY_TOOLSET_FILLS_IN	tooltip of the name link, part 1 of 4 (joined in order) | wraps | build names
-SI_FURYSARMORY_ROLE_TANK_HEAL_OR_DPS_THE	tooltip of the name link, part 2 of 4; role words and class short names stay as is | wraps | build names
-SI_FURYSARMORY_THEN_UP_TO_THREE_GEAR_SETS	tooltip of the name link, part 3 of 4 | wraps | build names, gear sets
-SI_FURYSARMORY_EXAMPLE_TANK_ARC_DK_NB_NULL	tooltip of the name link, part 4 of 4; example name stays as is | wraps | build names
-SI_FURYSARMORY_ARMORY_STYLE_THE_GAME_REFUSED_2	whole sentence: chat prefix .. collectible name .. period; <<1>> lastDid | chat | armory look, collectibles
-SI_FURYSARMORY_ARMORY_STYLE_THE_GAME_REFUSED_A	chat line | no limit | armory look, collectibles
-SI_FURYSARMORY_SKIPPED_THE_MOUNT_SETTING_FOR_THIS	chat line: random mount type name | no limit | armory look, mounts
-SI_FURYSARMORY_PUT_BACK_COLLECTIBLE_FOR_THIS_BUILD	chat line: count + plural suffix | no limit | armory look, collectibles
-SI_FURYSARMORY_SKIPPED_FOR_THIS_BUILD_THE_GAME	chat line: collectible name | no limit | armory look, collectibles
-SI_FURYSARMORY_HAS_NO_SAVED_LOOK_YET_SAVE_THE	whole sentence: build name .. this, chat line; <<1>> BuildName(buildIndex) | no limit | armory look
-SI_FURYSARMORY_ROLE_5	whole sentence: role .. role name, in a comma list in chat; <<1>> GetString("SI_LFGROLE", look.role) | chat | armory look
-SI_FURYSARMORY_SKILL_STYLE_4	fragment: count + plural suffix, in a comma list in chat | chat | armory look, skill styles
-SI_FURYSARMORY_NO_ARMORY_BUILD_OF_THIS_CHARACTER	chat line | no limit | armory look
-SI_FURYSARMORY_SAVE_MY_LOOK	switch name listed in the import summary dialog (comma list) | wraps | armory look settings
-SI_FURYSARMORY_THE_TITLE_TOO	switch name listed in the import summary dialog (comma list) | wraps | armory look settings
-SI_FURYSARMORY_THE_GROUP_FINDER_ROLE_TOO	switch name listed in the import summary dialog (comma list) | wraps | armory look settings
-SI_FURYSARMORY_CURRENT_BUILD_2	switch name listed in the import summary dialog (comma list) | wraps | current build label setting
-SI_FURYSARMORY_SHOW_THE_SAVED_LOOK	switch name listed in the import summary dialog (comma list) | wraps | armory look settings
-SI_FURYSARMORY_LOCK_BUTTON	switch name listed in the import summary dialog (comma list) | wraps | armory build lock setting
-SI_FURYSARMORY_SORT_2	switch name listed in the import summary dialog (comma list) | wraps | sorting setting
-SI_FURYSARMORY_SAVED_LOOKS_ARMORY_BUILD_ON_CHARACTER	summary text in the import dialog: counts + plural suffixes, switch list | wraps | import armory look data
-SI_FURYSARMORY_YOUR_ARMORY_STYLE_SETTINGS_AND_SAVED	dialog text start, summary follows | wraps | import armory look data from Quality of Life
-SI_FURYSARMORY_QUALITY_OF_LIFE_NO_LONGER_DOES	dialog text end; menu path must match the settings names | wraps | import from Quality of Life
-SI_FURYSARMORY_BROUGHT_OVER_FROM_QUALITY_OF_LIFE	dialog title | one line, ~40 chars | import from Quality of Life
-SI_FURYSARMORY_IMPORT_FROM_QUALITY_OF_LIFE	settings button name and dialog title | ~30 chars (full width button) | import from Quality of Life
-SI_FURYSARMORY_NOTHING_TO_BRING_OVER_QUALITY_OF	dialog text | wraps | import from Quality of Life
-SI_FURYSARMORY_REPLACE_FURY_S_ARMORY_TOOLSET_S	confirm dialog text | wraps | import from Quality of Life
-SI_FURYSARMORY_NOT_BROUGHT_OVER_FROM_QUALITY_OF	settings description line | wraps | import from Quality of Life
-SI_FURYSARMORY_BROUGHT_OVER_FROM_QUALITY_OF_LIFE_ON	whole sentence: date .. period, settings description line; <<1>> A.Theme.Date(at) | wraps | import from Quality of Life
 SI_FURYSARMORY_LOOKS_NOW_GO_WITH_YOUR_VARIATIONS_1	dialog/chat text: count, its/their word (when moved == 1); <<1>> moved | wraps | armory look moved to variations
 SI_FURYSARMORY_LOOKS_NOW_GO_WITH_YOUR_VARIATIONS_1_2	dialog/chat text: count, its/their word (when not moved == 1); <<1>> moved | wraps | armory look moved to variations
 SI_FURYSARMORY_ALSO_GOT_ITS_GROUP_FINDER_ROLE	fragment appended to the moved looks text: count | wraps | variations, group finder role
@@ -953,15 +879,6 @@ SI_FURYSARMORY_SUMMON_MY_ARMORY_ASSISTANT	settings checkbox label and summary li
 SI_FURYSARMORY_WHEN_A_LOAD_WAITS_FOR_AN	LAM checkbox tooltip | wraps | armory assistant summon
 SI_FURYSARMORY_SUMMON_MY_BANKER_ASSISTANT	settings checkbox label and summary line | ~45 chars, wraps | banker assistant
 SI_FURYSARMORY_WHEN_THE_LOAD_CHECKLIST_S_GEAR	LAM checkbox tooltip | wraps | banker assistant summon
-SI_FURYSARMORY_EXTRAS_FOR_THE_GAME_S_OWN	LAM description | wraps, no limit | armory screen extras
-SI_FURYSARMORY_CURRENT_BUILD_ON_THE_ARMORY_SCREEN	LAM checkbox label | ~45 chars, wraps | armory screen extras
-SI_FURYSARMORY_SHOWS_CURRENT_BUILD_WITH_THE_ICON	LAM checkbox tooltip | wraps | armory screen extras
-SI_FURYSARMORY_LOCK_BUTTON_FOR_ARMORY_BUILDS	LAM checkbox label | ~45 chars | armory screen extras
-SI_FURYSARMORY_ADDS_A_LOCK_NEXT_TO_THE	LAM checkbox tooltip | wraps | armory build lock
-SI_FURYSARMORY_SORT_THE_ARMORY_BUILDS	LAM checkbox label | ~45 chars | armory screen extras
-SI_FURYSARMORY_ADDS_SORT_AT_THE_TOP_RIGHT	LAM checkbox tooltip | wraps | armory build sorting
-SI_FURYSARMORY_ADDS_SUGGEST_A_NAME_TO_THE	LAM checkbox tooltip (example names stay English codes) | wraps | armory build names
-SI_FURYSARMORY_COPIES_QUALITY_OF_LIFE_S_ARMORY	LAM button tooltip | wraps | import from addon Quality of Life
 SI_FURYSARMORY_ACCOUNT_SYNC_BUILDS	LAM header | one line, ~40 chars | builds from addon Account Sync
 SI_FURYSARMORY_FURY_S_ACCOUNT_SYNC_USED_TO	LAM description | wraps, no limit | builds from addon Account Sync
 SI_FURYSARMORY_BRINGS_ACCOUNT_SYNC_S_SAVED_BUILDS	LAM button tooltip | wraps | builds from addon Account Sync
@@ -1314,7 +1231,6 @@ SI_FURYSARMORY_SH_EXTRAS_GEAR	Start here step 10 line above the lock and mark sw
 SI_FURYSARMORY_SH_SHARE_TITLE	Start here step 11 title | ~45 chars | sharing, ESO-Hub import
 SI_FURYSARMORY_SH_SHARE_TEXT	Start here step 11 box; Share must match SI_FURYSARMORY_SHARE | wraps | shared builds
 SI_FURYSARMORY_SH_HUB_TEXT	Start here step 11 box; Addon Export is the English label on the ESO-Hub website, keep it | wraps | ESO-Hub import
-SI_FURYSARMORY_SH_DONE_STYLE	Start here last step pointer line | wraps | Armory style settings path
 SI_FURYSARMORY_EX_HEAD	Import from ESO-Hub window, label left of two drop-downs | short | example builds
 SI_FURYSARMORY_EX_CLASS_PREFIX	drop-down text before the class name | short, keep the space | class
 SI_FURYSARMORY_EX_CLASS_TIP	drop-down hover text | wraps | class
@@ -1329,3 +1245,5 @@ SI_FURYSARMORY_EX_TIP_ADAPTED	hover text | wraps | example healer build
 SI_FURYSARMORY_EX_NAME	variation name, <<1>> = class, <<2>> = role | ~40 chars | example build
 SI_FURYSARMORY_EX_NAME_SUB	variation name, <<1>> = class, <<2>> = role | ~50 chars | example build
 SI_FURYSARMORY_EX_SIDE	side panel, orange, under the variation name | wraps | example build
+SI_FURYSARMORY_STYLE_IN_QOL	Chat line | one line | /farmory styles or armorycheck typed; <<1>> is the command word, now /fqol <<1>>
+SI_FURYSARMORY_STYLE_GONE	Pop-up, once | wraps, blank line between paragraphs | Armory style moved back to Fury's Quality of Life; Minion search hint

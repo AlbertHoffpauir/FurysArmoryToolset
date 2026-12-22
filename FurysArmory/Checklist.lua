@@ -755,7 +755,7 @@ function A.RefreshChecklist(fast)
         -- on, one collectible at a time; the game refuses an assistant then. Wait until you have
         -- stepped away and those are done.
         elseif A.SV().autoBanker and finished and not A.IsLoading() and not SCENE_MANAGER:IsShowing("skills") and not IsUnitInCombat("player")
-            and (GetInteractionType() ~= INTERACTION_NONE or A.LookBusy() or A.StyleBusy()) then
+            and (GetInteractionType() ~= INTERACTION_NONE or A.LookBusy() or A.StyleBusyElsewhere()) then
             -- look again in a second (the checklist itself only looks every few seconds)
             if not bankerWait then
                 bankerWait = true

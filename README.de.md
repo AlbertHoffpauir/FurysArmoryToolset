@@ -259,18 +259,9 @@ Die Beispiel-Builds stammen aus den öffentlichen Guides von Hyperioxes (hyperio
 
 ## Arsenal-Stil
 
-Optional, aus, bis du es einschaltest. Extras für den eigenen Arsenal-Bildschirm des Spiels, jedes mit eigenem Schalter:
+Arsenal-Stil (dein Aussehen mit jeder Arsenal-Zusammenstellung gespeichert, und im Arsenal-Bildschirm des Spiels die aktuelle Zusammenstellung, eine Sperre, eine Sortierung und der Namensvorschlag) gehört zu [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html). Fury's Armory Toolset hatte vom 2026.12.16 bis 2026.12.22 eine eigene Kopie und hat sie nicht mehr. Wenn du es hier genutzt hast, gehen deine Einstellungen und gespeicherten Aussehen von selbst zurück zu Quality of Life, sobald beide Addons zum ersten Mal an sind. Suche in Minion nach Fury's Quality of Life.
 
-- **Aktuelle Zusammenstellung**: zeigt, welche Arsenal-Zusammenstellung du gerade trägst (oder UNK).
-- **Sperre**: Eine Zusammenstellung kann nicht aus Versehen überschrieben werden.
-- **Sortierung** für die Liste.
-- **Namen vorschlagen** beim Speichern.
-
-`/farmory armorycheck` sagt, warum eine Zusammenstellung als die getragene zählt oder nicht. `/farmory styles` listet die Looks auf.
-
-Das war früher in Fury's Quality of Life. Wenn Fury's Armory Toolset zum ersten Mal an ist, kommen diese Einstellungen von selbst herüber.
-
-Idee von [Armory Style Manager](https://www.esoui.com/downloads/info3949-ArmoryStyleManagerforUpdate44.html) von @CyberOnEso, @Dekakaruk und loosej. Der Code von Fury's Armory Toolset ist sein eigener.
+Mit beiden Addons an benennt der Namensvorschlag eine Basis weiter auf die Art von Armory Toolset, zum Beispiel „B3 Vamp Thief“.
 
 ## Du kommst von Fury's Account Sync?
 
@@ -287,7 +278,6 @@ Seine gespeicherten Zusammenstellungen kommen beim ersten Mal von selbst herübe
 - `/farmory backup` sichert dein Arsenal. `/farmory copy` und `/farmory copyfirst` zeigen die Sicherungen als Text.
 - `/farmory first` zeigt deine allererste Sicherung.
 - `/farmory fromarmory` macht Varianten aus deinen Arsenal-Zusammenstellungen.
-- `/farmory armorycheck` und `/farmory styles` sind für den Arsenal-Stil.
 - `/furyarmory` macht dasselbe, falls ein anderes Addon `/farmory` nutzt.
 
 **Taste:** Drücke Esc, klicke **Steuerung**, dann **Fury's Addons**. Unter **Fury's Armory Toolset** kannst du eine Taste zum Öffnen und Schließen des Fensters festlegen.

@@ -238,7 +238,6 @@ local function StepDone()
                 return table.concat(lines, "\n")
             end),
             Text(GetString(SI_FURYSARMORY_WANT_A_KEY_TO_OPEN_THE)),
-            Text(GetString(SI_FURYSARMORY_SH_DONE_STYLE)),
             { type = "button", name = GetString(SI_FURYSARMORY_OPEN_FURY_S_ARMORY_TOOLSET), width = "half", disabled = Off,
               tooltip = GetString(SI_FURYSARMORY_OPENS_THE_FURY_S_ARMORY_TOOLSET),
               func = function() walk:Hide() A.ToggleWindow() end },

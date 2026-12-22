@@ -259,18 +259,9 @@ Los builds de ejemplo vienen de las guías públicas de Hyperioxes (hyperioxes.c
 
 ## Estilo de armería
 
-Opcional, apagado hasta que lo enciendas. Extras para la pantalla de armería del propio juego, cada uno con su interruptor:
+Estilo de armería (tu aspecto guardado con cada arquetipo de armería y, en la pantalla de armería del juego, el arquetipo actual, un bloqueo, un orden y la sugerencia de nombre) está en [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html). Fury's Armory Toolset tuvo su propia copia del 2026.12.16 al 2026.12.22 y ya no la tiene. Si lo usabas aquí, tus ajustes y aspectos guardados vuelven solos a Quality of Life la primera vez que ambos addons estén activados. En Minion, busca Fury's Quality of Life.
 
-- **Arquetipo actual**: muestra qué arquetipo de armería llevas ahora (o UNK).
-- **Bloqueo**: un arquetipo no se puede sobrescribir por error.
-- **Orden** de la lista.
-- **Sugerir un nombre** al guardar.
-
-`/farmory armorycheck` dice por qué un arquetipo cuenta o no como el que llevas. `/farmory styles` lista los aspectos.
-
-Esto antes estaba en Fury's Quality of Life. La primera vez que Fury's Armory Toolset está encendido, esos ajustes pasan solos.
-
-Idea de [Armory Style Manager](https://www.esoui.com/downloads/info3949-ArmoryStyleManagerforUpdate44.html) de @CyberOnEso, @Dekakaruk y loosej. El código de Fury's Armory Toolset es propio.
+Con ambos addons activados, la sugerencia de nombre sigue nombrando una base al modo de Armory Toolset, por ejemplo «B3 Vamp Thief».
 
 ## ¿Vienes de Fury's Account Sync?
 
@@ -287,7 +278,6 @@ Sus arquetipos guardados pasan solos la primera vez, como arquetipos compartidos
 - `/farmory backup` copia tu armería. `/farmory copy` y `/farmory copyfirst` muestran las copias como texto.
 - `/farmory first` muestra tu primera copia de seguridad.
 - `/farmory fromarmory` crea variantes a partir de tus arquetipos de armería.
-- `/farmory armorycheck` y `/farmory styles` son para Estilo de armería.
 - `/furyarmory` hace lo mismo, por si otro addon usa `/farmory`.
 
 **Tecla:** pulsa Esc, haz clic en **Controles** y luego en **Fury's Addons**. Bajo **Fury's Armory Toolset** puedes poner una tecla para abrir y cerrar la ventana.
