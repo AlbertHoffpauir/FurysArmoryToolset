@@ -1194,6 +1194,7 @@ SI_FURYSARMORY_NEWBASE_STEP_ON = "You are on its base (<<1>>), but no armory slo
 SI_FURYSARMORY_NEWBASE_STEP_ON_FULL = "You are on its base (<<1>>), but no armory slot holds it yet. Save it as a new base in armory slot <<2>> (it holds a full build; you are asked first), and loading this variation later needs no 3,000 gold champion point respec.",
 SI_FURYSARMORY_NEWBASE_ASK_BASE = "Armory slot <<1>> holds the base <<2>>, which none of your variations use. Saving the new base <<3>> there overwrites it. Go on?",
 SI_FURYSARMORY_NEWBASE_ASK_PASSIVES = "Warning: the passives of <<1>> were never read, so the copy will not hold them. To keep them, cancel, load <<1>> at the armory once, then come back.",
+SI_FURYSARMORY_NO_PASSIVES_TIP = "Passives not read yet. This build was copied from an armory slot, and the game only tells which skills are on its bars. Load that build at the armory once and its passives are saved here by themselves.",
 SI_FURYSARMORY_NEWBASE_STEP_BASE = "No armory slot holds <<1>> yet. Save it as a new base in armory slot <<2>> (it holds a base none of your variations use; you are asked first), or visit the mundus stone below.",
 SI_FURYSARMORY_NEWBASE_STEP_ON_BASE = "You are on its base (<<1>>), but no armory slot holds it yet. Save it as a new base in armory slot <<2>> (it holds a base none of your variations use; you are asked first), and loading this variation later needs no 3,000 gold champion point respec.",
 SI_FURYSARMORY_SLOTS_LINE = "Armory slot <<1>> <<2>>: <<3>>, <<4>>, <<5>> skill points. <<6>>",

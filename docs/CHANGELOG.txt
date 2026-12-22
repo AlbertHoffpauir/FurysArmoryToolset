@@ -1,3 +1,6 @@
+2026.12.21.51
+- A build copied from an armory slot whose passives were never read now has a red name in the list. Its hover note and its details say why and what to do: load that build at the armory once.
+
 2026.12.21.49
 - The armory assistant Voko, Carnaval Weapondancer is found in every game language too.
 

@@ -104,7 +104,10 @@ local function SetupRow(row, data)
     nameLabel:SetText(zo_strformat(GetString(SI_FURYSARMORY_TEXT_2), tostring((data.kid and "      " or "")), tostring((data.same and "|t18:18:EsoUI/Art/Inventory/inventory_icon_equipped.dds|t " or "")), tostring(var.name), tostring((data.shared and not data.kid and (GetString(SI_FURYSARMORY_SHARED)) or "")), tostring((data.changed and (GetString(SI_FURYSARMORY_CHANGED)) or ""))))
     local dim = not data.sameBase or data.otherClass
     local fav = var.fav == true
-    nameLabel:SetColor((fav and FAV or (dim and T().MUTED or T().TEXT)):UnpackRGBA())
+    -- 2026.12.21.51 (Albert: "make the name red and when mouseover show the error"): a copy of an
+    -- armory build whose passives were never read
+    local unread = var.fromArmory and var.snap.partial
+    nameLabel:SetColor((unread and T().BAD or (fav and FAV or (dim and T().MUTED or T().TEXT))):UnpackRGBA())
     local star = row:GetNamedChild("Star")
     if fav then star:SetColor(1, 1, 1, 1) else star:SetColor(T().MUTED:UnpackRGBA()) end   -- the game's star is gold already
     star:SetAlpha(fav and 1 or 0.35)
@@ -310,6 +313,7 @@ local function ShowPicked()
             if parent then head = zo_strformat(GetString(SI_FURYSARMORY_BASED_ON_2), tostring(head), tostring(parent.name)) end
             head = head .. "\n"
         end
+        if var.fromArmory and var.snap.partial then head = head .. "|c" .. A.Theme.HEX.BAD .. GetString(SI_FURYSARMORY_NO_PASSIVES_TIP) .. "|r\n" end
         -- 2026.12.21.38: an example build still says it isn't kept up to date
         if var.example then head = head .. "|c" .. A.Theme.HEX.ORANGE .. GetString(SI_FURYSARMORY_EX_SIDE) .. "|r\n" end
         -- 2026.12.18.18: the variation's gear sets, then everything with their pieces on top
@@ -458,6 +462,9 @@ function A.RowEnter(row)
     local data = row.data
     if not data then return end
     local lines = { zo_strformat(GetString(SI_FURYSARMORY_BASE_4), tostring((AnyBase(data.var.snap) and (GetString(SI_FURYSARMORY_ANY_BASE_IT_GOES_ON_THE)) or A.BaseText(data.var.snap)))), zo_strformat(GetString(SI_FURYSARMORY_SAVED_4), tostring(T().DateTime(data.var.at))) }
+    if data.var.fromArmory and data.var.snap.partial then
+        table.insert(lines, 1, "|c" .. A.Theme.HEX.BAD .. GetString(SI_FURYSARMORY_NO_PASSIVES_TIP) .. "|r\n")
+    end
     if data.shared then lines[#lines + 1] = zo_strformat(GetString(SI_FURYSARMORY_SHARED_WITH_ALL_CHARACTERS_MADE_ON_3), tostring(A.ClassName(A.VarClass(data.var)))) end
     if data.otherClass then lines[#lines + 1] = GetString(SI_FURYSARMORY_ANOTHER_CLASS_IT_STILL_LOADS_CLASS) end
     if data.same then lines[#lines + 1] = GetString(SI_FURYSARMORY_YOU_HAVE_THIS_ON_NOW) end
