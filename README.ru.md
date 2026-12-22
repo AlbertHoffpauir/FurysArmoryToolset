@@ -318,10 +318,10 @@ Fury's Armory Toolset не основан на Wizard's Wardrobe или LarvalTe
 ## Ещё от Fury
 
 - [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html): приведите другие учётные записи на этом ПК в соответствие с основной: настройки, клавиши, настройки аддонов и сборки.
-- [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html): все персонажи на одной доске: ветки навыков, ремесло, исследования, ежедневные заказы, кошелёк и снаряжение.
+- [Fury's Character Toolset](https://www.esoui.com/downloads/info5078.html): все персонажи на одной доске: ветки навыков, ремесло, исследования, ежедневные заказы, кошелёк и снаряжение.
 - [Fury's Command Center](https://www.esoui.com/downloads/info5131.html): маленькая панель живых счётчиков из всех ваших аддонов Fury (заявки, предупреждения банка, заказы, место в сумке и другое) и одно окно с карточкой для каждого.
 - [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html): набор офицера: предупреждения банка, отчёты об участниках и неактивности, недельные итоги торговца, розыгрыши, записи на события и набор.
-- [Fury's Inventory Ledger](https://www.esoui.com/downloads/info5099.html): каждый ваш предмет в одном списке, по всем персонажам, банку и домам, с экспортом в Excel.
+- [Fury's Inventory Toolset](https://www.esoui.com/downloads/info5099.html): каждый ваш предмет в одном списке, по всем персонажам, банку и домам, с экспортом в Excel.
 - [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): мелкие удобства на каждый день: «Выбрать всё» при разборе, сигнал поклёвки с нужной наживкой, сигнал очереди и замок на всё надетое.
 - [Fury's Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html): для танков: предупреждение, когда цель не спровоцирована, список провокаций с таймерами, измеритель, страница со смягчением урона против пределов и полный разбор каждого боя, который можно сохранить.
 
