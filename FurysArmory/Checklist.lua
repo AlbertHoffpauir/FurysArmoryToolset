@@ -33,7 +33,13 @@ local bankerWait = false                     -- 2026.12.20.05: a recheck is alre
 local bankerCalled, bankerTries = false, 0   -- 2026.12.19.03 (Albert: "let's get it to auto summon the banker too")
 
 -- Your armory assistant (an assistant collectible that names the armory), or nil.
+-- 2026.12.21.48: by id first, so it is found in every game language (the name only says "armory"
+-- in English); the name check stays for assistants newer than this list.
+local ARMORY_HELPERS = { 9745, 10618, 11876 }   -- Ghrasharog, Zuqoth, Drinweth
 function A.ArmoryHelperOwned()
+    for _, id in ipairs(ARMORY_HELPERS) do
+        if IsCollectibleUnlocked(id) then return id end
+    end
     for i = 1, GetTotalCollectiblesByCategoryType(COLLECTIBLE_CATEGORY_TYPE_ASSISTANT) do
         local id = GetCollectibleIdFromType(COLLECTIBLE_CATEGORY_TYPE_ASSISTANT, i)
         if IsCollectibleUnlocked(id) then
@@ -528,8 +534,12 @@ local function Build()
     listBtn:SetHidden(true)
     craftBtn = T().Button("FurysArmoryChecklistCraft", win, GetString(SI_FURYSARMORY_CRAFT_BTN), function()
         if not (st and st.gearList) or craftedFor == targetId then return end
-        if (A.CraftMissing(st.gearList) or 0) > 0 then craftedFor = targetId end
-        craftBtn:SetHidden(true)
+        -- 2026.12.21.48: the quality is picked and the materials shown before anything is queued
+        local askId = targetId
+        A.CraftAsk(craftBtn, st.gearList, function(made)
+            if (made or 0) > 0 then craftedFor = askId end
+            A.RefreshChecklist(true)
+        end)
     end, GetString(SI_FURYSARMORY_CRAFT_TIP))
     craftBtn:SetWidth(220)
     craftBtn:SetHidden(true)
@@ -693,8 +703,9 @@ local function Draw()
         local fixes = A.EnchantFixes(var.snap)
         if #fixes > 0 then
             local ask = #fixes == 1 and GetString(SI_FURYSARMORY_ENCHANT_FIX_ASK_1) or zo_strformat(GetString(SI_FURYSARMORY_ENCHANT_FIX_ASK_N), #fixes)
+            local askId = targetId   -- 2026.12.21.48: the variation the question names, whatever is open at the click
             T().Confirm(GetString(SI_FURYSARMORY_ENCHANT_FIX_TITLE), ask .. "\n\n" .. A.EnchantFixText(fixes), GetString(SI_FURYSARMORY_ENCHANT_FIX_YES), function()
-                local v = A.Var(targetId) if v then A.FixEnchants(A.EnchantFixes(v.snap)) end
+                local v = A.Var(askId) if v then A.FixEnchants(A.EnchantFixes(v.snap)) end
             end)
         end
     end

@@ -800,27 +800,47 @@ end
 ------------------------------------------------------------------------------
 -- Starting, and the variation of what you had on
 ------------------------------------------------------------------------------
-local function Start()
+-- oneBase (2026.12.21.48, Save as a new base): an unfinished guide is put aside and comes back
+-- when this one base is done (s.resume), and no new "Before base setup" copy is made when a
+-- variation you saved already holds exactly what you have on.
+local function Start(oneBase)
     local c = A.Char()
+    local old = c.setup
     local s = { started = true, passDone = {}, passSkip = {} }
     c.setup = s
+    if oneBase and old then
+        if old.oneBase then s.resume = old.resume elseif old.started and not old.finished then s.resume = old end
+        if old.oneBase then old.resume = nil end
+    end
     A.BackupArmory(true)
     A.ArmoryToVariations()
-    -- what you have on now, every passive included
-    -- an earlier "Before base setup" is never replaced (a second run would overwrite it with a
-    -- character that has no points left): the new one gets a number
-    local name = GetString(SI_FURYSARMORY_SETUP_BEFORE_NAME)
-    local taken = {}
-    for _, var in pairs(c.vars) do taken[var.name] = true end
-    local try, n = name, 1
-    while taken[try] do
-        n = n + 1
-        try = name .. " " .. n
+    if oneBase then
+        local now = A.Capture()
+        for id, var in pairs(c.vars) do
+            local snap = var.snap
+            if snap and not snap.partial and not snap.hubGear and not snap.anyBase and #A.Changes(snap, now) == 0 then
+                s.beforeId = id
+                break
+            end
+        end
     end
-    local id = c.nextId
-    c.nextId = id + 1
-    c.vars[id] = { name = try, snap = A.Capture(), at = os.time(), keep = "bag" }
-    s.beforeId = id
+    if not s.beforeId then
+        -- what you have on now, every passive included
+        -- an earlier "Before base setup" is never replaced (a second run would overwrite it with a
+        -- character that has no points left): the new one gets a number
+        local name = GetString(SI_FURYSARMORY_SETUP_BEFORE_NAME)
+        local taken = {}
+        for _, var in pairs(c.vars) do taken[var.name] = true end
+        local try, n = name, 1
+        while taken[try] do
+            n = n + 1
+            try = name .. " " .. n
+        end
+        local id = c.nextId
+        c.nextId = id + 1
+        c.vars[id] = { name = try, snap = A.Capture(), at = os.time(), keep = "bag" }
+        s.beforeId = id
+    end
     -- a curse you carry that no armory build holds: its base comes first
     local live = GetPlayerCurseType()
     if live ~= CURSE_TYPE_NONE and not CurseSource(live) then
@@ -1057,6 +1077,27 @@ local function DrawPlan()
     })
 end
 
+-- 2026.12.21.48: one base made from the checklist is done: the guide it put aside comes back, with
+-- that base ticked when it was in its plan
+local function Finish(s)
+    s.finished = true
+    local old = s.resume
+    if not (s.oneBase and old) then return end
+    s.resume = nil
+    local made = s.plan and s.plan[1]
+    if made and made.made then
+        for _, base in ipairs(old.plan or {}) do
+            if base.curse == made.curse and A.BaseText(base) == A.BaseText(made) then
+                base.slot, base.made = made.slot, made.made
+            elseif base.slot == made.slot and not base.made then
+                base.slot = nil   -- its slot now holds the new base: left out, as a skipped base is
+            end
+        end
+        if old.early and old.early.slot == made.slot and not old.early.made then old.early = nil end
+    end
+    A.Char().setup = old
+end
+
 local function DrawDone()
     local s = S()
     header:SetText(GetString(SI_FURYSARMORY_SETUP_S_DONE))
@@ -1072,14 +1113,14 @@ local function DrawDone()
     -- 2026.12.21.05: one new base made from the load checklist: back to that load
     if s.oneBase and s.loadId and A.Var(s.loadId) then
         specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_NEWBASE_LOAD), tip = zo_strformat(GetString(SI_FURYSARMORY_NEWBASE_LOAD_TIP), A.Var(s.loadId).name),
-                              click = function() s.finished = true A.HideSetup() A.TryLoad(s.loadId) end }
+                              click = function() local loadId = s.loadId Finish(s) A.HideSetup() A.TryLoad(loadId) end }
     end
     if s.beforeId and A.Var(s.beforeId) then
         specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_SETUP_LOAD_BEFORE), tip = GetString(SI_FURYSARMORY_SETUP_LOAD_BEFORE_TIP),
                               click = function() A.Load(s.beforeId) end }
     end
     specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_SETUP_FINISH), tip = GetString(SI_FURYSARMORY_SETUP_FINISH_TIP),
-                          click = function() s.finished = true A.HideSetup() end }
+                          click = function() Finish(s) A.HideSetup() end }
     specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_SETUP_START_OVER), tip = GetString(SI_FURYSARMORY_SETUP_START_OVER_TIP),
                           click = function()
                               T().Confirm(GetString(SI_FURYSARMORY_SETUP_TITLE), GetString(SI_FURYSARMORY_SETUP_START_OVER_ASK), GetString(SI_FURYSARMORY_SETUP_START_OVER), function()
@@ -1275,7 +1316,7 @@ function A.SetupOneBase(curse, mundus, loadId)
     if not slot then return end
     local base = { curse = curse, mundus = mundus }
     local function Go()
-        Start()
+        Start(true)
         local s = S()
         -- one base only: no extra "your curse first" save into the same slot or for the same curse
         if s.early and (s.early.curse == curse or s.early.slot == slot) then s.early = nil end

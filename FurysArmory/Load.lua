@@ -298,7 +298,8 @@ local function FillSkills()
     if SKILLS_AND_ACTION_BAR_MANAGER:DoPendingChangesIncurCost() then cost = GetSkillRespecCost(mode) end
     if cost > 0 then
         job.short = true
-        A.Theme.Confirm(GetString(SI_FURYSARMORY_SKILL_RESPEC), zo_strformat(GetString(SI_FURYSARMORY_THIS_RESPEC_COSTS_GOLD_PAY_IT), LibFury.Num(cost)), GetString(SI_FURYSARMORY_PAY), Apply, function()
+        local mine = job   -- 2026.12.21.48: an answer that comes after this load was let go does nothing
+        A.Theme.Confirm(GetString(SI_FURYSARMORY_SKILL_RESPEC), zo_strformat(GetString(SI_FURYSARMORY_THIS_RESPEC_COSTS_GOLD_PAY_IT), LibFury.Num(cost)), GetString(SI_FURYSARMORY_PAY), function() if job == mine then Apply() end end, function()
             if SCENE_MANAGER:IsShowing("skills") then SCENE_MANAGER:Hide("skills") end
         end)
     else
@@ -497,11 +498,13 @@ local function OnAttributeRespecStart(_, _, paymentType)
     job.wait = "attrResult"
     Later(function()
         local d = Deltas(job.target)
-        local function Send() SendAttributePointAllocationRequest(paymentType, d[1], d[2], d[3]) end
+        local mine = job   -- 2026.12.21.48: an answer that comes after this load was let go does nothing
+        local function Send() if job == mine then SendAttributePointAllocationRequest(paymentType, d[1], d[2], d[3]) end end
         local cost = GetAttributeRespecGoldCost()
         if paymentType == RESPEC_PAYMENT_TYPE_GOLD and cost > 0 then
             A.Theme.Confirm(GetString(SI_FURYSARMORY_CHANGE_ATTRIBUTES), zo_strformat(GetString(SI_FURYSARMORY_THE_GAME_ASKS_GOLD_TO_MOVE), LibFury.Num(cost)),
                 GetString(SI_FURYSARMORY_PAY), Send, function()
+                    if job ~= mine then return end
                     Unlisten(EVENT_ATTRIBUTE_RESPEC_RESULT)
                     job.wait = nil
                     Note(GetString(SI_FURYSARMORY_ATTRIBUTES_NOT_CHANGED_YOU_KEPT_YOUR))
@@ -1173,6 +1176,9 @@ Next = function()
 end
 
 function A.IsLoading() return job ~= nil end
+-- 2026.12.21.48: how many loads have started this session (A.KeepArmoryFull asks)
+local loadCount = 0
+function A.LoadCount() return loadCount end
 
 -- A load that stopped half way (an error, a closed window) is let go a minute after its last
 -- step (2026.12.15.47: it used to count from the start, which could drop a slow load that was
@@ -1236,6 +1242,7 @@ function A.Load(id, skip, startGear)
         end
         steps = kept
     end
+    loadCount = loadCount + 1
     job = { steps = steps, stepNotes = {}, before = c.undo.snap, id = id ~= "undo" and id or nil, name = name, target = target, step = 0, notes = {}, did = {}, started = GetFrameTimeSeconds(), skip = skip,
             linePicks = id ~= "undo" and A.linePicks and A.linePicks[id] or nil }
     -- Gear storage (2026.12.15.35): what may go back into the bank is the gear of the variation
@@ -1264,6 +1271,7 @@ function A.LoadGear(id)
     if not var then return end
     -- an imported variation picks its pieces again first, so a piece just made or crafted is found
     if var.snap and var.snap.hubGear then A.HubResolve(var.snap) end
+    loadCount = loadCount + 1
     job = { gearOnly = true, steps = { "gear" }, stepNotes = {}, before = A.Capture(), id = id, name = var.name, target = A.VarSnap(var), step = 0,
             notes = {}, did = {}, started = GetFrameTimeSeconds(), back = (c.pending and c.pending.back) or {} }
     Next()
@@ -1276,6 +1284,7 @@ function A.WearGear(gear, name, back)
     DropStale()
     if job then A.Msg(zo_strformat(GetString(SI_FURYSARMORY_STILL_LOADING_2), tostring(job.name))) return end
     if IsUnitInCombat("player") then A.Msg(GetString(SI_FURYSARMORY_CHANGE_GEAR_AFTER_THE_FIGHT)) return end
+    loadCount = loadCount + 1
     job = { gearOnly = true, steps = { "gear" }, stepNotes = {}, before = A.Capture(), name = name, target = { gear = gear }, step = 0,
             wear = { gear = gear, name = name }, notes = {}, did = {}, started = GetFrameTimeSeconds(), back = back or {} }
     Next()

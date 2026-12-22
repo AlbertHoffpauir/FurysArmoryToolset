@@ -98,15 +98,30 @@ local function FindGlyph(bag, slot, g)
 end
 
 -- Where a glyph for this enchant is: "bag", "bank" or nil.
-local function GlyphWhere(kind)
+-- 2026.12.21.48: minCP = the piece's champion rank; a glyph below it doesn't count (FindGlyph never
+-- uses one, so it used to stop the right glyph from being made)
+local function GlyphWhere(kind, minCP)
     local id = GLYPH[kind]
     for _, bag in ipairs({ BAG_BACKPACK, BAG_BANK, BAG_SUBSCRIBER_BANK }) do
         for slot = 0, GetBagSize(bag) - 1 do
             local link = GetItemLink(bag, slot)
-            if link ~= "" and GetItemLinkItemId(link) == id then return bag == BAG_BACKPACK and "bag" or "bank" end
+            if link ~= "" and GetItemLinkItemId(link) == id then
+                local _, glyphCP = GetItemLinkGlyphMinLevels(link)
+                if (glyphCP or 0) >= (minCP or 0) then return bag == BAG_BACKPACK and "bag" or "bank" end
+            end
         end
     end
     return nil
+end
+
+-- 2026.12.21.48: is the piece anywhere a glyph can reach it again (worn, bag, bank)?
+local function PieceKept(u)
+    for _, bag in ipairs({ BAG_WORN, BAG_BACKPACK, BAG_BANK, BAG_SUBSCRIBER_BANK }) do
+        for slot = 0, GetBagSize(bag) - 1 do
+            if GetItemLink(bag, slot) ~= "" and Id64ToString(GetItemUniqueId(bag, slot)) == u then return true end
+        end
+    end
+    return false
 end
 
 local llc, queued = nil, {}
@@ -131,15 +146,21 @@ local function Crafter()
 end
 
 -- Glyphs that no bag holds: made at the next enchanting table (LibLazyCrafting, when installed).
+local bankTold = {}   -- 2026.12.21.48: pieces whose glyph in the bank was named this session
 local function QueueGlyphs(list)
     local made = 0
     for _, g in ipairs(list) do
-        if not queued[g.u] and not GlyphWhere(g.k) then
-            local bag, slot = FindByUid(g.u)
-            local crafter = bag and Crafter()
+        local bag, slot = FindByUid(g.u)
+        local link = bag and GetItemLink(bag, slot)
+        local cp = link and GetItemLinkRequiredChampionPoints(link) or 0
+        local where = bag and GlyphWhere(g.k, cp)
+        if where == "bank" and not bankTold[g.u] then
+            bankTold[g.u] = true
+            A.Msg(zo_strformat(GetString(SI_FURYSARMORY_TM_GLYPH_BANK_MSG), KindName(g.k), Clean(GetItemLinkName(link))))
+        end
+        if bag and not queued[g.u] and not where then
+            local crafter = Crafter()
             if crafter then
-                local link = GetItemLink(bag, slot)
-                local cp = GetItemLinkRequiredChampionPoints(link)
                 local isCP = cp > 0
                 local level = LibLazyCrafting.closestGlyphLevel(isCP, isCP and cp or GetItemLinkRequiredLevel(link))
                 crafter:CraftEnchantingGlyphDesiredResult(isCP, level, GLYPH[g.k], g.q, true, "FurysArmory" .. g.u, 1)
@@ -187,7 +208,10 @@ function A.GlyphRun()
     for i = #list, 1, -1 do
         local g = list[i]
         local bag, slot = FindByUid(g.u)
-        if bag then
+        if not bag and not PieceKept(g.u) then
+            -- 2026.12.21.48: sold, deconstructed or given away: it no longer waits for a glyph
+            table.remove(list, i)
+        elseif bag then
             if A.EnchantKind(GetItemLinkFinalEnchantId(GetItemLink(bag, slot))) == g.k then
                 table.remove(list, i)
             else
@@ -399,13 +423,61 @@ SendNextPiece = function()
     SaveCraftLeft()
 end
 
-function A.CraftMissing(rows)
+-- 2026.12.21.48 (Albert: ask which quality and show the materials first): the improvement
+-- materials the craftable rows take at quality q, summed per material, and how many pieces.
+local function CraftMats(rows, q)
+    local need, order, n = {}, {}, 0
+    for _, r in ipairs(rows or {}) do
+        local station = nil
+        if r.missing and IsCraftedSet(r.d) then station = CraftPattern(r.d) end
+        if station then
+            n = n + 1
+            for step = ITEM_FUNCTIONAL_QUALITY_NORMAL, q - 1 do
+                local key = station .. ":" .. step
+                if not need[key] then
+                    local name, _, have = GetSmithingImprovementItemInfo(station, step)
+                    need[key] = { name = Clean(name), count = 0, have = have }
+                    order[#order + 1] = need[key]
+                end
+                need[key].count = need[key].count + GetSmithingGuaranteedImprovementItemAmount(station, step)
+            end
+        end
+    end
+    return order, n
+end
+
+-- The Craft missing pieces button: a menu of qualities, then one question that lists the
+-- improvement materials; nothing is queued before the click on it. done(made) runs after.
+function A.CraftAsk(anchor, rows, done)
+    if not Crafter() or A.CraftPending() > 0 then return end
+    local function Ask(q)
+        local mats, n = CraftMats(rows, q)
+        if n == 0 then return end
+        local parts = {}
+        for _, m in ipairs(mats) do
+            parts[#parts + 1] = zo_strformat(GetString(SI_FURYSARMORY_CRAFT_MAT), m.count, m.name, m.have)
+        end
+        local text = zo_strformat(GetString(SI_FURYSARMORY_CRAFT_ASK), n, Clean(GetString("SI_ITEMQUALITY", q)),
+            #parts > 0 and table.concat(parts, ", ") or GetString(SI_FURYSARMORY_NONE))
+        A.Theme.Confirm(GetString(SI_FURYSARMORY_CRAFT_BTN), text, GetString(SI_FURYSARMORY_CRAFT_BTN), function()
+            local made = A.CraftMissing(rows, q)
+            if done then done(made) end
+        end)
+    end
+    ClearMenu()
+    for q = ITEM_FUNCTIONAL_QUALITY_LEGENDARY, ITEM_FUNCTIONAL_QUALITY_NORMAL, -1 do
+        AddMenuItem(Clean(GetString("SI_ITEMQUALITY", q)), function() Ask(q) end)
+    end
+    ShowMenu(anchor)
+end
+
+function A.CraftMissing(rows, quality)
     if not Crafter() or A.CraftPending() > 0 then return 0 end
     for _, r in ipairs(rows or {}) do
         local station, pattern = nil, nil
         if r.missing and IsCraftedSet(r.d) then station, pattern = CraftPattern(r.d) end
         if station then
-            craftList[#craftList + 1] = { d = r.d, station = station, pattern = pattern, quality = r.q or ITEM_FUNCTIONAL_QUALITY_LEGENDARY }
+            craftList[#craftList + 1] = { d = r.d, station = station, pattern = pattern, quality = quality or r.q or ITEM_FUNCTIONAL_QUALITY_LEGENDARY }
         end
     end
     local made = #craftList
@@ -733,14 +805,14 @@ local function Draw_()
             local link = row.item and row.item.link
             if o.kind == "rebuild" then link = GetItemSetCollectionPieceItemLink(o.piece, LINK_STYLE_DEFAULT, row.d.tr) end
             local has = A.EnchantKind(GetItemLinkFinalEnchantId(link))
-            if has ~= want then enchants[#enchants + 1] = { row = row, has = has, want = want } end
+            if has ~= want then enchants[#enchants + 1] = { row = row, has = has, want = want, cp = GetItemLinkRequiredChampionPoints(link) } end
         end
     end
     if #enchants > 0 then
         Head(GetString(SI_FURYSARMORY_TM_GROUP_ENCHANT))
         for _, e in ipairs(enchants) do
             local i = Left(e.row.name, zo_strformat(GetString(SI_FURYSARMORY_DIFF_HAS_WANTS), e.has and KindName(e.has) or GetString(SI_FURYSARMORY_NONE), KindName(e.want)))
-            local where = GlyphWhere(e.want)
+            local where = GlyphWhere(e.want, e.cp)
             local text = where == "bag" and GetString(SI_FURYSARMORY_TM_GLYPH_BAG) or (where == "bank" and GetString(SI_FURYSARMORY_TM_GLYPH_BANK)
                 or (LibLazyCrafting and GetString(SI_FURYSARMORY_TM_GLYPH_MAKE) or GetString(SI_FURYSARMORY_TM_GLYPH_HAND)))
             local w = Ctl("why", i)

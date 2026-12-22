@@ -1,3 +1,12 @@
+2026.12.21.48
+- Fixed: after an armory slot loaded, its "From armory" copy could pick up the champion points and gear of the build that loaded right after it. The copy is now only taken when no load has started.
+- Save as a new base (load checklist) no longer restarts a Set up my bases guide you had not finished: that guide comes back, with the new base ticked, when the one base is done. No extra "Before base setup" copy is made when a variation you saved already holds what you have on.
+- Craft missing pieces now asks first: pick the quality from a menu, then one question lists the improvement materials it takes and how many you have. Nothing is queued before you confirm.
+- Glyphs: a glyph below the piece's level no longer stops the right one from being made. A fitting glyph in your bank is named in chat. A piece you sold or deconstructed no longer waits for a glyph forever.
+- The armory assistant is found in every game language (it was only found in English).
+- A gold-cost question answered after its load was let go does nothing, in place of an error. The wrong-enchant question acts on the build it names.
+- Nine texts nothing used are gone from all seven language files.
+
 2026.12.21.46
 - Big numbers use the grouping mark of your game language (12,345 in English, 12.345 in German).
 
