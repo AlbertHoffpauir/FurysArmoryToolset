@@ -42,11 +42,11 @@ local GAP_MS = 250         -- pause between two collectibles
 
 -- The kinds of collectibles saved: { game constant name, words }.
 local KIND_NAMES = {
-    { "COSTUME", GetString(FURYSARMORY_KIND_COSTUME) }, { "HAT", GetString(FURYSARMORY_KIND_HAT) }, { "HAIR", GetString(FURYSARMORY_KIND_HAIR) }, { "SKIN", GetString(FURYSARMORY_KIND_SKIN) },
-    { "POLYMORPH", GetString(FURYSARMORY_KIND_POLYMORPH) }, { "HEAD_MARKING", GetString(LIBFURY_W_HEAD_MARKINGS) }, { "BODY_MARKING", GetString(LIBFURY_W_BODY_MARKINGS) },
-    { "FACIAL_HAIR_HORNS", GetString(LIBFURY_W_FACIAL_HAIR_OR_HORNS) }, { "FACIAL_ACCESSORY", GetString(FURYSARMORY_MAJOR_ADORNMENT) },
-    { "PIERCING_JEWELRY", GetString(FURYSARMORY_MINOR_ADORNMENT) }, { "PERSONALITY", GetString(FURYSARMORY_KIND_PERSONALITY) },
-    { "MOUNT", GetString(FURYSARMORY_KIND_MOUNT) }, { "VANITY_PET", GetString(FURYSARMORY_KIND_PET) },
+    { "COSTUME", GetString(SI_FURYSARMORY_KIND_COSTUME) }, { "HAT", GetString(SI_FURYSARMORY_KIND_HAT) }, { "HAIR", GetString(SI_FURYSARMORY_KIND_HAIR) }, { "SKIN", GetString(SI_FURYSARMORY_KIND_SKIN) },
+    { "POLYMORPH", GetString(SI_FURYSARMORY_KIND_POLYMORPH) }, { "HEAD_MARKING", GetString(SI_LIBFURY_W_HEAD_MARKINGS) }, { "BODY_MARKING", GetString(SI_LIBFURY_W_BODY_MARKINGS) },
+    { "FACIAL_HAIR_HORNS", GetString(SI_LIBFURY_W_FACIAL_HAIR_OR_HORNS) }, { "FACIAL_ACCESSORY", GetString(SI_FURYSARMORY_MAJOR_ADORNMENT) },
+    { "PIERCING_JEWELRY", GetString(SI_FURYSARMORY_MINOR_ADORNMENT) }, { "PERSONALITY", GetString(SI_FURYSARMORY_KIND_PERSONALITY) },
+    { "MOUNT", GetString(SI_FURYSARMORY_KIND_MOUNT) }, { "VANITY_PET", GetString(SI_FURYSARMORY_KIND_PET) },
 }
 local KINDS = {}
 for _, kind in ipairs(KIND_NAMES) do
@@ -147,7 +147,7 @@ end
 
 local function BuildName(buildIndex)
     local name = GetArmoryBuildName(buildIndex)
-    if name == nil or name == "" then return zo_strformat(GetString(FURYSARMORY_BUILD_3), tostring(buildIndex)) end
+    if name == nil or name == "" then return zo_strformat(GetString(SI_FURYSARMORY_BUILD_3), tostring(buildIndex)) end
     return name
 end
 
@@ -203,9 +203,9 @@ local function IsWearing(buildIndex)
             local saved = GetArmoryBuildSlotBoundId(buildIndex, slot, bar)
             local now = GetSlotBoundId(slot, bar)
             if not SameSkill(saved, now) then
-                local where = ((barNumber == 1) and zo_strformat(GetString(FURYSARMORY_FRONT_BAR_SLOT), tostring((slot - ACTION_BAR_FIRST_NORMAL_SLOT_INDEX))) or zo_strformat(GetString(FURYSARMORY_BACK_BAR_SLOT), tostring((slot - ACTION_BAR_FIRST_NORMAL_SLOT_INDEX))))
-                if slot == ACTION_BAR_ULTIMATE_SLOT_INDEX + 1 then where = ((barNumber == 1) and GetString(FURYSARMORY_FRONT_BAR_ULTIMATE) or GetString(FURYSARMORY_BACK_BAR_ULTIMATE)) end
-                return false, zo_strformat(GetString(FURYSARMORY_THE_BUILD_HAS_YOU_HAVE), tostring(where), tostring(SkillWords(saved)), tostring(SkillWords(now)))
+                local where = ((barNumber == 1) and zo_strformat(GetString(SI_FURYSARMORY_FRONT_BAR_SLOT), tostring((slot - ACTION_BAR_FIRST_NORMAL_SLOT_INDEX))) or zo_strformat(GetString(SI_FURYSARMORY_BACK_BAR_SLOT), tostring((slot - ACTION_BAR_FIRST_NORMAL_SLOT_INDEX))))
+                if slot == ACTION_BAR_ULTIMATE_SLOT_INDEX + 1 then where = ((barNumber == 1) and GetString(SI_FURYSARMORY_FRONT_BAR_ULTIMATE) or GetString(SI_FURYSARMORY_BACK_BAR_ULTIMATE)) end
+                return false, zo_strformat(GetString(SI_FURYSARMORY_THE_BUILD_HAS_YOU_HAVE), tostring(where), tostring(SkillWords(saved)), tostring(SkillWords(now)))
             end
         end
     end
@@ -214,14 +214,14 @@ local function IsWearing(buildIndex)
         local slotWords = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", equipSlot))   -- English lower-cases it in the text (<<z:1>>)
         if state == ARMORY_BUILD_EQUIP_SLOT_STATE_VALID then
             if bagId ~= BAG_WORN then
-                return false, zo_strformat(GetString(FURYSARMORY_THE_BUILDS_PIECE_IS_NOT_WORN_IT), tostring(slotWords))
+                return false, zo_strformat(GetString(SI_FURYSARMORY_THE_BUILDS_PIECE_IS_NOT_WORN_IT), tostring(slotWords))
             elseif slotIndex ~= equipSlot and slotIndex ~= OTHER_RING[equipSlot] then
-                return false, zo_strformat(GetString(FURYSARMORY_THE_BUILDS_PIECE_IS_WORN_IN_ANOTHER), tostring(slotWords))
+                return false, zo_strformat(GetString(SI_FURYSARMORY_THE_BUILDS_PIECE_IS_WORN_IN_ANOTHER), tostring(slotWords))
             end
         elseif state == ARMORY_BUILD_EQUIP_SLOT_STATE_EMPTY then
-            if HasItemInSlot(BAG_WORN, equipSlot) then return false, zo_strformat(GetString(FURYSARMORY_EMPTY_IN_THE_BUILD_YOU_WEAR_SOMETHING), tostring(slotWords)) end
+            if HasItemInSlot(BAG_WORN, equipSlot) then return false, zo_strformat(GetString(SI_FURYSARMORY_EMPTY_IN_THE_BUILD_YOU_WEAR_SOMETHING), tostring(slotWords)) end
         else
-            return false, zo_strformat(GetString(FURYSARMORY_THE_BUILDS_PIECE_IS_MISSING_OR_OUT), tostring(slotWords))
+            return false, zo_strformat(GetString(SI_FURYSARMORY_THE_BUILDS_PIECE_IS_MISSING_OR_OUT), tostring(slotWords))
         end
     end
     return true
@@ -232,13 +232,13 @@ end
 function A.StyleCheck()
     local numBuilds = GetNumUnlockedArmoryBuilds()
     if numBuilds == 0 then
-        A.Msg(GetString(FURYSARMORY_THIS_CHARACTER_HAS_NO_ARMORY_BUILDS))
+        A.Msg(GetString(SI_FURYSARMORY_THIS_CHARACTER_HAS_NO_ARMORY_BUILDS))
         return
     end
     for buildIndex = 1, numBuilds do
         local ok, why = IsWearing(buildIndex)
         if ok then
-            A.Msg(zo_strformat(GetString(FURYSARMORY_MATCHES_WHAT_YOU_HAVE_ON_2), tostring(BuildName(buildIndex))))
+            A.Msg(zo_strformat(GetString(SI_FURYSARMORY_MATCHES_WHAT_YOU_HAVE_ON_2), tostring(BuildName(buildIndex))))
         else
             A.Msg(BuildName(buildIndex) .. ": " .. why .. ".")
         end
@@ -269,9 +269,9 @@ local function RefreshLoaded()
     local text
     if buildIndex then
         local icon = ZO_ARMORY_MANAGER:GetBuildIcon(GetArmoryBuildIconIndex(buildIndex))
-        text = GetString(FURYSARMORY_CURRENT_BUILD) .. zo_iconFormat(icon, 24, 24) .. " " .. BuildName(buildIndex)
+        text = GetString(SI_FURYSARMORY_CURRENT_BUILD) .. zo_iconFormat(icon, 24, 24) .. " " .. BuildName(buildIndex)
     else
-        text = GetString(LIBFURY_W_CURRENT_BUILD_UNK)
+        text = GetString(SI_LIBFURY_W_CURRENT_BUILD_UNK)
     end
     loadedLabel:SetText(text)
     loadedLabel:SetHidden(false)
@@ -292,7 +292,7 @@ local function MakeLoaded()
         loadedLabel:SetAnchor(TOPLEFT, window, TOPLEFT, 0, 38)
     end
     loadedLabel:SetMouseEnabled(true)
-    A.Theme.Tip(loadedLabel, GetString(FURYSARMORY_FURY_S_ARMORY_TOOLSET_THE_ARMORY))
+    A.Theme.Tip(loadedLabel, GetString(SI_FURYSARMORY_FURY_S_ARMORY_TOOLSET_THE_ARMORY))
 end
 
 local function OnArmoryShown(_, newState)
@@ -341,14 +341,14 @@ local function OnSaved(_, result, buildIndex)
         for _, id in pairs(look.styles) do
             if id ~= 0 then k = k + 1 end
         end
-        styles = string.format(GetString(FURYSARMORY_SKILL_STYLE_3), k, k == 1 and "" or GetString(FURYSARMORY_PLURAL_S))
+        styles = string.format(GetString(SI_FURYSARMORY_SKILL_STYLE_3), k, k == 1 and "" or GetString(SI_FURYSARMORY_PLURAL_S))
     end
-    A.Theme.Chat(string.format(GetString(FURYSARMORY_SAVED_YOUR_LOOK_WITH_COLLECTIBLES), BuildName(buildIndex), n,
-        look.title and (look.title ~= "" and (zo_strformat(GetString(FURYSARMORY_TITLE_4), tostring(look.title))) or GetString(FURYSARMORY_NO_TITLE)) or "",
-        look.role and (GetString(LIBFURY_W_GROUP_ROLE_2)) or "", styles), "style", "minor")
+    A.Theme.Chat(string.format(GetString(SI_FURYSARMORY_SAVED_YOUR_LOOK_WITH_COLLECTIBLES), BuildName(buildIndex), n,
+        look.title and (look.title ~= "" and (zo_strformat(GetString(SI_FURYSARMORY_TITLE_4), tostring(look.title))) or GetString(SI_FURYSARMORY_NO_TITLE)) or "",
+        look.role and (GetString(SI_LIBFURY_W_GROUP_ROLE_2)) or "", styles), "style", "minor")
     if kept then
-        A.Theme.Chat(string.format(GetString(FURYSARMORY_THE_GAME_HIDES_HERE_BUT_IT),
-            table.concat(kept, GetString(FURYSARMORY_AND))), "style", "minor")
+        A.Theme.Chat(string.format(GetString(SI_FURYSARMORY_THE_GAME_HIDES_HERE_BUT_IT),
+            table.concat(kept, GetString(SI_FURYSARMORY_AND))), "style", "minor")
     end
 end
 
@@ -387,7 +387,7 @@ local function IsLocked(buildIndex)
 end
 
 local function LockedText(buildIndex)
-    return zo_strformat(GetString(FURYSARMORY_IS_LOCKED_SO_IT_CANT_BE_SAVED), tostring(BuildName(buildIndex)))
+    return zo_strformat(GetString(SI_FURYSARMORY_IS_LOCKED_SO_IT_CANT_BE_SAVED), tostring(BuildName(buildIndex)))
 end
 
 -- What one build keeps, as { icon, tip } in the order of KINDS, plus the title text.
@@ -403,11 +403,11 @@ local function LookIcons(look)
             icons[#icons + 1] = { icon = GetCollectibleIcon(id), tip = zo_strformat("<<C:1>>: <<2>>", kind.words, name) }
         elseif random then
             icons[#icons + 1] = { icon = RANDOM_MOUNT_ICONS[look.randomMount],
-                tip = GetString(FURYSARMORY_MOUNT) .. GetString("SI_RANDOMMOUNTTYPE", look.randomMount) }
+                tip = GetString(SI_FURYSARMORY_MOUNT) .. GetString("SI_RANDOMMOUNTTYPE", look.randomMount) }
         end
     end
     if look.role and ZO_GetKeyboardRoleIcon(look.role) then
-        icons[#icons + 1] = { icon = ZO_GetKeyboardRoleIcon(look.role), tip = GetString(FURYSARMORY_GROUP_FINDER_ROLE) .. GetString("SI_LFGROLE", look.role) }
+        icons[#icons + 1] = { icon = ZO_GetKeyboardRoleIcon(look.role), tip = GetString(SI_FURYSARMORY_GROUP_FINDER_ROLE) .. GetString("SI_LFGROLE", look.role) }
     end
     -- skill styles: one icon (the first style's own icon), its tip lists them all
     if look.styles then
@@ -424,10 +424,10 @@ local function LookIcons(look)
         table.sort(names)
         local tip
         if #names > 0 then
-            tip = GetString(FURYSARMORY_SKILL_STYLES_2) .. table.concat(names, ", ")
-            if none > 0 then tip = tip .. string.format(GetString(FURYSARMORY_OTHER_SKILL_WITHOUT_A_STYLE), none, none == 1 and "" or GetString(FURYSARMORY_PLURAL_S)) end
+            tip = GetString(SI_FURYSARMORY_SKILL_STYLES_2) .. table.concat(names, ", ")
+            if none > 0 then tip = tip .. string.format(GetString(SI_FURYSARMORY_OTHER_SKILL_WITHOUT_A_STYLE), none, none == 1 and "" or GetString(SI_FURYSARMORY_PLURAL_S)) end
         else
-            tip = GetString(FURYSARMORY_SKILL_STYLES_SAVED_NONE_OF_THE)
+            tip = GetString(SI_FURYSARMORY_SKILL_STYLES_SAVED_NONE_OF_THE)
         end
         icons[#icons + 1] = { icon = icon or SKILL_STYLES_ICON, tip = tip }
     end
@@ -480,9 +480,9 @@ local function MakeParts(control)
     end)
     p.lockTip = function()
         if IsLocked(p.buildIndex) then
-            return GetString(FURYSARMORY_FURY_S_ARMORY_TOOLSET_THIS_BUILD)
+            return GetString(SI_FURYSARMORY_FURY_S_ARMORY_TOOLSET_THIS_BUILD)
         end
-        return GetString(FURYSARMORY_FURY_S_ARMORY_TOOLSET_LOCK_THIS)
+        return GetString(SI_FURYSARMORY_FURY_S_ARMORY_TOOLSET_LOCK_THIS)
     end
     A.Theme.Tip(p.lock, p.lockTip)
 
@@ -497,9 +497,9 @@ local function MakeParts(control)
     p.none:SetFont(A.Theme.Font(LibFury.FONT_16))
     p.none:SetColor(ZO_DISABLED_TEXT:UnpackRGBA())
     p.none:SetMouseEnabled(true)
-    p.none:SetText(GetString(FURYSARMORY_NO_LOOK_SAVED_YET))
+    p.none:SetText(GetString(SI_FURYSARMORY_NO_LOOK_SAVED_YET))
     p.none:SetAnchor(RIGHT, header, RIGHT, -RightReserve(), 0)
-    A.Theme.Tip(p.none, GetString(FURYSARMORY_FURY_S_ARMORY_TOOLSET_THIS_BUILD_2))
+    A.Theme.Tip(p.none, GetString(SI_FURYSARMORY_FURY_S_ARMORY_TOOLSET_THIS_BUILD_2))
 
     parts[control] = p
     return p
@@ -536,16 +536,16 @@ RefreshEntry = function(control)
     p.none:ClearAnchors()
     p.none:SetAnchor(RIGHT, p.header, RIGHT, -RightReserve(), 0)
     if not look then
-        p.none:SetText(GetString(FURYSARMORY_NO_LOOK_SAVED_YET))
+        p.none:SetText(GetString(SI_FURYSARMORY_NO_LOOK_SAVED_YET))
         p.none:SetHidden(false)
         return
     end
     -- the title isn't drawn (it would crowd the header); it is named in every icon's tip
-    local head = GetString(FURYSARMORY_SAVED_WITH_THIS_BUILD)
-    if look.title and look.title ~= "" then head = zo_strformat(GetString(FURYSARMORY_SAVED_WITH_THIS_BUILD_TITLE_2), tostring(look.title)) end
+    local head = GetString(SI_FURYSARMORY_SAVED_WITH_THIS_BUILD)
+    if look.title and look.title ~= "" then head = zo_strformat(GetString(SI_FURYSARMORY_SAVED_WITH_THIS_BUILD_TITLE_2), tostring(look.title)) end
     local list = LookIcons(look)
     if #list == 0 then
-        p.none:SetText(GetString(FURYSARMORY_LOOK_SAVED_NOTHING_OUT))
+        p.none:SetText(GetString(SI_FURYSARMORY_LOOK_SAVED_NOTHING_OUT))
         p.none:SetHidden(false)
         return
     end
@@ -577,7 +577,7 @@ RefreshEntry = function(control)
         p.more:ClearAnchors()
         p.more:SetAnchor(RIGHT, p.header, RIGHT, -right, 0)
         p.more:SetText("+" .. (#list - shown))
-        p.more.fqolTip = GetString(FURYSARMORY_ALSO_SAVED_WITH_THIS_BUILD) .. table.concat(rest, "\n")
+        p.more.fqolTip = GetString(SI_FURYSARMORY_ALSO_SAVED_WITH_THIS_BUILD) .. table.concat(rest, "\n")
         p.more:SetHidden(false)
         nextTo = p.more
     end
@@ -610,12 +610,12 @@ end
 -- build holds stay as the game has them.
 ------------------------------------------------------------------------------
 local SORTS = {
-    { key = "game",   words = GetString(LIBFURY_W_GAME_ORDER),          tip = GetString(FURYSARMORY_THE_GAME_S_OWN_ORDER_BUILD) },
-    { key = "name",   words = GetString(LIBFURY_W_NAME_A_TO_Z),         tip = GetString(FURYSARMORY_BY_THE_BUILD_S_NAME_A) },
-    { key = "made",   words = GetString(LIBFURY_W_FIRST_SAVED),         tip = GetString(FURYSARMORY_OLDEST_FIRST_BY_THE_FIRST_TIME) },
-    { key = "saved",  words = GetString(LIBFURY_W_LAST_SAVED),          tip = GetString(FURYSARMORY_NEWEST_FIRST_BY_THE_LAST_TIME) },
-    { key = "loaded", words = GetString(LIBFURY_W_LAST_LOADED),         tip = GetString(FURYSARMORY_NEWEST_FIRST_BY_THE_LAST_TIME_2) },
-    { key = "role",   words = GetString(LIBFURY_W_GROUP_ROLE),          tip = GetString(FURYSARMORY_TANK_THEN_HEALER_THEN_DAMAGE_THE) },
+    { key = "game",   words = GetString(SI_LIBFURY_W_GAME_ORDER),          tip = GetString(SI_FURYSARMORY_THE_GAME_S_OWN_ORDER_BUILD) },
+    { key = "name",   words = GetString(SI_LIBFURY_W_NAME_A_TO_Z),         tip = GetString(SI_FURYSARMORY_BY_THE_BUILD_S_NAME_A) },
+    { key = "made",   words = GetString(SI_LIBFURY_W_FIRST_SAVED),         tip = GetString(SI_FURYSARMORY_OLDEST_FIRST_BY_THE_FIRST_TIME) },
+    { key = "saved",  words = GetString(SI_LIBFURY_W_LAST_SAVED),          tip = GetString(SI_FURYSARMORY_NEWEST_FIRST_BY_THE_LAST_TIME) },
+    { key = "loaded", words = GetString(SI_LIBFURY_W_LAST_LOADED),         tip = GetString(SI_FURYSARMORY_NEWEST_FIRST_BY_THE_LAST_TIME_2) },
+    { key = "role",   words = GetString(SI_LIBFURY_W_GROUP_ROLE),          tip = GetString(SI_FURYSARMORY_TANK_THEN_HEALER_THEN_DAMAGE_THE) },
 }
 local ROLE_ORDER = { [LFG_ROLE_TANK] = 1, [LFG_ROLE_HEAL] = 2, [LFG_ROLE_DPS] = 3 }
 local sortLabel
@@ -687,7 +687,7 @@ end
 local function RefreshSortLabel()
     if not sortLabel then return end
     sortLabel:SetHidden(not S().armorySort)
-    sortLabel:SetText(GetString(FURYSARMORY_SORT) .. SortInfo().words .. "  " .. zo_iconFormat("EsoUI/Art/Buttons/scrollbox_downArrow_up.dds", 16, 16))
+    sortLabel:SetText(GetString(SI_FURYSARMORY_SORT) .. SortInfo().words .. "  " .. zo_iconFormat("EsoUI/Art/Buttons/scrollbox_downArrow_up.dds", 16, 16))
 end
 
 local function MakeSortLabel()
@@ -717,8 +717,8 @@ local function MakeSortLabel()
         ShowMenu(self)
     end)
     A.Theme.Tip(sortLabel, function()
-        return GetString(FURYSARMORY_FURY_S_ARMORY_TOOLSET_CLICK_TO) .. SortInfo().words .. ". " .. SortInfo().tip ..
-            GetString(FURYSARMORY_ONLY_THE_LIST_ORDER_CHANGES_BUILD)
+        return GetString(SI_FURYSARMORY_FURY_S_ARMORY_TOOLSET_CLICK_TO) .. SortInfo().words .. ". " .. SortInfo().tip ..
+            GetString(SI_FURYSARMORY_ONLY_THE_LIST_ORDER_CHANGES_BUILD)
     end)
 end
 
@@ -735,7 +735,7 @@ end
 -- without "The". A slot already named B<n> keeps its number; otherwise the lowest number no other
 -- slot uses.
 ------------------------------------------------------------------------------
-local CURSE_SHORT = { [CURSE_TYPE_VAMPIRE] = GetString(FURYSARMORY_VAMP), [CURSE_TYPE_WEREWOLF] = "WW" }
+local CURSE_SHORT = { [CURSE_TYPE_VAMPIRE] = GetString(SI_FURYSARMORY_VAMP), [CURSE_TYPE_WEREWOLF] = "WW" }
 local nameLink
 
 local function BaseNumber(buildIndex)
@@ -755,7 +755,7 @@ end
 
 function A.SuggestBuildName(buildIndex)
     local limit = MAX_ARMORY_BUILD_NAME_LENGTH or 20
-    local parts = { "B" .. BaseNumber(buildIndex), CURSE_SHORT[GetArmoryBuildCurseType(buildIndex)] or GetString(FURYSARMORY_CLEAN) }
+    local parts = { "B" .. BaseNumber(buildIndex), CURSE_SHORT[GetArmoryBuildCurseType(buildIndex)] or GetString(SI_FURYSARMORY_CLEAN) }
     local stones = {}
     for _, stone in ipairs({ GetArmoryBuildPrimaryMundusStone(buildIndex), GetArmoryBuildSecondaryMundusStone(buildIndex) }) do
         if stone and stone ~= MUNDUS_STONE_INVALID then
@@ -778,7 +778,7 @@ local function MakeNameLink()
     nameLink = WINDOW_MANAGER:CreateControl("FurysArmory_StyleNameSuggest", dialog, CT_LABEL)
     nameLink:SetFont(A.Theme.Font(LibFury.FONT_16))
     nameLink:SetColor(A.Theme.GOOD:UnpackRGBA())
-    nameLink:SetText(GetString(LIBFURY_W_SUGGEST_A_NAME))
+    nameLink:SetText(GetString(SI_LIBFURY_W_SUGGEST_A_NAME))
     nameLink:SetAnchor(BOTTOMRIGHT, edit, TOPRIGHT, 0, -3)
     nameLink:SetMouseEnabled(true)
     nameLink:SetHandler("OnMouseUp", function(_, _, upInside)
@@ -787,17 +787,17 @@ local function MakeNameLink()
         if not buildData then return end
         local text = A.SuggestBuildName(buildData:GetBuildIndex())
         if text == "" then
-            ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.NEGATIVE_CLICK, GetString(FURYSARMORY_NOTHING_TO_NAME_THIS_BUILD_BY))
+            ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.NEGATIVE_CLICK, GetString(SI_FURYSARMORY_NOTHING_TO_NAME_THIS_BUILD_BY))
             return
         end
         PlaySound(SOUNDS.DEFAULT_CLICK)
         box:SetText(text)
         box:TakeFocus()
     end)
-    A.Theme.Tip(nameLink, GetString(FURYSARMORY_FURY_S_ARMORY_TOOLSET_FILLS_IN) ..
-        GetString(FURYSARMORY_ROLE_TANK_HEAL_OR_DPS_THE) ..
-        GetString(FURYSARMORY_THEN_UP_TO_THREE_GEAR_SETS) ..
-        GetString(FURYSARMORY_EXAMPLE_TANK_ARC_DK_NB_NULL))
+    A.Theme.Tip(nameLink, GetString(SI_FURYSARMORY_FURY_S_ARMORY_TOOLSET_FILLS_IN) ..
+        GetString(SI_FURYSARMORY_ROLE_TANK_HEAL_OR_DPS_THE) ..
+        GetString(SI_FURYSARMORY_THEN_UP_TO_THREE_GEAR_SETS) ..
+        GetString(SI_FURYSARMORY_EXAMPLE_TANK_ARC_DK_NB_NULL))
 end
 
 local screenHooked = false
@@ -879,9 +879,9 @@ local WATCH = A.name .. "ArmoryWatch"
 local function OnUseResult(_, result)
     if result == COLLECTIBLE_USAGE_BLOCK_REASON_NOT_BLOCKED then return end
     if lastDid then
-        A.Theme.Chat(zo_strformat(GetString(FURYSARMORY_ARMORY_STYLE_THE_GAME_REFUSED_2), tostring(lastDid)), "style", "imp")
+        A.Theme.Chat(zo_strformat(GetString(SI_FURYSARMORY_ARMORY_STYLE_THE_GAME_REFUSED_2), tostring(lastDid)), "style", "imp")
     else
-        A.Theme.Chat(GetString(FURYSARMORY_ARMORY_STYLE_THE_GAME_REFUSED_A), "style", "imp")
+        A.Theme.Chat(GetString(SI_FURYSARMORY_ARMORY_STYLE_THE_GAME_REFUSED_A), "style", "imp")
     end
 end
 
@@ -905,11 +905,11 @@ local function SetRandom(randomType)
     if GetRandomMountType(PLAYER) == randomType then return end
     local data = ZO_RandomMountCollectibleData:New(randomType)
     if randomType ~= RANDOM_MOUNT_TYPE_NONE and data:IsBlocked(PLAYER) then
-        A.Theme.Chat(string.format(GetString(FURYSARMORY_SKIPPED_THE_MOUNT_SETTING_FOR_THIS), data:GetName()), "style", "minor")
+        A.Theme.Chat(string.format(GetString(SI_FURYSARMORY_SKIPPED_THE_MOUNT_SETTING_FOR_THIS), data:GetName()), "style", "minor")
         wantRandom = nil   -- don't try it again at the end
         return
     end
-    lastDid = GetString(LIBFURY_W_THE_RANDOM_MOUNT_SETTING)
+    lastDid = GetString(SI_LIBFURY_W_THE_RANDOM_MOUNT_SETTING)
     SetRandomMountType(randomType, PLAYER)
 end
 
@@ -919,7 +919,7 @@ local function Finish()
     if wantRandom ~= nil then SetRandom(wantRandom) end
     wantRandom = nil
     if putBack > 0 then
-        A.Theme.Chat(string.format(GetString(FURYSARMORY_PUT_BACK_COLLECTIBLE_FOR_THIS_BUILD), putBack, putBack == 1 and "" or GetString(FURYSARMORY_PLURAL_S)), "style", "minor")
+        A.Theme.Chat(string.format(GetString(SI_FURYSARMORY_PUT_BACK_COLLECTIBLE_FOR_THIS_BUILD), putBack, putBack == 1 and "" or GetString(SI_FURYSARMORY_PLURAL_S)), "style", "minor")
     end
     putBack = 0
     -- keep listening a few seconds for a late refusal, then stop
@@ -962,7 +962,7 @@ NextStep = function()
             Later(GAP_MS)
             return
         end
-        lastDid = zo_strformat(GetString(FURYSARMORY_TAKING_OFF_THE_SKILL_STYLE_2), tostring(data:GetFormattedName()))
+        lastDid = zo_strformat(GetString(SI_FURYSARMORY_TAKING_OFF_THE_SKILL_STYLE_2), tostring(data:GetFormattedName()))
         data:Use(PLAYER)
     elseif step.id == 0 and (step.type == COLLECTIBLE_CATEGORY_TYPE_VANITY_PET or step.type == COLLECTIBLE_CATEGORY_TYPE_MOUNT) then
         -- pets and mounts have no "default" to go back to: the game refuses that. A pet is put
@@ -972,10 +972,10 @@ NextStep = function()
             Later(GAP_MS)
             return
         end
-        lastDid = zo_strformat(GetString(FURYSARMORY_PUTTING_AWAY_YOUR_PET_2), tostring(data:GetFormattedName()))
+        lastDid = zo_strformat(GetString(SI_FURYSARMORY_PUTTING_AWAY_YOUR_PET_2), tostring(data:GetFormattedName()))
         data:Use(PLAYER)
     elseif step.id == 0 then
-        lastDid = zo_strformat(GetString(FURYSARMORY_TAKING_OFF_YOUR_2), tostring(KindWords(step.type)))
+        lastDid = zo_strformat(GetString(SI_FURYSARMORY_TAKING_OFF_YOUR_2), tostring(KindWords(step.type)))
         SetCollectibleCategoryTypeToDefault(step.type, PLAYER)
     else
         local data = Data(step.id)
@@ -995,11 +995,11 @@ NextStep = function()
         end
         if not data:IsUsable(PLAYER) then
             -- the game would refuse it ("You can't use this collectible."): skip it and say which
-            A.Theme.Chat(string.format(GetString(FURYSARMORY_SKIPPED_FOR_THIS_BUILD_THE_GAME), CollectibleWords(step.id)), "style", "minor")
+            A.Theme.Chat(string.format(GetString(SI_FURYSARMORY_SKIPPED_FOR_THIS_BUILD_THE_GAME), CollectibleWords(step.id)), "style", "minor")
             Later(GAP_MS)
             return
         end
-        lastDid = ((step.style) and zo_strformat(GetString(FURYSARMORY_SKILL_STYLE_5), tostring(CollectibleWords(step.id))) or zo_strformat(GetString(FURYSARMORY_TEXT), tostring(CollectibleWords(step.id))))
+        lastDid = ((step.style) and zo_strformat(GetString(SI_FURYSARMORY_SKILL_STYLE_5), tostring(CollectibleWords(step.id))) or zo_strformat(GetString(SI_FURYSARMORY_TEXT), tostring(CollectibleWords(step.id))))
         data:Use(PLAYER)
     end
     current = step
@@ -1025,7 +1025,7 @@ local function OnRestored(_, result, buildIndex)
     if not sv.armoryStyle then return end
     local look = Store()[buildIndex]
     if not look then
-        A.Theme.Chat(zo_strformat(GetString(FURYSARMORY_HAS_NO_SAVED_LOOK_YET_SAVE_THE), tostring(BuildName(buildIndex))), "style", "minor")
+        A.Theme.Chat(zo_strformat(GetString(SI_FURYSARMORY_HAS_NO_SAVED_LOOK_YET_SAVE_THE), tostring(BuildName(buildIndex))), "style", "minor")
         return
     end
     queue, pending = {}, {}
@@ -1081,19 +1081,19 @@ function A.ShowStyleLooks()
                     parts[#parts + 1] = KindWords(kind.type) .. " " .. ZO_CachedStrFormat(SI_COLLECTIBLE_NAME_FORMATTER, GetCollectibleName(id))
                 end
             end
-            if look.title and look.title ~= "" then parts[#parts + 1] = zo_strformat(GetString(FURYSARMORY_TITLE_3), tostring(look.title)) end
-            if look.role then parts[#parts + 1] = zo_strformat(GetString(FURYSARMORY_ROLE_5), GetString("SI_LFGROLE", look.role)) end
+            if look.title and look.title ~= "" then parts[#parts + 1] = zo_strformat(GetString(SI_FURYSARMORY_TITLE_3), tostring(look.title)) end
+            if look.role then parts[#parts + 1] = zo_strformat(GetString(SI_FURYSARMORY_ROLE_5), GetString("SI_LFGROLE", look.role)) end
             if look.styles then
                 local k = 0
                 for _, id in pairs(look.styles) do
                     if id ~= 0 then k = k + 1 end
                 end
-                parts[#parts + 1] = string.format(GetString(FURYSARMORY_SKILL_STYLE_4), k, k == 1 and "" or GetString(FURYSARMORY_PLURAL_S))
+                parts[#parts + 1] = string.format(GetString(SI_FURYSARMORY_SKILL_STYLE_4), k, k == 1 and "" or GetString(SI_FURYSARMORY_PLURAL_S))
             end
-            A.Msg(BuildName(buildIndex) .. ": " .. (#parts > 0 and table.concat(parts, ", ") or GetString(FURYSARMORY_NOTHING_OUT)))
+            A.Msg(BuildName(buildIndex) .. ": " .. (#parts > 0 and table.concat(parts, ", ") or GetString(SI_FURYSARMORY_NOTHING_OUT)))
         end
     end
-    if not any then A.Msg(GetString(FURYSARMORY_NO_ARMORY_BUILD_OF_THIS_CHARACTER)) end
+    if not any then A.Msg(GetString(SI_FURYSARMORY_NO_ARMORY_BUILD_OF_THIS_CHARACTER)) end
 end
 
 local fragmentHooked = false
@@ -1127,9 +1127,9 @@ end
 -- the saved file of an addon that is on.
 ------------------------------------------------------------------------------
 local SWITCH_WORDS = {
-    { "armoryStyle", GetString(FURYSARMORY_SAVE_MY_LOOK) }, { "armoryTitle", GetString(FURYSARMORY_THE_TITLE_TOO) }, { "armoryRole", GetString(FURYSARMORY_THE_GROUP_FINDER_ROLE_TOO) },
-    { "armorySkillStyles", GetString(LIBFURY_W_SKILL_STYLES_TOO) }, { "armoryLoaded", GetString(FURYSARMORY_CURRENT_BUILD_2) }, { "armoryShowLook", GetString(FURYSARMORY_SHOW_THE_SAVED_LOOK) },
-    { "armoryLock", GetString(FURYSARMORY_LOCK_BUTTON) }, { "armorySort", GetString(FURYSARMORY_SORT_2) }, { "armoryNames", GetString(LIBFURY_W_SUGGEST_BUILD_NAMES) },
+    { "armoryStyle", GetString(SI_FURYSARMORY_SAVE_MY_LOOK) }, { "armoryTitle", GetString(SI_FURYSARMORY_THE_TITLE_TOO) }, { "armoryRole", GetString(SI_FURYSARMORY_THE_GROUP_FINDER_ROLE_TOO) },
+    { "armorySkillStyles", GetString(SI_LIBFURY_W_SKILL_STYLES_TOO) }, { "armoryLoaded", GetString(SI_FURYSARMORY_CURRENT_BUILD_2) }, { "armoryShowLook", GetString(SI_FURYSARMORY_SHOW_THE_SAVED_LOOK) },
+    { "armoryLock", GetString(SI_FURYSARMORY_LOCK_BUTTON) }, { "armorySort", GetString(SI_FURYSARMORY_SORT_2) }, { "armoryNames", GetString(SI_LIBFURY_W_SUGGEST_BUILD_NAMES) },
 }
 
 -- Quality of Life's saved settings, or nil when Quality of Life isn't on.
@@ -1173,8 +1173,8 @@ local function Summary(style)
     for _, pair in ipairs(SWITCH_WORDS) do
         if style[pair[1]] then on[#on + 1] = pair[2] end
     end
-    return string.format(GetString(FURYSARMORY_SAVED_LOOKS_ARMORY_BUILD_ON_CHARACTER),
-        builds, builds == 1 and "" or GetString(FURYSARMORY_PLURAL_S), chars, chars == 1 and "" or GetString(FURYSARMORY_PLURAL_S), locks, #on > 0 and table.concat(on, ", ") or GetString(FURYSARMORY_NONE))
+    return string.format(GetString(SI_FURYSARMORY_SAVED_LOOKS_ARMORY_BUILD_ON_CHARACTER),
+        builds, builds == 1 and "" or GetString(SI_FURYSARMORY_PLURAL_S), chars, chars == 1 and "" or GetString(SI_FURYSARMORY_PLURAL_S), locks, #on > 0 and table.concat(on, ", ") or GetString(SI_FURYSARMORY_NONE))
 end
 
 -- Copies Quality of Life's Armory style settings and saved looks over Fury's Armory Toolset's own.
@@ -1203,10 +1203,10 @@ end
 
 local function Imported(title)
     local moved = A.MoveLooks(true)
-    A.Theme.Confirm(title, GetString(FURYSARMORY_YOUR_ARMORY_STYLE_SETTINGS_AND_SAVED) .. Summary(A.StyleSV()) ..
+    A.Theme.Confirm(title, GetString(SI_FURYSARMORY_YOUR_ARMORY_STYLE_SETTINGS_AND_SAVED) .. Summary(A.StyleSV()) ..
         (moved and ("\n\n" .. moved) or "") ..
-        GetString(FURYSARMORY_QUALITY_OF_LIFE_NO_LONGER_DOES),
-        GetString(FURYSARMORY_GOT_IT), function() end, nil, "info")
+        GetString(SI_FURYSARMORY_QUALITY_OF_LIFE_NO_LONGER_DOES),
+        GetString(SI_FURYSARMORY_GOT_IT), function() end, nil, "info")
 end
 
 -- The first time Fury's Armory Toolset is on with Quality of Life's Armory style data found: by itself.
@@ -1214,7 +1214,7 @@ end
 function A.AutoImportStyle()
     if A.SV().styleFrom or not A.IsOn() then return false end
     if Copy() then
-        Imported(GetString(FURYSARMORY_BROUGHT_OVER_FROM_QUALITY_OF_LIFE))
+        Imported(GetString(SI_FURYSARMORY_BROUGHT_OVER_FROM_QUALITY_OF_LIFE))
         return true
     end
     return false
@@ -1223,18 +1223,18 @@ end
 -- The settings button: asks first, since it replaces what Fury's Armory Toolset has now.
 function A.ImportStyle()
     if not QolHasStyle(QolSaved()) then
-        A.Theme.Confirm(GetString(FURYSARMORY_IMPORT_FROM_QUALITY_OF_LIFE), GetString(FURYSARMORY_NOTHING_TO_BRING_OVER_QUALITY_OF), GetString(FURYSARMORY_GOT_IT), function() end, nil, "info")
+        A.Theme.Confirm(GetString(SI_FURYSARMORY_IMPORT_FROM_QUALITY_OF_LIFE), GetString(SI_FURYSARMORY_NOTHING_TO_BRING_OVER_QUALITY_OF), GetString(SI_FURYSARMORY_GOT_IT), function() end, nil, "info")
         return
     end
-    A.Theme.Confirm(GetString(FURYSARMORY_IMPORT_FROM_QUALITY_OF_LIFE), GetString(FURYSARMORY_REPLACE_FURY_S_ARMORY_TOOLSET_S), GetString(FURYSARMORY_IMPORT), function()
-        if Copy() then Imported(GetString(FURYSARMORY_BROUGHT_OVER_FROM_QUALITY_OF_LIFE)) end
+    A.Theme.Confirm(GetString(SI_FURYSARMORY_IMPORT_FROM_QUALITY_OF_LIFE), GetString(SI_FURYSARMORY_REPLACE_FURY_S_ARMORY_TOOLSET_S), GetString(SI_FURYSARMORY_IMPORT), function()
+        if Copy() then Imported(GetString(SI_FURYSARMORY_BROUGHT_OVER_FROM_QUALITY_OF_LIFE)) end
     end)
 end
 
 function A.StyleImportedText()
     local at = A.SV().styleFrom
-    if not at then return GetString(FURYSARMORY_NOT_BROUGHT_OVER_FROM_QUALITY_OF) end
-    return zo_strformat(GetString(FURYSARMORY_BROUGHT_OVER_FROM_QUALITY_OF_LIFE_ON), tostring(A.Theme.Date(at)))
+    if not at then return GetString(SI_FURYSARMORY_NOT_BROUGHT_OVER_FROM_QUALITY_OF) end
+    return zo_strformat(GetString(SI_FURYSARMORY_BROUGHT_OVER_FROM_QUALITY_OF_LIFE_ON), tostring(A.Theme.Date(at)))
 end
 
 ------------------------------------------------------------------------------
@@ -1329,9 +1329,9 @@ function A.MoveLooks(quiet)
     end
     if moved == 0 then return nil end
     A.RefreshWindow()
-    local text = ((moved == 1) and zo_strformat(GetString(FURYSARMORY_LOOKS_NOW_GO_WITH_YOUR_VARIATIONS_1), moved) or zo_strformat(GetString(FURYSARMORY_LOOKS_NOW_GO_WITH_YOUR_VARIATIONS_1_2), moved))
-    if roles > 0 then text = text .. zo_strformat(GetString(FURYSARMORY_ALSO_GOT_ITS_GROUP_FINDER_ROLE), roles) end
+    local text = ((moved == 1) and zo_strformat(GetString(SI_FURYSARMORY_LOOKS_NOW_GO_WITH_YOUR_VARIATIONS_1), moved) or zo_strformat(GetString(SI_FURYSARMORY_LOOKS_NOW_GO_WITH_YOUR_VARIATIONS_1_2), moved))
+    if roles > 0 then text = text .. zo_strformat(GetString(SI_FURYSARMORY_ALSO_GOT_ITS_GROUP_FINDER_ROLE), roles) end
     if quiet then return text end
-    A.Theme.Confirm(GetString(FURYSARMORY_LOOKS_MOVED_TO_YOUR_VARIATIONS), text, GetString(FURYSARMORY_GOT_IT), function() end, nil, "info")
+    A.Theme.Confirm(GetString(SI_FURYSARMORY_LOOKS_MOVED_TO_YOUR_VARIATIONS), text, GetString(SI_FURYSARMORY_GOT_IT), function() end, nil, "info")
     return text
 end

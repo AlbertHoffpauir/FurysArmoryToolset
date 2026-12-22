@@ -21,7 +21,7 @@ local function Clean(text) return zo_strformat("<<1>>", text or "") end
 
 local EVENTS = A.name .. "Setup"
 local GUILD_HALL_OWNER, GUILD_HALL_HOUSE = "@Furyous", 129   -- nUber Guild Hall
-local CURE_SEARCH = GetString(FURYSARMORY_VAMPIRE_WEREWOLF_CURE)
+local CURE_SEARCH = GetString(SI_FURYSARMORY_VAMPIRE_WEREWOLF_CURE)
 local RESPEC_GAP_MS = 7000     -- the same gap Load.lua waits after a respec or an armory load
 -- 2026.12.19.18 (Albert: "the first attribute respec gives the error the attribute respec is not
 -- ready yet but it does try again"): 7 s after the skill respec the game still answers "Attribute
@@ -63,7 +63,7 @@ local function ArmoryOpen() return ARMORY_KEYBOARD_FRAGMENT:IsShowing() and GetI
 local function ArmoryStale() return ARMORY_KEYBOARD_FRAGMENT:IsShowing() and GetInteractionType() ~= INTERACTION_ARMORY end
 local function SlotName(b)
     local name = Clean(GetArmoryBuildName(b))
-    if name == "" then name = GetString(FURYSARMORY_ARMORY) .. b end
+    if name == "" then name = GetString(SI_FURYSARMORY_ARMORY) .. b end
     return name
 end
 
@@ -303,53 +303,53 @@ local function BaseLines(base, early)
         -- a slot with this curse and nothing spent first: it clears the points for free too
         local src = empty or both or CurseSource(base.curse)
         if src then
-            out[#out + 1] = { key = "curse", src = src, text = zo_strformat(GetString(FURYSARMORY_SETUP_L_CURSE_LOAD), curseName, src) }
+            out[#out + 1] = { key = "curse", src = src, text = zo_strformat(GetString(SI_FURYSARMORY_SETUP_L_CURSE_LOAD), curseName, src) }
         elseif base.curse == CURSE_TYPE_NONE then
-            out[#out + 1] = { key = "curse", cure = true, text = GetString(FURYSARMORY_SETUP_L_CURSE_CURE) }
+            out[#out + 1] = { key = "curse", cure = true, text = GetString(SI_FURYSARMORY_SETUP_L_CURSE_CURE) }
         elseif live ~= CURSE_TYPE_NONE then
             -- 2026.12.19.18 (Albert: "you can't get WW as long as you are vamp ... get curse, save to
             -- game armory, cleanse, get second curse"): the curse you have goes first; an armory slot
             -- with no curse takes it off for free
             local clean = CurseSource(CURSE_TYPE_NONE)
             if clean then
-                out[#out + 1] = { key = "curse", src = clean, text = zo_strformat(GetString(FURYSARMORY_SETUP_L_CURSE_SWAP), A.CurseName(live), clean) }
+                out[#out + 1] = { key = "curse", src = clean, text = zo_strformat(GetString(SI_FURYSARMORY_SETUP_L_CURSE_SWAP), A.CurseName(live), clean) }
             else
-                out[#out + 1] = { key = "curse", cure = true, text = zo_strformat(GetString(FURYSARMORY_SETUP_L_CURSE_CURE_FIRST), A.CurseName(live)) }
+                out[#out + 1] = { key = "curse", cure = true, text = zo_strformat(GetString(SI_FURYSARMORY_SETUP_L_CURSE_CURE_FIRST), A.CurseName(live)) }
             end
         else
-            out[#out + 1] = { key = "curse", need = base.curse, text = zo_strformat(GetString(FURYSARMORY_SETUP_L_CURSE_NEED), curseName) }
+            out[#out + 1] = { key = "curse", need = base.curse, text = zo_strformat(GetString(SI_FURYSARMORY_SETUP_L_CURSE_NEED), curseName) }
         end
     end
     -- on the curse already, points spent: load the empty base first, then the mundus (loading it
     -- brings that slot's mundus), then save
     if live == base.curse and empty then
-        out[#out + 1] = { key = "points", src = empty, text = zo_strformat(GetString(FURYSARMORY_SETUP_L_POINTS_LOAD), empty, SlotName(empty)) }
+        out[#out + 1] = { key = "points", src = empty, text = zo_strformat(GetString(SI_FURYSARMORY_SETUP_L_POINTS_LOAD), empty, SlotName(empty)) }
     end
     if not early then
         local want = A.MundusText(base.mundus)
         if mundusOk then
             out[#out + 1] = { key = "mundus", done = true, text = zo_strformat(GetString(SI_ARMORY_MUNDUS_STONE_LABEL), want) }
         elseif both then
-            out[#out + 1] = { key = "mundus", src = both, text = zo_strformat(GetString(FURYSARMORY_SETUP_L_MUNDUS_LOAD), want, both) }
+            out[#out + 1] = { key = "mundus", src = both, text = zo_strformat(GetString(SI_FURYSARMORY_SETUP_L_MUNDUS_LOAD), want, both) }
         else
-            out[#out + 1] = { key = "mundus", text = zo_strformat(GetString(FURYSARMORY_SETUP_L_MUNDUS_GO), want) }
+            out[#out + 1] = { key = "mundus", text = zo_strformat(GetString(SI_FURYSARMORY_SETUP_L_MUNDUS_GO), want) }
         end
     end
     if live == base.curse and empty then
         -- the points line is above, before the mundus
     elseif s.keep and not early then
-        out[#out + 1] = { key = "points", done = true, text = GetString(FURYSARMORY_SETUP_L_POINTS_KEEP) }
+        out[#out + 1] = { key = "points", done = true, text = GetString(SI_FURYSARMORY_SETUP_L_POINTS_KEEP) }
     -- 2026.12.19.25 (Albert: "it keeps asking me to clear ... even after loading a clean base ...
     -- put in a check to see if they are already clear"): nothing spent counts, however it got there
     elseif SpentSkills() == 0 and SpentAttributes() == 0 and SpentChampion() == 0 then
-        out[#out + 1] = { key = "points", done = true, text = GetString(FURYSARMORY_SETUP_L_POINTS_OK) }
+        out[#out + 1] = { key = "points", done = true, text = GetString(SI_FURYSARMORY_SETUP_L_POINTS_OK) }
     else
-        out[#out + 1] = { key = "points", text = GetString(FURYSARMORY_SETUP_L_POINTS_DO) }
+        out[#out + 1] = { key = "points", text = GetString(SI_FURYSARMORY_SETUP_L_POINTS_DO) }
     end
     if base.made then
-        out[#out + 1] = { key = "save", done = true, text = zo_strformat(GetString(FURYSARMORY_SETUP_L_SAVE_OK), base.slot) }
+        out[#out + 1] = { key = "save", done = true, text = zo_strformat(GetString(SI_FURYSARMORY_SETUP_L_SAVE_OK), base.slot) }
     else
-        out[#out + 1] = { key = "save", text = zo_strformat(GetString(FURYSARMORY_SETUP_L_SAVE), base.slot) }
+        out[#out + 1] = { key = "save", text = zo_strformat(GetString(SI_FURYSARMORY_SETUP_L_SAVE), base.slot) }
     end
     -- the first line not done is the one being worked on
     for _, l in ipairs(out) do
@@ -363,24 +363,24 @@ local function Steps()
     local s = S()
     local list = {}
     local function Add(step) list[#list + 1] = step end
-    Add({ key = "backup", name = GetString(FURYSARMORY_SETUP_S_BACKUP), done = s ~= nil and s.started })
+    Add({ key = "backup", name = GetString(SI_FURYSARMORY_SETUP_S_BACKUP), done = s ~= nil and s.started })
     if s and s.early then
-        Add({ key = "early", name = zo_strformat(GetString(FURYSARMORY_SETUP_S_EARLY), A.CurseName(s.early.curse)),
+        Add({ key = "early", name = zo_strformat(GetString(SI_FURYSARMORY_SETUP_S_EARLY), A.CurseName(s.early.curse)),
               base = s.early, done = s.early.made or s.early.skip })
     end
     -- 2026.12.21.05: one new base (from the load checklist) doesn't read the other slots' passives
     local passDone = s and s.started and (s.oneBase or NextPassive() == nil)
-    Add({ key = "passives", name = GetString(FURYSARMORY_SETUP_S_PASSIVES), done = passDone })
-    Add({ key = "plan", name = GetString(FURYSARMORY_SETUP_S_PLAN), done = s and s.plan ~= nil })
+    Add({ key = "passives", name = GetString(SI_FURYSARMORY_SETUP_S_PASSIVES), done = passDone })
+    Add({ key = "plan", name = GetString(SI_FURYSARMORY_SETUP_S_PLAN), done = s and s.plan ~= nil })
     if s and s.plan then
         for i, base in ipairs(s.plan) do
             if base.slot then
                 Add({ key = "base", index = i, base = base, done = base.made or base.skip,
-                      name = zo_strformat(GetString(FURYSARMORY_SETUP_S_BASE), A.BaseText(base)) })
+                      name = zo_strformat(GetString(SI_FURYSARMORY_SETUP_S_BASE), A.BaseText(base)) })
             end
         end
     end
-    Add({ key = "done", name = GetString(FURYSARMORY_SETUP_S_DONE), done = s and s.finished })
+    Add({ key = "done", name = GetString(SI_FURYSARMORY_SETUP_S_DONE), done = s and s.finished })
     return list
 end
 
@@ -455,7 +455,7 @@ local function OnRestored(_, result, b)
         restoreTries = 0
         s.passWait = nil
         autoFailed[b] = true
-        A.Msg(zo_strformat(GetString(FURYSARMORY_SETUP_LOAD_FAIL), b, ResultText("SI_ARMORYBUILDRESTORERESULT", result)))
+        A.Msg(zo_strformat(GetString(SI_FURYSARMORY_SETUP_LOAD_FAIL), b, ResultText("SI_ARMORYBUILDRESTORERESULT", result)))
     end
     Refresh()
 end
@@ -477,7 +477,7 @@ local function OnSaved(_, result, b)
                 if sk + at + cp > 0 then
                     for _, base in ipairs(s.plan or {}) do if base.slot == b then base.made = nil end end
                     if s.early and s.early.slot == b then s.early.made = nil end
-                    A.Msg(zo_strformat(GetString(FURYSARMORY_SETUP_SAVED_NOT_CLEAR), b, sk, at, cp))
+                    A.Msg(zo_strformat(GetString(SI_FURYSARMORY_SETUP_SAVED_NOT_CLEAR), b, sk, at, cp))
                     Refresh()
                 end
             end, 1000)
@@ -489,11 +489,11 @@ local function OnSaved(_, result, b)
         if Clean(GetArmoryBuildName(b)) ~= name and #{ IsValidArmoryBuildName(name) } == 0 then   -- no naming errors
             SetArmoryBuildName(b, name)
         end
-        A.Msg(zo_strformat(GetString(FURYSARMORY_SETUP_SAVED_BASE), name, b))
+        A.Msg(zo_strformat(GetString(SI_FURYSARMORY_SETUP_SAVED_BASE), name, b))
     else
         for _, base in ipairs(s.plan or {}) do base.saving = nil end
         if s.early then s.early.saving = nil end
-        A.Msg(zo_strformat(GetString(FURYSARMORY_SETUP_SAVE_FAIL), ResultText("SI_ARMORYBUILDSAVERESULT", result)))
+        A.Msg(zo_strformat(GetString(SI_FURYSARMORY_SETUP_SAVE_FAIL), ResultText("SI_ARMORYBUILDSAVERESULT", result)))
     end
     Refresh()
 end
@@ -503,11 +503,11 @@ local function SaveBase(base)
     local s = S()
     local clear = not s.keep or (s.early == base)
     if not ArmoryOpen() then
-        ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.NEGATIVE_CLICK, GetString(FURYSARMORY_SETUP_SAVE_NEED_ARMORY))
+        ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.NEGATIVE_CLICK, GetString(SI_FURYSARMORY_SETUP_SAVE_NEED_ARMORY))
         return
     end
-    T().Confirm(GetString(FURYSARMORY_SETUP_TITLE), zo_strformat(GetString(FURYSARMORY_SETUP_SAVE_ASK), base.slot, SlotName(base.slot)),
-        zo_strformat(GetString(FURYSARMORY_SETUP_SAVE_BTN), base.slot), function()
+    T().Confirm(GetString(SI_FURYSARMORY_SETUP_TITLE), zo_strformat(GetString(SI_FURYSARMORY_SETUP_SAVE_ASK), base.slot, SlotName(base.slot)),
+        zo_strformat(GetString(SI_FURYSARMORY_SETUP_SAVE_BTN), base.slot), function()
             if busy or not ArmoryOpen() then return end
             -- 2026.12.19.17 (Albert: "It didn't take off all the gear"): a base holds no gear, so
             -- every worn piece goes into the bag first
@@ -516,14 +516,14 @@ local function SaveBase(base)
                 if GetItemLink(BAG_WORN, slot) ~= "" then worn[#worn + 1] = slot end
             end
             if #worn > GetNumBagFreeSlots(BAG_BACKPACK) then
-                ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.NEGATIVE_CLICK, zo_strformat(GetString(FURYSARMORY_SETUP_GEAR_NO_ROOM), #worn))
+                ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.NEGATIVE_CLICK, zo_strformat(GetString(SI_FURYSARMORY_SETUP_GEAR_NO_ROOM), #worn))
                 return
             end
             busy, saveSlot, base.saving = "save", base.slot, true
             local function Save()
                 if not ArmoryOpen() then
                     busy, base.saving = nil, nil
-                    ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.NEGATIVE_CLICK, GetString(FURYSARMORY_SETUP_SAVE_NEED_ARMORY))
+                    ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.NEGATIVE_CLICK, GetString(SI_FURYSARMORY_SETUP_SAVE_NEED_ARMORY))
                     Refresh()
                     return
                 end
@@ -536,7 +536,7 @@ local function SaveBase(base)
                     local sk, at, cp = SpentSkills(), SpentAttributes(), SpentChampion()
                     if sk + at + cp > 0 then
                         busy, base.saving = nil, nil
-                        ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.NEGATIVE_CLICK, zo_strformat(GetString(FURYSARMORY_SETUP_NOT_CLEAR), sk, at, cp))
+                        ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.NEGATIVE_CLICK, zo_strformat(GetString(SI_FURYSARMORY_SETUP_NOT_CLEAR), sk, at, cp))
                         Refresh()
                         return
                     end
@@ -603,11 +603,11 @@ local function OnSkillStart()
             cost = GetSkillRespecCost(SKILLS_AND_ACTION_BAR_MANAGER:GetSkillPointAllocationMode())
         end
         if cost > 0 then
-            T().Confirm(GetString(FURYSARMORY_SKILL_RESPEC), zo_strformat(GetString(FURYSARMORY_THIS_RESPEC_COSTS_GOLD_PAY_IT), LibFury.Num(cost)),
-                GetString(FURYSARMORY_PAY), Apply, function()
+            T().Confirm(GetString(SI_FURYSARMORY_SKILL_RESPEC), zo_strformat(GetString(SI_FURYSARMORY_THIS_RESPEC_COSTS_GOLD_PAY_IT), LibFury.Num(cost)),
+                GetString(SI_FURYSARMORY_PAY), Apply, function()
                     Unlisten(EVENT_SKILL_RESPEC_RESULT)
                     if SCENE_MANAGER:IsShowing("skills") then SCENE_MANAGER:Hide("skills") end
-                    ClearFail(FURYSARMORY_SETUP_CLEAR_SKILLS_FAIL, GetString(FURYSARMORY_SETUP_CANCELED))
+                    ClearFail(SI_FURYSARMORY_SETUP_CLEAR_SKILLS_FAIL, GetString(SI_FURYSARMORY_SETUP_CANCELED))
                 end)
         else
             Apply()
@@ -631,7 +631,7 @@ local function OnSkillResult(_, result)
         A.SV().lastRespecMs = GetGameTimeMilliseconds()
         ClearNext()
     else
-        ClearFail(FURYSARMORY_SETUP_CLEAR_SKILLS_FAIL, ResultText("SI_RESPECRESULT", result))
+        ClearFail(SI_FURYSARMORY_SETUP_CLEAR_SKILLS_FAIL, ResultText("SI_RESPECRESULT", result))
     end
 end
 
@@ -653,11 +653,11 @@ local function OnAttrStart(_, _, paymentType)
         local function Send() SendAttributePointAllocationRequest(paymentType, d[1], d[2], d[3]) end
         local cost = GetAttributeRespecGoldCost()
         if paymentType == RESPEC_PAYMENT_TYPE_GOLD and cost > 0 then
-            T().Confirm(GetString(FURYSARMORY_CHANGE_ATTRIBUTES), zo_strformat(GetString(FURYSARMORY_THE_GAME_ASKS_GOLD_TO_MOVE), LibFury.Num(cost)),
-                GetString(FURYSARMORY_PAY), Send, function()
+            T().Confirm(GetString(SI_FURYSARMORY_CHANGE_ATTRIBUTES), zo_strformat(GetString(SI_FURYSARMORY_THE_GAME_ASKS_GOLD_TO_MOVE), LibFury.Num(cost)),
+                GetString(SI_FURYSARMORY_PAY), Send, function()
                     Unlisten(EVENT_ATTRIBUTE_RESPEC_RESULT)
                     EndAttributeRespec()
-                    ClearFail(FURYSARMORY_SETUP_CLEAR_ATTR_FAIL, GetString(FURYSARMORY_SETUP_CANCELED))
+                    ClearFail(SI_FURYSARMORY_SETUP_CLEAR_ATTR_FAIL, GetString(SI_FURYSARMORY_SETUP_CANCELED))
                 end)
         else
             Send()
@@ -681,7 +681,7 @@ local function OnAttrResult(_, result)
         A.SV().lastRespecMs = GetGameTimeMilliseconds()
         ClearNext()
     else
-        ClearFail(FURYSARMORY_SETUP_CLEAR_ATTR_FAIL, ResultText("SI_RESPECRESULT", result))
+        ClearFail(SI_FURYSARMORY_SETUP_CLEAR_ATTR_FAIL, ResultText("SI_RESPECRESULT", result))
     end
 end
 
@@ -693,7 +693,7 @@ local function OnChampionResult(_, result)
         job.cp = true
         ClearNext()
     else
-        ClearFail(FURYSARMORY_SETUP_CLEAR_CP_FAIL, ResultText("SI_CHAMPIONPURCHASERESULT", result))
+        ClearFail(SI_FURYSARMORY_SETUP_CLEAR_CP_FAIL, ResultText("SI_CHAMPIONPURCHASERESULT", result))
     end
 end
 
@@ -711,7 +711,7 @@ local function SendChampionClear()
     end
     local expected = GetExpectedResultForChampionPurchaseRequest()
     if expected ~= CHAMPION_PURCHASE_SUCCESS then
-        ClearFail(FURYSARMORY_SETUP_CLEAR_CP_FAIL, ResultText("SI_CHAMPIONPURCHASERESULT", expected))
+        ClearFail(SI_FURYSARMORY_SETUP_CLEAR_CP_FAIL, ResultText("SI_CHAMPIONPURCHASERESULT", expected))
         return
     end
     job.wait = "cp"
@@ -722,7 +722,7 @@ end
 ClearNext = function()
     if not job then return end
     if IsUnitInCombat("player") then
-        ClearFail(FURYSARMORY_SETUP_CLEAR_SKILLS_FAIL, GetString(FURYSARMORY_LOAD_AFTER_THE_FIGHT))
+        ClearFail(SI_FURYSARMORY_SETUP_CLEAR_SKILLS_FAIL, GetString(SI_FURYSARMORY_LOAD_AFTER_THE_FIGHT))
         return
     end
     local wait = CooldownLeft()
@@ -744,7 +744,7 @@ ClearNext = function()
             if job == mine and job.wait == "skillStart" then
                 Unlisten(EVENT_START_SKILL_RESPEC)
                 Unlisten(EVENT_SKILL_RESPEC_RESULT)
-                ClearFail(FURYSARMORY_SETUP_CLEAR_SKILLS_FAIL, GetString(FURYSARMORY_SETUP_NO_ANSWER))
+                ClearFail(SI_FURYSARMORY_SETUP_CLEAR_SKILLS_FAIL, GetString(SI_FURYSARMORY_SETUP_NO_ANSWER))
             end
         end, 15000)
         Refresh()
@@ -767,7 +767,7 @@ ClearNext = function()
                 Unlisten(EVENT_START_ATTRIBUTE_RESPEC)
                 Unlisten(EVENT_ATTRIBUTE_RESPEC_RESULT)
                 EndAttributeRespec()
-                ClearFail(FURYSARMORY_SETUP_CLEAR_ATTR_FAIL, GetString(FURYSARMORY_SETUP_NO_ANSWER))
+                ClearFail(SI_FURYSARMORY_SETUP_CLEAR_ATTR_FAIL, GetString(SI_FURYSARMORY_SETUP_NO_ANSWER))
             end
         end, 15000)
         Refresh()
@@ -779,18 +779,18 @@ ClearNext = function()
         busy = nil
         S().cleared = true
         S().freeSkill = GetAvailableSkillPoints()   -- fewer later = skill points spent again
-        A.Msg(GetString(FURYSARMORY_SETUP_CLEAR_DONE))
+        A.Msg(GetString(SI_FURYSARMORY_SETUP_CLEAR_DONE))
         Refresh()
     end
 end
 
 local function ClearPoints()
     if busy or job then return end
-    local text = GetString(FURYSARMORY_SETUP_CLEAR_ASK)
+    local text = GetString(SI_FURYSARMORY_SETUP_CLEAR_ASK)
     if SpentChampion() > 0 then
-        text = text .. "\n\n" .. zo_strformat(GetString(FURYSARMORY_SETUP_CLEAR_ASK_CP), LibFury.Num(GetChampionRespecCost()))
+        text = text .. "\n\n" .. zo_strformat(GetString(SI_FURYSARMORY_SETUP_CLEAR_ASK_CP), LibFury.Num(GetChampionRespecCost()))
     end
-    T().Confirm(GetString(FURYSARMORY_SETUP_TITLE), text, GetString(FURYSARMORY_SETUP_CLEAR_YES), function()
+    T().Confirm(GetString(SI_FURYSARMORY_SETUP_TITLE), text, GetString(SI_FURYSARMORY_SETUP_CLEAR_YES), function()
         if busy or job then return end
         busy, job = "clear", {}
         ClearNext()
@@ -809,7 +809,7 @@ local function Start()
     -- what you have on now, every passive included
     -- an earlier "Before base setup" is never replaced (a second run would overwrite it with a
     -- character that has no points left): the new one gets a number
-    local name = GetString(FURYSARMORY_SETUP_BEFORE_NAME)
+    local name = GetString(SI_FURYSARMORY_SETUP_BEFORE_NAME)
     local taken = {}
     for _, var in pairs(c.vars) do taken[var.name] = true end
     local try, n = name, 1
@@ -882,10 +882,10 @@ end
 local function ArmoryWays(specs)
     local id = A.ArmoryHelperOwned()
     if id then
-        specs[#specs + 1] = { text = GetString(FURYSARMORY_SUMMON_ARMORY_ASSISTANT), tip = GetString(FURYSARMORY_SETUP_SUMMON_TIP),
+        specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_SUMMON_ARMORY_ASSISTANT), tip = GetString(SI_FURYSARMORY_SETUP_SUMMON_TIP),
                               click = function() A.CallAssistant(id) end }
     end
-    specs[#specs + 1] = { text = GetString(FURYSARMORY_TRAVEL_TO_NUBER_GUILD_HALL), tip = GetString(FURYSARMORY_SETUP_HALL_ARMORY_TIP),
+    specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_TRAVEL_TO_NUBER_GUILD_HALL), tip = GetString(SI_FURYSARMORY_SETUP_HALL_ARMORY_TIP),
                           click = function() HOUSING_SOCIAL_MANAGER:VisitHouse(GUILD_HALL_HOUSE, GUILD_HALL_OWNER) end }
 end
 
@@ -904,78 +904,78 @@ local function LineText(list)
 end
 
 local function DrawBackup()
-    header:SetText(GetString(FURYSARMORY_SETUP_S_BACKUP))
-    body:SetText(GetString(FURYSARMORY_SETUP_BACKUP_TEXT))
+    header:SetText(GetString(SI_FURYSARMORY_SETUP_S_BACKUP))
+    body:SetText(GetString(SI_FURYSARMORY_SETUP_BACKUP_TEXT))
     lines:SetText("")
-    SetButtons({ { text = GetString(FURYSARMORY_SETUP_START), tip = GetString(FURYSARMORY_SETUP_START_TIP), click = function() Start() Refresh() end } })
+    SetButtons({ { text = GetString(SI_FURYSARMORY_SETUP_START), tip = GetString(SI_FURYSARMORY_SETUP_START_TIP), click = function() Start() Refresh() end } })
 end
 
 local function DrawBase(step)
     local base, early = step.base, step.key == "early"
     if early then
         header:SetText(step.name)
-        local text = zo_strformat(GetString(FURYSARMORY_SETUP_EARLY_TEXT), A.CurseName(base.curse), base.slot, SlotName(base.slot))
-        if not IsBlankSlot(base.slot) then text = text .. " " .. GetString(FURYSARMORY_SETUP_EARLY_LOST) end
+        local text = zo_strformat(GetString(SI_FURYSARMORY_SETUP_EARLY_TEXT), A.CurseName(base.curse), base.slot, SlotName(base.slot))
+        if not IsBlankSlot(base.slot) then text = text .. " " .. GetString(SI_FURYSARMORY_SETUP_EARLY_LOST) end
         body:SetText(text)
     else
         header:SetText(step.name)
-        body:SetText(zo_strformat(GetString(FURYSARMORY_SETUP_BASE_TEXT), base.slot))
+        body:SetText(zo_strformat(GetString(SI_FURYSARMORY_SETUP_BASE_TEXT), base.slot))
     end
     local list = BaseLines(base, early)
     local now
     for _, l in ipairs(list) do if l.now then now = l break end end
     local text = LineText(list)
     if now and now.need == CURSE_TYPE_VAMPIRE then
-        text = text .. "\n\n" .. GetString(FURYSARMORY_SETUP_VAMP_HOW)
+        text = text .. "\n\n" .. GetString(SI_FURYSARMORY_SETUP_VAMP_HOW)
     elseif now and now.need == CURSE_TYPE_WEREWOLF then
-        text = text .. "\n\n" .. GetString(FURYSARMORY_SETUP_WW_HOW)
+        text = text .. "\n\n" .. GetString(SI_FURYSARMORY_SETUP_WW_HOW)
     end
     local specs = {}
     if now and now.key == "curse" then
         if now.src then
             if ArmoryOpen() then
-                specs[#specs + 1] = { text = zo_strformat(GetString(FURYSARMORY_SETUP_LOAD_SLOT_BTN), now.src), tip = GetString(FURYSARMORY_SETUP_LOAD_SLOT_TIP),
+                specs[#specs + 1] = { text = zo_strformat(GetString(SI_FURYSARMORY_SETUP_LOAD_SLOT_BTN), now.src), tip = GetString(SI_FURYSARMORY_SETUP_LOAD_SLOT_TIP),
                                       click = function() autoFailed[now.src] = nil Restore(now.src) end, enabled = not busy }
             else
                 ArmoryWays(specs)
-                text = text .. "\n\n" .. GetString(FURYSARMORY_SETUP_ARMORY_WHERE)
+                text = text .. "\n\n" .. GetString(SI_FURYSARMORY_SETUP_ARMORY_WHERE)
             end
         elseif now.cure then
-            specs[#specs + 1] = { text = GetString(FURYSARMORY_OPEN_CROWN_STORE), tip = GetString(FURYSARMORY_OPENS_THE_CROWN_STORE_SEARCHED_FOR),
+            specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_OPEN_CROWN_STORE), tip = GetString(SI_FURYSARMORY_OPENS_THE_CROWN_STORE_SEARCHED_FOR),
                                   click = function() ShowMarketAndSearch(CURE_SEARCH, MARKET_OPEN_OPERATION_DIRECT) end }
         end
     elseif now and now.key == "mundus" and now.src then
         if ArmoryOpen() then
-            specs[#specs + 1] = { text = zo_strformat(GetString(FURYSARMORY_SETUP_LOAD_SLOT_BTN), now.src), tip = GetString(FURYSARMORY_SETUP_LOAD_SLOT_TIP),
+            specs[#specs + 1] = { text = zo_strformat(GetString(SI_FURYSARMORY_SETUP_LOAD_SLOT_BTN), now.src), tip = GetString(SI_FURYSARMORY_SETUP_LOAD_SLOT_TIP),
                                   click = function() autoFailed[now.src] = nil Restore(now.src) end, enabled = not busy }
         else
             ArmoryWays(specs)
-            text = text .. "\n\n" .. GetString(FURYSARMORY_SETUP_ARMORY_WHERE)
+            text = text .. "\n\n" .. GetString(SI_FURYSARMORY_SETUP_ARMORY_WHERE)
         end
     elseif now and now.key == "mundus" then
-        specs[#specs + 1] = { text = GetString(FURYSARMORY_TRAVEL_TO_NUBER_GUILD_HALL), tip = GetString(FURYSARMORY_TRAVELS_TO_FURY_S_GUILD_HALL),
+        specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_TRAVEL_TO_NUBER_GUILD_HALL), tip = GetString(SI_FURYSARMORY_TRAVELS_TO_FURY_S_GUILD_HALL),
                               click = function() HOUSING_SOCIAL_MANAGER:VisitHouse(GUILD_HALL_HOUSE, GUILD_HALL_OWNER) end }
     elseif now and now.key == "points" and now.src then
         if ArmoryOpen() then
-            specs[#specs + 1] = { text = zo_strformat(GetString(FURYSARMORY_SETUP_LOAD_SLOT_BTN), now.src), tip = GetString(FURYSARMORY_SETUP_LOAD_SLOT_TIP),
+            specs[#specs + 1] = { text = zo_strformat(GetString(SI_FURYSARMORY_SETUP_LOAD_SLOT_BTN), now.src), tip = GetString(SI_FURYSARMORY_SETUP_LOAD_SLOT_TIP),
                                   click = function() autoFailed[now.src] = nil Restore(now.src) end, enabled = not busy }
         else
             ArmoryWays(specs)
-            text = text .. "\n\n" .. GetString(FURYSARMORY_SETUP_ARMORY_WHERE)
+            text = text .. "\n\n" .. GetString(SI_FURYSARMORY_SETUP_ARMORY_WHERE)
         end
     elseif now and now.key == "points" then
-        local label = GetString(FURYSARMORY_SETUP_CLEAR_BTN)
-        if job and job.waitUntil then label = GetString(FURYSARMORY_SETUP_CLEAR_WAIT) end
-        specs[#specs + 1] = { text = label, tip = GetString(FURYSARMORY_SETUP_CLEAR_TIP), click = ClearPoints, enabled = not busy and not job }
+        local label = GetString(SI_FURYSARMORY_SETUP_CLEAR_BTN)
+        if job and job.waitUntil then label = GetString(SI_FURYSARMORY_SETUP_CLEAR_WAIT) end
+        specs[#specs + 1] = { text = label, tip = GetString(SI_FURYSARMORY_SETUP_CLEAR_TIP), click = ClearPoints, enabled = not busy and not job }
     elseif now and now.key == "save" then
-        specs[#specs + 1] = { text = zo_strformat(GetString(FURYSARMORY_SETUP_SAVE_BTN), base.slot), tip = GetString(FURYSARMORY_SETUP_SAVE_TIP),
+        specs[#specs + 1] = { text = zo_strformat(GetString(SI_FURYSARMORY_SETUP_SAVE_BTN), base.slot), tip = GetString(SI_FURYSARMORY_SETUP_SAVE_TIP),
                               click = function() SaveBase(base) end, enabled = not busy and ArmoryOpen() }
         if not ArmoryOpen() then
             ArmoryWays(specs)
-            text = text .. "\n\n" .. GetString(FURYSARMORY_SETUP_ARMORY_WHERE)
+            text = text .. "\n\n" .. GetString(SI_FURYSARMORY_SETUP_ARMORY_WHERE)
         end
     end
-    specs[#specs + 1] = { text = GetString(FURYSARMORY_SETUP_SKIP_BASE), tip = GetString(FURYSARMORY_SETUP_SKIP_BASE_TIP),
+    specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_SETUP_SKIP_BASE), tip = GetString(SI_FURYSARMORY_SETUP_SKIP_BASE_TIP),
                           click = function() base.skip = true Refresh() end }
     lines:SetText(text)
     SetButtons(specs)
@@ -983,16 +983,16 @@ end
 
 local function DrawPassives()
     local s = S()
-    header:SetText(GetString(FURYSARMORY_SETUP_S_PASSIVES))
-    local text = GetString(FURYSARMORY_SETUP_PASS_TEXT)
+    header:SetText(GetString(SI_FURYSARMORY_SETUP_S_PASSIVES))
+    local text = GetString(SI_FURYSARMORY_SETUP_PASS_TEXT)
     local nextSlot = NextPassive()
     if nextSlot then
         if s.passWait then
-            text = text .. "\n\n" .. zo_strformat(GetString(FURYSARMORY_SETUP_PASS_READING), s.passWait)
+            text = text .. "\n\n" .. zo_strformat(GetString(SI_FURYSARMORY_SETUP_PASS_READING), s.passWait)
         elseif not ArmoryOpen() then
-            text = text .. "\n\n" .. zo_strformat(GetString(FURYSARMORY_SETUP_PASS_OPEN), nextSlot)
+            text = text .. "\n\n" .. zo_strformat(GetString(SI_FURYSARMORY_SETUP_PASS_OPEN), nextSlot)
         elseif CooldownLeft() > 0 then
-            text = text .. "\n\n" .. zo_strformat(GetString(FURYSARMORY_SETUP_PASS_COOLDOWN), nextSlot)
+            text = text .. "\n\n" .. zo_strformat(GetString(SI_FURYSARMORY_SETUP_PASS_COOLDOWN), nextSlot)
         end
     end
     body:SetText(text)
@@ -1000,29 +1000,29 @@ local function DrawPassives()
     for _, b in ipairs(PassiveSlots()) do
         local l = { text = SlotName(b) }
         if s.passDone[b] then
-            l.done, l.text = true, zo_strformat(GetString(FURYSARMORY_SETUP_PASS_ROW_DONE), b, SlotName(b))
+            l.done, l.text = true, zo_strformat(GetString(SI_FURYSARMORY_SETUP_PASS_ROW_DONE), b, SlotName(b))
         elseif s.passSkip[b] then
-            l.done, l.text = true, zo_strformat(GetString(FURYSARMORY_SETUP_PASS_ROW_SKIP), b, SlotName(b))
+            l.done, l.text = true, zo_strformat(GetString(SI_FURYSARMORY_SETUP_PASS_ROW_SKIP), b, SlotName(b))
         elseif b == nextSlot then
-            l.now, l.text = true, zo_strformat(GetString(FURYSARMORY_SETUP_PASS_ROW_NEXT), b, SlotName(b))
+            l.now, l.text = true, zo_strformat(GetString(SI_FURYSARMORY_SETUP_PASS_ROW_NEXT), b, SlotName(b))
         else
-            l.text = zo_strformat(GetString(FURYSARMORY_SETUP_PASS_ROW_WAIT), b, SlotName(b))
+            l.text = zo_strformat(GetString(SI_FURYSARMORY_SETUP_PASS_ROW_WAIT), b, SlotName(b))
         end
         list[#list + 1] = l
     end
     local specs = {}
     if nextSlot and not ArmoryOpen() then
         ArmoryWays(specs)
-        lines:SetText(LineText(list) .. "\n\n" .. GetString(FURYSARMORY_SETUP_ARMORY_WHERE))
+        lines:SetText(LineText(list) .. "\n\n" .. GetString(SI_FURYSARMORY_SETUP_ARMORY_WHERE))
     else
         lines:SetText(LineText(list))
     end
     if nextSlot and ArmoryOpen() and autoFailed[nextSlot] then
-        specs[#specs + 1] = { text = zo_strformat(GetString(FURYSARMORY_SETUP_LOAD_SLOT_BTN), nextSlot), tip = GetString(FURYSARMORY_SETUP_LOAD_SLOT_TIP),
+        specs[#specs + 1] = { text = zo_strformat(GetString(SI_FURYSARMORY_SETUP_LOAD_SLOT_BTN), nextSlot), tip = GetString(SI_FURYSARMORY_SETUP_LOAD_SLOT_TIP),
                               click = function() autoFailed[nextSlot] = nil Refresh() end, enabled = not busy }
     end
     if nextSlot then
-        specs[#specs + 1] = { text = GetString(FURYSARMORY_SETUP_SKIP_BUILD), tip = GetString(FURYSARMORY_SETUP_SKIP_BUILD_TIP),
+        specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_SETUP_SKIP_BUILD), tip = GetString(SI_FURYSARMORY_SETUP_SKIP_BUILD_TIP),
                               click = function() s.passSkip[nextSlot] = true Refresh() end, enabled = s.passWait == nil }
     end
     SetButtons(specs)
@@ -1030,59 +1030,59 @@ end
 
 local function DrawPlan()
     local s = S()
-    header:SetText(GetString(FURYSARMORY_SETUP_S_PLAN))
+    header:SetText(GetString(SI_FURYSARMORY_SETUP_S_PLAN))
     local plan = MakePlan()
     if #plan == 0 then
-        body:SetText(GetString(FURYSARMORY_SETUP_PLAN_NONE))
+        body:SetText(GetString(SI_FURYSARMORY_SETUP_PLAN_NONE))
         lines:SetText("")
         SetButtons({})
         return
     end
-    body:SetText(GetString(FURYSARMORY_SETUP_PLAN_TEXT))
+    body:SetText(GetString(SI_FURYSARMORY_SETUP_PLAN_TEXT))
     local rows = {}
     for _, base in ipairs(plan) do
-        local who = base.suggested and GetString(FURYSARMORY_SETUP_PLAN_SUGGESTED) or table.concat(base.names, ", ")
+        local who = base.suggested and GetString(SI_FURYSARMORY_SETUP_PLAN_SUGGESTED) or table.concat(base.names, ", ")
         if base.slot then
-            rows[#rows + 1] = zo_strformat(GetString(FURYSARMORY_SETUP_PLAN_ROW), A.BaseText(base), base.slot, SlotName(base.slot), who)
+            rows[#rows + 1] = zo_strformat(GetString(SI_FURYSARMORY_SETUP_PLAN_ROW), A.BaseText(base), base.slot, SlotName(base.slot), who)
         else
-            rows[#rows + 1] = Paint(zo_strformat(GetString(FURYSARMORY_SETUP_PLAN_NOSLOT), A.BaseText(base), who), T().WARN)
+            rows[#rows + 1] = Paint(zo_strformat(GetString(SI_FURYSARMORY_SETUP_PLAN_NOSLOT), A.BaseText(base), who), T().WARN)
         end
     end
     lines:SetText(table.concat(rows, "\n"))
     SetButtons({
-        { text = GetString(FURYSARMORY_SETUP_USE_BASES), tip = GetString(FURYSARMORY_SETUP_USE_BASES_TIP), click = function() UsePlan() Refresh() end },
-        { text = s.keep and GetString(FURYSARMORY_SETUP_KEEP_ON) or GetString(FURYSARMORY_SETUP_KEEP_OFF),
-          tip = s.keep and GetString(FURYSARMORY_SETUP_KEEP_ON_TIP) or GetString(FURYSARMORY_SETUP_KEEP_OFF_TIP),
+        { text = GetString(SI_FURYSARMORY_SETUP_USE_BASES), tip = GetString(SI_FURYSARMORY_SETUP_USE_BASES_TIP), click = function() UsePlan() Refresh() end },
+        { text = s.keep and GetString(SI_FURYSARMORY_SETUP_KEEP_ON) or GetString(SI_FURYSARMORY_SETUP_KEEP_OFF),
+          tip = s.keep and GetString(SI_FURYSARMORY_SETUP_KEEP_ON_TIP) or GetString(SI_FURYSARMORY_SETUP_KEEP_OFF_TIP),
           click = function() s.keep = not s.keep or nil Refresh() end },
     })
 end
 
 local function DrawDone()
     local s = S()
-    header:SetText(GetString(FURYSARMORY_SETUP_S_DONE))
+    header:SetText(GetString(SI_FURYSARMORY_SETUP_S_DONE))
     local skipped = {}
     for _, base in ipairs(s.plan or {}) do
         if base.slot and not base.made then skipped[#skipped + 1] = A.BaseText(base) end
     end
-    local text = GetString(FURYSARMORY_SETUP_DONE_TEXT)
-    if #skipped > 0 then text = text .. "\n\n" .. zo_strformat(GetString(FURYSARMORY_SETUP_DONE_SKIPPED), table.concat(skipped, "; ")) end
+    local text = GetString(SI_FURYSARMORY_SETUP_DONE_TEXT)
+    if #skipped > 0 then text = text .. "\n\n" .. zo_strformat(GetString(SI_FURYSARMORY_SETUP_DONE_SKIPPED), table.concat(skipped, "; ")) end
     body:SetText(text)
     lines:SetText("")
     local specs = {}
     -- 2026.12.21.05: one new base made from the load checklist: back to that load
     if s.oneBase and s.loadId and A.Var(s.loadId) then
-        specs[#specs + 1] = { text = GetString(FURYSARMORY_NEWBASE_LOAD), tip = zo_strformat(GetString(FURYSARMORY_NEWBASE_LOAD_TIP), A.Var(s.loadId).name),
+        specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_NEWBASE_LOAD), tip = zo_strformat(GetString(SI_FURYSARMORY_NEWBASE_LOAD_TIP), A.Var(s.loadId).name),
                               click = function() s.finished = true A.HideSetup() A.TryLoad(s.loadId) end }
     end
     if s.beforeId and A.Var(s.beforeId) then
-        specs[#specs + 1] = { text = GetString(FURYSARMORY_SETUP_LOAD_BEFORE), tip = GetString(FURYSARMORY_SETUP_LOAD_BEFORE_TIP),
+        specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_SETUP_LOAD_BEFORE), tip = GetString(SI_FURYSARMORY_SETUP_LOAD_BEFORE_TIP),
                               click = function() A.Load(s.beforeId) end }
     end
-    specs[#specs + 1] = { text = GetString(FURYSARMORY_SETUP_FINISH), tip = GetString(FURYSARMORY_SETUP_FINISH_TIP),
+    specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_SETUP_FINISH), tip = GetString(SI_FURYSARMORY_SETUP_FINISH_TIP),
                           click = function() s.finished = true A.HideSetup() end }
-    specs[#specs + 1] = { text = GetString(FURYSARMORY_SETUP_START_OVER), tip = GetString(FURYSARMORY_SETUP_START_OVER_TIP),
+    specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_SETUP_START_OVER), tip = GetString(SI_FURYSARMORY_SETUP_START_OVER_TIP),
                           click = function()
-                              T().Confirm(GetString(FURYSARMORY_SETUP_TITLE), GetString(FURYSARMORY_SETUP_START_OVER_ASK), GetString(FURYSARMORY_SETUP_START_OVER), function()
+                              T().Confirm(GetString(SI_FURYSARMORY_SETUP_TITLE), GetString(SI_FURYSARMORY_SETUP_START_OVER_ASK), GetString(SI_FURYSARMORY_SETUP_START_OVER), function()
                                   A.Char().setup = nil
                                   Refresh()
                               end)
@@ -1113,7 +1113,7 @@ Refresh = function()
     -- an armory list with no armory behind it: close it, so opening it again links it back
     if ArmoryStale() and not busy then
         SCENE_MANAGER:Hide("armoryKeyboard")
-        A.Msg(GetString(FURYSARMORY_SETUP_ARMORY_REOPEN))
+        A.Msg(GetString(SI_FURYSARMORY_SETUP_ARMORY_REOPEN))
     end
     local steps = Steps()
     local at, step = Current(steps)
@@ -1169,7 +1169,7 @@ local function Build()
     built = true
     win = FurysArmorySetup
     T().Window(win)
-    T().CloseTip(win:GetNamedChild("Close"), GetString(FURYSARMORY_SETUP_CLOSE_TIP))
+    T().CloseTip(win:GetNamedChild("Close"), GetString(SI_FURYSARMORY_SETUP_CLOSE_TIP))
     local intro = win:GetNamedChild("Intro")
     stepLabels = {}
     for i = 1, MAX_STEPS do
@@ -1207,8 +1207,8 @@ local function Build()
         T().Tip(b, function() return b.furyTip end)
         buttons[i] = b
     end
-    local close = T().Button("FurysArmorySetupLater", win, GetString(FURYSARMORY_SETUP_CLOSE), function() A.HideSetup() end,
-        GetString(FURYSARMORY_SETUP_CLOSE_TIP))
+    local close = T().Button("FurysArmorySetupLater", win, GetString(SI_FURYSARMORY_SETUP_CLOSE), function() A.HideSetup() end,
+        GetString(SI_FURYSARMORY_SETUP_CLOSE_TIP))
     T().FitButton(close, 160)
     close:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -20, -16)
     T().SkinAll(win)
@@ -1240,13 +1240,13 @@ function A.SlotReport()
     local protected = A.ProtectedSlots()
     for b = 1, GetNumUnlockedArmoryBuilds() do
         local what
-        if IsBlankSlot(b) then what = GetString(FURYSARMORY_SLOTS_BLANK)
-        elseif UsedAsBase(b, protected) then what = GetString(FURYSARMORY_SLOTS_USED)
-        elseif GetArmoryBuildSkillsTotalSpentPoints(b) > 0 then what = GetString(FURYSARMORY_SLOTS_BUILD)
-        else what = GetString(FURYSARMORY_SLOTS_SPARE) end
+        if IsBlankSlot(b) then what = GetString(SI_FURYSARMORY_SLOTS_BLANK)
+        elseif UsedAsBase(b, protected) then what = GetString(SI_FURYSARMORY_SLOTS_USED)
+        elseif GetArmoryBuildSkillsTotalSpentPoints(b) > 0 then what = GetString(SI_FURYSARMORY_SLOTS_BUILD)
+        else what = GetString(SI_FURYSARMORY_SLOTS_SPARE) end
         local mundus = SlotMundus(b)
-        A.Msg(zo_strformat(GetString(FURYSARMORY_SLOTS_LINE), b, SlotName(b), A.CurseName(GetArmoryBuildCurseType(b)),
-            #mundus > 0 and A.MundusText(mundus) or GetString(FURYSARMORY_NONE), GetArmoryBuildSkillsTotalSpentPoints(b), what))
+        A.Msg(zo_strformat(GetString(SI_FURYSARMORY_SLOTS_LINE), b, SlotName(b), A.CurseName(GetArmoryBuildCurseType(b)),
+            #mundus > 0 and A.MundusText(mundus) or GetString(SI_FURYSARMORY_NONE), GetArmoryBuildSkillsTotalSpentPoints(b), what))
     end
 end
 
@@ -1284,7 +1284,7 @@ function A.SetupOneBase(curse, mundus, loadId)
         A.ShowSetup()
     end
     if full then
-        local ask = kind == "base" and GetString(FURYSARMORY_NEWBASE_ASK_BASE) or GetString(FURYSARMORY_NEWBASE_ASK)
+        local ask = kind == "base" and GetString(SI_FURYSARMORY_NEWBASE_ASK_BASE) or GetString(SI_FURYSARMORY_NEWBASE_ASK)
         local text = zo_strformat(ask, slot, SlotName(slot), A.BaseText(base))
         -- 2026.12.21.33 (Albert: "warn"): the copy kept of a full build has no passives unless
         -- that build was loaded at the armory once (A.KeepArmoryFull). Say so before it is gone.
@@ -1296,9 +1296,9 @@ function A.SetupOneBase(curse, mundus, loadId)
                     hasFull = true
                 end
             end
-            if not hasFull then text = text .. "\n\n" .. zo_strformat(GetString(FURYSARMORY_NEWBASE_ASK_PASSIVES), SlotName(slot)) end
+            if not hasFull then text = text .. "\n\n" .. zo_strformat(GetString(SI_FURYSARMORY_NEWBASE_ASK_PASSIVES), SlotName(slot)) end
         end
-        T().Confirm(GetString(FURYSARMORY_SETUP_TITLE), text, GetString(FURYSARMORY_NEWBASE_BTN), Go)
+        T().Confirm(GetString(SI_FURYSARMORY_SETUP_TITLE), text, GetString(SI_FURYSARMORY_NEWBASE_BTN), Go)
     else
         Go()
     end
@@ -1340,7 +1340,7 @@ function A.OfferSetup()
     if sv.setupOffered or A.Char().setup then return end
     sv.setupOffered = true
     zo_callLater(function()
-        T().Confirm(GetString(FURYSARMORY_SETUP_TITLE), GetString(FURYSARMORY_SETUP_OFFER_TEXT), GetString(FURYSARMORY_SETUP_START), function() A.ShowSetup() end)
+        T().Confirm(GetString(SI_FURYSARMORY_SETUP_TITLE), GetString(SI_FURYSARMORY_SETUP_OFFER_TEXT), GetString(SI_FURYSARMORY_SETUP_START), function() A.ShowSetup() end)
     end, 500)
 end
 
@@ -1393,28 +1393,28 @@ function A.RegisterTiles(cc)
     local function On() return A.IsOn() end
 
     cc:RegisterTile({
-        id = "FurysArmory.gaps", addon = ADDON, name = GetString(FURYSARMORY_CC_GAPS_NAME), order = 10,
+        id = "FurysArmory.gaps", addon = ADDON, name = GetString(SI_FURYSARMORY_CC_GAPS_NAME), order = 10,
         glyph = "EsoUI/Art/Armory/newBuild_Icon.dds", essential = true,
-        action = { name = GetString(FURYSARMORY_CC_FINISH), tip = GetString(FURYSARMORY_CC_FINISH_TIP) },
+        action = { name = GetString(SI_FURYSARMORY_CC_FINISH), tip = GetString(SI_FURYSARMORY_CC_FINISH_TIP) },
         count = function()
             local g = On() and A.Gaps()
             return g and #g.steps or 0, "warn"
         end,
         line = function()
             local g = On() and A.Gaps()
-            if not g then return GetString(FURYSARMORY_CC_GAPS_NONE) end
+            if not g then return GetString(SI_FURYSARMORY_CC_GAPS_NONE) end
             local names = {}
             for _, step in ipairs(g.steps) do names[#names + 1] = step.name end
-            return zo_strformat(GetString(FURYSARMORY_CC_GAPS_LINE), g.name, table.concat(names, ", "))
+            return zo_strformat(GetString(SI_FURYSARMORY_CC_GAPS_LINE), g.name, table.concat(names, ", "))
         end,
         tip = function()
             local g = On() and A.Gaps()
-            if not g then return GetString(FURYSARMORY_CC_GAPS_TIP) end
+            if not g then return GetString(SI_FURYSARMORY_CC_GAPS_TIP) end
             local lines = { g.name }
             for _, step in ipairs(g.steps) do
-                lines[#lines + 1] = zo_strformat(GetString(FURYSARMORY_CC_GAPS_STEP), step.name, step.how or "")
+                lines[#lines + 1] = zo_strformat(GetString(SI_FURYSARMORY_CC_GAPS_STEP), step.name, step.how or "")
             end
-            lines[#lines + 1] = GetString(FURYSARMORY_CC_GAPS_TIP)
+            lines[#lines + 1] = GetString(SI_FURYSARMORY_CC_GAPS_TIP)
             return table.concat(lines, "\n")
         end,
         open = function()
@@ -1423,24 +1423,24 @@ function A.RegisterTiles(cc)
         end,
         menu = function()
             if not A.Gaps() then return {} end
-            return { { GetString(FURYSARMORY_CC_DISMISS), function() A.ForgetGaps() cc:Changed("FurysArmory.gaps") end } }
+            return { { GetString(SI_FURYSARMORY_CC_DISMISS), function() A.ForgetGaps() cc:Changed("FurysArmory.gaps") end } }
         end,
     })
 
     cc:RegisterTile({
-        id = "FurysArmory.putBack", addon = ADDON, name = GetString(FURYSARMORY_CC_BACK_NAME), order = 20,
+        id = "FurysArmory.putBack", addon = ADDON, name = GetString(SI_FURYSARMORY_CC_BACK_NAME), order = 20,
         glyph = "EsoUI/Art/Icons/servicemappins/servicepin_bank.dds", essential = true,
         action = {
-            name = function() return A.BankerOwned() and GetString(FURYSARMORY_CC_CALL_BANKER) or GetString(LIBFURY_W_OPEN) end,
-            tip = GetString(FURYSARMORY_CC_CALL_BANKER_TIP),
+            name = function() return A.BankerOwned() and GetString(SI_FURYSARMORY_CC_CALL_BANKER) or GetString(SI_LIBFURY_W_OPEN) end,
+            tip = GetString(SI_FURYSARMORY_CC_CALL_BANKER_TIP),
         },
         count = function() return On() and A.StorageOn() and A.BackWaiting() or 0, "warn" end,
         line = function()
             local n = On() and A.StorageOn() and A.BackWaiting() or 0
-            if n == 0 then return GetString(FURYSARMORY_CC_BACK_NONE) end
-            return zo_strformat(GetString(FURYSARMORY_CC_BACK_LINE), n)
+            if n == 0 then return GetString(SI_FURYSARMORY_CC_BACK_NONE) end
+            return zo_strformat(GetString(SI_FURYSARMORY_CC_BACK_LINE), n)
         end,
-        tip = GetString(FURYSARMORY_CC_BACK_TIP),
+        tip = GetString(SI_FURYSARMORY_CC_BACK_TIP),
         open = function()
             if A.BankerOwned() then A.SummonBanker() else A.ToggleWindow() end
         end,
@@ -1451,7 +1451,7 @@ function A.RegisterTiles(cc)
         return A.CraftPending(), #(A.Char().glyphs or {})
     end
     cc:RegisterTile({
-        id = "FurysArmory.toMake", addon = ADDON, name = GetString(FURYSARMORY_CC_MAKE_NAME), order = 30,
+        id = "FurysArmory.toMake", addon = ADDON, name = GetString(SI_FURYSARMORY_CC_MAKE_NAME), order = 30,
         glyph = "EsoUI/Art/Inventory/inventory_tabIcon_crafting_up.dds",
         count = function()
             local craft, glyphs = MakeCounts()
@@ -1459,59 +1459,59 @@ function A.RegisterTiles(cc)
         end,
         line = function()
             local craft, glyphs = MakeCounts()
-            if craft + glyphs == 0 then return GetString(FURYSARMORY_CC_MAKE_NONE) end
+            if craft + glyphs == 0 then return GetString(SI_FURYSARMORY_CC_MAKE_NONE) end
             local parts = {}
-            if craft > 0 then parts[#parts + 1] = zo_strformat(GetString(FURYSARMORY_CC_MAKE_CRAFT), craft) end
-            if glyphs > 0 then parts[#parts + 1] = zo_strformat(GetString(FURYSARMORY_CC_MAKE_GLYPHS), glyphs) end
+            if craft > 0 then parts[#parts + 1] = zo_strformat(GetString(SI_FURYSARMORY_CC_MAKE_CRAFT), craft) end
+            if glyphs > 0 then parts[#parts + 1] = zo_strformat(GetString(SI_FURYSARMORY_CC_MAKE_GLYPHS), glyphs) end
             return table.concat(parts, "; ")
         end,
-        tip = GetString(FURYSARMORY_CC_MAKE_TIP),
+        tip = GetString(SI_FURYSARMORY_CC_MAKE_TIP),
     })
 
     cc:RegisterTile({
-        id = "FurysArmory.setup", addon = ADDON, name = GetString(FURYSARMORY_CC_SETUP_NAME), order = 40,
+        id = "FurysArmory.setup", addon = ADDON, name = GetString(SI_FURYSARMORY_CC_SETUP_NAME), order = 40,
         glyph = "EsoUI/Art/Armory/newBuild_Icon.dds", essential = true,
-        action = { name = GetString(FURYSARMORY_CC_RESUME), tip = GetString(FURYSARMORY_CC_SETUP_TIP) },
+        action = { name = GetString(SI_FURYSARMORY_CC_RESUME), tip = GetString(SI_FURYSARMORY_CC_SETUP_TIP) },
         count = function() return (On() and SetupOpen()) and 1 or 0, "warn" end,
         line = function()
-            if On() and SetupOpen() then return GetString(FURYSARMORY_CC_SETUP_LINE) end
-            return GetString(FURYSARMORY_CC_SETUP_NONE)
+            if On() and SetupOpen() then return GetString(SI_FURYSARMORY_CC_SETUP_LINE) end
+            return GetString(SI_FURYSARMORY_CC_SETUP_NONE)
         end,
-        tip = GetString(FURYSARMORY_CC_SETUP_TIP),
+        tip = GetString(SI_FURYSARMORY_CC_SETUP_TIP),
         open = function() A.ShowSetup() end,
     })
 
     cc:RegisterTile({
-        id = "FurysArmory.passives", addon = ADDON, name = GetString(FURYSARMORY_CC_PASS_NAME), order = 5,
+        id = "FurysArmory.passives", addon = ADDON, name = GetString(SI_FURYSARMORY_CC_PASS_NAME), order = 5,
         glyph = "EsoUI/Art/Armory/newBuild_Icon.dds", essential = true,
-        action = { name = GetString(FURYSARMORY_CC_FIX), tip = GetString(FURYSARMORY_CC_PASS_ACTION_TIP) },
+        action = { name = GetString(SI_FURYSARMORY_CC_FIX), tip = GetString(SI_FURYSARMORY_CC_PASS_ACTION_TIP) },
         count = function() return On() and #A.PassivesUnread() or 0, "bad" end,
         line = function()
             local list = On() and A.PassivesUnread() or {}
-            if #list == 0 then return GetString(FURYSARMORY_CC_PASS_NONE) end
-            return zo_strformat(GetString(FURYSARMORY_CC_PASS_LINE), #list, table.concat(list, ", "))
+            if #list == 0 then return GetString(SI_FURYSARMORY_CC_PASS_NONE) end
+            return zo_strformat(GetString(SI_FURYSARMORY_CC_PASS_LINE), #list, table.concat(list, ", "))
         end,
-        tip = GetString(FURYSARMORY_CC_PASS_TIP),
+        tip = GetString(SI_FURYSARMORY_CC_PASS_TIP),
         open = function() A.ShowSetup() end,
     })
 
     cc:RegisterTile({
-        id = "FurysArmory.enchants", addon = ADDON, name = GetString(FURYSARMORY_CC_ENCH_NAME), order = 50,
+        id = "FurysArmory.enchants", addon = ADDON, name = GetString(SI_FURYSARMORY_CC_ENCH_NAME), order = 50,
         glyph = "EsoUI/Art/Crafting/enchantment_tabIcon_potency_up.dds",
-        action = { name = GetString(FURYSARMORY_ENCHANT_FIX_YES), tip = GetString(FURYSARMORY_CC_ENCH_ACTION_TIP) },
+        action = { name = GetString(SI_FURYSARMORY_ENCHANT_FIX_YES), tip = GetString(SI_FURYSARMORY_CC_ENCH_ACTION_TIP) },
         count = function()
             if not On() then return 0 end
             return #(WrongEnchants()), "good"
         end,
         line = function()
             local list, name = WrongEnchants()
-            if not On() or #list == 0 then return GetString(FURYSARMORY_CC_ENCH_NONE) end
-            return zo_strformat(GetString(FURYSARMORY_CC_ENCH_LINE), name or "", #list)
+            if not On() or #list == 0 then return GetString(SI_FURYSARMORY_CC_ENCH_NONE) end
+            return zo_strformat(GetString(SI_FURYSARMORY_CC_ENCH_LINE), name or "", #list)
         end,
         tip = function()
             local list = WrongEnchants()
-            if not On() or #list == 0 then return GetString(FURYSARMORY_CC_ENCH_TIP) end
-            return A.EnchantFixText(list) .. "\n" .. GetString(FURYSARMORY_CC_ENCH_TIP)
+            if not On() or #list == 0 then return GetString(SI_FURYSARMORY_CC_ENCH_TIP) end
+            return A.EnchantFixText(list) .. "\n" .. GetString(SI_FURYSARMORY_CC_ENCH_TIP)
         end,
         open = function()
             local list = WrongEnchants()

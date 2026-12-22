@@ -10,7 +10,7 @@
 
 FurysArmory = {
     name    = "FurysArmory",
-    version = "2026.12.21.46",
+    version = "2026.12.21.47",
 }
 local A = FurysArmory
 local sv
@@ -49,15 +49,15 @@ function A.Msg(text)
 end
 
 function A.ShowBases()
-    A.ShowCopyText(GetString(FURYSARMORY_BASES), GetString(FURYSARMORY_THE_BASES_YOUR_VARIATIONS_NEED_WHERE), A.BasesCopyText())
+    A.ShowCopyText(GetString(SI_FURYSARMORY_BASES), GetString(SI_FURYSARMORY_THE_BASES_YOUR_VARIATIONS_NEED_WHERE), A.BasesCopyText())
 end
 
 -- 2026.12.21.40 (one-product review, B2): /farmory help, the list every Fury addon has.
 local function Help()
     local T = A.Theme
-    A.Msg(zo_strformat(GetString(LIBFURY_W_N_VN_COMMANDS), GetString(FURYSARMORY_FURY_S_ARMORY_TOOLSET), A.version))
+    A.Msg(zo_strformat(GetString(SI_LIBFURY_W_N_VN_COMMANDS), GetString(SI_FURYSARMORY_FURY_S_ARMORY_TOOLSET), A.version))
     T.SlashHelp("/farmory", "open", "start", "settings")
-    A.Msg(GetString(FURYSARMORY_SLASH_MORE))
+    A.Msg(GetString(SI_FURYSARMORY_SLASH_MORE))
     T.SlashHelp("/farmory", "move", "help")
 end
 
@@ -170,7 +170,7 @@ function A.KeepArmoryFull(buildIndex, armoryName)
         if var.fromArmory and (zo_strlower(var.name) == low or zo_strlower(var.name) == low .. " (armory)") then
             if var.snap.partial then
                 var.snap, var.at = snap, os.time()
-                A.Msg(zo_strformat(GetString(FURYSARMORY_SAVED_EVERY_PASSIVE_OF_FROM_THE), var.name))
+                A.Msg(zo_strformat(GetString(SI_FURYSARMORY_SAVED_EVERY_PASSIVE_OF_FROM_THE), var.name))
             end
         end
     end
@@ -246,7 +246,7 @@ if LibFury.Ready and LibFury.Ready.Add then
         if not want or want == LFG_ROLE_INVALID then return nil end
         local have = GetGroupMemberSelectedRole("player")
         if have == want then return nil end
-        return zo_strformat(GetString(FURYSARMORY_READY_ROLE), tostring(var.name), A.RoleName(want), A.RoleName(have))
+        return zo_strformat(GetString(SI_FURYSARMORY_READY_ROLE), tostring(var.name), A.RoleName(want), A.RoleName(have))
     end)
 end
 
