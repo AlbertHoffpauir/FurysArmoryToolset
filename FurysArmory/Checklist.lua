@@ -35,7 +35,7 @@ local bankerCalled, bankerTries = false, 0   -- 2026.12.19.03 (Albert: "let's ge
 -- Your armory assistant (an assistant collectible that names the armory), or nil.
 -- 2026.12.21.48: by id first, so it is found in every game language (the name only says "armory"
 -- in English); the name check stays for assistants newer than this list.
-local ARMORY_HELPERS = { 9745, 10618, 11876 }   -- Ghrasharog, Zuqoth, Drinweth
+local ARMORY_HELPERS = { 9745, 10618, 11876, 13518 }   -- Ghrasharog, Zuqoth, Drinweth, Voko
 function A.ArmoryHelperOwned()
     for _, id in ipairs(ARMORY_HELPERS) do
         if IsCollectibleUnlocked(id) then return id end

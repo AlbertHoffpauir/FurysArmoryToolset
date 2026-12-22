@@ -1,3 +1,6 @@
+2026.12.21.49
+- The armory assistant Voko, Carnaval Weapondancer is found in every game language too.
+
 2026.12.21.48
 - Fixed: after an armory slot loaded, its "From armory" copy could pick up the champion points and gear of the build that loaded right after it. The copy is now only taken when no load has started.
 - Save as a new base (load checklist) no longer restarts a Set up my bases guide you had not finished: that guide comes back, with the new base ticked, when the one base is done. No extra "Before base setup" copy is made when a variation you saved already holds what you have on.
