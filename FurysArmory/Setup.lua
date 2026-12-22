@@ -480,6 +480,9 @@ local function NameBase(b, tries)
         return
     end
     SetArmoryBuildName(b, name)
+    -- 2026.12.21.53 (Albert: the name was right after opening the armory again): the game's open
+    -- list is not told about a new name (its own rename window redraws the list itself)
+    if ARMORY_KEYBOARD and ARMORY_KEYBOARD_FRAGMENT:IsShowing() then ARMORY_KEYBOARD:RefreshBuilds() end
     zo_callLater(function() NameBase(b, tries + 3) end, 1500)
 end
 
