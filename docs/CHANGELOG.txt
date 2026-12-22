@@ -1,3 +1,6 @@
+2026.12.21.56
+- While the addon is still turned off, its key opens Start here (it opened the settings). Start here you opened yourself counts as seen, so it does not pop up a second time on the first window open.
+
 2026.12.21.55
 - First open on each character: Start here opens by itself the first time you open the Armory Toolset window on a character that has no variations yet. The question offering Set up my bases now shows once per character (it showed once per PC, so only your first character ever saw it).
 

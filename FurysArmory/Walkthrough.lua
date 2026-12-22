@@ -261,5 +261,7 @@ function A.ShowWalkthrough()
                 StepStorage(), StepSets(), StepMissing(), StepExtras(), StepShare(), StepDone() },
         })
     end
+    -- 2026.12.21.56: seen on this character, so the first open of the window doesn't bring it up again
+    A.Char().startShown = true
     walk:Show(1)
 end
