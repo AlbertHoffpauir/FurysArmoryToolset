@@ -488,6 +488,12 @@ local function OnSaved(_, result, b)
         -- slot already had that name, so a slot keeps a name that is already right
         if Clean(GetArmoryBuildName(b)) ~= name and #{ IsValidArmoryBuildName(name) } == 0 then   -- no naming errors
             SetArmoryBuildName(b, name)
+            -- 2026.12.21.54 (Albert: "it doesn't show right away, I had to open and close it"): the
+            -- game's open list is not told about a new name (its own rename window redraws the
+            -- list itself), so it is redrawn a moment later
+            zo_callLater(function()
+                if ARMORY_KEYBOARD and ARMORY_KEYBOARD_FRAGMENT:IsShowing() then ARMORY_KEYBOARD:RefreshBuilds() end
+            end, 500)
         end
         A.Msg(zo_strformat(GetString(SI_FURYSARMORY_SETUP_SAVED_BASE), name, b))
     else
