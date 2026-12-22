@@ -492,7 +492,7 @@ local function OnSaved(_, result, b)
             -- game's open list is not told about a new name (its own rename window redraws the
             -- list itself), so it is redrawn a moment later
             zo_callLater(function()
-                if ARMORY_KEYBOARD and ARMORY_KEYBOARD_FRAGMENT:IsShowing() then ARMORY_KEYBOARD:RefreshBuilds() end
+                if ARMORY_KEYBOARD_FRAGMENT:IsShowing() then ARMORY_KEYBOARD:RefreshBuilds() end
             end, 500)
         end
         A.Msg(zo_strformat(GetString(SI_FURYSARMORY_SETUP_SAVED_BASE), name, b))

@@ -152,7 +152,8 @@ local function QueueGlyphs(list)
     for _, g in ipairs(list) do
         local bag, slot = FindByUid(g.u)
         local link = bag and GetItemLink(bag, slot)
-        local cp = link and GetItemLinkRequiredChampionPoints(link) or 0
+        local cp = 0
+        if link then cp = GetItemLinkRequiredChampionPoints(link) end
         local where = bag and GlyphWhere(g.k, cp)
         if where == "bank" and not bankTold[g.u] then
             bankTold[g.u] = true
