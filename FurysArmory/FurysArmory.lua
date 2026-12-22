@@ -10,7 +10,7 @@
 
 FurysArmory = {
     name    = "FurysArmory",
-    version = "2026.12.21.56",
+    version = "2026.12.21.57",
 }
 local A = FurysArmory
 local sv
@@ -258,7 +258,7 @@ end
 
 -- The key does what the Fury menu entry does: the window when the addon is on, else its settings.
 function A.KeyOpen()
-    -- 2026.12.21.56 (Albert: nothing brings Start here up while the addon is still off): the key
+    -- 2026.12.21.57 (Albert: nothing brings Start here up while the addon is still off): the key
     -- opens Start here then (its first step holds the on switch); it opened the settings
     if A.IsOn() then A.ToggleWindow() else A.StartHere() end
 end

@@ -1119,14 +1119,14 @@ local function DrawDone()
     -- 2026.12.21.05: one new base made from the load checklist: back to that load
     if s.oneBase and s.loadId and A.Var(s.loadId) then
         specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_NEWBASE_LOAD), tip = zo_strformat(GetString(SI_FURYSARMORY_NEWBASE_LOAD_TIP), A.Var(s.loadId).name),
-                              click = function() local loadId = s.loadId Finish(s) A.HideSetup() A.TryLoad(loadId) end }
+                              click = function() local loadId = s.loadId Finish(s) A.walkBack = nil A.HideSetup() A.TryLoad(loadId) end }
     end
     if s.beforeId and A.Var(s.beforeId) then
         specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_SETUP_LOAD_BEFORE), tip = GetString(SI_FURYSARMORY_SETUP_LOAD_BEFORE_TIP),
                               click = function() A.Load(s.beforeId) end }
     end
     specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_SETUP_FINISH), tip = GetString(SI_FURYSARMORY_SETUP_FINISH_TIP),
-                          click = function() Finish(s) A.HideSetup() end }
+                          click = function() Finish(s) A.HideSetup(true) end }
     specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_SETUP_START_OVER), tip = GetString(SI_FURYSARMORY_SETUP_START_OVER_TIP),
                           click = function()
                               T().Confirm(GetString(SI_FURYSARMORY_SETUP_TITLE), GetString(SI_FURYSARMORY_SETUP_START_OVER_ASK), GetString(SI_FURYSARMORY_SETUP_START_OVER), function()
@@ -1373,10 +1373,15 @@ function A.ShowSetup()
     Refresh()
 end
 
-function A.HideSetup()
+-- done (2026.12.21.57): the guide was finished, not just closed. Opened from Start here, that
+-- window comes back: on its next step when the guide is done, else on the step it left.
+function A.HideSetup(done)
     if not built then return end
     win:SetHidden(true)
     SetListening(false)
+    local back = A.walkBack
+    A.walkBack = nil
+    if back then A.ShowWalkthrough(done == true and back + 1 or back) end
 end
 
 function A.SetupShowing() return built and not win:IsHidden() end

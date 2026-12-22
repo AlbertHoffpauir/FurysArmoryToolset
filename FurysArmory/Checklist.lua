@@ -838,6 +838,7 @@ function A.ShowChecklist(id)
     -- trying to open things like the mundus and the armory is too much"): the checklist is the only
     -- Fury's Armory Toolset window left open
     A.HideWalkthrough()
+    A.walkBack = nil   -- 2026.12.21.57: a load is starting; Start here stays away
     A.HideSetup()
     A.CloseWindowKeepMouse()
     A.HideBankSide()

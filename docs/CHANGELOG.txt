@@ -1,3 +1,6 @@
+2026.12.21.57
+- Start here: Set up my bases opened from the guide brings the guide back when it closes, on the next step when the bases are done, or on the same step when you close it to pick up later.
+
 2026.12.21.56
 - While the addon is still turned off, its key opens Start here (it opened the settings). Start here you opened yourself counts as seen, so it does not pop up a second time on the first window open.
 

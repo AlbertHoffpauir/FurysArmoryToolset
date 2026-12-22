@@ -74,6 +74,7 @@ local PLANS = { GetString(SI_FURYSARMORY_SH_PLAN_2), GetString(SI_FURYSARMORY_SH
 
 -- 2026.12.21.38: Set up my bases leads (it backs up the armory and makes the variations itself), and
 -- only your own plan shows, as one live line.
+local SETUP_STEP = 3   -- where "Set up my bases" sits in the steps below
 local function StepSetup()
     return { title = GetString(SI_FURYSARMORY_SH_SETUP_TITLE),
         intro = GetString(SI_FURYSARMORY_SH_SETUP_INTRO),
@@ -88,7 +89,12 @@ local function StepSetup()
             end, "accent", GetString(SI_FURYSARMORY_SH_PLAN_TITLE)),
             { type = "button", name = GetString(SI_FURYSARMORY_SETUP_TITLE), width = "half", disabled = Off,
               tooltip = GetString(SI_FURYSARMORY_SETUP_STARTHERE_TIP),
-              func = function() A.ShowSetup() end },
+              func = function()
+                  -- 2026.12.21.57 (Albert: "it doesn't send you back to the start here window"):
+                  -- the guide closes this window; it comes back when the guide closes
+                  A.walkBack = SETUP_STEP
+                  A.ShowSetup()
+              end },
             { type = "button", name = GetString(SI_FURYSARMORY_TRAVEL_TO_NUBER_GUILD_HALL), width = "half",
               tooltip = GetString(SI_FURYSARMORY_TRAVELS_TO_FURY_S_GUILD_HALL_2),
               func = function() HOUSING_SOCIAL_MANAGER:VisitHouse(GUILD_HALL_HOUSE, GUILD_HALL_OWNER) end },
@@ -253,7 +259,7 @@ function A.HideWalkthrough()
     if walk then walk:Hide() end
 end
 
-function A.ShowWalkthrough()
+function A.ShowWalkthrough(step)
     if not walk then
         walk = A.Theme.SettingsWindow(nil, {
             title = GetString(SI_FURYSARMORY_FURY_S_ARMORY_TOOLSET_START_HERE), version = A.version,
@@ -263,5 +269,5 @@ function A.ShowWalkthrough()
     end
     -- 2026.12.21.56: seen on this character, so the first open of the window doesn't bring it up again
     A.Char().startShown = true
-    walk:Show(1)
+    walk:Show(step or 1)
 end
