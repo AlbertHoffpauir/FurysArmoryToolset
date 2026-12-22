@@ -1381,11 +1381,21 @@ end
 
 function A.SetupShowing() return built and not win:IsHidden() end
 
--- The first time the window opens on an account: offer the guide once.
+-- 2026.12.21.55 (Albert picked both): per character, not once per PC. The first time the window
+-- opens on a character with no variations yet, Start here opens. The next time (or the first
+-- time, on a character that has variations), the bases guide is offered once.
 function A.OfferSetup()
-    local sv = A.SV()
-    if sv.setupOffered or A.Char().setup then return end
-    sv.setupOffered = true
+    local c = A.Char()
+    if not c.startShown then
+        c.startShown = true
+        if next(c.vars or {}) == nil then
+            zo_callLater(function() A.ShowWalkthrough() end, 500)
+            return
+        end
+    end
+    if c.setupOffered or c.setup then return end
+    c.setupOffered = true
+    A.SV().setupOffered = true
     zo_callLater(function()
         T().Confirm(GetString(SI_FURYSARMORY_SETUP_TITLE), GetString(SI_FURYSARMORY_SETUP_OFFER_TEXT), GetString(SI_FURYSARMORY_SETUP_START), function() A.ShowSetup() end)
     end, 500)
