@@ -1,3 +1,12 @@
+2026.12.22.03
+- Gear sets and groups now live in LibFury, shared with Fury's Quality of Life (2026.12.22.09 or newer), so the same list shows in both. Your sets and groups are copied over once by themselves; the old copy stays in your saved file as a backup.
+- The side window at the bank now has **Take out** (pieces from the bank or storage chest into your bag, nothing worn) next to Wear and Store, and a **New** menu.
+- **Carry kits**: a set that holds any pieces, any number, in any slots, for your bag (a training kit you swap in on the fly). Take it out and store it in one click; it is never worn as a whole.
+- **Carry only** groups: their sets may share slots, and the group is taken out and stored together.
+- **Right-click** a piece in your bag, bank or chest: Add to the set you used last, Add to a gear set (pick one or name a new one), or Remove from a set. Needs LibCustomMenu. Its switch is in Gear storage, off until you turn it on.
+- **Gear keys 1 to 5** in Controls: give each a set, kit or group in its editor (right-click a row in the side window, Edit).
+- The side window switches are shared with Quality of Life. Yours carry over.
+
 2026.12.22.02
 - Armory style has moved back to Fury's Quality of Life, where it started, so nobody needs Armory Toolset just for it. Armory Toolset no longer has the Armory style box, its import button, or /farmory styles and /farmory armorycheck (they say where to type them now).
 - If you used it here: with Fury's Quality of Life on (2026.12.22.02 or newer), your settings and saved looks go back by themselves, with one pop-up. Without Quality of Life, one pop-up says where it went. In Minion, search for Fury's Quality of Life.

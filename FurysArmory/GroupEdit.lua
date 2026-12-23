@@ -351,6 +351,8 @@ end
 
 -- id = the group to change, or nil for a new one.
 function A.ShowGroupEdit(id)
+    -- 2026.12.22.03: a carry only group (its sets may share slots) has LibFury's simple editor
+    if id and A.Groups()[id] and A.Groups()[id].carry then LibFury.Gear.Edit("groups", id) return end
     Build()
     A.HideSetEdit()
     local group = id and A.Groups()[id]

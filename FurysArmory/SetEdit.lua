@@ -470,6 +470,8 @@ end
 -- with. onSaved(id) (optional): runs after a save, for the set list that opened the editor.
 -- taken (optional): { [slot] = "Set 1: name" }, slots that list already uses (greyed out).
 function A.ShowSetEdit(id, ticks, onSaved, taken)
+    -- 2026.12.22.03: a carry kit (any pieces, any slots) has LibFury's simple editor
+    if id and A.Sets()[id] and A.Sets()[id].kit then LibFury.Gear.Edit("sets", id) return end
     Build()
     if not onSaved then A.HideGroupEdit() end
     local set = id and A.Sets()[id]
