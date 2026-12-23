@@ -576,10 +576,12 @@ local function SavedAsIs()
             end
         end
     end
-    for _, var in pairs(A.Char().vars or {}) do Add(A.VarSnap(var).gear) end
+    for _, var in pairs(A.Char().vars or {}) do
+        if var.snap then Add(A.VarSnap(var).gear) end
+    end
     for n in pairs(A.Shared().vars or {}) do
         local var = A.Var("s" .. n)
-        if var then Add(A.VarSnap(var).gear) end
+        if var and var.snap then Add(A.VarSnap(var).gear) end
     end
     for _, set in pairs(A.Sets()) do Add(set.gear) end
     return traits
