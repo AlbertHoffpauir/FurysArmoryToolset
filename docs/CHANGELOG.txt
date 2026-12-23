@@ -1,3 +1,6 @@
+2026.12.22.04
+- The short notes that showed in the game's corner alerts now show in the shared Fury alert stack, with the addon's icon and name.
+
 2026.12.22.03
 - Gear sets and groups now live in LibFury, shared with Fury's Quality of Life (2026.12.22.09 or newer), so the same list shows in both. Your sets and groups are copied over once by themselves; the old copy stays in your saved file as a backup.
 - The side window at the bank now has **Take out** (pieces from the bank or storage chest into your bag, nothing worn) next to Wear and Store, and a **New** menu.
