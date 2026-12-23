@@ -317,7 +317,7 @@ local infos = {}
 function A.PieceInfo(link)
     local info = infos[link]
     if info then return info end
-    local hasSet, setName, _, _, maxEquipped = GetItemLinkSetInfo(link, false)
+    local hasSet, setName, _, _, maxEquipped, setId = GetItemLinkSetInfo(link, false)
     local trait = GetItemLinkTraitInfo(link)
     info = { name = Clean(GetItemLinkName(link)), et = GetItemLinkEquipType(link),
              quality = GetItemLinkFunctionalQuality(link), trait = "",
@@ -327,6 +327,10 @@ function A.PieceInfo(link)
     local kind = A.EnchantKind(GetItemLinkFinalEnchantId(link))
     info.enchant = kind and Clean(GetString("SI_ENCHANTMENTSEARCHCATEGORYTYPE", kind)) or ""
     if hasSet then
+        -- 2026.12.23.02: the plain set's own name by set id, so both kinds are one set in every
+        -- game language (taking the English word "Perfected" off only worked on an English client)
+        local plain = setId and GetItemSetUnperfectedSetId(setId) or 0
+        if plain ~= 0 then setName = GetItemSetName(plain) end
         info.set = (Clean(setName):gsub("^Perfected ", ""))
         info.max = maxEquipped
         if maxEquipped == 1 then info.mythic = true end

@@ -1,3 +1,7 @@
+2026.12.23.02
+- Perfected and normal pieces of one set now count as the same set in every game language (set check, Auto-fill, From what I wear, the build page's set counts). It only worked on an English client.
+- The Armory tiles get their check boxes in Command Center settings every time (they were added too late when the Command Center loaded first).
+
 2026.12.23.01
 - Transmute window: a piece you locked is no longer picked for a trait change by the window itself. You can still choose it by hand, and the row says why.
 - A refused attribute change no longer throws a Lua error and no longer leaves the load stuck when the Character window was never opened in the session.
