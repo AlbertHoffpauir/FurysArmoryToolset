@@ -595,7 +595,10 @@ local function Collect(snap)
         end
         if f.item and CanRetrait(f.item, d) then
             local cost, rcur = GetItemRetraitCost()
-            row.opts[#row.opts + 1] = { kind = "retrait", cost = cost, cur = rcur }
+            -- 2026.12.23.01 (full review A8): a piece you locked is never picked for a trait
+            -- change by the window itself (it can't be undone); you can still choose it.
+            row.opts[#row.opts + 1] = { kind = "retrait", cost = cost, cur = rcur,
+                                        locked = IsItemPlayerLocked(f.item.bag, f.item.slot) }
         end
         if not piece then row.why = link end
         row.name = f.item and Clean(GetItemLinkName(f.item.link)) or (piece and Clean(GetItemLinkName(link))) or A.HubPieceText(d)
@@ -610,7 +613,10 @@ local function Collect(snap)
             if o.kind == "rebuild" then re = o else rt = o end
         end
         row.retraitMore = rt and re and rt.cost >= re.cost
-        if re and rt and rt.cur == re.cur and rt.cost < re.cost then
+        if rt and rt.locked and row.want then
+            row.want = row.want .. (row.want ~= "" and "; " or "") .. GetString(SI_FURYSARMORY_TM_LOCKED_NOT_PICKED)
+        end
+        if re and rt and rt.cur == re.cur and rt.cost < re.cost and not rt.locked then
             row.pick = "retrait"
         elseif re then
             row.pick = "rebuild"

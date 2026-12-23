@@ -10,7 +10,7 @@
 
 FurysArmory = {
     name    = "FurysArmory",
-    version = "2026.12.22.05",
+    version = "2026.12.23.01",
 }
 local A = FurysArmory
 local sv
@@ -140,6 +140,7 @@ function A.Listen(on)
         end)
         -- the game saves on logout, quit and reload, right after this
         EVENT_MANAGER:RegisterForEvent(name, EVENT_PLAYER_DEACTIVATED, A.PackAll)
+        A.PrebuildWindow()   -- 2026.12.23.01: made ahead only while the addon is on
     else
         EVENT_MANAGER:UnregisterForEvent(name, EVENT_ARMORY_BUILD_RESTORE_RESPONSE)
         EVENT_MANAGER:UnregisterForEvent(name, EVENT_PLAYER_DEACTIVATED)

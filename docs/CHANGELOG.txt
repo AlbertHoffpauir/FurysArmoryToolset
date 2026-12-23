@@ -1,3 +1,10 @@
+2026.12.23.01
+- Transmute window: a piece you locked is no longer picked for a trait change by the window itself. You can still choose it by hand, and the row says why.
+- A refused attribute change no longer throws a Lua error and no longer leaves the load stuck when the Character window was never opened in the session.
+- The load checklist stays in front of the other Fury windows, but pop-ups now open over it, so their buttons are no longer covered.
+- Turned off means off: the window is no longer built after login while the Armory Toolset is turned off. Turned on, it is made ahead of time only when this character opened it in the last 7 days (needs LibFury 2026.12.23.03).
+- Smoother zone changes: your saved builds are no longer read back from text after every loading screen, only after a login or /reloadui.
+
 2026.12.22.05
 - Shorter freeze when the world shows after a login: your character's saved builds are unpacked a few seconds after you arrive instead of during the load.
 
