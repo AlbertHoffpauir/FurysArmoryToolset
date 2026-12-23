@@ -1,3 +1,6 @@
+2026.12.22.05
+- Shorter freeze when the world shows after a login: your character's saved builds are unpacked a few seconds after you arrive instead of during the load.
+
 2026.12.22.04
 - The short notes that showed in the game's corner alerts now show in the shared Fury alert stack, with the addon's icon and name.
 

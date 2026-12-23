@@ -10,12 +10,19 @@
 
 FurysArmory = {
     name    = "FurysArmory",
-    version = "2026.12.22.04",
+    version = "2026.12.22.05",
 }
 local A = FurysArmory
 local sv
 
 function A.SV() return sv end
+
+-- 2026.12.22.05 (Albert Q243 A3, the freeze at login): true while this character's saved data is
+-- still packed as text (A.Rest). Unpacking it (A.Wake, inside A.Char) is left out of the load.
+function A.CharAsleep()
+    local c = sv and sv.chars and sv.chars[GetCurrentCharacterId()]
+    return c ~= nil and c.z ~= nil
+end
 
 -- This character's own saved data: its variations, the "Before last load" copy and the armory backup.
 function A.Char()

@@ -1043,6 +1043,7 @@ end
 function A.TransmuteOn() return A.IsOn() and A.SV().transmute == true end
 
 local stationListening = false
+local glyphCheckLater = false
 function A.TransmuteListen()
     local on = A.TransmuteOn()
     if on ~= stationListening then
@@ -1057,5 +1058,17 @@ function A.TransmuteListen()
         end
     end
     -- pieces still waiting for a glyph from before a reload
+    -- 2026.12.22.05 (Q243 A3): at load the character's data is still packed; it is looked at a few
+    -- seconds after arriving instead (unpacking it at load was a third of a second of the freeze)
+    if A.IsOn() and A.CharAsleep() then
+        if not glyphCheckLater then
+            glyphCheckLater = true
+            EVENT_MANAGER:RegisterForEvent(EVENT_NAME .. "Later", EVENT_PLAYER_ACTIVATED, function()
+                EVENT_MANAGER:UnregisterForEvent(EVENT_NAME .. "Later", EVENT_PLAYER_ACTIVATED)
+                zo_callLater(function() A.TransmuteListen() end, 5000)
+            end)
+        end
+        return
+    end
     if A.IsOn() and A.Char().glyphs then GlyphListen(true) else GlyphListen(false) end
 end
