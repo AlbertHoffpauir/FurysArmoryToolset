@@ -70,13 +70,13 @@ function A.CallAssistant(id, quiet)
         if quiet then
             zo_callLater(function() A.RefreshChecklist(true) end, remaining + 250)
         else
-            ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.NEGATIVE_CLICK, zo_strformat(GetString(SI_FURYSARMORY_YOUR_ASSISTANT_ISN_T_READY_YET), zo_ceil(remaining / 1000)))
+            PlaySound(SOUNDS.NEGATIVE_CLICK); A.Theme.Note(zo_strformat(GetString(SI_FURYSARMORY_YOUR_ASSISTANT_ISN_T_READY_YET), zo_ceil(remaining / 1000)), "bad")
         end
         return false
     end
     local why = A.AssistantBlocked(id)
     if why then
-        if not quiet then ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.NEGATIVE_CLICK, zo_strformat(GetString(SI_FURYSARMORY_CANT_CALL_YOUR_ASSISTANT_HERE), tostring(why))) end
+        if not quiet then PlaySound(SOUNDS.NEGATIVE_CLICK); A.Theme.Note(zo_strformat(GetString(SI_FURYSARMORY_CANT_CALL_YOUR_ASSISTANT_HERE), tostring(why)), "bad") end
         return false
     end
     UseCollectible(id, GAMEPLAY_ACTOR_CATEGORY_PLAYER)

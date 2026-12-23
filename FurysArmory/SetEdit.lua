@@ -164,7 +164,7 @@ local function Pick(e, it)
     if info.mythic then
         for slot, pick in pairs(st.pick) do
             if slot ~= e and A.PieceInfo(pick.link).mythic then
-                ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.NEGATIVE_CLICK, zo_strformat(GetString(SI_FURYSARMORY_ONLY_ONE_MYTHIC_IN_A_SET_IS), tostring(A.PieceInfo(pick.link).name), tostring(A.SlotName(slot))))
+                PlaySound(SOUNDS.NEGATIVE_CLICK); A.Theme.Note(zo_strformat(GetString(SI_FURYSARMORY_ONLY_ONE_MYTHIC_IN_A_SET_IS), tostring(A.PieceInfo(pick.link).name), tostring(A.SlotName(slot))), "bad")
                 return
             end
         end

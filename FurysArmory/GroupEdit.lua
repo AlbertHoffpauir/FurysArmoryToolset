@@ -94,7 +94,7 @@ end
 local function Add(id)
     local problem = A.StackProblem(st.list, id)
     if problem then
-        ZO_Alert(UI_ALERT_CATEGORY_ALERT, SOUNDS.NEGATIVE_CLICK, zo_strformat(GetString(SI_FURYSARMORY_CANT_BE_ADDED_NOTHING_WAS_ADDED), tostring(A.Sets()[id].name), tostring(problem)))
+        PlaySound(SOUNDS.NEGATIVE_CLICK); A.Theme.Note(zo_strformat(GetString(SI_FURYSARMORY_CANT_BE_ADDED_NOTHING_WAS_ADDED), tostring(A.Sets()[id].name), tostring(problem)), "bad")
         A.Msg(zo_strformat(GetString(SI_FURYSARMORY_CANT_BE_ADDED_NOTHING_WAS_ADDED), tostring(A.Sets()[id].name), tostring(problem)))
         return
     end
