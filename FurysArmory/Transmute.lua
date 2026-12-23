@@ -561,9 +561,34 @@ local function EnchantOnly(it, d)
         and (select(6, GetItemLinkSetInfo(link, false))) == d.set
 end
 
+-- 2026.12.23.04 (full review A3-3, Albert: "Do it"): two builds can share one piece. A trait
+-- change for one build changes that very piece, and the other build still finds it by its id
+-- and wears it with the new trait. So: the pieces this character's saved variations, shared
+-- builds and gear sets hold, by their own id, with the trait they were saved with. A piece that
+-- is saved somewhere with the trait it has right now is wanted as it is by that build.
+local function SavedAsIs()
+    local traits = {}
+    local function Add(gear)
+        for _, g in ipairs(gear or {}) do
+            if g.u and g.link then
+                traits[g.u] = traits[g.u] or {}
+                traits[g.u][GetItemLinkTraitInfo(g.link)] = true
+            end
+        end
+    end
+    for _, var in pairs(A.Char().vars or {}) do Add(A.VarSnap(var).gear) end
+    for n in pairs(A.Shared().vars or {}) do
+        local var = A.Var("s" .. n)
+        if var then Add(A.VarSnap(var).gear) end
+    end
+    for _, set in pairs(A.Sets()) do Add(set.gear) end
+    return traits
+end
+
 -- One row per piece: { d, item, name, want, opts = { { kind, cost, cur, piece, link } }, pick, why }
 local function Collect(snap)
     local found = {}
+    local asIs
     if snap.hubGear then
         local _, hubRows = A.HubMatch(snap.hubGear, nil, snap.noNear)
         for _, r in ipairs(hubRows) do
@@ -597,8 +622,11 @@ local function Collect(snap)
             local cost, rcur = GetItemRetraitCost()
             -- 2026.12.23.01 (full review A8): a piece you locked is never picked for a trait
             -- change by the window itself (it can't be undone); you can still choose it.
+            asIs = asIs or SavedAsIs()
+            local mine = f.item.u and asIs[f.item.u]
             row.opts[#row.opts + 1] = { kind = "retrait", cost = cost, cur = rcur,
-                                        locked = IsItemPlayerLocked(f.item.bag, f.item.slot) }
+                                        locked = IsItemPlayerLocked(f.item.bag, f.item.slot),
+                                        used = mine ~= nil and mine[GetItemLinkTraitInfo(f.item.link)] == true }
         end
         if not piece then row.why = link end
         row.name = f.item and Clean(GetItemLinkName(f.item.link)) or (piece and Clean(GetItemLinkName(link))) or A.HubPieceText(d)
@@ -616,7 +644,10 @@ local function Collect(snap)
         if rt and rt.locked and row.want then
             row.want = row.want .. (row.want ~= "" and "; " or "") .. GetString(SI_FURYSARMORY_TM_LOCKED_NOT_PICKED)
         end
-        if re and rt and rt.cur == re.cur and rt.cost < re.cost and not rt.locked then
+        if rt and rt.used and not rt.locked and row.want then
+            row.want = row.want .. (row.want ~= "" and "; " or "") .. GetString(SI_FURYSARMORY_TM_USED_NOT_PICKED)
+        end
+        if re and rt and rt.cur == re.cur and rt.cost < re.cost and not rt.locked and not rt.used then
             row.pick = "retrait"
         elseif re then
             row.pick = "rebuild"

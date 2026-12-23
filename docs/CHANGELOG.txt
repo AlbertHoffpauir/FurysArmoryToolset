@@ -1,3 +1,6 @@
+2026.12.23.04
+- Transmute window: a piece that another saved variation, shared build or gear set uses with the trait it has now is no longer picked for a trait change by the window itself, and its row says so. You can still choose it by hand.
+
 2026.12.23.03
 - Gear storage: the bank and storage chest code (telling copies apart, what each chest held, where each piece is, the moves) is now read from LibFury only. This addon carried a second copy of it; that copy is gone. Nothing should look different.
 
