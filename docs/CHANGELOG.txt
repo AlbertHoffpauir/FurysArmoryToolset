@@ -1,3 +1,7 @@
+2026.12.24.04
+- Tidier code, nothing you see changes: every finding of the addon checker is fixed (long lines, crammed lines, small helpers the game already has).
+- The column headers of the lists get their mouse handlers from a template, so the windows open with fewer slow game calls.
+
 2026.12.24.03
 - The load checklist now shows on the Move my boxes screen (the one Quality of Life, Command Center and the Tank, Healer and DPS Toolsets open), so you can place it without loading a build. Before, you could only drag it while a load was open.
 

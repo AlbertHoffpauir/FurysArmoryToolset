@@ -6,7 +6,8 @@ local A = FurysArmory
 -- The werewolf bar is saved when it has skills on it, and loaded only while you have the Werewolf
 -- skill line.
 A.BARS = { HOTBAR_CATEGORY_PRIMARY, HOTBAR_CATEGORY_BACKUP, HOTBAR_CATEGORY_WEREWOLF }
-A.BAR_NAMES = { [HOTBAR_CATEGORY_PRIMARY] = GetString(SI_FURYSARMORY_FRONT_BAR), [HOTBAR_CATEGORY_BACKUP] = GetString(SI_LIBFURY_W_BACK_BAR),
+A.BAR_NAMES = { [HOTBAR_CATEGORY_PRIMARY] = GetString(SI_FURYSARMORY_FRONT_BAR),
+    [HOTBAR_CATEGORY_BACKUP] = GetString(SI_LIBFURY_W_BACK_BAR),
     [HOTBAR_CATEGORY_WEREWOLF] = GetString(SI_FURYSARMORY_WEREWOLF_BAR) }
 
 -- The game only saves werewolf bar changes while the Werewolf skill line is yours.
@@ -479,7 +480,8 @@ function A.Capture()
             local bar = {}
             for slot = A.FIRST_SLOT, A.LAST_SLOT do
                 local skill = hotbar:GetSlotData(slot):GetPlayerSkillData()
-                bar[#bar + 1] = skill and { s = slot, l = skill:GetSkillLineData():GetId(), i = skill:GetSkillIndex(), n = SkillName(skill) }
+                bar[#bar + 1] = skill and { s = slot, l = skill:GetSkillLineData():GetId(), i = skill:GetSkillIndex(),
+                    n = SkillName(skill) }
                     or { s = slot }
             end
             if cat ~= HOTBAR_CATEGORY_WEREWOLF or A.BarHasAny(bar) then s.bars[cat] = bar end
@@ -499,7 +501,9 @@ function A.Capture()
     -- Every champion point spent, star by star, so a load can buy them again from unspent points
     -- (free) after the base is loaded
     s.cpSpent = {}
-    for d = 1, IsChampionSystemUnlocked() and GetNumChampionDisciplines() or 0 do
+    local disciplines = 0
+    if IsChampionSystemUnlocked() then disciplines = GetNumChampionDisciplines() end
+    for d = 1, disciplines do
         for k = 1, GetNumChampionDisciplineSkills(d) do
             local id = GetChampionSkillId(d, k)
             local p = GetNumPointsSpentOnChampionSkill(id)

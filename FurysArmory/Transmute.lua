@@ -993,7 +993,7 @@ function A.ShowTransmute(quiet)
     Hint(zo_strformat(GetString(SI_FURYSARMORY_TM_HINT), varName))
     Draw()
     win:SetHidden(false)
-    if A.Theme.OnTop then A.Theme.OnTop(win) end
+    A.Theme.OnTop(win)
     zo_callLater(WatchStation, 1000)
 end
 
@@ -1039,7 +1039,10 @@ Step = function()
     run.i = run.i + 1
     local job = run.list[run.i]
     if not job then Finish() return end
-    if run.stop then Finish(GetString(SI_FURYSARMORY_TM_STOP_REASON)) return end   -- names the first piece not made
+    -- names the first piece not made
+    if run.stop then
+        Finish(GetString(SI_FURYSARMORY_TM_STOP_REASON)) return
+    end
     tokenSeq = tokenSeq + 1
     run.token = tokenSeq
     Hint(zo_strformat(GetString(SI_FURYSARMORY_TM_WORKING), run.i, #run.list, job.row.name))

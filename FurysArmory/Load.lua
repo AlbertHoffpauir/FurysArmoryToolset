@@ -936,7 +936,8 @@ local function SettleGear(backLeft)
                 and (GetString(SI_FURYSARMORY_AND_PUT_THE_GEAR_YOU_TAKE)) or "")))
     end
     for where, names in pairs(chest) do
-        Note(((#names == 1) and zo_strformat(GetString(SI_FURYSARMORY_IN_OPEN_THAT_CHEST_AND_FURYS_ARMORY), where, table.concat(names, ", "))
+        Note(((#names == 1) and zo_strformat(GetString(SI_FURYSARMORY_IN_OPEN_THAT_CHEST_AND_FURYS_ARMORY), where,
+            table.concat(names, ", "))
             or zo_strformat(GetString(SI_FURYSARMORY_IN_OPEN_THAT_CHEST_AND_FURYS_ARMORY_2), where, table.concat(names, ", "))))
     end
     if #stuck > 0 then

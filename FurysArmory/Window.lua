@@ -105,7 +105,12 @@ local function SetupRow(row, data)
     local unread = var.fromArmory and var.snap.partial
     nameLabel:SetColor((unread and T().BAD or (fav and FAV or (dim and T().MUTED or T().TEXT))):UnpackRGBA())
     local star = row:GetNamedChild("Star")
-    if fav then star:SetColor(1, 1, 1, 1) else star:SetColor(T().MUTED:UnpackRGBA()) end   -- the game's star is gold already
+    -- the game's star is gold already
+    if fav then
+        star:SetColor(1, 1, 1, 1)
+    else
+        star:SetColor(T().MUTED:UnpackRGBA())
+    end
     star:SetAlpha(fav and 1 or 0.35)
     row:GetNamedChild("Fav"):SetHidden(not fav)
     row:GetNamedChild("Class"):SetText(A.ClassName(A.VarClass(var)))
@@ -839,6 +844,19 @@ local BUTTONS = {
       tip = GetString(SI_FURYSARMORY_IMPORT_A_BUILD_FROM_ESO_HUB) },
 }
 
+-- A column heading (FurysArmoryHead in Window.xml, also on the Sets page): click sorts, hover shows its tip.
+function A.HeadClicked(head)
+    head.furySort()
+end
+
+function A.HeadEnter(head)
+    T().ShowTip(head, head.furyTip)
+end
+
+function A.TipLabelEnter(label)
+    if label.furyTip and label.furyTip ~= "" then T().ShowTip(label, label.furyTip) end
+end
+
 -- Building the window
 local function MakeHeads()
     local parent = win:GetNamedChild("Heads")
@@ -847,7 +865,8 @@ local function MakeHeads()
         b:SetWidth(col.w)
         b:SetAnchor(LEFT, parent, LEFT, col.x, 0)
         b:SetHorizontalAlignment(col.right and TEXT_ALIGN_RIGHT or TEXT_ALIGN_LEFT)
-        b:SetHandler("OnClicked", function()
+        b.furyTip = col.tip .. GetString(SI_FURYSARMORY_CLICK_TO_SORT_CLICK_AGAIN_TO)
+        b.furySort = function()
             local sv = A.SV()
             if sv.sort == col.key or (sv.sort == nil and col.key == "name") then
                 sv.sort, sv.sortUp = col.key, sv.sortUp == false
@@ -855,8 +874,7 @@ local function MakeHeads()
                 sv.sort, sv.sortUp = col.key, true
             end
             A.RefreshWindow()
-        end)
-        b:SetHandler("OnMouseEnter", function(self) T().ShowTip(self, col.tip .. GetString(SI_FURYSARMORY_CLICK_TO_SORT_CLICK_AGAIN_TO)) end)
+        end
         heads[col.key] = b
     end
 end

@@ -820,7 +820,9 @@ local function EarlySlot(c)
     for b = 1, GetNumUnlockedArmoryBuilds() do
         if IsBlankSlot(b) then return b end
     end
-    for b = 1, c.lastArmory and GetNumUnlockedArmoryBuilds() or 0 do
+    local builds = 0
+    if c.lastArmory then builds = GetNumUnlockedArmoryBuilds() end
+    for b = 1, builds do
         if SlotName(b) == c.lastArmory then return b end
     end
     return GetNumUnlockedArmoryBuilds()
@@ -918,7 +920,8 @@ local function ArmoryWays(specs)
         specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_SUMMON_ARMORY_ASSISTANT), tip = GetString(SI_FURYSARMORY_SETUP_SUMMON_TIP),
                               click = function() A.CallAssistant(id) end }
     end
-    specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_TRAVEL_TO_NUBER_GUILD_HALL), tip = GetString(SI_FURYSARMORY_SETUP_HALL_ARMORY_TIP),
+    specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_TRAVEL_TO_NUBER_GUILD_HALL),
+        tip = GetString(SI_FURYSARMORY_SETUP_HALL_ARMORY_TIP),
                           click = function() HOUSING_SOCIAL_MANAGER:VisitHouse(GUILD_HALL_HOUSE, GUILD_HALL_OWNER) end }
 end
 
@@ -1419,7 +1422,8 @@ function A.OfferSetup()
     c.setupOffered = true
     A.SV().setupOffered = true
     zo_callLater(function()
-        T().Confirm(GetString(SI_FURYSARMORY_SETUP_TITLE), GetString(SI_FURYSARMORY_SETUP_OFFER_TEXT), GetString(SI_FURYSARMORY_SETUP_START),
+        T().Confirm(GetString(SI_FURYSARMORY_SETUP_TITLE), GetString(SI_FURYSARMORY_SETUP_OFFER_TEXT),
+            GetString(SI_FURYSARMORY_SETUP_START),
             function() A.ShowSetup() end)
     end, 500)
 end

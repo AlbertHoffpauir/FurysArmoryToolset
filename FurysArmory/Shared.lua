@@ -170,7 +170,8 @@ function A.SharedSaveNew(parentId, typed, done)
             if A.QuickOn() then snap.quick = A.QuickCapture() end
             local n = NewSharedId()
             A.Shared().vars[n] = { name = name, snap = A.ToShared(snap), at = os.time(), class = GetUnitClassId("player"),
-                                   who = GetUnitName("player"), from = GetCurrentCharacterId(), parent = tonumber(topId:sub(2)), bag = true }
+                                   who = GetUnitName("player"), from = GetCurrentCharacterId(), parent = tonumber(topId:sub(2)),
+                                       bag = true }
             A.Char().current = "s" .. n
             A.Msg(zo_strformat(GetString(SI_FURYSARMORY_SAVED_UNDER), tostring(name), tostring(top.name)))
             if done then done("s" .. n) end

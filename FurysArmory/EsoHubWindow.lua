@@ -28,8 +28,10 @@ local function Box(name, parent, w, h)
     return back
 end
 
-local function Label(name, parent, font, color)
-    local l = WINDOW_MANAGER:CreateControl(name, parent, CT_LABEL)
+-- template: an XML label to make it from (FurysArmoryTipLabel for one with a hover tip).
+local function Label(name, parent, font, color, template)
+    local l = template and WINDOW_MANAGER:CreateControlFromVirtual(name, parent, template)
+        or WINDOW_MANAGER:CreateControl(name, parent, CT_LABEL)
     l:SetFont(A.Theme.Font(font))
     l:SetColor(color:UnpackRGBA())
     return l
@@ -155,7 +157,12 @@ local function ShowGear()
 end
 
 local function Draw()
-    for _, r in ipairs(rows) do r.part:SetText("") r.value:SetText("") r.status:SetText("") r.tip = nil end
+    for _, r in ipairs(rows) do
+        r.part:SetText("")
+        r.value:SetText("")
+        r.status:SetText("")
+        r.value.furyTip, r.status.furyTip = nil, nil
+    end
     note:SetText("")
     gearText:SetText("")
     local hasBuild = current ~= nil and type(current) == "table"
@@ -182,7 +189,8 @@ local function Draw()
             r.value:SetText(line[2])
             r.status:SetText(line[3])
             r.status:SetColor(line[4]:UnpackRGBA())
-            r.tip = line[5] or line[2]
+            r.value.furyTip = line[5] or line[2]
+            r.status.furyTip = r.value.furyTip
         end
     end
     local text = GetString(SI_FURYSARMORY_SAVE_ONLY_ADDS_A_VARIATION_NOTHING)
@@ -353,21 +361,15 @@ local function Build()
         r.part = Label("FurysArmoryHubPart" .. n, win, T().FONT_BODY, T().BLUE)
         r.part:SetAnchor(TOPLEFT, win, TOPLEFT, 18, y)
         r.part:SetDimensions(110, 26)
-        r.value = Label("FurysArmoryHubValue" .. n, win, T().FONT_BODY, T().TEXT)
+        r.value = Label("FurysArmoryHubValue" .. n, win, T().FONT_BODY, T().TEXT, "FurysArmoryTipLabel")
         r.value:SetAnchor(TOPLEFT, win, TOPLEFT, 130, y)
         r.value:SetDimensions(400, 26)
         r.value:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)
-        r.value:SetMouseEnabled(true)
-        r.value:SetHandler("OnMouseEnter", function(self) if r.tip and r.tip ~= "" then T().ShowTip(self, r.tip) end end)
-        r.value:SetHandler("OnMouseExit", function() T().HideTip() end)
-        r.status = Label("FurysArmoryHubStatus" .. n, win, T().FONT_BODY, T().GOOD)
+        r.status = Label("FurysArmoryHubStatus" .. n, win, T().FONT_BODY, T().GOOD, "FurysArmoryTipLabel")
         r.status:SetAnchor(TOPLEFT, win, TOPLEFT, 540, y)
         r.status:SetDimensions(222, 26)
         r.status:SetHorizontalAlignment(TEXT_ALIGN_RIGHT)
         r.status:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)
-        r.status:SetMouseEnabled(true)
-        r.status:SetHandler("OnMouseEnter", function(self) if r.tip and r.tip ~= "" then T().ShowTip(self, r.tip) end end)
-        r.status:SetHandler("OnMouseExit", function() T().HideTip() end)
         rows[n] = r
     end
     note = Label("FurysArmoryHubNote", win, T().FONT_SMALL, T().SUB)

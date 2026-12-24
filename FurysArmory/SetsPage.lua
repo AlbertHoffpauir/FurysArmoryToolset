@@ -447,7 +447,8 @@ function A.BuildSetsPage(window)
         b:SetWidth(col.w)
         b:SetAnchor(LEFT, headBar, LEFT, col.x, 0)
         b:SetHorizontalAlignment(TEXT_ALIGN_LEFT)
-        b:SetHandler("OnClicked", function()
+        b.furyTip = col.tip .. GetString(SI_FURYSARMORY_CLICK_TO_SORT_CLICK_AGAIN_TO)
+        b.furySort = function()
             local sv = A.SV()
             if sv.setSort == col.key or (sv.setSort == nil and col.key == "name") then
                 sv.setSort, sv.setSortUp = col.key, sv.setSortUp == false
@@ -455,8 +456,7 @@ function A.BuildSetsPage(window)
                 sv.setSort, sv.setSortUp = col.key, true
             end
             A.RefreshSets()
-        end)
-        b:SetHandler("OnMouseEnter", function(self) T().ShowTip(self, col.tip .. GetString(SI_FURYSARMORY_CLICK_TO_SORT_CLICK_AGAIN_TO)) end)
+        end
         heads[col.key] = b
     end
 

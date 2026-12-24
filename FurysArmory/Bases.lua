@@ -241,7 +241,9 @@ function A.CpCheck(target)
     end
     for d = 1, GetNumChampionDisciplines() do
         local tree = GetChampionDisciplineId(d)
-        for k = 1, byTree[tree] and GetNumChampionDisciplineSkills(d) or 0 do
+        local skills = 0
+        if byTree[tree] then skills = GetNumChampionDisciplineSkills(d) end
+        for k = 1, skills do
             local id = GetChampionSkillId(d, k)
             local now = GetNumPointsSpentOnChampionSkill(id)
             if now > (want[id] or 0) then byTree[tree].stuck = byTree[tree].stuck + now - (want[id] or 0) end

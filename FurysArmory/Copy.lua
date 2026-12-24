@@ -31,7 +31,8 @@ function A.BackupTable(backup, only)
         GetString("SI_ATTRIBUTES", ATTRIBUTE_STAMINA) }
     local b = backup.builds[only or 1]
     if not b then return "" end
-    Add(GetString(SI_FURYSARMORY_BUILD), zo_strformat("<<1>>. <<2>>", b.index, b.name ~= "" and b.name or GetString(SI_FURYSARMORY_NO_NAME)))
+    Add(GetString(SI_FURYSARMORY_BUILD), zo_strformat("<<1>>. <<2>>", b.index, b.name ~= "" and b.name
+        or GetString(SI_FURYSARMORY_NO_NAME)))
     Add(GetString(SI_GAMEPAD_ARMORY_CURSE_HEADER), A.CurseName(b.curse))
     Add(GetString(SI_STATS_MUNDUS_TITLE), #b.mundus > 0 and table.concat(b.mundus, " + ") or GetString(SI_FURYSARMORY_NONE))
     for i, n in ipairs(attrNames) do Add(n, tostring(b.attr[i] or 0)) end
@@ -141,7 +142,8 @@ function A.ShowCopy(which)
     end
     Build()
     above = false
-    local title = which == "first" and (GetString(SI_FURYSARMORY_ARMORY_BACKUP_FIRST_COPY)) or GetString(SI_FURYSARMORY_ARMORY_BACKUP_LATEST)
+    local title = which == "first" and (GetString(SI_FURYSARMORY_ARMORY_BACKUP_FIRST_COPY))
+        or GetString(SI_FURYSARMORY_ARMORY_BACKUP_LATEST)
     A.Theme.SetTitle(win, title, A.version)
     win:GetNamedChild("Hint"):SetText(zo_strformat(GetString(SI_FURYSARMORY_SAVED_ON_THE_FIRST_PAGE_HOLDS),
         A.Theme.DateTime(backup.at), backup.who or ""))
