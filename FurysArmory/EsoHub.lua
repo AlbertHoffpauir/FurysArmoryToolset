@@ -238,12 +238,14 @@ local function Differs(d, link)
     end
     local trait = GetItemLinkTraitInfo(link)
     if d.tr ~= 0 and trait ~= d.tr then
-        HasWants(trait ~= ITEM_TRAIT_TYPE_NONE and Clean(GetString("SI_ITEMTRAITTYPE", trait)) or GetString(SI_FURYSARMORY_NONE), Clean(GetString("SI_ITEMTRAITTYPE", d.tr)))
+        HasWants(trait ~= ITEM_TRAIT_TYPE_NONE and Clean(GetString("SI_ITEMTRAITTYPE", trait)) or GetString(SI_FURYSARMORY_NONE),
+            Clean(GetString("SI_ITEMTRAITTYPE", d.tr)))
     end
     local want = EnchantKind(d.en)
     local has = EnchantKind(GetItemLinkFinalEnchantId(link))
     if want and has ~= want then
-        HasWants(has and Clean(GetString("SI_ENCHANTMENTSEARCHCATEGORYTYPE", has)) or GetString(SI_FURYSARMORY_NONE), Clean(GetString("SI_ENCHANTMENTSEARCHCATEGORYTYPE", want)))
+        HasWants(has and Clean(GetString("SI_ENCHANTMENTSEARCHCATEGORYTYPE", has)) or GetString(SI_FURYSARMORY_NONE),
+            Clean(GetString("SI_ENCHANTMENTSEARCHCATEGORYTYPE", want)))
     end
     return why
 end
@@ -265,7 +267,8 @@ function A.HubMatch(hubGear, items, noNear)
     for _, e in ipairs(A.GEAR) do
         local link = GetItemLink(BAG_WORN, e)
         if link ~= "" then
-            pool[#pool + 1] = { bag = BAG_WORN, slot = e, link = link, u = Id64ToString(GetItemUniqueId(BAG_WORN, e)), where = GetString(SI_FURYSARMORY_WHERE_WORN) }
+            pool[#pool + 1] = { bag = BAG_WORN, slot = e, link = link, u = Id64ToString(GetItemUniqueId(BAG_WORN, e)),
+                where = GetString(SI_FURYSARMORY_WHERE_WORN) }
         end
     end
     for _, it in ipairs(items) do
@@ -323,8 +326,12 @@ function A.HubResolve(snap)
         end
     end
     local notes = {}
-    if #close > 0 then notes[#notes + 1] = zo_strformat(GetString(SI_FURYSARMORY_CLOSE_MATCHES_USED_2), table.concat(close, "; ")) end
-    if #missing > 0 then notes[#notes + 1] = zo_strformat(GetString(SI_FURYSARMORY_NO_PIECE_FOUND_FOR_LEFT_AS_IT), table.concat(missing, ", ")) end
+    if #close > 0 then
+        notes[#notes + 1] = zo_strformat(GetString(SI_FURYSARMORY_CLOSE_MATCHES_USED_2), table.concat(close, "; "))
+    end
+    if #missing > 0 then
+        notes[#notes + 1] = zo_strformat(GetString(SI_FURYSARMORY_NO_PIECE_FOUND_FOR_LEFT_AS_IT), table.concat(missing, ", "))
+    end
     return #notes > 0 and table.concat(notes, " ") or nil
 end
 
@@ -341,7 +348,9 @@ function A.GearToMake(snap)
                 missing = missing + 1
                 rows[#rows + 1] = { e = row.d.e, d = row.d, missing = true }
             elseif #row.why > 0 then
-                rows[#rows + 1] = { e = row.d.e, d = row.d, note = zo_strformat(GetString(SI_FURYSARMORY_GEAR_LIST_CLOSE), table.concat(row.why, "; "), Clean(GetItemLinkName(row.item.link))) }
+                rows[#rows + 1] = { e = row.d.e, d = row.d,
+                    note = zo_strformat(GetString(SI_FURYSARMORY_GEAR_LIST_CLOSE), table.concat(row.why, "; "),
+                        Clean(GetItemLinkName(row.item.link))) }
             end
         end
     else
@@ -357,7 +366,8 @@ function A.GearToMake(snap)
         if r.missing then
             local how, station = A.GearHow(r.d)
             r.station = station
-            r.note = how ~= "" and zo_strformat(GetString(SI_FURYSARMORY_GEAR_LIST_NOT_FOUND_HOW), how) or GetString(SI_FURYSARMORY_GEAR_LIST_NOT_FOUND)
+            r.note = how ~= "" and zo_strformat(GetString(SI_FURYSARMORY_GEAR_LIST_NOT_FOUND_HOW), how)
+                or GetString(SI_FURYSARMORY_GEAR_LIST_NOT_FOUND)
         end
     end
     return rows, missing
@@ -398,7 +408,9 @@ function A.HubRead(text)
     -- EH3: the new variation goes on the base you are on now
     local s = { at = os.time(), curse = live.curse, mundus = live.mundus, skills = {}, lines = {}, bars = {}, attr = {}, gear = {}, cp = {},
                 hub = true, cpFill = true }
-    if b.role and b.role ~= LFG_ROLE_INVALID and GetString("SI_LFGROLE", b.role) ~= "" then s.role = b.role end
+    if b.role and b.role ~= LFG_ROLE_INVALID and GetString("SI_LFGROLE", b.role) ~= "" then
+        s.role = b.role
+    end
     -- attributes: stamina, magicka, health there; health, magicka, stamina here
     local at = Split(f[4], ":")
     s.attr = { Num(at[3]) or 0, Num(at[2]) or 0, Num(at[1]) or 0 }
@@ -439,7 +451,8 @@ function A.HubRead(text)
     end
     local function Skip(name, why)
         if name and name ~= "" then
-            local tail = why == "class" and (GetString(SI_FURYSARMORY_CLASS_SKILL_YOU_CAN_T_USE)) or why == "line" and (GetString(SI_FURYSARMORY_SKILL_LINE_NOT_UNLOCKED)) or GetString(SI_FURYSARMORY_NOT_FOUND_2)
+            local tail = why == "class" and (GetString(SI_FURYSARMORY_CLASS_SKILL_YOU_CAN_T_USE)) or why == "line"
+                and (GetString(SI_FURYSARMORY_SKILL_LINE_NOT_UNLOCKED)) or GetString(SI_FURYSARMORY_NOT_FOUND_2)
             b.skipped[#b.skipped + 1] = name .. tail
         end
     end
@@ -486,12 +499,18 @@ function A.HubRead(text)
     end
     for n, text in ipairs(slotted) do
         local id = Num(text)
-        if id and id ~= 0 and CanChampionSkillTypeBeSlotted(GetChampionSkillType(id)) then wanted[#wanted + 1] = { id = id, slot = first + n - 1 } end
+        if id and id ~= 0 and CanChampionSkillTypeBeSlotted(GetChampionSkillType(id)) then
+            wanted[#wanted + 1] = { id = id, slot = first + n - 1 }
+        end
     end
     local function TreeOfSlot(slot) return GetRequiredChampionDisciplineIdForSlot(slot, HOTBAR_CATEGORY_CHAMPION) end
     local later = {}
     for _, w in ipairs(wanted) do
-        if w.slot <= last and TreeOfSlot(w.slot) == A.StarTree(w.id) then Place(w.id, w.slot) else later[#later + 1] = w end
+        if w.slot <= last and TreeOfSlot(w.slot) == A.StarTree(w.id) then
+            Place(w.id, w.slot)
+        else
+            later[#later + 1] = w
+        end
     end
     for _, w in ipairs(later) do
         for _, slot in ipairs(free) do   -- lean-ok: the free slots change with every star placed, so no fixed lookup
@@ -514,7 +533,8 @@ function A.HubRead(text)
         local parts = Split(text, ":")
         local e = Num(parts[1])
         if e and HUB_SLOTS[e] and #parts >= 4 then
-            s.hubGear[#s.hubGear + 1] = { e = e, t = Num(parts[2]) or 0, set = Num(parts[3]) or 0, tr = Num(parts[4]) or 0, en = Num(parts[5]) or 0 }
+            s.hubGear[#s.hubGear + 1] = { e = e, t = Num(parts[2]) or 0, set = Num(parts[3]) or 0, tr = Num(parts[4]) or 0,
+                en = Num(parts[5]) or 0 }
         end
     end
     b.snap = s
@@ -575,7 +595,9 @@ function A.HubString(var)
         local seen = {}
         for _, e in ipairs(A.Skills(s)) do
             local line = SKILLS_DATA_MANAGER:GetSkillLineDataById(e.l)
-            if line and line:IsClassSkillLine() and not (line.IsClassMastery and line:IsClassMastery()) and not seen[e.l] then seen[e.l] = true lines[#lines + 1] = e.l end
+            if line and line:IsClassSkillLine() and not (line.IsClassMastery and line:IsClassMastery()) and not seen[e.l] then
+                seen[e.l] = true lines[#lines + 1] = e.l
+            end
         end
     else
         -- the three class lines only, not the Class Mastery line (as Combat Metrics)
@@ -603,7 +625,9 @@ function A.HubString(var)
             -- Below its top rank a passive says so ("id:rank"), so it comes back at the same rank; at
             -- its top rank it stays a plain id, as ESO-Hub writes it
             local skill = A.SkillData(e.l, e.i)
-            if text ~= "0" and skill and (e.k or 1) < skill:GetNumRanks() then text = text .. ":" .. zo_max(1, e.k or 1) end
+            if text ~= "0" and skill and (e.k or 1) < skill:GetNumRanks() then
+                text = text .. ":" .. zo_max(1, e.k or 1)
+            end
             if text ~= "0" then passives[#passives + 1] = text end
         end
     end
@@ -614,7 +638,9 @@ function A.HubString(var)
     for d = 1, GetNumChampionDisciplines() do
         local tree = GetChampionDisciplineId(d)
         for _, c in ipairs(s.cp or {}) do   -- lean-ok: takes every star of the tree, searches for nothing
-            if GetRequiredChampionDisciplineIdForSlot(c.s, HOTBAR_CATEGORY_CHAMPION) == tree then slotted[#slotted + 1] = c.id end
+            if GetRequiredChampionDisciplineIdForSlot(c.s, HOTBAR_CATEGORY_CHAMPION) == tree then
+                slotted[#slotted + 1] = c.id
+            end
         end
     end
     f[11] = #slotted > 0 and table.concat(slotted, ",") or "0"
@@ -674,7 +700,9 @@ function A.HubMenu(anchor, var)
     -- The picked variation, else the one you have on; with neither, a short note says what to do
     local name = var and var.name or GetString(SI_FURYSARMORY_A_VARIATION)
     local function Need() A.Msg(GetString(SI_FURYSARMORY_PICK_A_VARIATION_IN_THE_LIST)) end
-    AddMenuItem(zo_strformat(GetString(SI_FURYSARMORY_COPY_AS_ESO_HUB_TEXT), tostring(name)), function() if var then A.HubCopy(var) else Need() end end)
-    AddMenuItem(zo_strformat(GetString(SI_FURYSARMORY_OPEN_ON_ESO_HUB), tostring(name)), function() if var then A.HubOpen(var) else Need() end end)
+    AddMenuItem(zo_strformat(GetString(SI_FURYSARMORY_COPY_AS_ESO_HUB_TEXT), tostring(name)),
+        function() if var then A.HubCopy(var) else Need() end end)
+    AddMenuItem(zo_strformat(GetString(SI_FURYSARMORY_OPEN_ON_ESO_HUB), tostring(name)),
+        function() if var then A.HubOpen(var) else Need() end end)
     ShowMenu(anchor)
 end

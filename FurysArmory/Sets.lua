@@ -23,11 +23,19 @@ A.SET_SLOTS = {
     EQUIP_SLOT_MAIN_HAND, EQUIP_SLOT_OFF_HAND, EQUIP_SLOT_BACKUP_MAIN, EQUIP_SLOT_BACKUP_OFF,
 }
 local SLOT_NAME = {
-    [EQUIP_SLOT_HEAD] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_HEAD)), [EQUIP_SLOT_SHOULDERS] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_SHOULDERS)), [EQUIP_SLOT_CHEST] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_CHEST)),
-    [EQUIP_SLOT_HAND] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_HAND)), [EQUIP_SLOT_WAIST] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_WAIST)), [EQUIP_SLOT_LEGS] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_LEGS)),
-    [EQUIP_SLOT_FEET] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_FEET)), [EQUIP_SLOT_NECK] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_NECK)), [EQUIP_SLOT_RING1] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_RING1)),
-    [EQUIP_SLOT_RING2] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_RING2)), [EQUIP_SLOT_MAIN_HAND] = GetString(SI_FURYSARMORY_FRONT_BAR_MAIN_HAND),
-    [EQUIP_SLOT_OFF_HAND] = GetString(SI_FURYSARMORY_FRONT_BAR_OFF_HAND), [EQUIP_SLOT_BACKUP_MAIN] = GetString(SI_FURYSARMORY_BACK_BAR_MAIN_HAND),
+    [EQUIP_SLOT_HEAD] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_HEAD)),
+        [EQUIP_SLOT_SHOULDERS] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_SHOULDERS)),
+        [EQUIP_SLOT_CHEST] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_CHEST)),
+    [EQUIP_SLOT_HAND] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_HAND)),
+        [EQUIP_SLOT_WAIST] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_WAIST)),
+        [EQUIP_SLOT_LEGS] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_LEGS)),
+    [EQUIP_SLOT_FEET] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_FEET)),
+        [EQUIP_SLOT_NECK] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_NECK)),
+        [EQUIP_SLOT_RING1] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_RING1)),
+    [EQUIP_SLOT_RING2] = zo_strformat("<<1>>", GetString("SI_EQUIPSLOT", EQUIP_SLOT_RING2)),
+        [EQUIP_SLOT_MAIN_HAND] = GetString(SI_FURYSARMORY_FRONT_BAR_MAIN_HAND),
+    [EQUIP_SLOT_OFF_HAND] = GetString(SI_FURYSARMORY_FRONT_BAR_OFF_HAND),
+        [EQUIP_SLOT_BACKUP_MAIN] = GetString(SI_FURYSARMORY_BACK_BAR_MAIN_HAND),
     [EQUIP_SLOT_BACKUP_OFF] = GetString(SI_FURYSARMORY_BACK_BAR_OFF_HAND),
 }
 function A.SlotName(e) return SLOT_NAME[e] or "?" end
@@ -114,7 +122,8 @@ local function MoveMine(g)
             local name = FreeName(names, set.name, c.who)
             local gear = {}
             for i, x in ipairs(set.gear or {}) do gear[i] = { e = x.e, u = x.u, link = x.link } end
-            g.sets[id] = { id = id, name = name, kind = A.KindOf(slots), slots = slots, gear = gear, at = set.at or os.time(), tags = CopyTags(set.tags) }
+            g.sets[id] = { id = id, name = name, kind = A.KindOf(slots), slots = slots, gear = gear, at = set.at or os.time(),
+                tags = CopyTags(set.tags) }
             names[zo_strlower(name)] = g.sets[id]
             remap[oldId] = id
             moved = moved + 1
@@ -211,7 +220,8 @@ function A.StackProblem(list, id)
         if other then
             local clash = SharedSlots(mine, other)
             if #clash > 0 then
-                return zo_strformat(GetString(SI_FURYSARMORY_USED_BY), table.concat(clash, ", "), #clash == 1 and (GetString(SI_FURYSARMORY_IS)) or GetString(SI_FURYSARMORY_ARE), other.name)
+                return zo_strformat(GetString(SI_FURYSARMORY_USED_BY), table.concat(clash, ", "), #clash == 1
+                    and (GetString(SI_FURYSARMORY_IS)) or GetString(SI_FURYSARMORY_ARE), other.name)
             end
             if mythic and A.SetHasMythic(other) then
                 return zo_strformat(GetString(SI_FURYSARMORY_ONLY_ONE_MYTHIC_HOLDS_ONE_ALREADY), other.name)
@@ -257,7 +267,9 @@ function A.OverlaySets(gear, list)
     for _, p in ipairs(pieces) do
         taken[p.e] = true
         if A.PieceInfo(p.link).mythic then setMythic = true end
-        if A.OFF_OF[p.e] and A.PieceInfo(p.link).et == EQUIP_TYPE_TWO_HAND then taken[A.OFF_OF[p.e]] = true end
+        if A.OFF_OF[p.e] and A.PieceInfo(p.link).et == EQUIP_TYPE_TWO_HAND then
+            taken[A.OFF_OF[p.e]] = true
+        end
     end
     local out = {}
     for _, g in ipairs(gear or {}) do
@@ -338,7 +350,8 @@ end
 
 -- Each piece of a set as "Chest: Slimecraw Jerkin (Medium), Divines", for the Gear sets tab's hover
 -- tip.
-local WEIGHT_WORD = { [ARMORTYPE_LIGHT] = GetString(SI_LIBFURY_W_LIGHT), [ARMORTYPE_MEDIUM] = GetString(SI_FURYSARMORY_MEDIUM), [ARMORTYPE_HEAVY] = GetString(SI_LIBFURY_W_HEAVY) }
+local WEIGHT_WORD = { [ARMORTYPE_LIGHT] = GetString(SI_LIBFURY_W_LIGHT), [ARMORTYPE_MEDIUM] = GetString(SI_FURYSARMORY_MEDIUM),
+    [ARMORTYPE_HEAVY] = GetString(SI_LIBFURY_W_HEAVY) }
 function A.SetPieceLines(set)
     local lines = {}
     for _, g in ipairs(set and set.gear or {}) do
@@ -520,7 +533,9 @@ local function Go(name, gear, outfit, notes, onGo)
         if not SamePiece(worn[g.e], g) then
             -- Only a piece of a saved gear set or variation may go back into the bank; anything else
             -- you had on stays in your bag
-            if worn[g.e] and A.InSaved(worn[g.e].u, worn[g.e].link) then back[worn[g.e].u] = worn[g.e].link end
+            if worn[g.e] and A.InSaved(worn[g.e].u, worn[g.e].link) then
+                back[worn[g.e].u] = worn[g.e].link
+            end
             -- the game allows one mythic, so a mythic goes on last, after the old one came off
             if A.PieceInfo(g.link).mythic then mythics[#mythics + 1] = g else list[#list + 1] = g end
         end
@@ -563,7 +578,8 @@ local function Wear(name, pieces, onGo)
                 A.PieceInfo(outfit[oldAt].link).name, A.SlotName(oldAt)))
             return
         end
-        notes[#notes + 1] = zo_strformat(GetString(SI_FURYSARMORY_COMES_OFF_ONE_MYTHIC_AT_A), A.PieceInfo(outfit[oldAt].link).name, A.PieceInfo(restore.link).name)
+        notes[#notes + 1] = zo_strformat(GetString(SI_FURYSARMORY_COMES_OFF_ONE_MYTHIC_AT_A), A.PieceInfo(outfit[oldAt].link).name,
+            A.PieceInfo(restore.link).name)
         outfit[oldAt] = { link = restore.link, u = restore.u }
         gear[#gear + 1] = restore
         oldAt = nil
@@ -575,7 +591,9 @@ local function Wear(name, pieces, onGo)
             outfit[g.e] = { link = g.link, u = g.u }
             gear[#gear + 1] = g
             -- a two-handed weapon empties the other hand
-            if OFF_OF[g.e] and A.PieceInfo(g.link).et == EQUIP_TYPE_TWO_HAND then outfit[OFF_OF[g.e]] = nil end
+            if OFF_OF[g.e] and A.PieceInfo(g.link).et == EQUIP_TYPE_TWO_HAND then
+                outfit[OFF_OF[g.e]] = nil
+            end
         end
     end
     Go(name, gear, outfit, notes, onGo)
@@ -585,7 +603,10 @@ function A.WearSet(id)
     local set = A.Sets()[id]
     if not set then return end
     if set.kit then A.Msg(zo_strformat(GetString(SI_LIBFURY_GEAR_CARRIED_NOT_WORN), set.name)) return end
-    if #(set.gear or {}) == 0 then A.Msg(zo_strformat(GetString(SI_FURYSARMORY_HAS_NO_PIECES_YET_PRESS_EDIT_AND), tostring(set.name))) return end
+    if #(set.gear or {}) == 0 then
+        A.Msg(zo_strformat(GetString(SI_FURYSARMORY_HAS_NO_PIECES_YET_PRESS_EDIT_AND), tostring(set.name)))
+        return
+    end
     Wear(set.name, set.gear, function() A.Char().wornSets[set.kind] = id end)
 end
 
@@ -654,7 +675,8 @@ function A.MythicOff()
             local piece = RestoreFor(e, outfit)
             local there = outfit[e] and A.PieceInfo(outfit[e].link)
             -- only where a bigger set's piece sits in a monster slot now
-            if piece and there and there.set and there.max >= 3 and not SamePiece(outfit[e], piece) and A.PieceInfo(piece.link).set ~= there.set then
+            if piece and there and there.set and there.max >= 3 and not SamePiece(outfit[e], piece)
+                    and A.PieceInfo(piece.link).set ~= there.set then
                 outfit[e] = { link = piece.link, u = piece.u }
                 gear[#gear + 1] = piece
                 notes[#notes + 1] = zo_strformat(GetString(SI_FURYSARMORY_GOES_BACK_ON_YOUR), A.PieceInfo(piece.link).name, A.SlotName(e))
@@ -708,7 +730,8 @@ end
 
 -- The side panel's text for a set.
 function A.SetText(set)
-    local lines = { set.name, "", zo_strformat(GetString(SI_FURYSARMORY_TYPE_3), tostring(A.KindName(set.kind))), zo_strformat(GetString(SI_FURYSARMORY_TAGS_3), tostring(A.TagText(set))), "", GetString(SI_FURYSARMORY_PIECES_2) }
+    local lines = { set.name, "", zo_strformat(GetString(SI_FURYSARMORY_TYPE_3), tostring(A.KindName(set.kind))),
+        zo_strformat(GetString(SI_FURYSARMORY_TAGS_3), tostring(A.TagText(set))), "", GetString(SI_FURYSARMORY_PIECES_2) }
     local where = A.GearWhere({ gear = set.gear or {} })
     local have = {}
     for _, g in ipairs(set.gear or {}) do have[g.e] = g end
@@ -739,11 +762,18 @@ end
 function A.WearGroup(id)
     local group = A.Groups()[id]
     if not group then return end
-    if group.carry then A.Msg(zo_strformat(GetString(SI_LIBFURY_GEAR_CARRIED_NOT_WORN), group.name)) return end
+    if group.carry then
+        A.Msg(zo_strformat(GetString(SI_LIBFURY_GEAR_CARRIED_NOT_WORN), group.name))
+        return
+    end
     local pieces, gone = A.GroupPieces(group)
-    if #pieces == 0 then A.Msg(zo_strformat(GetString(SI_FURYSARMORY_HAS_NO_SETS_WITH_PIECES_PRESS_EDIT), tostring(group.name))) return end
+    if #pieces == 0 then
+        A.Msg(zo_strformat(GetString(SI_FURYSARMORY_HAS_NO_SETS_WITH_PIECES_PRESS_EDIT), tostring(group.name)))
+        return
+    end
     if gone > 0 then
-        A.Msg(zo_strformat(GetString(SI_FURYSARMORY_OF_ITS_SETS_DELETED_SO_THOSE), group.name, gone, gone == 1 and (GetString(SI_FURYSARMORY_WAS)) or GetString(SI_FURYSARMORY_WERE)))
+        A.Msg(zo_strformat(GetString(SI_FURYSARMORY_OF_ITS_SETS_DELETED_SO_THOSE), group.name, gone, gone == 1
+            and (GetString(SI_FURYSARMORY_WAS)) or GetString(SI_FURYSARMORY_WERE)))
     end
     local gear = {}
     for i, p in ipairs(pieces) do gear[i] = { e = p.e, u = p.u, link = p.link } end
@@ -824,20 +854,24 @@ end
 
 -- From what I wear names a set by its set, armor weight and trait, so two copies of one set in other
 -- weights or traits don't end up as "Slimecraw" and "Slimecraw custom".
-local WEIGHT_SHORT = { [ARMORTYPE_LIGHT] = GetString(SI_FURYSARMORY_LGT), [ARMORTYPE_MEDIUM] = GetString(SI_FURYSARMORY_MED), [ARMORTYPE_HEAVY] = GetString(SI_FURYSARMORY_HVY) }
+local WEIGHT_SHORT = { [ARMORTYPE_LIGHT] = GetString(SI_FURYSARMORY_LGT), [ARMORTYPE_MEDIUM] = GetString(SI_FURYSARMORY_MED),
+    [ARMORTYPE_HEAVY] = GetString(SI_FURYSARMORY_HVY) }
 -- Looked up by trait type, so every language gets its short name
 local TRAIT_SHORT = {
-    [ITEM_TRAIT_TYPE_JEWELRY_BLOODTHIRSTY] = GetString(SI_FURYSARMORY_BLOOD), [ITEM_TRAIT_TYPE_WEAPON_CHARGED] = GetString(SI_FURYSARMORY_CHARGED),
+    [ITEM_TRAIT_TYPE_JEWELRY_BLOODTHIRSTY] = GetString(SI_FURYSARMORY_BLOOD),
+        [ITEM_TRAIT_TYPE_WEAPON_CHARGED] = GetString(SI_FURYSARMORY_CHARGED),
     [ITEM_TRAIT_TYPE_WEAPON_DECISIVE] = GetString(SI_FURYSARMORY_DEC), [ITEM_TRAIT_TYPE_WEAPON_DEFENDING] = GetString(SI_FURYSARMORY_DEF),
     [ITEM_TRAIT_TYPE_ARMOR_DIVINES] = GetString(SI_FURYSARMORY_DIV), [ITEM_TRAIT_TYPE_ARMOR_IMPENETRABLE] = GetString(SI_FURYSARMORY_IMPEN),
     [ITEM_TRAIT_TYPE_ARMOR_INFUSED] = GetString(SI_FURYSARMORY_INF), [ITEM_TRAIT_TYPE_WEAPON_INFUSED] = GetString(SI_FURYSARMORY_INF),
     [ITEM_TRAIT_TYPE_JEWELRY_INFUSED] = GetString(SI_FURYSARMORY_INF), [ITEM_TRAIT_TYPE_ARMOR_INTRICATE] = GetString(SI_FURYSARMORY_INTR),
-    [ITEM_TRAIT_TYPE_WEAPON_INTRICATE] = GetString(SI_FURYSARMORY_INTR), [ITEM_TRAIT_TYPE_JEWELRY_INTRICATE] = GetString(SI_FURYSARMORY_INTR),
+    [ITEM_TRAIT_TYPE_WEAPON_INTRICATE] = GetString(SI_FURYSARMORY_INTR),
+        [ITEM_TRAIT_TYPE_JEWELRY_INTRICATE] = GetString(SI_FURYSARMORY_INTR),
     [ITEM_TRAIT_TYPE_ARMOR_PROSPEROUS] = GetString(SI_FURYSARMORY_INVIG), [ITEM_TRAIT_TYPE_ARMOR_NIRNHONED] = GetString(SI_FURYSARMORY_NIRN),
     [ITEM_TRAIT_TYPE_WEAPON_NIRNHONED] = GetString(SI_FURYSARMORY_NIRN), [ITEM_TRAIT_TYPE_ARMOR_ORNATE] = GetString(SI_FURYSARMORY_ORN),
     [ITEM_TRAIT_TYPE_WEAPON_ORNATE] = GetString(SI_FURYSARMORY_ORN), [ITEM_TRAIT_TYPE_JEWELRY_ORNATE] = GetString(SI_FURYSARMORY_ORN),
     [ITEM_TRAIT_TYPE_WEAPON_POWERED] = GetString(SI_FURYSARMORY_POW), [ITEM_TRAIT_TYPE_WEAPON_PRECISE] = GetString(SI_FURYSARMORY_PREC),
-    [ITEM_TRAIT_TYPE_JEWELRY_PROTECTIVE] = GetString(SI_FURYSARMORY_PROT), [ITEM_TRAIT_TYPE_ARMOR_REINFORCED] = GetString(SI_FURYSARMORY_REINF),
+    [ITEM_TRAIT_TYPE_JEWELRY_PROTECTIVE] = GetString(SI_FURYSARMORY_PROT),
+        [ITEM_TRAIT_TYPE_ARMOR_REINFORCED] = GetString(SI_FURYSARMORY_REINF),
     [ITEM_TRAIT_TYPE_WEAPON_SHARPENED] = GetString(SI_FURYSARMORY_SHARP), [ITEM_TRAIT_TYPE_ARMOR_TRAINING] = GetString(SI_FURYSARMORY_TRAIN),
     [ITEM_TRAIT_TYPE_WEAPON_TRAINING] = GetString(SI_FURYSARMORY_TRAIN), [ITEM_TRAIT_TYPE_ARMOR_WELL_FITTED] = GetString(SI_FURYSARMORY_WF),
 }

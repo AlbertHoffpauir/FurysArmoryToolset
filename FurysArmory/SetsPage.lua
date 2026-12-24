@@ -17,9 +17,12 @@ local buttons, heads = {}, {}
 local lastSide          -- the text this page put in the side panel last
 
 local COLUMNS = {
-    { key = "name",  text = GetString(SI_FURYSARMORY_SET_3),         group = GetString(SI_FURYSARMORY_GROUP_4), x = 6,   w = 250, tip = GetString(SI_FURYSARMORY_THE_NAME_THE_WORN_GEAR_MARK) },
-    { key = "loc",   text = GetString(SI_FURYSARMORY_TYPE_2),        group = GetString(SI_FURYSARMORY_SETS_HEAD), x = 262, w = 104, tip = GetString(SI_FURYSARMORY_A_SET_ARMOR_JEWELRY_MONSTER_OR) },
-    { key = "where", text = GetString(SI_FURYSARMORY_WHERE_IT_IS), x = 372, w = 210, tip = GetString(SI_FURYSARMORY_WHERE_ITS_PIECES_ARE_NOW_YOUR) },
+    { key = "name",  text = GetString(SI_FURYSARMORY_SET_3),         group = GetString(SI_FURYSARMORY_GROUP_4), x = 6,   w = 250,
+        tip = GetString(SI_FURYSARMORY_THE_NAME_THE_WORN_GEAR_MARK) },
+    { key = "loc",   text = GetString(SI_FURYSARMORY_TYPE_2),        group = GetString(SI_FURYSARMORY_SETS_HEAD), x = 262, w = 104,
+        tip = GetString(SI_FURYSARMORY_A_SET_ARMOR_JEWELRY_MONSTER_OR) },
+    { key = "where", text = GetString(SI_FURYSARMORY_WHERE_IT_IS), x = 372, w = 210,
+        tip = GetString(SI_FURYSARMORY_WHERE_ITS_PIECES_ARE_NOW_YOUR) },
 }
 local TAGS = {
     { key = "dps",  text = "DPS" },
@@ -145,7 +148,8 @@ function A.RefreshSets(force)
             if on then onNow[#onNow + 1] = set.name end
             local names = A.GroupSetNames(set)
             rows[#rows + 1] = { mode = mode, id = id, name = set.name, tags = set.tags or {}, where = where, on = on,
-                                locText = zo_strformat(GetString(SI_FURYSARMORY_COUNT_WORDS), #names, #names == 1 and (GetString(SI_FURYSARMORY_SET_SHORT)) or GetString(SI_FURYSARMORY_SETS_SHORT)),
+                                locText = zo_strformat(GetString(SI_FURYSARMORY_COUNT_WORDS), #names, #names == 1
+                                    and (GetString(SI_FURYSARMORY_SET_SHORT)) or GetString(SI_FURYSARMORY_SETS_SHORT)),
                                 words = table.concat(names, " "), names = names }
         else
             local where, on = A.SetWhere(set, items)
@@ -174,7 +178,9 @@ function A.RefreshSets(force)
         end
         if #mine == 0 and not always then return end
         data[#data + 1] = ZO_ScrollList_CreateDataEntry(GROUP_TYPE, { text = text,
-            hint = zo_strformat(GetString(SI_FURYSARMORY_COUNT_WORDS), #mine, mode == "groups" and (#mine == 1 and (GetString(SI_FURYSARMORY_GROUP_2)) or GetString(SI_FURYSARMORY_GROUPS_2)) or (#mine == 1 and (GetString(SI_FURYSARMORY_SET_4)) or GetString(SI_FURYSARMORY_SETS))) })
+            hint = zo_strformat(GetString(SI_FURYSARMORY_COUNT_WORDS), #mine, mode == "groups"
+                and (#mine == 1 and (GetString(SI_FURYSARMORY_GROUP_2)) or GetString(SI_FURYSARMORY_GROUPS_2))
+                or (#mine == 1 and (GetString(SI_FURYSARMORY_SET_4)) or GetString(SI_FURYSARMORY_SETS))) })
         for _, r in ipairs(mine) do data[#data + 1] = ZO_ScrollList_CreateDataEntry(ROW_TYPE, r) end
     end
     for _, tag in ipairs(TAGS) do
@@ -196,8 +202,10 @@ function A.RefreshSets(force)
 
     table.sort(onNow)
     footer:SetText(zo_strformat(GetString(SI_FURYSARMORY_THE_SAME_ON_ALL_YOUR_CHARACTERS), total,
-        mode == "groups" and (total == 1 and (GetString(SI_FURYSARMORY_GROUP_2)) or GetString(SI_FURYSARMORY_GROUPS_2)) or (total == 1 and (GetString(SI_FURYSARMORY_GEAR_SET)) or GetString(SI_FURYSARMORY_GEAR_SETS_4)),
-        #onNow > 0 and (GetString(SI_FURYSARMORY_ON_NOW_2) .. table.concat(onNow, ", ") .. ".") or GetString(SI_FURYSARMORY_CLICK_A_ROW_TO_SEE_IT)))
+        mode == "groups" and (total == 1 and (GetString(SI_FURYSARMORY_GROUP_2)) or GetString(SI_FURYSARMORY_GROUPS_2))
+            or (total == 1 and (GetString(SI_FURYSARMORY_GEAR_SET)) or GetString(SI_FURYSARMORY_GEAR_SETS_4)),
+        #onNow > 0 and (GetString(SI_FURYSARMORY_ON_NOW_2) .. table.concat(onNow, ", ") .. ".")
+            or GetString(SI_FURYSARMORY_CLICK_A_ROW_TO_SEE_IT)))
     if pickedId[mode] and not sets[pickedId[mode]] then pickedId[mode] = nil end
     UpdateButtons()
     if mine then A.ShowSetSide() end
@@ -210,7 +218,8 @@ function A.SetRowEnter(row)
     if not data then return end
     local lines = {}
     if data.mode == "groups" then
-        lines[#lines + 1] = GetString(SI_FURYSARMORY_SETS_2) .. (#data.names > 0 and table.concat(data.names, ", ") or GetString(SI_FURYSARMORY_NONE))
+        lines[#lines + 1] = GetString(SI_FURYSARMORY_SETS_2)
+            .. (#data.names > 0 and table.concat(data.names, ", ") or GetString(SI_FURYSARMORY_NONE))
     else
         lines[#lines + 1] = zo_strformat(GetString(SI_FURYSARMORY_TYPE_3), tostring(data.locText))
         lines[#lines + 1] = zo_strformat(GetString(SI_FURYSARMORY_PIECES_3), data.pieces)
@@ -270,7 +279,9 @@ local function Delete()
     if mode == "groups" then
         local group = id and A.Groups()[id]
         if not group then return end
-        T().Confirm(GetString(SI_LIBFURY_W_DELETE), zo_strformat(GetString(SI_FURYSARMORY_DELETE_THE_GROUP_ITS_GEAR_SETS_STAY), tostring(group.name)), GetString(SI_LIBFURY_W_DELETE), function()
+        T().Confirm(GetString(SI_LIBFURY_W_DELETE),
+            zo_strformat(GetString(SI_FURYSARMORY_DELETE_THE_GROUP_ITS_GEAR_SETS_STAY), tostring(group.name)),
+            GetString(SI_LIBFURY_W_DELETE), function()
             A.Groups()[id] = nil
             A.Msg(GetString(SI_FURYSARMORY_DELETED_THE_GROUP) .. group.name .. ".")
             pickedId.groups = nil
@@ -299,7 +310,10 @@ local function Delete()
     end
     table.sort(users)
     local text = zo_strformat(GetString(SI_FURYSARMORY_DELETE_THE_GEAR_SET_FOR_ALL_YOUR), tostring(set.name))
-    if #users > 0 then text = zo_strformat(GetString(SI_FURYSARMORY_IT_LEAVES_VARIATIONS_ON_YOUR_OTHER_CHARACTERS), tostring(text), table.concat(users, ", ")) end
+    if #users > 0 then
+        text = zo_strformat(GetString(SI_FURYSARMORY_IT_LEAVES_VARIATIONS_ON_YOUR_OTHER_CHARACTERS), tostring(text),
+            table.concat(users, ", "))
+    end
     T().Confirm(GetString(SI_LIBFURY_W_DELETE), text, GetString(SI_LIBFURY_W_DELETE), function()
         local function Drop(list)
             for i = #(list or {}), 1, -1 do
@@ -334,7 +348,8 @@ end
 local BUTTONS = {
     { key = "Wear", text = GetString(SI_FURYSARMORY_WEAR), kind = "main", fn = WearPicked,
       tip = GetString(SI_FURYSARMORY_PUTS_THE_PICKED_SET_S_PIECES) },
-    { key = "New", text = GetString(SI_FURYSARMORY_NEW_SET), fn = function() if mode == "groups" then A.ShowGroupEdit(nil) else A.ShowSetEdit(nil) end end,
+    { key = "New", text = GetString(SI_FURYSARMORY_NEW_SET),
+        fn = function() if mode == "groups" then A.ShowGroupEdit(nil) else A.ShowSetEdit(nil) end end,
       tip = GetString(SI_FURYSARMORY_GEAR_SETS_MAKES_A_NEW_SET) },
     { key = "Edit", text = GetString(SI_FURYSARMORY_EDIT), fn = function()
           local id = pickedId[mode]

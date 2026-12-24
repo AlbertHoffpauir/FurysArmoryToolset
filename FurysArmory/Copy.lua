@@ -27,7 +27,8 @@ local function Clean(text) return zo_strformat("<<1>>", text or "") end
 function A.BackupTable(backup, only)
     local rows = {}
     local function Add(part, value) rows[#rows + 1] = part .. ":\t" .. value end
-    local attrNames = { GetString("SI_ATTRIBUTES", ATTRIBUTE_HEALTH), GetString("SI_ATTRIBUTES", ATTRIBUTE_MAGICKA), GetString("SI_ATTRIBUTES", ATTRIBUTE_STAMINA) }
+    local attrNames = { GetString("SI_ATTRIBUTES", ATTRIBUTE_HEALTH), GetString("SI_ATTRIBUTES", ATTRIBUTE_MAGICKA),
+        GetString("SI_ATTRIBUTES", ATTRIBUTE_STAMINA) }
     local b = backup.builds[only or 1]
     if not b then return "" end
     Add(GetString(SI_FURYSARMORY_BUILD), zo_strformat("<<1>>. <<2>>", b.index, b.name ~= "" and b.name or GetString(SI_FURYSARMORY_NO_NAME)))
@@ -90,7 +91,8 @@ local function Build()
         edit:SelectAll()
     end, GetString(SI_LIBFURY_W_SELECTS_ALL_THE_TEXT_THEN_PRESS), "main")
     select:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 16, -14)
-    local close = T.Button("FurysArmoryCopyDone", win, GetString(SI_FURYSARMORY_CLOSE), function() A.HideCopy() end, GetString(SI_FURYSARMORY_CLOSES_THIS_WINDOW))
+    local close = T.Button("FurysArmoryCopyDone", win, GetString(SI_FURYSARMORY_CLOSE), function() A.HideCopy() end,
+        GetString(SI_FURYSARMORY_CLOSES_THIS_WINDOW))
     close:SetAnchor(LEFT, select, RIGHT, 8, 0)
     edit:SetHandler("OnEscape", function() A.HideCopy() end)
     -- one build per page, with left and right arrows
@@ -191,5 +193,9 @@ function A.ShowCopyText(title, hint, text, onTop)
     edit:SetCursorPosition(0)
     win:SetHidden(false)
     -- already open: still to the front (and above the checklist when asked)
-    if above then Raise(win) elseif A.Theme.OnTop then A.Theme.OnTop(win) end
+    if above then
+        Raise(win)
+    elseif A.Theme.OnTop then
+        A.Theme.OnTop(win)
+    end
 end

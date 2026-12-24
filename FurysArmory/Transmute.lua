@@ -63,7 +63,9 @@ end
 local function FindByUid(u)
     for _, bag in ipairs({ BAG_WORN, BAG_BACKPACK }) do
         for slot = 0, GetBagSize(bag) - 1 do
-            if GetItemLink(bag, slot) ~= "" and Id64ToString(GetItemUniqueId(bag, slot)) == u then return bag, slot end
+            if GetItemLink(bag, slot) ~= "" and Id64ToString(GetItemUniqueId(bag, slot)) == u then
+                return bag, slot
+            end
         end
     end
     return nil
@@ -78,7 +80,8 @@ local function FindGlyph(bag, slot, g)
     for s = 0, GetBagSize(BAG_BACKPACK) - 1 do
         local link = GetItemLink(BAG_BACKPACK, s)
         local _, glyphCP = GetItemLinkGlyphMinLevels(link)
-        if link ~= "" and GetItemLinkItemId(link) == GLYPH[g.k] and (glyphCP or 0) >= pieceCP and CanItemTakeEnchantment(bag, slot, BAG_BACKPACK, s) then
+        if link ~= "" and GetItemLinkItemId(link) == GLYPH[g.k] and (glyphCP or 0) >= pieceCP
+                and CanItemTakeEnchantment(bag, slot, BAG_BACKPACK, s) then
             local q = GetItemLinkFunctionalQuality(link)
             local score = (q == g.q and 100 or 0) + q
             if not best or score > bestScore then best, bestScore = s, score end
@@ -100,7 +103,9 @@ local function GlyphWhere(kind, minCP)
     local id = GLYPH[kind]
     for _, bag in ipairs({ BAG_BACKPACK, BAG_BANK, BAG_SUBSCRIBER_BANK }) do
         for slot = 0, GetBagSize(bag) - 1 do
-            if GlyphFits(GetItemLink(bag, slot), id, minCP) then return bag == BAG_BACKPACK and "bag" or "bank" end
+            if GlyphFits(GetItemLink(bag, slot), id, minCP) then
+                return bag == BAG_BACKPACK and "bag" or "bank"
+            end
         end
     end
     return nil
@@ -110,7 +115,9 @@ end
 local function PieceKept(u)
     for _, bag in ipairs({ BAG_WORN, BAG_BACKPACK, BAG_BANK, BAG_SUBSCRIBER_BANK }) do
         for slot = 0, GetBagSize(bag) - 1 do
-            if GetItemLink(bag, slot) ~= "" and Id64ToString(GetItemUniqueId(bag, slot)) == u then return true end
+            if GetItemLink(bag, slot) ~= "" and Id64ToString(GetItemUniqueId(bag, slot)) == u then
+                return true
+            end
         end
     end
     return false
@@ -132,7 +139,8 @@ local function Crafter()
     if not LibLazyCrafting then return nil end
     -- registered the first time a glyph or piece is needed, never before (off means off)
     if not llc then
-        llc = LibLazyCrafting:AddRequestingAddon("FurysArmory", true, function(...) if OnCrafted then OnCrafted(...) end end, nil, StyleTable)
+        llc = LibLazyCrafting:AddRequestingAddon("FurysArmory", true, function(...) if OnCrafted then OnCrafted(...) end end, nil,
+            StyleTable)
     end
     return llc
 end
@@ -259,7 +267,8 @@ function A.EnchantFixText(list)
     local lines = {}
     for _, f in ipairs(list) do
         local has = f.has and KindName(f.has) or GetString(SI_FURYSARMORY_NONE)
-        lines[#lines + 1] = zo_strformat(GetString(SI_FURYSARMORY_ENCHANT_FIX_LINE), A.SlotName(f.slot), has, KindName(A.EnchantKind(f.d.en)))
+        lines[#lines + 1] = zo_strformat(GetString(SI_FURYSARMORY_ENCHANT_FIX_LINE), A.SlotName(f.slot), has,
+            KindName(A.EnchantKind(f.d.en)))
     end
     return table.concat(lines, "\n")
 end
@@ -404,7 +413,8 @@ SendNextPiece = function()
     craftCount = craftCount + 1
     local ref = "FurysArmoryGear" .. craftCount
     crafting[ref] = p
-    crafter:CraftSmithingItemByLevel(p.pattern, true, 160, LLC_FREE_STYLE_CHOICE, (p.d.tr or 0) + 1, false, p.station, p.d.set, p.quality, true, ref)
+    crafter:CraftSmithingItemByLevel(p.pattern, true, 160, LLC_FREE_STYLE_CHOICE, (p.d.tr or 0) + 1, false, p.station, p.d.set, p.quality,
+        true, ref)
     SaveCraftLeft()
 end
 
@@ -467,7 +477,8 @@ function A.CraftMissing(rows, quality)
         local station, pattern = nil, nil
         if r.missing and IsCraftedSet(r.d) then station, pattern = CraftPattern(r.d) end
         if station then
-            craftList[#craftList + 1] = { d = r.d, station = station, pattern = pattern, quality = quality or r.q or ITEM_FUNCTIONAL_QUALITY_LEGENDARY }
+            craftList[#craftList + 1] = { d = r.d, station = station, pattern = pattern, quality = quality or r.q
+                or ITEM_FUNCTIONAL_QUALITY_LEGENDARY }
         end
     end
     local made = #craftList
@@ -497,14 +508,20 @@ local function TraitName(tr) return Clean(GetString("SI_ITEMTRAITTYPE", tr)) end
 
 -- The Sticker Book piece for a description: pieceId, its link; or nil and why not.
 local function PieceFor(d)
-    if not d.set or d.set == 0 or GetNumItemSetCollectionPieces(d.set) == 0 then return nil, GetString(SI_FURYSARMORY_TM_WHY_NO_BOOK) end
+    if not d.set or d.set == 0 or GetNumItemSetCollectionPieces(d.set) == 0 then
+        return nil, GetString(SI_FURYSARMORY_TM_WHY_NO_BOOK)
+    end
     for i = 1, GetNumItemSetCollectionPieces(d.set) do
         local pieceId = GetItemSetCollectionPieceInfo(d.set, i)
         local link = GetItemSetCollectionPieceItemLink(pieceId, LINK_STYLE_DEFAULT, ITEM_TRAIT_TYPE_NONE)
         if A.PieceFits(link, d.e) and (d.t == 0 or TypeOf(link) == d.t) then
-            if not IsItemSetCollectionPieceUnlocked(pieceId) then return nil, GetString(SI_FURYSARMORY_TM_WHY_LOCKED) end
+            if not IsItemSetCollectionPieceUnlocked(pieceId) then
+                return nil, GetString(SI_FURYSARMORY_TM_WHY_LOCKED)
+            end
             if d.tr == 0 then return nil, GetString(SI_FURYSARMORY_TM_WHY_NO_TRAIT) end
-            if not IsTraitKnownForItem(pieceId, d.tr) then return nil, zo_strformat(GetString(SI_FURYSARMORY_TM_WHY_TRAIT), TraitName(d.tr)) end
+            if not IsTraitKnownForItem(pieceId, d.tr) then
+                return nil, zo_strformat(GetString(SI_FURYSARMORY_TM_WHY_TRAIT), TraitName(d.tr))
+            end
             return pieceId, link
         end
     end
@@ -585,7 +602,9 @@ local function Collect(snap)
         end
     else
         for _, p in ipairs(A.GearPlan(snap)) do
-            if p.src == "missing" and p.g.link then found[#found + 1] = { d = A.HubPiece(p.g.e, p.g.link), q = GetItemLinkFunctionalQuality(p.g.link) } end
+            if p.src == "missing" and p.g.link then
+                found[#found + 1] = { d = A.HubPiece(p.g.e, p.g.link), q = GetItemLinkFunctionalQuality(p.g.link) }
+            end
         end
     end
     local cur = Currency()
@@ -685,10 +704,16 @@ local function QualityText(o, q)
 end
 
 local function OptText(row, o)
-    if o.kind == "rebuild" then return zo_strformat(GetString(SI_FURYSARMORY_TM_REBUILD), o.cost, CurName(o.cur)) end
-    if row.retraitMore then return zo_strformat(GetString(SI_FURYSARMORY_TM_RETRAIT_MORE), o.cost, CurName(o.cur)) end
+    if o.kind == "rebuild" then
+        return zo_strformat(GetString(SI_FURYSARMORY_TM_REBUILD), o.cost, CurName(o.cur))
+    end
+    if row.retraitMore then
+        return zo_strformat(GetString(SI_FURYSARMORY_TM_RETRAIT_MORE), o.cost, CurName(o.cur))
+    end
     for _, x in ipairs(row.opts) do
-        if x.kind == "rebuild" then return zo_strformat(GetString(SI_FURYSARMORY_TM_RETRAIT_CHEAPER), o.cost, CurName(o.cur)) end
+        if x.kind == "rebuild" then
+            return zo_strformat(GetString(SI_FURYSARMORY_TM_RETRAIT_CHEAPER), o.cost, CurName(o.cur))
+        end
     end
     return zo_strformat(GetString(SI_FURYSARMORY_TM_RETRAIT), o.cost, CurName(o.cur))
 end
@@ -739,7 +764,11 @@ local function Draw_()
         local o = Picked(row)
         if o and o.kind == "rebuild" then
             rebuilds[#rebuilds + 1] = { row = row, o = o }
-            if common == nil then common = row.q elseif common ~= row.q then common = false end
+            if common == nil then
+                common = row.q
+            elseif common ~= row.q then
+                common = false
+            end
         end
     end
     local all = Ctl("all", 1)
@@ -835,17 +864,24 @@ local function Draw_()
         local want = A.EnchantKind(row.d.en)
         if o and want and GLYPH[want] then
             local link = row.item and row.item.link
-            if o.kind == "rebuild" then link = GetItemSetCollectionPieceItemLink(o.piece, LINK_STYLE_DEFAULT, row.d.tr) end
+            if o.kind == "rebuild" then
+                link = GetItemSetCollectionPieceItemLink(o.piece, LINK_STYLE_DEFAULT, row.d.tr)
+            end
             local has = A.EnchantKind(GetItemLinkFinalEnchantId(link))
-            if has ~= want then enchants[#enchants + 1] = { row = row, has = has, want = want, cp = GetItemLinkRequiredChampionPoints(link) } end
+            if has ~= want then
+                enchants[#enchants + 1] = { row = row, has = has, want = want, cp = GetItemLinkRequiredChampionPoints(link) }
+            end
         end
     end
     if #enchants > 0 then
         Head(GetString(SI_FURYSARMORY_TM_GROUP_ENCHANT))
         for _, e in ipairs(enchants) do
-            local i = Left(e.row.name, zo_strformat(GetString(SI_FURYSARMORY_DIFF_HAS_WANTS), e.has and KindName(e.has) or GetString(SI_FURYSARMORY_NONE), KindName(e.want)))
+            local i = Left(e.row.name,
+                zo_strformat(GetString(SI_FURYSARMORY_DIFF_HAS_WANTS), e.has and KindName(e.has) or GetString(SI_FURYSARMORY_NONE),
+                    KindName(e.want)))
             local where = GlyphWhere(e.want, e.cp)
-            local text = where == "bag" and GetString(SI_FURYSARMORY_TM_GLYPH_BAG) or (where == "bank" and GetString(SI_FURYSARMORY_TM_GLYPH_BANK)
+            local text = where == "bag" and GetString(SI_FURYSARMORY_TM_GLYPH_BAG)
+                or (where == "bank" and GetString(SI_FURYSARMORY_TM_GLYPH_BANK)
                 or (LibLazyCrafting and GetString(SI_FURYSARMORY_TM_GLYPH_MAKE) or GetString(SI_FURYSARMORY_TM_GLYPH_HAND)))
             local w = Ctl("why", i)
             w:ClearAnchors()
@@ -965,7 +1001,9 @@ end
 local function BagUids()
     local seen = {}
     for slot = 0, GetBagSize(BAG_BACKPACK) - 1 do
-        if GetItemLink(BAG_BACKPACK, slot) ~= "" then seen[Id64ToString(GetItemUniqueId(BAG_BACKPACK, slot))] = true end
+        if GetItemLink(BAG_BACKPACK, slot) ~= "" then
+            seen[Id64ToString(GetItemUniqueId(BAG_BACKPACK, slot))] = true
+        end
     end
     return seen
 end
@@ -1034,7 +1072,10 @@ local function OnRebuild(_, code)
     local job = run and run.list[run.i]
     if not job or job.kind ~= "rebuild" then return end
     run.token = nil
-    if code ~= RECONSTRUCT_RESPONSE_SUCCESS then Finish(Clean(GetString("SI_RECONSTRUCTRESPONSE", code))) return end
+    if code ~= RECONSTRUCT_RESPONSE_SUCCESS then
+        Finish(Clean(GetString("SI_RECONSTRUCTRESPONSE", code)))
+        return
+    end
     run.done = run.done + 1
     -- the new piece: in the bag now, not there before, right set and slot
     zo_callLater(function()

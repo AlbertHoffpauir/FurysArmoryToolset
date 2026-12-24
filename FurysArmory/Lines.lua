@@ -39,7 +39,9 @@ local function OwnLines()
     if not typeData then return list end
     local my = GetUnitClassId("player")
     for _, line in typeData:SkillLineIterator() do
-        if IsClassLine(line) and not IsMastery(line) and line:GetClassId() == my then list[#list + 1] = line end
+        if IsClassLine(line) and not IsMastery(line) and line:GetClassId() == my then
+            list[#list + 1] = line
+        end
     end
     return list
 end
@@ -139,7 +141,9 @@ function A.LineWant(snap, picks)
     local all = SKILLS_DATA_MANAGER:GetSkillTypeData(SKILL_TYPE_CLASS)
     if all then
         for _, line in all:SkillLineIterator() do
-            if line:IsActive() and line.IsClassSkillLine and line:IsClassSkillLine() and not IsClassLine(line) then want[line:GetId()] = true end
+            if line:IsActive() and line.IsClassSkillLine and line:IsClassSkillLine() and not IsClassLine(line) then
+                want[line:GetId()] = true
+            end
         end
     end
     -- with only your own lines, your class mastery stays (when it is on now or in the build)
@@ -205,8 +209,10 @@ function A.LineReport(snap, want)
     if snap.hubMundus then
         local same = A.MundusText(snap.hubMundus) == A.MundusText(A.LiveMundus())
         -- An import's base holds the build's mundus: visit it (shared builds keep yours, as before)
-        local visit = (not snap.anyBase and A.MundusText(snap.mundus) == A.MundusText(snap.hubMundus)) and SI_FURYSARMORY_HUB_MUNDUS_VISIT or SI_FURYSARMORY_MUNDUS_YOURS_STAYS_AS_IT_IS_VISIT
-        out[#out + 1] = ((same) and zo_strformat(GetString(SI_FURYSARMORY_MUNDUS_YOU_HAVE_IT), tostring(A.MundusText(snap.hubMundus))) or zo_strformat(GetString(visit), tostring(A.MundusText(snap.hubMundus))))
+        local visit = (not snap.anyBase and A.MundusText(snap.mundus) == A.MundusText(snap.hubMundus)) and SI_FURYSARMORY_HUB_MUNDUS_VISIT
+            or SI_FURYSARMORY_MUNDUS_YOURS_STAYS_AS_IT_IS_VISIT
+        out[#out + 1] = ((same) and zo_strformat(GetString(SI_FURYSARMORY_MUNDUS_YOU_HAVE_IT), tostring(A.MundusText(snap.hubMundus)))
+            or zo_strformat(GetString(visit), tostring(A.MundusText(snap.hubMundus))))
     end
     return out
 end
@@ -260,9 +266,15 @@ end
 
 local function RowText(row)
     local parts = {}
-    if row.bars > 0 then parts[#parts + 1] = row.bars == 1 and (GetString(SI_FURYSARMORY_N1_BAR_SKILL)) or (zo_strformat(GetString(SI_FURYSARMORY_BAR_SKILLS_2), tostring(row.bars))) end
+    if row.bars > 0 then
+        parts[#parts + 1] = row.bars == 1 and (GetString(SI_FURYSARMORY_N1_BAR_SKILL))
+            or (zo_strformat(GetString(SI_FURYSARMORY_BAR_SKILLS_2), tostring(row.bars)))
+    end
     local other = row.skills - row.bars
-    if other > 0 then parts[#parts + 1] = other == 1 and (GetString(SI_FURYSARMORY_N1_OTHER_SKILL)) or (zo_strformat(GetString(SI_FURYSARMORY_OTHER_SKILLS_2), tostring(other))) end
+    if other > 0 then
+        parts[#parts + 1] = other == 1 and (GetString(SI_FURYSARMORY_N1_OTHER_SKILL))
+            or (zo_strformat(GetString(SI_FURYSARMORY_OTHER_SKILLS_2), tostring(other)))
+    end
     if #parts == 0 then return GetString(SI_FURYSARMORY_NO_SKILLS_IN_THE_BUILD) end
     return table.concat(parts, ", ")
 end
@@ -279,7 +291,9 @@ local function DrawRows(rows, list, kind, y)
             r.info:ClearAnchors()
             r.info:SetAnchor(TOPRIGHT, win, TOPRIGHT, -18, y + 4)
             local label = row.name
-            if kind == "foreign" then label = label .. "  |c" .. A.Theme.HEX.MUTED .. "(" .. A.ClassName(row.class) .. ")|r" end
+            if kind == "foreign" then
+                label = label .. "  |c" .. A.Theme.HEX.MUTED .. "(" .. A.ClassName(row.class) .. ")|r"
+            end
             r.button:SetText(T().Pick(label, st.picks[kind][row.id] == true))
             r.button:SetEnabled(row.ok)
             if row.mastery then
@@ -319,7 +333,8 @@ function A.LinesDraw()
     warning:SetAnchor(TOPLEFT, win, TOPLEFT, 18, y)
     y = y + warning:GetTextHeight() + 14
     local nF = CountOf(st.picks.foreign)
-    foreignHead:SetText(needF == 1 and (GetString(SI_FURYSARMORY_BUILD_LINES_PICK_ONE)) or zo_strformat(GetString(SI_FURYSARMORY_BUILD_LINES_PICK), needF))
+    foreignHead:SetText(needF == 1 and (GetString(SI_FURYSARMORY_BUILD_LINES_PICK_ONE))
+        or zo_strformat(GetString(SI_FURYSARMORY_BUILD_LINES_PICK), needF))
     foreignHead:ClearAnchors()
     foreignHead:SetAnchor(TOPLEFT, win, TOPLEFT, 18, y)
     foreignCount:SetText(zo_strformat(GetString(SI_FURYSARMORY_OF_PICKED), nF, needF))
@@ -400,7 +415,8 @@ local function Build()
     end, GetString(SI_FURYSARMORY_LOADS_THE_BUILD_WITH_THE_LINES), "main")
     loadBtn:SetDimensions(120, 30)
     loadBtn:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 16, -14)
-    local cancel = T().Button("FurysArmoryLinesCancel", win, GetString(SI_CANCEL), Close, GetString(SI_FURYSARMORY_CLOSES_THIS_WINDOW_NOTHING_CHANGES))
+    local cancel = T().Button("FurysArmoryLinesCancel", win, GetString(SI_CANCEL), Close,
+        GetString(SI_FURYSARMORY_CLOSES_THIS_WINDOW_NOTHING_CHANGES))
     cancel:SetDimensions(110, 30)
     cancel:SetAnchor(LEFT, loadBtn, RIGHT, 8, 0)
     T().SkinAll(win)

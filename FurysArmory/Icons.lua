@@ -79,7 +79,9 @@ local function Cell(size)
                 -- A scribed skill shows the scripts the variation saved, not the ones you have now
                 InitializeTooltip(AbilityTooltip, self, RIGHT, -8, 0, LEFT)
                 AbilityTooltip:SetCraftedAbility(tip.value, tip.a, tip.b, tip.c, SCRIBING_TOOLTIP_DISPLAY_FLAGS_SHOW_SELECTED_SCRIPTS)
-                if tip.differs then AbilityTooltip:AddLine(GetString(SI_FURYSARMORY_SCRIBE_TIP_DIFFERS), "", T().WARN:UnpackRGB()) end
+                if tip.differs then
+                    AbilityTooltip:AddLine(GetString(SI_FURYSARMORY_SCRIBE_TIP_DIFFERS), "", T().WARN:UnpackRGB())
+                end
             elseif tip.kind == "item" then
                 InitializeTooltip(ItemTooltip, self, RIGHT, -8, 0, LEFT)
                 ItemTooltip:SetLink(tip.value)
@@ -118,7 +120,9 @@ local function EntryAbility(e, morph)
     if e.l then
         local skill = A.SkillData(e.l, e.i)
         if not skill then return nil end
-        if skill:IsCraftedAbility() then return GetAbilityIdForCraftedAbilityId(skill:GetCraftedAbilityId()) end
+        if skill:IsCraftedAbility() then
+            return GetAbilityIdForCraftedAbilityId(skill:GetCraftedAbilityId())
+        end
         local skillType, lineIndex = GetSkillLineIndicesFromSkillLineId(e.l)
         if not skillType then return nil end
         local k = morph[e.l .. ":" .. e.i]
@@ -141,7 +145,8 @@ local function DrawSkillCell(n, y, e, s, morph, live)
     if id and skill and skill:IsCraftedAbility() then
         cell.icon:SetTexture(GetAbilityIcon(id))
         local a, b, c = saved:match("(%d+):(%d+):(%d+)")
-        cell.tip = { kind = "crafted", value = skill:GetCraftedAbilityId(), a = tonumber(a) or 0, b = tonumber(b) or 0, c = tonumber(c) or 0 }
+        cell.tip = { kind = "crafted", value = skill:GetCraftedAbilityId(), a = tonumber(a) or 0, b = tonumber(b) or 0, c = tonumber(c)
+            or 0 }
         -- other scripts than you have scribed now: a warning edge (rescribe at an altar)
         if live[key] ~= saved then
             cell:SetEdgeColor(T().WARN:UnpackRGBA())
@@ -225,8 +230,10 @@ end
 
 -- Gear: armor on the left, jewelry and both weapon bars on the right. Under each set name, where
 -- the piece is now (with Gear storage on) or the slot.
-local LEFT_SLOTS = { EQUIP_SLOT_HEAD, EQUIP_SLOT_SHOULDERS, EQUIP_SLOT_CHEST, EQUIP_SLOT_HAND, EQUIP_SLOT_WAIST, EQUIP_SLOT_LEGS, EQUIP_SLOT_FEET }
-local RIGHT_SLOTS = { EQUIP_SLOT_NECK, EQUIP_SLOT_RING1, EQUIP_SLOT_RING2, EQUIP_SLOT_MAIN_HAND, EQUIP_SLOT_OFF_HAND, EQUIP_SLOT_BACKUP_MAIN, EQUIP_SLOT_BACKUP_OFF }
+local LEFT_SLOTS = { EQUIP_SLOT_HEAD, EQUIP_SLOT_SHOULDERS, EQUIP_SLOT_CHEST, EQUIP_SLOT_HAND, EQUIP_SLOT_WAIST, EQUIP_SLOT_LEGS,
+    EQUIP_SLOT_FEET }
+local RIGHT_SLOTS = { EQUIP_SLOT_NECK, EQUIP_SLOT_RING1, EQUIP_SLOT_RING2, EQUIP_SLOT_MAIN_HAND, EQUIP_SLOT_OFF_HAND, EQUIP_SLOT_BACKUP_MAIN,
+    EQUIP_SLOT_BACKUP_OFF }
 local BACK_BAR = { [EQUIP_SLOT_BACKUP_MAIN] = true, [EQUIP_SLOT_BACKUP_OFF] = true }
 
 local function DrawPiece(slot, g, where, x, y)
@@ -276,7 +283,9 @@ local function SetCounts(gear)
             if plain ~= 0 then setName = GetItemSetName(plain) end
             local name = Clean(setName)
             local e = sets[name]
-            if not e then e = { name = name, max = maxEquipped or 0, front = 0, back = 0 } sets[name] = e order[#order + 1] = e end
+            if not e then
+                e = { name = name, max = maxEquipped or 0, front = 0, back = 0 } sets[name] = e order[#order + 1] = e
+            end
             local count = GetItemLinkEquipType(g.link) == EQUIP_TYPE_TWO_HAND and 2 or 1
             if BACK_BAR[g.e] then e.back = e.back + count else e.front = e.front + count end
         end

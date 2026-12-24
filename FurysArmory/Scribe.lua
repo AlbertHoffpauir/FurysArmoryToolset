@@ -112,11 +112,14 @@ function A.ScribeOffer()
     for _, line in ipairs(cant) do lines[#lines + 1] = line end
     local have = InkHave()
     if #can == 0 then
-        T().Confirm(GetString(SI_FURYSARMORY_SCRIBE_TITLE), zo_strformat(GetString(SI_FURYSARMORY_SCRIBE_NONE), var.name) .. "\n\n" .. table.concat(lines, "\n"), GetString(SI_OK), function() end)
+        T().Confirm(GetString(SI_FURYSARMORY_SCRIBE_TITLE), zo_strformat(GetString(SI_FURYSARMORY_SCRIBE_NONE), var.name) .. "\n\n"
+            .. table.concat(lines, "\n"), GetString(SI_OK), function() end)
         return
     end
     if cost > have then
-        T().Confirm(GetString(SI_FURYSARMORY_SCRIBE_TITLE), zo_strformat(GetString(SI_FURYSARMORY_SCRIBE_NO_INK), var.name, cost, InkName(), have) .. "\n\n" .. table.concat(lines, "\n"), GetString(SI_OK), function() end)
+        T().Confirm(GetString(SI_FURYSARMORY_SCRIBE_TITLE),
+            zo_strformat(GetString(SI_FURYSARMORY_SCRIBE_NO_INK), var.name, cost, InkName(), have) .. "\n\n" .. table.concat(lines, "\n"),
+            GetString(SI_OK), function() end)
         return
     end
     T().Confirm(GetString(SI_FURYSARMORY_SCRIBE_TITLE),

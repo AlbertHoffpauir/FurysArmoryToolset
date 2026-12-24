@@ -58,7 +58,8 @@ function A.LockSaved(quiet)
     for _, bag in ipairs(bags) do
         for slot = 0, GetBagSize(bag) - 1 do
             local uid = GetItemUniqueId(bag, slot)
-            if uid and (mine[Id64ToString(uid)] or IsSaved(bag, slot)) and not IsItemPlayerLocked(bag, slot) and CanItemBePlayerLocked(bag, slot) then
+            if uid and (mine[Id64ToString(uid)] or IsSaved(bag, slot)) and not IsItemPlayerLocked(bag, slot)
+                    and CanItemBePlayerLocked(bag, slot) then
                 todo[#todo + 1] = { bag = bag, slot = slot, u = Id64ToString(uid) }
             end
         end
@@ -74,7 +75,8 @@ function A.LockSaved(quiet)
         if uid and Id64ToString(uid) == t.u then SetItemIsPlayerLocked(t.bag, t.slot, true) end
     end, 120, function()
         locking = false
-        A.Msg(zo_strformat(GetString(SI_FURYSARMORY_LOCKED_SAVED_IN_YOUR_GEAR_SETS), #todo == 1 and (GetString(SI_FURYSARMORY_N1_PIECE)) or (zo_strformat(GetString(SI_FURYSARMORY_PIECES_5), tostring(#todo)))))
+        A.Msg(zo_strformat(GetString(SI_FURYSARMORY_LOCKED_SAVED_IN_YOUR_GEAR_SETS), #todo == 1 and (GetString(SI_FURYSARMORY_N1_PIECE))
+            or (zo_strformat(GetString(SI_FURYSARMORY_PIECES_5), tostring(#todo)))))
     end)
 end
 

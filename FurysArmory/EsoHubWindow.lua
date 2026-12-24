@@ -50,23 +50,31 @@ local function Lines(b)
     if b.race ~= 0 then who[#who + 1] = Clean(GetRaceName(gender, b.race)) end
     if s.role then who[#who + 1] = A.RoleName(s.role) end
     local mine = b.class == GetUnitClassId("player")
-    Add(GetString(SI_LIBFURY_W_CLASS), table.concat(who, ", "), mine and (GetString(SI_FURYSARMORY_MATCHES_YOU)) or GetString(SI_FURYSARMORY_NOT_YOUR_CLASS), mine and T().GOOD or T().ORANGE,
+    Add(GetString(SI_LIBFURY_W_CLASS), table.concat(who, ", "), mine and (GetString(SI_FURYSARMORY_MATCHES_YOU))
+        or GetString(SI_FURYSARMORY_NOT_YOUR_CLASS), mine and T().GOOD or T().ORANGE,
         mine and nil or GetString(SI_FURYSARMORY_CLASS_SKILLS_OF_ANOTHER_CLASS_LOAD))
     -- skills
     local actives, passives = 0, 0
     for _, e in ipairs(A.Skills(s)) do if e.p then passives = passives + 1 else actives = actives + 1 end end
     local skipped = #b.skipped
-    Add(GetString(SI_CHARACTER_MENU_SKILLS), zo_strformat(GetString(SI_FURYSARMORY_AND_2), tostring(Count(actives, GetString(SI_FURYSARMORY_SKILL), GetString(SI_FURYSARMORY_SKILLS_2))), tostring(Count(passives, GetString(SI_FURYSARMORY_PASSIVE), GetString(SI_FURYSARMORY_PASSIVES)))),
-        skipped == 0 and (GetString(SI_FURYSARMORY_ALL_ON_YOUR_LINES)) or (Count(skipped, GetString(SI_FURYSARMORY_LEFT_OUT), GetString(SI_FURYSARMORY_LEFT_OUT))), skipped == 0 and T().GOOD or T().ORANGE,
+    Add(GetString(SI_CHARACTER_MENU_SKILLS),
+        zo_strformat(GetString(SI_FURYSARMORY_AND_2),
+            tostring(Count(actives, GetString(SI_FURYSARMORY_SKILL), GetString(SI_FURYSARMORY_SKILLS_2))),
+            tostring(Count(passives, GetString(SI_FURYSARMORY_PASSIVE), GetString(SI_FURYSARMORY_PASSIVES)))),
+        skipped == 0 and (GetString(SI_FURYSARMORY_ALL_ON_YOUR_LINES))
+            or (Count(skipped, GetString(SI_FURYSARMORY_LEFT_OUT), GetString(SI_FURYSARMORY_LEFT_OUT))), skipped == 0 and T().GOOD
+            or T().ORANGE,
         skipped > 0 and (zo_strformat(GetString(SI_FURYSARMORY_LEFT_OUT_NEVER_GUESSED_2), table.concat(b.skipped, ", "))) or nil)
     -- bars
     for _, cat in ipairs({ HOTBAR_CATEGORY_PRIMARY, HOTBAR_CATEGORY_BACKUP }) do
         local names = b.barNames[cat] or {}
         local status, color, tip = zo_strformat(GetString(SI_FURYSARMORY_OF_3), #names, A.LAST_SLOT - A.FIRST_SLOT + 1), T().GOOD, nil
-        Add(A.BAR_NAMES[cat], #names > 0 and table.concat(names, ", ") or GetString(SI_FURYSARMORY_EMPTY_3), status, color, table.concat(names, "\n"))
+        Add(A.BAR_NAMES[cat], #names > 0 and table.concat(names, ", ") or GetString(SI_FURYSARMORY_EMPTY_3), status, color,
+            table.concat(names, "\n"))
     end
     if (b.scriptsDiffer or 0) > 0 then
-        out[#out][3] = out[#out][3] .. ", " .. Count(b.scriptsDiffer, GetString(SI_FURYSARMORY_SCRIBED_SKILL_DIFFERS), GetString(SI_FURYSARMORY_SCRIBED_SKILLS_DIFFER))
+        out[#out][3] = out[#out][3] .. ", "
+            .. Count(b.scriptsDiffer, GetString(SI_FURYSARMORY_SCRIBED_SKILL_DIFFERS), GetString(SI_FURYSARMORY_SCRIBED_SKILLS_DIFFER))
         out[#out][4] = T().ORANGE
         out[#out][5] = (out[#out][5] or "") .. GetString(SI_FURYSARMORY_A_SCRIBED_SKILL_KEEPS_THE_SCRIPTS)
     end
@@ -77,33 +85,53 @@ local function Lines(b)
     for _, attr in ipairs(A.ATTRS) do have = have + GetAttributeSpentPoints(attr) end
     have = have + GetAttributeUnspentPoints()
     Add(GetString(SI_STATS_ATTRIBUTES), zo_strformat(GetString(SI_FURYSARMORY_MAGICKA_STAMINA_HEALTH), at[2] or 0, at[3] or 0, at[1] or 0),
-        total <= have and (GetString(SI_FURYSARMORY_FITS)) or zo_strformat(GetString(SI_FURYSARMORY_YOU_HAVE_POINTS), have), total <= have and T().GOOD or T().ORANGE)
+        total <= have and (GetString(SI_FURYSARMORY_FITS)) or zo_strformat(GetString(SI_FURYSARMORY_YOU_HAVE_POINTS), have), total <= have
+            and T().GOOD or T().ORANGE)
     -- champion
     local earned = 0
     if IsChampionSystemUnlocked() then earned = GetPlayerChampionPointsEarned() end
-    Add(GetString(SI_FURYSARMORY_CHAMPION), zo_strformat(GetString(SI_FURYSARMORY_POINTS_2), Count(b.slotted, GetString(SI_FURYSARMORY_SLOTTED_STAR), GetString(SI_FURYSARMORY_SLOTTED_STARS)), LibFury.Num(b.need)),
-        b.need <= earned and (GetString(SI_FURYSARMORY_FITS)) or (zo_strformat(GetString(SI_FURYSARMORY_YOU_HAVE_4), tostring(LibFury.Num(earned)))), b.need <= earned and T().GOOD or T().ORANGE)
+    Add(GetString(SI_FURYSARMORY_CHAMPION),
+        zo_strformat(GetString(SI_FURYSARMORY_POINTS_2),
+            Count(b.slotted, GetString(SI_FURYSARMORY_SLOTTED_STAR), GetString(SI_FURYSARMORY_SLOTTED_STARS)), LibFury.Num(b.need)),
+        b.need <= earned and (GetString(SI_FURYSARMORY_FITS))
+            or (zo_strformat(GetString(SI_FURYSARMORY_YOU_HAVE_4), tostring(LibFury.Num(earned)))), b.need <= earned and T().GOOD
+            or T().ORANGE)
     -- gear
     local _, matches = A.HubMatch(s.hubGear)
     local found, close, missing = 0, 0, 0
     for _, row in ipairs(matches) do
-        if not row.item then missing = missing + 1 elseif #row.why > 0 then close = close + 1 else found = found + 1 end
+        if not row.item then
+            missing = missing + 1
+        elseif #row.why > 0 then
+            close = close + 1
+        else
+            found = found + 1
+        end
     end
     local gearStatus = zo_strformat(GetString(SI_FURYSARMORY_FOUND), found)
     if close > 0 then gearStatus = gearStatus .. zo_strformat(GetString(SI_FURYSARMORY_CLOSE_2), close) end
-    if missing > 0 then gearStatus = gearStatus .. zo_strformat(GetString(SI_FURYSARMORY_MISSING_2), missing) end
-    Add(GetString(SI_LIBFURY_W_GEAR), zo_strformat(GetString(SI_FURYSARMORY_MATCHED_BY_DESCRIPTION_2), tostring(Count(#s.hubGear, GetString(SI_FURYSARMORY_PIECE), GetString(SI_FURYSARMORY_PIECES_4)))), gearStatus,
+    if missing > 0 then
+        gearStatus = gearStatus .. zo_strformat(GetString(SI_FURYSARMORY_MISSING_2), missing)
+    end
+    Add(GetString(SI_LIBFURY_W_GEAR),
+        zo_strformat(GetString(SI_FURYSARMORY_MATCHED_BY_DESCRIPTION_2),
+            tostring(Count(#s.hubGear, GetString(SI_FURYSARMORY_PIECE), GetString(SI_FURYSARMORY_PIECES_4)))),
+        gearStatus,
         (close + missing) == 0 and T().GOOD or T().ORANGE, GetString(SI_FURYSARMORY_PRESS_SHOW_GEAR_TO_SEE_EACH))
     -- mundus
     if s.hubMundus then
         local same = A.MundusText(s.hubMundus) == A.MundusText(live.mundus)
         -- The variation's base is your curse with this mundus
-        Add(GetString(SI_STATS_MUNDUS_TITLE), A.MundusText(s.hubMundus), same and (GetString(SI_FURYSARMORY_SAME_AS_YOUR_BASE)) or GetString(SI_FURYSARMORY_HUB_NEW_BASE), same and T().GOOD or T().ORANGE,
-            same and nil or (zo_strformat(GetString(SI_FURYSARMORY_HUB_BASE_TIP), tostring(A.BaseText(s)), tostring(A.MundusText(s.hubMundus)))))
+        Add(GetString(SI_STATS_MUNDUS_TITLE), A.MundusText(s.hubMundus), same and (GetString(SI_FURYSARMORY_SAME_AS_YOUR_BASE))
+            or GetString(SI_FURYSARMORY_HUB_NEW_BASE), same and T().GOOD or T().ORANGE,
+            same and nil
+                or (zo_strformat(GetString(SI_FURYSARMORY_HUB_BASE_TIP), tostring(A.BaseText(s)), tostring(A.MundusText(s.hubMundus)))))
     else
-        Add(GetString(SI_STATS_MUNDUS_TITLE), GetString(SI_FURYSARMORY_NONE_IN_THE_BUILD), GetString(SI_FURYSARMORY_YOUR_BASE_KEPT), T().MUTED)
+        Add(GetString(SI_STATS_MUNDUS_TITLE), GetString(SI_FURYSARMORY_NONE_IN_THE_BUILD), GetString(SI_FURYSARMORY_YOUR_BASE_KEPT),
+            T().MUTED)
     end
-    Add(GetString(SI_FURYSARMORY_NOT_USED), GetString(SI_FURYSARMORY_FOOD_POTIONS_CURSE), GetString(SI_FURYSARMORY_LEFT_OUT_2), T().MUTED, GetString(SI_FURYSARMORY_ARMORY_DOESN_T_KEEP_FOOD_OR))
+    Add(GetString(SI_FURYSARMORY_NOT_USED), GetString(SI_FURYSARMORY_FOOD_POTIONS_CURSE), GetString(SI_FURYSARMORY_LEFT_OUT_2), T().MUTED,
+        GetString(SI_FURYSARMORY_ARMORY_DOESN_T_KEEP_FOOD_OR))
     return out, earned
 end
 
@@ -115,7 +143,8 @@ local function ShowGear()
         if not row.item then
             status = GetString(SI_FURYSARMORY_MISSING_3)
         elseif #row.why > 0 then
-            status = "|c" .. A.Theme.HEX.ORANGE .. (row.where or GetString(SI_FURYSARMORY_BAG_2)) .. ", " .. table.concat(row.why, ", ") .. "|r"
+            status = "|c" .. A.Theme.HEX.ORANGE .. (row.where or GetString(SI_FURYSARMORY_BAG_2)) .. ", " .. table.concat(row.why, ", ")
+                .. "|r"
         else
             status = "|c" .. A.Theme.HEX.GOOD .. (row.where or GetString(SI_FURYSARMORY_BAG_2)) .. "|r"
         end
@@ -212,7 +241,8 @@ local function DrawExamples()
         return a.label < b.label
     end)
     if not seen[exClass] then exClass = classes[1] and classes[1].id end
-    T().SetDrop(classDrop, { prefix = GetString(SI_FURYSARMORY_EX_CLASS_PREFIX), choices = classes, value = exClass, allId = false, min = 200,
+    T().SetDrop(classDrop,
+        { prefix = GetString(SI_FURYSARMORY_EX_CLASS_PREFIX), choices = classes, value = exClass, allId = false, min = 200,
         tip = GetString(SI_FURYSARMORY_EX_CLASS_TIP),
         onPick = function(id)
             if id == exClass then return end
@@ -356,7 +386,8 @@ local function Build()
     end, GetString(SI_FURYSARMORY_SHOWS_EACH_PIECE_OF_THE_BUILD))
     gearBtn:SetDimensions(140, 30)
     gearBtn:SetAnchor(LEFT, saveBtn, RIGHT, 8, 0)
-    local cancel = T().Button("FurysArmoryHubCancel", win, GetString(SI_CANCEL), function() A.HideHubImport() end, GetString(SI_FURYSARMORY_CLOSES_THIS_WINDOW_NOTHING_IS_SAVED))
+    local cancel = T().Button("FurysArmoryHubCancel", win, GetString(SI_CANCEL), function() A.HideHubImport() end,
+        GetString(SI_FURYSARMORY_CLOSES_THIS_WINDOW_NOTHING_IS_SAVED))
     cancel:SetDimensions(110, 30)
     cancel:SetAnchor(LEFT, gearBtn, RIGHT, 8, 0)
     T().SkinAll(win)

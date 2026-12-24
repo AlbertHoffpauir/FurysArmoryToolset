@@ -44,9 +44,12 @@ end
 local function AwayText(p, pool)
     local copies, sig = 0, A.ItemSig(p.item.link)
     for _, it in ipairs(pool) do
-        if it.where == p.item.where and AWAY[it.kind] == AWAY[p.item.kind] and A.ItemSig(it.link) == sig then copies = copies + 1 end
+        if it.where == p.item.where and AWAY[it.kind] == AWAY[p.item.kind] and A.ItemSig(it.link) == sig then
+            copies = copies + 1
+        end
     end
-    return "|c" .. A.Theme.HEX.WARN .. p.item.where .. (copies > 1 and (zo_strformat(GetString(SI_FURYSARMORY_COPIES_2), tostring(copies))) or "") .. "|r"
+    return "|c" .. A.Theme.HEX.WARN .. p.item.where
+        .. (copies > 1 and (zo_strformat(GetString(SI_FURYSARMORY_COPIES_2), tostring(copies))) or "") .. "|r"
 end
 
 function A.GearWhere(target)
@@ -266,11 +269,17 @@ local function BankOpened()
         return
     end
     local name = pending.name or A.Var(pending.id).name
-    local function Count(n) return n == 1 and (GetString(SI_FURYSARMORY_N1_PIECE)) or (zo_strformat(GetString(SI_FURYSARMORY_PIECES_5), tostring(n))) end
+    local function Count(n) return n == 1 and (GetString(SI_FURYSARMORY_N1_PIECE))
+        or (zo_strformat(GetString(SI_FURYSARMORY_PIECES_5), tostring(n))) end
     local parts = {}
-    if out > 0 then parts[#parts + 1] = zo_strformat(GetString(SI_FURYSARMORY_OUT_OF_THE_BANK_AND_ON_3), tostring(Count(out))) end
-    if back > 0 then parts[#parts + 1] = zo_strformat(GetString(SI_FURYSARMORY_YOU_TOOK_OFF_BACK_IN_2), tostring(Count(back))) end
-    A.Theme.Confirm(zo_strformat(GetString(SI_FURYSARMORY_FINISH_2), tostring(name)), zo_strformat(GetString(SI_FURYSARMORY_STILL_HAS_GEAR_WAITING_DO_IT), name, table.concat(parts, ", ")),
+    if out > 0 then
+        parts[#parts + 1] = zo_strformat(GetString(SI_FURYSARMORY_OUT_OF_THE_BANK_AND_ON_3), tostring(Count(out)))
+    end
+    if back > 0 then
+        parts[#parts + 1] = zo_strformat(GetString(SI_FURYSARMORY_YOU_TOOK_OFF_BACK_IN_2), tostring(Count(back)))
+    end
+    A.Theme.Confirm(zo_strformat(GetString(SI_FURYSARMORY_FINISH_2), tostring(name)),
+        zo_strformat(GetString(SI_FURYSARMORY_STILL_HAS_GEAR_WAITING_DO_IT), name, table.concat(parts, ", ")),
         GetString(SI_FURYSARMORY_DO_IT), function()
             if A.Char().pending ~= pending or #A.OpenBags() == 0 then return end
             if pending.gear then

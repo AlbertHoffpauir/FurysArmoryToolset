@@ -16,7 +16,8 @@ function A.ArmoryBases()
         end
         table.sort(mundus)
         local name = Clean(GetArmoryBuildName(b))
-        list[#list + 1] = { slot = b, name = name ~= "" and name or (GetString(SI_FURYSARMORY_ARMORY) .. b), curse = GetArmoryBuildCurseType(b), mundus = mundus }
+        list[#list + 1] = { slot = b, name = name ~= "" and name or (GetString(SI_FURYSARMORY_ARMORY) .. b),
+            curse = GetArmoryBuildCurseType(b), mundus = mundus }
     end
     return list
 end
@@ -42,7 +43,9 @@ end
 -- stones are only for when there aren't enough armory slots.
 function A.BaseHint(snap)
     local base = FindInArmory(snap, A.ArmoryBases())
-    if base then return zo_strformat(GetString(SI_FURYSARMORY_LOAD_ARMORY_BUILD_SLOT_FOR_IT), base.name, base.slot) end
+    if base then
+        return zo_strformat(GetString(SI_FURYSARMORY_LOAD_ARMORY_BUILD_SLOT_FOR_IT), base.name, base.slot)
+    end
     if snap.curse == CURSE_TYPE_NONE then
         return GetString(SI_FURYSARMORY_NOT_IN_YOUR_ARMORY_IF_YOU)
     end
@@ -94,7 +97,8 @@ function A.StarsByTree(need)
     for _, tree in ipairs(trees) do
         table.sort(byTree[tree])
         local t = need.trees[tree]
-        out[#out + 1] = { name = t and t.name or GetString(SI_FURYSARMORY_OTHER), stars = table.concat(byTree[tree], ", "), fits = not t or t.need <= t.free }
+        out[#out + 1] = { name = t and t.name or GetString(SI_FURYSARMORY_OTHER), stars = table.concat(byTree[tree], ", "), fits = not t
+            or t.need <= t.free }
     end
     return out
 end
@@ -172,17 +176,26 @@ end
 function A.ArmoryExtras(slot)
     local out = {}
     local skills = GetArmoryBuildSkillsTotalSpentPoints(slot)
-    if skills > 0 then out[#out + 1] = zo_strformat(GetString(SI_FURYSARMORY_SKILL_POINTS_4), tostring(skills)) end
+    if skills > 0 then
+        out[#out + 1] = zo_strformat(GetString(SI_FURYSARMORY_SKILL_POINTS_4), tostring(skills))
+    end
     local cp = A.ArmoryCpSpent(slot)
     if cp > 0 then out[#out + 1] = zo_strformat(GetString(SI_FURYSARMORY_CHAMPION_POINTS_5), tostring(cp)) end
     local attrs = 0
     for _, a in ipairs(A.ATTRS) do attrs = attrs + GetArmoryBuildAttributeSpentPoints(slot, a) end
-    if attrs > 0 then out[#out + 1] = zo_strformat(GetString(SI_FURYSARMORY_ATTRIBUTE_POINTS_2), tostring(attrs)) end
+    if attrs > 0 then
+        out[#out + 1] = zo_strformat(GetString(SI_FURYSARMORY_ATTRIBUTE_POINTS_2), tostring(attrs))
+    end
     local gear = 0
     for _, e in ipairs(A.GEAR) do
-        if GetArmoryBuildEquipSlotInfo(slot, e) ~= ARMORY_BUILD_EQUIP_SLOT_STATE_EMPTY then gear = gear + 1 end
+        if GetArmoryBuildEquipSlotInfo(slot, e) ~= ARMORY_BUILD_EQUIP_SLOT_STATE_EMPTY then
+            gear = gear + 1
+        end
     end
-    if gear > 0 then out[#out + 1] = gear == 1 and (GetString(SI_FURYSARMORY_N1_PIECE_OF_GEAR)) or (zo_strformat(GetString(SI_FURYSARMORY_PIECES_OF_GEAR_2), tostring(gear))) end
+    if gear > 0 then
+        out[#out + 1] = gear == 1 and (GetString(SI_FURYSARMORY_N1_PIECE_OF_GEAR))
+            or (zo_strformat(GetString(SI_FURYSARMORY_PIECES_OF_GEAR_2), tostring(gear)))
+    end
     return out
 end
 
@@ -294,7 +307,9 @@ function A.StarsAdvice(need)
     end
     local short = {}
     for _, t in pairs(need.trees) do
-        if t.need > t.free then short[#short + 1] = zo_strformat(GetString(SI_FURYSARMORY_NEEDS_ABOUT_FREE), t.name, t.need, t.free) end
+        if t.need > t.free then
+            short[#short + 1] = zo_strformat(GetString(SI_FURYSARMORY_NEEDS_ABOUT_FREE), t.name, t.need, t.free)
+        end
     end
     table.sort(short)
     return zo_strformat(GetString(SI_FURYSARMORY_NOT_ENOUGH_UNSPENT_POINTS_FOR_YOUR),
@@ -343,7 +358,8 @@ function A.BasesText()
     local slots = #have + #add
     local lines = {
         zo_strformat(GetString(SI_FURYSARMORY_YOUR_VARIATIONS_USE_OF_THEM_NEED),
-            #order, #order == 1 and (GetString(SI_FURYSARMORY_BASE_2)) or GetString(SI_FURYSARMORY_BASES_2), slots, GetNumUnlockedArmoryBuilds()),
+            #order, #order == 1 and (GetString(SI_FURYSARMORY_BASE_2)) or GetString(SI_FURYSARMORY_BASES_2), slots,
+                GetNumUnlockedArmoryBuilds()),
         "",
     }
     local function Section(title, list)
@@ -369,7 +385,9 @@ function A.BasesText()
         for _, key in ipairs(order) do
             if A.SameBase(base, needed[key].snap) then used = true break end
         end
-        if not used then unused[#unused + 1] = zo_strformat(GetString(SI_FURYSARMORY_SLOT_3), base.slot, base.name, A.BaseText(base)) end
+        if not used then
+            unused[#unused + 1] = zo_strformat(GetString(SI_FURYSARMORY_SLOT_3), base.slot, base.name, A.BaseText(base))
+        end
     end
     if tooFew then
         lines[#lines + 1] = A.ZeroBaseAdvice()
@@ -436,7 +454,8 @@ function A.BasesCopyText()
         if type(w) == "table" then
             local spent = A.ArmoryCpSpent(w.slot)
             if spent > 0 then
-                Add(GetString(SI_FURYSARMORY_CHAMPION_POINTS_4), zo_strformat(GetString(SI_FURYSARMORY_SPENT_IN_THIS_ARMORY_BUILD_SAVE), spent))
+                Add(GetString(SI_FURYSARMORY_CHAMPION_POINTS_4),
+                    zo_strformat(GetString(SI_FURYSARMORY_SPENT_IN_THIS_ARMORY_BUILD_SAVE), spent))
             else
                 Add(GetString(SI_FURYSARMORY_CHAMPION_POINTS_4), GetString(SI_FURYSARMORY_NONE_SPENT_GOOD_EACH_VARIATION_GETS))
             end
@@ -451,7 +470,8 @@ function A.BasesCopyText()
     if #order > total then
         local curseCount = 0
         for _ in pairs(curses) do curseCount = curseCount + 1 end
-        Add(GetString(SI_FURYSARMORY_NOT_ENOUGH_SLOTS), zo_strformat(GetString(SI_FURYSARMORY_BASES_SLOTS_FEWEST_POSSIBLE_ONE_PER), #order, total, curseCount))
+        Add(GetString(SI_FURYSARMORY_NOT_ENOUGH_SLOTS),
+            zo_strformat(GetString(SI_FURYSARMORY_BASES_SLOTS_FEWEST_POSSIBLE_ONE_PER), #order, total, curseCount))
     end
     local unused = {}
     for _, base in ipairs(armory) do
@@ -459,9 +479,13 @@ function A.BasesCopyText()
         for _, key in ipairs(order) do
             if A.SameBase(base, needed[key].snap) then used = true break end
         end
-        if not used then unused[#unused + 1] = zo_strformat(GetString(SI_FURYSARMORY_SLOT_3), base.slot, base.name, A.BaseText(base)) end
+        if not used then
+            unused[#unused + 1] = zo_strformat(GetString(SI_FURYSARMORY_SLOT_3), base.slot, base.name, A.BaseText(base))
+        end
     end
-    if #unused > 0 then Add(GetString(SI_FURYSARMORY_NOT_USED_BY_ANY_VARIATION_2), table.concat(unused, "; ")) end
+    if #unused > 0 then
+        Add(GetString(SI_FURYSARMORY_NOT_USED_BY_ANY_VARIATION_2), table.concat(unused, "; "))
+    end
     Add(GetString(SI_FURYSARMORY_CHAMPION_POINTS_4), A.ZeroBaseAdvice())
     blocks[#blocks + 1] = table.concat(rows, "\n")
     return table.concat(blocks, "\n\n")

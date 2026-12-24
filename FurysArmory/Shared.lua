@@ -123,8 +123,13 @@ function A.UnshareVar(id, done)
     local mine = home == GetCurrentCharacterId()
     local homeName = mine and Clean(GetUnitName("player")) or Clean(A.SV().chars[home].who or var.who or "?")
     local text = zo_strformat(GetString(SI_FURYSARMORY_MOVE_BACK_TO_S_OWN_LIST_YOUR), tostring(var.name), tostring(homeName))
-    if not mine then text = zo_strformat(GetString(SI_FURYSARMORY_YOU_ARE_ON_IT_LEAVES_THIS_CHARACTERS), tostring(text), tostring(Clean(GetUnitName("player"))), tostring(homeName)) end
-    if #kids > 0 then text = zo_strformat(GetString(SI_FURYSARMORY_ITS_VARIATIONS_STAY_SHARED_AND_MOVE_UP), tostring(text), table.concat(kids, ", ")) end
+    if not mine then
+        text = zo_strformat(GetString(SI_FURYSARMORY_YOU_ARE_ON_IT_LEAVES_THIS_CHARACTERS), tostring(text),
+            tostring(Clean(GetUnitName("player"))), tostring(homeName))
+    end
+    if #kids > 0 then
+        text = zo_strformat(GetString(SI_FURYSARMORY_ITS_VARIATIONS_STAY_SHARED_AND_MOVE_UP), tostring(text), table.concat(kids, ", "))
+    end
     T().Confirm(zo_strformat(GetString(SI_FURYSARMORY_UNSHARE_3), tostring(var.name)), text, GetString(SI_FURYSARMORY_UNSHARE), function()
         local c = mine and A.Char() or A.SV().chars[home]
         A.Wake(c)
@@ -187,7 +192,11 @@ function A.SharedUpdate(id, done)
     if not var then return end
     local kids = Kids(id)
     local text = GetString(SI_FURYSARMORY_THIS_BUILD_IS_SHARED_EVERY_CHARACTER)
-    if #kids > 0 then text = text .. zo_strformat(GetString(SI_FURYSARMORY_ITS_STAY_AS_THEY_ARE), #kids == 1 and (GetString(SI_FURYSARMORY_VARIATION)) or (zo_strformat(GetString(SI_FURYSARMORY_VARIATIONS_4), tostring(#kids))), table.concat(kids, ", ")) end
+    if #kids > 0 then
+        text = text
+            .. zo_strformat(GetString(SI_FURYSARMORY_ITS_STAY_AS_THEY_ARE), #kids == 1 and (GetString(SI_FURYSARMORY_VARIATION))
+                or (zo_strformat(GetString(SI_FURYSARMORY_VARIATIONS_4), tostring(#kids))), table.concat(kids, ", "))
+    end
     T().Confirm(zo_strformat(GetString(SI_FURYSARMORY_UPDATE_3), tostring(var.name)), text, GetString(SI_FURYSARMORY_UPDATE_2), function()
         local snap = A.Capture()
         if A.LookOn() then snap.look = A.LookCapture() else snap.look = var.snap.look end
@@ -207,7 +216,9 @@ function A.SharedDelete(id, done)
     if not var then return end
     local kids = Kids(id)
     local text = zo_strformat(GetString(SI_FURYSARMORY_DELETE_FOR_ALL_YOUR_CHARACTERS_THIS_CANT), tostring(var.name))
-    if #kids > 0 then text = zo_strformat(GetString(SI_FURYSARMORY_ITS_VARIATIONS_STAY_AND_MOVE_UP_A), tostring(text), table.concat(kids, ", ")) end
+    if #kids > 0 then
+        text = zo_strformat(GetString(SI_FURYSARMORY_ITS_VARIATIONS_STAY_AND_MOVE_UP_A), tostring(text), table.concat(kids, ", "))
+    end
     T().Confirm(GetString(SI_LIBFURY_W_DELETE), text, GetString(SI_LIBFURY_W_DELETE), function()
         local n = tonumber(id:sub(2))
         for _, other in pairs(A.Shared().vars) do
@@ -232,9 +243,12 @@ function A.SharedCheck(id, go)
     if not s.anyBase or A.VarClass(var) == GetUnitClassId("player") then go() return end
     local lines = A.LineReport(s, A.LineWant(s))
     lines[#lines + 1] = ""
-    lines[#lines + 1] = zo_strformat(GetString(SI_FURYSARMORY_TIP_FILL_THE_EMPTY_BAR_SLOTS_WITH), tostring(var.name), tostring(A.ClassName(GetUnitClassId("player"))), tostring(var.name))
+    lines[#lines + 1] = zo_strformat(GetString(SI_FURYSARMORY_TIP_FILL_THE_EMPTY_BAR_SLOTS_WITH), tostring(var.name),
+        tostring(A.ClassName(GetUnitClassId("player"))), tostring(var.name))
     T().Confirm(zo_strformat(GetString(SI_FURYSARMORY_LOAD_4), tostring(var.name)),
-        zo_strformat(GetString(SI_FURYSARMORY_WAS_SAVED_ON_A_ON_THIS), var.name, A.ClassName(A.VarClass(var)), A.ClassName(GetUnitClassId("player"))) .. table.concat(lines, "\n"),
+        zo_strformat(GetString(SI_FURYSARMORY_WAS_SAVED_ON_A_ON_THIS), var.name, A.ClassName(A.VarClass(var)),
+                A.ClassName(GetUnitClassId("player")))
+            .. table.concat(lines, "\n"),
         GetString(SI_FURYSARMORY_LOAD), go)
 end
 
@@ -296,7 +310,9 @@ function A.SnapFromAs(b)
         snap.cp[#snap.cp + 1] = { s = slot, id = (b.cp and b.cp[slot]) or 0 }
     end
     for equipSlot, link in pairs(b.gear or {}) do
-        if type(link) == "string" and link ~= "" then snap.gear[#snap.gear + 1] = { e = equipSlot, u = "0", link = link } end
+        if type(link) == "string" and link ~= "" then
+            snap.gear[#snap.gear + 1] = { e = equipSlot, u = "0", link = link }
+        end
     end
     if b.quick and next(b.quick) then
         snap.quick = {}
@@ -349,7 +365,9 @@ end
 
 local function AsImported(count)
     T().Confirm(GetString(SI_FURYSARMORY_BROUGHT_OVER_FROM_ACCOUNT_SYNC),
-        ((count == 1) and GetString(SI_FURYSARMORY_1_BUILD_FROM_ACCOUNT_SYNC_IS_NOW) or zo_strformat(GetString(SI_FURYSARMORY_FROM_ACCOUNT_SYNC_ARE_NOW_IN_SHARED), (zo_strformat(GetString(SI_FURYSARMORY_BUILDS_2), tostring(count))))),
+        ((count == 1) and GetString(SI_FURYSARMORY_1_BUILD_FROM_ACCOUNT_SYNC_IS_NOW)
+            or zo_strformat(GetString(SI_FURYSARMORY_FROM_ACCOUNT_SYNC_ARE_NOW_IN_SHARED),
+                (zo_strformat(GetString(SI_FURYSARMORY_BUILDS_2), tostring(count))))),
         GetString(SI_FURYSARMORY_GOT_IT), function() end, nil, "info")
 end
 
@@ -365,10 +383,12 @@ end
 -- The settings button: asks first, since it replaces the builds brought over before.
 function A.ImportAs()
     if not AsBuilds() then
-        T().Confirm(GetString(SI_FURYSARMORY_IMPORT_FROM_ACCOUNT_SYNC), GetString(SI_FURYSARMORY_NOTHING_TO_BRING_OVER_ACCOUNT_SYNC), GetString(SI_FURYSARMORY_GOT_IT), function() end, nil, "info")
+        T().Confirm(GetString(SI_FURYSARMORY_IMPORT_FROM_ACCOUNT_SYNC), GetString(SI_FURYSARMORY_NOTHING_TO_BRING_OVER_ACCOUNT_SYNC),
+            GetString(SI_FURYSARMORY_GOT_IT), function() end, nil, "info")
         return
     end
-    T().Confirm(GetString(SI_FURYSARMORY_IMPORT_FROM_ACCOUNT_SYNC), GetString(SI_FURYSARMORY_BRING_ACCOUNT_SYNC_S_BUILDS_OVER), GetString(SI_FURYSARMORY_IMPORT), function()
+    T().Confirm(GetString(SI_FURYSARMORY_IMPORT_FROM_ACCOUNT_SYNC), GetString(SI_FURYSARMORY_BRING_ACCOUNT_SYNC_S_BUILDS_OVER),
+        GetString(SI_FURYSARMORY_IMPORT), function()
         local count = CopyAs()
         if count > 0 then AsImported(count) end
     end)

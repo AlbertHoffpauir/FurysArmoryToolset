@@ -53,7 +53,13 @@ end
 -- Which plan fits your armory slots: 1 = 2 slots, 2 = 4, 3 = 6, 4 = 10.
 local function Tier()
     local slots = GetNumUnlockedArmoryBuilds()
-    if slots >= 10 then return 4 elseif slots >= 6 then return 3 elseif slots >= 4 then return 2 end
+    if slots >= 10 then
+        return 4
+    elseif slots >= 6 then
+        return 3
+    elseif slots >= 4 then
+        return 2
+    end
     return 1
 end
 
@@ -205,7 +211,8 @@ local function StepShare()
 end
 
 local function StepDone()
-    local function Line(on, name) return ((on) and zo_strformat(GetString(SI_FURYSARMORY_ON_4), tostring(name)) or zo_strformat(GetString(SI_FURYSARMORY_OFF_4), tostring(name))) end
+    local function Line(on, name) return ((on) and zo_strformat(GetString(SI_FURYSARMORY_ON_4), tostring(name))
+        or zo_strformat(GetString(SI_FURYSARMORY_OFF_4), tostring(name))) end
     return { title = GetString(SI_LIBFURY_W_YOURE_SET), note = NOTE_LAST,
         controls = {
             Text(function()

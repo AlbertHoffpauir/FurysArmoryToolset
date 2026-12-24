@@ -23,10 +23,13 @@ local live            -- what you have on, read when the list is drawn
 local TidyClassSkills -- below, with Update
 
 local COLUMNS = {
-    { key = "name",  text = GetString(SI_FURYSARMORY_VARIATION_2), x = 6,   w = 214, tip = GetString(SI_FURYSARMORY_THE_VARIATION_S_NAME_THE_STAR) },
+    { key = "name",  text = GetString(SI_FURYSARMORY_VARIATION_2), x = 6,   w = 214,
+        tip = GetString(SI_FURYSARMORY_THE_VARIATION_S_NAME_THE_STAR) },
     { key = "class", text = GetString(SI_LIBFURY_W_CLASS),     x = 224, w = 100, tip = GetString(SI_FURYSARMORY_THE_CLASS_IT_WAS_MADE_ON) },
-    { key = "base",  text = GetString(SI_FURYSARMORY_BASE_3),      x = 328, w = 168, tip = GetString(SI_FURYSARMORY_THE_CURSE_AND_MUNDUS_IT_WAS) },
-    { key = "saved", text = GetString(SI_FURYSARMORY_SAVED),     x = 500, w = 84,  tip = GetString(SI_FURYSARMORY_WHEN_IT_WAS_SAVED), right = true },
+    { key = "base",  text = GetString(SI_FURYSARMORY_BASE_3),      x = 328, w = 168,
+        tip = GetString(SI_FURYSARMORY_THE_CURSE_AND_MUNDUS_IT_WAS) },
+    { key = "saved", text = GetString(SI_FURYSARMORY_SAVED),     x = 500, w = 84,  tip = GetString(SI_FURYSARMORY_WHEN_IT_WAS_SAVED),
+        right = true },
 }
 
 local function T() return A.Theme end
@@ -96,7 +99,10 @@ local function SetupRow(row, data)
     -- A game icon, not "●" (the font has no such letter: it showed as a box) Shared builds carry a
     -- violet Shared mark, their variations sit indented under them (indented, no line-drawing letter:
     -- the game's book font may not have one)
-    nameLabel:SetText(zo_strformat(GetString(SI_FURYSARMORY_TEXT_2), tostring((data.kid and "      " or "")), tostring((data.same and "|t18:18:EsoUI/Art/Inventory/inventory_icon_equipped.dds|t " or "")), tostring(var.name), tostring((data.shared and not data.kid and (GetString(SI_FURYSARMORY_SHARED)) or "")), tostring((data.changed and (GetString(SI_FURYSARMORY_CHANGED)) or ""))))
+    nameLabel:SetText(zo_strformat(GetString(SI_FURYSARMORY_TEXT_2), tostring((data.kid and "      " or "")),
+        tostring((data.same and "|t18:18:EsoUI/Art/Inventory/inventory_icon_equipped.dds|t " or "")), tostring(var.name),
+        tostring((data.shared and not data.kid and (GetString(SI_FURYSARMORY_SHARED)) or "")),
+        tostring((data.changed and (GetString(SI_FURYSARMORY_CHANGED)) or ""))))
     local dim = not data.sameBase or data.otherClass
     local fav = var.fav == true
     -- A copy of an armory build whose passives were never read
@@ -146,19 +152,22 @@ local KEEP_CHOICES = { { id = "bank", label = GetString(SI_LIBFURY_W_BANK) }, { 
 -- Use (another enchant, quality, trait or armor weight may stand in) or Exact only; kept on the
 -- variation
 local nearDrop
-local NEAR_CHOICES = { { id = "use", label = GetString(SI_FURYSARMORY_NEAR_USE) }, { id = "exact", label = GetString(SI_FURYSARMORY_NEAR_EXACT) } }
+local NEAR_CHOICES = { { id = "use", label = GetString(SI_FURYSARMORY_NEAR_USE) },
+    { id = "exact", label = GetString(SI_FURYSARMORY_NEAR_EXACT) } }
 
 local function ShowNear(var, show)
     nearDrop:SetHidden(not show)
     if not show then return end
     local id = picked
-    T().SetDrop(nearDrop, { prefix = GetString(SI_FURYSARMORY_NEAR_PREFIX), choices = NEAR_CHOICES, value = var.snap.noNear and "exact" or "use", min = 150,
+    T().SetDrop(nearDrop,
+        { prefix = GetString(SI_FURYSARMORY_NEAR_PREFIX), choices = NEAR_CHOICES, value = var.snap.noNear and "exact" or "use", min = 150,
         tip = GetString(SI_FURYSARMORY_NEAR_TIP),
         onPick = function(how)
             local v = A.Var(id)
             if not v then return end
             v.snap.noNear = how == "exact" or nil
-            A.Msg(zo_strformat(how == "exact" and GetString(SI_FURYSARMORY_NEAR_MSG_EXACT) or GetString(SI_FURYSARMORY_NEAR_MSG_USE), v.name))
+            A.Msg(zo_strformat(how == "exact" and GetString(SI_FURYSARMORY_NEAR_MSG_EXACT) or GetString(SI_FURYSARMORY_NEAR_MSG_USE),
+                v.name))
             if picked == id then A.SidePicked() end
         end })
 end
@@ -168,18 +177,21 @@ local function ShowKeep(var, show)
     keepDrop:SetHidden(not on)
     if not on then return end
     local id = picked
-    T().SetDrop(keepDrop, { prefix = GetString(SI_FURYSARMORY_KEEP_IN), choices = KEEP_CHOICES, value = A.KeepBag(id) and "bag" or "bank", min = 140,
+    T().SetDrop(keepDrop,
+        { prefix = GetString(SI_FURYSARMORY_KEEP_IN), choices = KEEP_CHOICES, value = A.KeepBag(id) and "bag" or "bank", min = 140,
         tip = GetString(SI_FURYSARMORY_WHERE_THIS_VARIATION_S_GEAR_STAYS),
         onPick = function(where)
             local v = A.Var(id)
             if not v then return end
             A.SetKeepBag(id, where == "bag")
-            A.Msg(((where == "bag") and zo_strformat(GetString(SI_FURYSARMORY_GEAR_STAYS_IN_YOUR_BAG_WHEN_YOU), tostring(v.name)) or zo_strformat(GetString(SI_FURYSARMORY_GEAR_STAYS_IN_YOUR_BANK_WHEN_YOU), tostring(v.name))))
+            A.Msg(((where == "bag") and zo_strformat(GetString(SI_FURYSARMORY_GEAR_STAYS_IN_YOUR_BAG_WHEN_YOU), tostring(v.name))
+                or zo_strformat(GetString(SI_FURYSARMORY_GEAR_STAYS_IN_YOUR_BANK_WHEN_YOU), tostring(v.name))))
             if picked == id then A.SidePicked() end
         end })
 end
 
-local VIEW_CHOICES = { { id = "icons", label = GetString(SI_FURYSARMORY_VIEW_ICONS) }, { id = "text", label = GetString(SI_FURYSARMORY_VIEW_TEXT) } }
+local VIEW_CHOICES = { { id = "icons", label = GetString(SI_FURYSARMORY_VIEW_ICONS) },
+    { id = "text", label = GetString(SI_FURYSARMORY_VIEW_TEXT) } }
 
 local function ShowRole(var)
     local show = var ~= nil and not A.SetsPageOn()
@@ -273,7 +285,9 @@ local function AlsoOn(snap)
     for _, bar in pairs(snap.bars or {}) do
         for _, e in ipairs(bar) do
             local line = e.l and SKILLS_DATA_MANAGER:GetSkillLineDataById(e.l)
-            if line and line:GetSkillTypeData():GetSkillType() == SKILL_TYPE_CLASS then need[e.l], any = true, true end
+            if line and line:GetSkillTypeData():GetSkillType() == SKILL_TYPE_CLASS then
+                need[e.l], any = true, true
+            end
         end
     end
     if not any then return "" end
@@ -297,20 +311,28 @@ local function ShowPicked()
         local warn = ""
         local now = live or A.Capture()
         if not OnItsBase(var.snap, now) then
-            warn = zo_strformat(GetString(SI_FURYSARMORY_NOT_YOUR_BASE_NOW_YOU_ARE_ON), tostring(A.BaseText(now)), tostring(A.BaseHint(var.snap)))
+            warn = zo_strformat(GetString(SI_FURYSARMORY_NOT_YOUR_BASE_NOW_YOU_ARE_ON), tostring(A.BaseText(now)),
+                tostring(A.BaseHint(var.snap)))
         end
         -- With Gear storage on, each piece says where it is now Who a shared build is for, and what it
         -- was based on
         local head = ""
         if var.snap.anyBase then
-            head = zo_strformat(GetString(SI_FURYSARMORY_SHARED_WITH_ALL_CHARACTERS_MADE_ON_4), tostring(A.ClassName(A.VarClass(var))), tostring((var.who and (" (" .. var.who .. ")") or "")))
+            head = zo_strformat(GetString(SI_FURYSARMORY_SHARED_WITH_ALL_CHARACTERS_MADE_ON_4), tostring(A.ClassName(A.VarClass(var))),
+                tostring((var.who and (" (" .. var.who .. ")") or "")))
             local parent = var.parent and A.Var("s" .. var.parent)
-            if parent then head = zo_strformat(GetString(SI_FURYSARMORY_BASED_ON_2), tostring(head), tostring(parent.name)) end
+            if parent then
+                head = zo_strformat(GetString(SI_FURYSARMORY_BASED_ON_2), tostring(head), tostring(parent.name))
+            end
             head = head .. "\n"
         end
-        if var.fromArmory and var.snap.partial then head = head .. "|c" .. A.Theme.HEX.BAD .. GetString(SI_FURYSARMORY_NO_PASSIVES_TIP) .. "|r\n" end
+        if var.fromArmory and var.snap.partial then
+            head = head .. "|c" .. A.Theme.HEX.BAD .. GetString(SI_FURYSARMORY_NO_PASSIVES_TIP) .. "|r\n"
+        end
         -- An example build still says it isn't kept up to date
-        if var.example then head = head .. "|c" .. A.Theme.HEX.ORANGE .. GetString(SI_FURYSARMORY_EX_SIDE) .. "|r\n" end
+        if var.example then
+            head = head .. "|c" .. A.Theme.HEX.ORANGE .. GetString(SI_FURYSARMORY_EX_SIDE) .. "|r\n"
+        end
         -- The variation's gear sets, then everything with their pieces on top
         local sets = ""
         local all = A.Sets()
@@ -338,7 +360,8 @@ local function ShowPicked()
         end
         -- C3: the scribed skills not on the bars, behind a link
         scribedLink:SetHidden(more == 0 and not allScribed)
-        scribedLink:SetText(allScribed and GetString(SI_FURYSARMORY_SCRIBED_SHOW_SLOTTED) or zo_strformat(GetString(SI_FURYSARMORY_SCRIBED_SHOW_ALL), more))
+        scribedLink:SetText(allScribed and GetString(SI_FURYSARMORY_SCRIBED_SHOW_SLOTTED)
+            or zo_strformat(GetString(SI_FURYSARMORY_SCRIBED_SHOW_ALL), more))
     else
         A.ClearSideExtras()
         sideLabel:SetText(GetString(SI_FURYSARMORY_PICK_A_VARIATION_ON_THE_LEFT)
@@ -355,7 +378,8 @@ end
 
 -- What the Gear sets page hides while it shows, and the way back
 function A.PageControls()
-    local out = { win:GetNamedChild("Heads"), list, nameBox, search, win:GetNamedChild("Footer"), roleDrop, keepDrop, setsBtn, wornBtn, viewDrop, nearDrop }
+    local out = { win:GetNamedChild("Heads"), list, nameBox, search, win:GetNamedChild("Footer"), roleDrop, keepDrop, setsBtn, wornBtn,
+        viewDrop, nearDrop }
     for _, b in pairs(buttons) do out[#out + 1] = b end
     return out
 end
@@ -413,7 +437,9 @@ function A.RefreshWindow()
     local data = ZO_ScrollList_GetDataList(list)
     ZO_ScrollList_Clear(list)
     if #shared > 0 then
-        data[#data + 1] = ZO_ScrollList_CreateDataEntry(GROUP_TYPE, { text = GetString(SI_FURYSARMORY_SHARED_WITH_ALL_CHARACTERS), hint = GetString(SI_FURYSARMORY_EACH_ON_ITS_OWN_BASE_THE), current = false })
+        data[#data + 1] = ZO_ScrollList_CreateDataEntry(GROUP_TYPE,
+            { text = GetString(SI_FURYSARMORY_SHARED_WITH_ALL_CHARACTERS), hint = GetString(SI_FURYSARMORY_EACH_ON_ITS_OWN_BASE_THE),
+                current = false })
         local tops, kids, shown = {}, {}, {}
         for _, r in ipairs(shared) do shown[r.id] = true end
         for _, r in ipairs(shared) do
@@ -443,7 +469,9 @@ function A.RefreshWindow()
     PaintHeads()
     win:GetNamedChild("Base"):SetText(zo_strformat(GetString(SI_FURYSARMORY_YOUR_BASE_NOW_4), tostring(A.BaseText(live))))
     local count = NonContiguousCount(Vars())
-    win:GetNamedChild("Footer"):SetText(((count == 1) and zo_strformat(GetString(SI_FURYSARMORY_VARIATION_ON_THIS_CHARACTER_CLICK_A_ROW), count) or zo_strformat(GetString(SI_FURYSARMORY_VARIATIONS_ON_THIS_CHARACTER_CLICK_A_ROW), count)))
+    win:GetNamedChild("Footer"):SetText(((count == 1)
+        and zo_strformat(GetString(SI_FURYSARMORY_VARIATION_ON_THIS_CHARACTER_CLICK_A_ROW), count)
+        or zo_strformat(GetString(SI_FURYSARMORY_VARIATIONS_ON_THIS_CHARACTER_CLICK_A_ROW), count)))
     UpdateButtons()
 end
 
@@ -452,19 +480,30 @@ function A.RowEnter(row)
     ZO_ScrollList_MouseEnter(list, row)
     local data = row.data
     if not data then return end
-    local lines = { zo_strformat(GetString(SI_FURYSARMORY_BASE_4), tostring((AnyBase(data.var.snap) and (GetString(SI_FURYSARMORY_ANY_BASE_IT_GOES_ON_THE)) or A.BaseText(data.var.snap)))), zo_strformat(GetString(SI_FURYSARMORY_SAVED_4), tostring(T().DateTime(data.var.at))) }
+    local lines = { zo_strformat(GetString(SI_FURYSARMORY_BASE_4),
+            tostring((AnyBase(data.var.snap) and (GetString(SI_FURYSARMORY_ANY_BASE_IT_GOES_ON_THE)) or A.BaseText(data.var.snap)))),
+        zo_strformat(GetString(SI_FURYSARMORY_SAVED_4), tostring(T().DateTime(data.var.at))) }
     if data.var.fromArmory and data.var.snap.partial then
         table.insert(lines, 1, "|c" .. A.Theme.HEX.BAD .. GetString(SI_FURYSARMORY_NO_PASSIVES_TIP) .. "|r\n")
     end
-    if data.shared then lines[#lines + 1] = zo_strformat(GetString(SI_FURYSARMORY_SHARED_WITH_ALL_CHARACTERS_MADE_ON_3), tostring(A.ClassName(A.VarClass(data.var)))) end
-    if data.otherClass then lines[#lines + 1] = GetString(SI_FURYSARMORY_ANOTHER_CLASS_IT_STILL_LOADS_CLASS) end
+    if data.shared then
+        lines[#lines + 1] = zo_strformat(GetString(SI_FURYSARMORY_SHARED_WITH_ALL_CHARACTERS_MADE_ON_3),
+            tostring(A.ClassName(A.VarClass(data.var))))
+    end
+    if data.otherClass then
+        lines[#lines + 1] = GetString(SI_FURYSARMORY_ANOTHER_CLASS_IT_STILL_LOADS_CLASS)
+    end
     if data.same then lines[#lines + 1] = GetString(SI_FURYSARMORY_YOU_HAVE_THIS_ON_NOW) end
-    if data.changed then lines[#lines + 1] = GetString(SI_FURYSARMORY_LOADED_LAST_AND_YOU_CHANGED_SOMETHING) end
+    if data.changed then
+        lines[#lines + 1] = GetString(SI_FURYSARMORY_LOADED_LAST_AND_YOU_CHANGED_SOMETHING)
+    end
     if not data.sameBase then
-        lines[#lines + 1] = zo_strformat(GetString(SI_FURYSARMORY_SAVED_ON_ANOTHER_BASE_LOADING_IT_CHANGES), tostring(A.BaseHint(data.var.snap)))
+        lines[#lines + 1] = zo_strformat(GetString(SI_FURYSARMORY_SAVED_ON_ANOTHER_BASE_LOADING_IT_CHANGES),
+            tostring(A.BaseHint(data.var.snap)))
     end
     lines[#lines + 1] = GetString(SI_FURYSARMORY_DOUBLE_CLICK_TO_LOAD_IT_RIGHT)
-    lines[#lines + 1] = data.var.fav and (GetString(SI_FURYSARMORY_FAVORITE_CLICK_THE_STAR_TO_TAKE)) or GetString(SI_FURYSARMORY_CLICK_THE_STAR_IN_FRONT_TO)
+    lines[#lines + 1] = data.var.fav and (GetString(SI_FURYSARMORY_FAVORITE_CLICK_THE_STAR_TO_TAKE))
+        or GetString(SI_FURYSARMORY_CLICK_THE_STAR_IN_FRONT_TO)
     T().ShowTip(row, { title = data.var.name, text = table.concat(lines, "\n") })
 end
 
@@ -532,7 +571,9 @@ local function SaveNew()
         return
     end
     local name = TypedName()
-    if name == "" then name = c.lastArmory or zo_strformat(GetString(SI_FURYSARMORY_VARIATION_3), c.nextId) end
+    if name == "" then
+        name = c.lastArmory or zo_strformat(GetString(SI_FURYSARMORY_VARIATION_3), c.nextId)
+    end
     if FindByName(name) then
         A.Msg(zo_strformat(GetString(SI_FURYSARMORY_THERE_IS_ALREADY_A_VARIATION_CALLED_PICK), tostring(name)))
         return
@@ -608,7 +649,10 @@ TidyClassSkills = function()
             A.SetSkills(var.snap, keep)
         end
     end
-    if removed > 0 then A.Msg(zo_strformat(GetString(SI_FURYSARMORY_TOOK_OUT_CLASS_FROM_VARIATIONS_THAT), removed, removed == 1 and (GetString(SI_FURYSARMORY_SKILL)) or GetString(SI_FURYSARMORY_SKILLS_2))) end
+    if removed > 0 then
+        A.Msg(zo_strformat(GetString(SI_FURYSARMORY_TOOK_OUT_CLASS_FROM_VARIATIONS_THAT), removed, removed == 1
+            and (GetString(SI_FURYSARMORY_SKILL)) or GetString(SI_FURYSARMORY_SKILLS_2)))
+    end
 end
 
 -- What each other full variation would get: { [otherId] = { entries } }, and per skill how many.
@@ -679,7 +723,10 @@ local function SaveOver()
     if A.LookOn() then now.look = A.LookCapture() else now.look = var.snap.look end
     if A.QuickOn() then now.quick = A.QuickCapture() else now.quick = var.snap.quick end
     local changes = A.Changes(var.snap, now)
-    if #changes == 0 then A.Msg(zo_strformat(GetString(SI_FURYSARMORY_ALREADY_MATCHES_WHAT_YOU_HAVE_ON_2), tostring(var.name))) return end
+    if #changes == 0 then
+        A.Msg(zo_strformat(GetString(SI_FURYSARMORY_ALREADY_MATCHES_WHAT_YOU_HAVE_ON_2), tostring(var.name)))
+        return
+    end
     local added = A.NewPoints(var.snap, now)
     local text = zo_strformat(GetString(SI_FURYSARMORY_UPDATE_WITH_WHAT_YOU_HAVE_ON_NOW), tostring(var.name), table.concat(changes, "\n"))
     T().Confirm(GetString(SI_FURYSARMORY_UPDATE_2), text, GetString(SI_FURYSARMORY_UPDATE_2), function()
@@ -694,13 +741,17 @@ local function SaveOver()
         local plan, per, varCount = PlanOthers(id, added)
         if varCount > 0 then
             local lines = {}
-            for name, n in pairs(per) do lines[#lines + 1] = zo_strformat("<<1>> (<<2>> <<3>>)", name, n, n == 1 and (GetString(SI_FURYSARMORY_VARIATION)) or GetString(SI_FURYSARMORY_VARIATIONS)) end
+            for name,
+                    n in pairs(per) do lines[#lines + 1] = zo_strformat("<<1>> (<<2>> <<3>>)", name, n, n == 1
+                        and (GetString(SI_FURYSARMORY_VARIATION)) or GetString(SI_FURYSARMORY_VARIATIONS)) end
             table.sort(lines)
             -- a moment later, so the first pop-up has closed before the second opens
-            zo_callLater(function() T().Confirm(GetString(SI_FURYSARMORY_YOUR_OTHER_VARIATIONS), zo_strformat(GetString(SI_FURYSARMORY_ADD_THESE_TO_YOUR_OTHER_VARIATIONS),
+            zo_callLater(function() T().Confirm(GetString(SI_FURYSARMORY_YOUR_OTHER_VARIATIONS),
+                zo_strformat(GetString(SI_FURYSARMORY_ADD_THESE_TO_YOUR_OTHER_VARIATIONS),
                 table.concat(lines, "\n")), GetString(SI_FURYSARMORY_ADD_THEM), function()
                 local done = AddToOthers(plan)
-                A.Msg(((done == 1) and zo_strformat(GetString(SI_FURYSARMORY_ADDED_TO_OTHER_VARIATION), done) or zo_strformat(GetString(SI_FURYSARMORY_ADDED_TO_OTHER_VARIATIONS), done)))
+                A.Msg(((done == 1) and zo_strformat(GetString(SI_FURYSARMORY_ADDED_TO_OTHER_VARIATION), done)
+                    or zo_strformat(GetString(SI_FURYSARMORY_ADDED_TO_OTHER_VARIATIONS), done)))
                 A.RefreshWindow()
             end) end, 200)
         end
@@ -717,7 +768,10 @@ local function Rename()
         return
     end
     local other = FindByName(name)
-    if other and other ~= picked then A.Msg(zo_strformat(GetString(SI_FURYSARMORY_THERE_IS_ALREADY_A_VARIATION_CALLED_2), tostring(name))) return end
+    if other and other ~= picked then
+        A.Msg(zo_strformat(GetString(SI_FURYSARMORY_THERE_IS_ALREADY_A_VARIATION_CALLED_2), tostring(name)))
+        return
+    end
     A.Msg(zo_strformat(GetString(SI_FURYSARMORY_RENAMED_TO), tostring(var.name), tostring(name)))
     var.name = name
     nameBox.edit:SetText("")
@@ -737,7 +791,8 @@ local function Delete()
     local var = picked and Vars()[picked]
     if not var then return end
     local id = picked   -- the one the question names, whatever is picked when you answer
-    T().Confirm(GetString(SI_LIBFURY_W_DELETE), zo_strformat(GetString(SI_FURYSARMORY_DELETE_THIS_CANT_BE_UNDONE), tostring(var.name)), GetString(SI_LIBFURY_W_DELETE), function()
+    T().Confirm(GetString(SI_LIBFURY_W_DELETE), zo_strformat(GetString(SI_FURYSARMORY_DELETE_THIS_CANT_BE_UNDONE), tostring(var.name)),
+        GetString(SI_LIBFURY_W_DELETE), function()
         Vars()[id] = nil
         if A.Char().current == id then A.Char().current = nil end
         A.Msg(zo_strformat(GetString(SI_FURYSARMORY_DELETED_2), tostring(var.name)))
@@ -777,12 +832,14 @@ local BUTTONS = {
       tip = GetString(SI_FURYSARMORY_PUTS_BACK_WHAT_YOU_HAD_ON) },
     { key = "Backup", text = GetString(SI_FURYSARMORY_BACK_UP_ARMORY), top = true, w = 132, fn = function() A.BackupArmory() end,
       tip = GetString(SI_FURYSARMORY_SAVES_A_WRITTEN_COPY_OF_EVERY) },
-    { key = "FromArmory", text = GetString(SI_FURYSARMORY_FROM_ARMORY), top = true, w = 108, fn = function() A.ConfirmArmoryToVariations() end,
+    { key = "FromArmory", text = GetString(SI_FURYSARMORY_FROM_ARMORY), top = true, w = 108,
+        fn = function() A.ConfirmArmoryToVariations() end,
       tip = GetString(SI_FURYSARMORY_MAKES_ONE_VARIATION_FROM_EACH_ARMORY) },
     { key = "Copy", text = GetString(SI_FURYSARMORY_COPY_BACKUP), top = true, w = 108, fn = function() A.ShowCopy("latest") end,
       tip = GetString(SI_FURYSARMORY_SHOWS_YOUR_LATEST_ARMORY_BACKUP_IN) },
     -- ESO-Hub import and export
-    { key = "Hub", text = GetString(SI_FURYSARMORY_ESO_HUB), arrow = true, top = true, w = 108, fn = function(self) A.HubMenu(buttons.Hub, A.Var(picked) or A.Var(A.Char().current)) end,
+    { key = "Hub", text = GetString(SI_FURYSARMORY_ESO_HUB), arrow = true, top = true, w = 108,
+        fn = function(self) A.HubMenu(buttons.Hub, A.Var(picked) or A.Var(A.Char().current)) end,
       tip = GetString(SI_FURYSARMORY_IMPORT_A_BUILD_FROM_ESO_HUB) },
 }
 
@@ -889,7 +946,9 @@ local function Place()
 end
 
 function A.WindowMoved()
-    if open then A.SV()[over and "spotOver" or "spot"] = { x = zo_round(win:GetLeft()), y = zo_round(win:GetTop()) } end
+    if open then
+        A.SV()[over and "spotOver" or "spot"] = { x = zo_round(win:GetLeft()), y = zo_round(win:GetTop()) }
+    end
 end
 
 local function Shown()
@@ -1115,7 +1174,8 @@ function A.CloseWindowKeepMouse()
 end
 
 function A.ConfirmArmoryToVariations()
-    T().Confirm(GetString(SI_FURYSARMORY_FROM_ARMORY), zo_strformat(GetString(SI_FURYSARMORY_MAKE_A_VARIATION_FROM_EACH_OF), GetNumUnlockedArmoryBuilds()),
+    T().Confirm(GetString(SI_FURYSARMORY_FROM_ARMORY),
+        zo_strformat(GetString(SI_FURYSARMORY_MAKE_A_VARIATION_FROM_EACH_OF), GetNumUnlockedArmoryBuilds()),
         GetString(SI_FURYSARMORY_MAKE_THEM), function() A.ArmoryToVariations() end)
 end
 

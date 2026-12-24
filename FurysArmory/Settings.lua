@@ -126,7 +126,8 @@ function A.InitSettings()
           default = false, disabled = function() return not A.IsOn() end,
           tooltip = GetString(SI_FURYSARMORY_AN_ITEM_IS_TAKEN_FROM_YOUR) },
         -- Locks and marks on saved gear, both off until you turn them on
-        { type = "header", name = GetString(SI_FURYSARMORY_SAVED_GEAR), state = function() return A.SV().lockSaved == true or A.SV().markSaved == true end },
+        { type = "header", name = GetString(SI_FURYSARMORY_SAVED_GEAR),
+            state = function() return A.SV().lockSaved == true or A.SV().markSaved == true end },
         { type = "description",
           text = GetString(SI_FURYSARMORY_FOR_THE_PIECES_SAVED_IN_THIS) },
         { type = "checkbox", name = GetString(SI_FURYSARMORY_LOCK_SAVED_GEAR),

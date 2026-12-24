@@ -6,7 +6,8 @@ local A = FurysArmory
 
 local function Clean(text) return zo_strformat("<<1>>", text or "") end
 
-local ATTR_NAMES = { GetString("SI_ATTRIBUTES", ATTRIBUTE_HEALTH), GetString("SI_ATTRIBUTES", ATTRIBUTE_MAGICKA), GetString("SI_ATTRIBUTES", ATTRIBUTE_STAMINA) }
+local ATTR_NAMES = { GetString("SI_ATTRIBUTES", ATTRIBUTE_HEALTH), GetString("SI_ATTRIBUTES", ATTRIBUTE_MAGICKA),
+    GetString("SI_ATTRIBUTES", ATTRIBUTE_STAMINA) }
 
 local function AbilityText(id)
     if not id or id == 0 then return GetString(SI_LIBFURY_W_EMPTY) end
@@ -45,12 +46,15 @@ local function ReadBuild(b)
         gear = {},
     }
     for _, stone in ipairs({ GetArmoryBuildPrimaryMundusStone(b), GetArmoryBuildSecondaryMundusStone(b) }) do
-        if stone and stone ~= MUNDUS_STONE_INVALID then build.mundus[#build.mundus + 1] = Clean(GetString("SI_MUNDUSSTONE", stone)) end
+        if stone and stone ~= MUNDUS_STONE_INVALID then
+            build.mundus[#build.mundus + 1] = Clean(GetString("SI_MUNDUSSTONE", stone))
+        end
     end
     for i, attr in ipairs(A.ATTRS) do build.attr[i] = GetArmoryBuildAttributeSpentPoints(b, attr) end
     for i = 1, GetNumChampionDisciplines() do
         local id = GetChampionDisciplineId(i)
-        build.cpPoints[#build.cpPoints + 1] = { name = Clean(GetChampionDisciplineName(id)), points = GetArmoryBuildChampionSpentPointsByDiscipline(b, id) }
+        build.cpPoints[#build.cpPoints + 1] = { name = Clean(GetChampionDisciplineName(id)),
+            points = GetArmoryBuildChampionSpentPointsByDiscipline(b, id) }
     end
     for _, cat in ipairs(A.BARS) do
         local bar = {}
@@ -78,22 +82,27 @@ function A.BackupText(backup)
     local lines = { GetString(SI_FURYSARMORY_ARMORY_BACKUP) .. A.Theme.DateTime(backup.at) .. ", " .. (backup.who or ""), "" }
     for _, b in ipairs(backup.builds) do
         lines[#lines + 1] = zo_strformat("<<1>>. <<2>>", b.index, b.name ~= "" and b.name or GetString(SI_FURYSARMORY_NO_NAME))
-        lines[#lines + 1] = GetString(SI_FURYSARMORY_CURSE) .. A.CurseName(b.curse) .. GetString(SI_FURYSARMORY_MUNDUS) .. (#b.mundus > 0 and table.concat(b.mundus, " + ") or GetString(SI_FURYSARMORY_NONE))
+        lines[#lines + 1] = GetString(SI_FURYSARMORY_CURSE) .. A.CurseName(b.curse) .. GetString(SI_FURYSARMORY_MUNDUS)
+            .. (#b.mundus > 0 and table.concat(b.mundus, " + ") or GetString(SI_FURYSARMORY_NONE))
         local attr = {}
         for i, n in ipairs(ATTR_NAMES) do attr[i] = n .. " " .. (b.attr[i] or 0) end
-        lines[#lines + 1] = GetString(SI_FURYSARMORY_ATTRIBUTES_2) .. table.concat(attr, ", ") .. GetString(SI_FURYSARMORY_SKILL_POINTS) .. (b.skillPoints or 0)
+        lines[#lines + 1] = GetString(SI_FURYSARMORY_ATTRIBUTES_2) .. table.concat(attr, ", ") .. GetString(SI_FURYSARMORY_SKILL_POINTS)
+            .. (b.skillPoints or 0)
         local cp = {}
         for _, d in ipairs(b.cpPoints) do cp[#cp + 1] = d.name .. " " .. d.points end
         lines[#lines + 1] = GetString(SI_FURYSARMORY_CHAMPION_POINTS_2) .. table.concat(cp, ", ")
         for _, cat in ipairs(A.BARS) do
             local names = {}
             for _, e in ipairs(b.bars[cat] or {}) do names[#names + 1] = e.n end
-            if b.bars[cat] then lines[#lines + 1] = "   " .. A.BAR_NAMES[cat] .. ": " .. table.concat(names, ", ") end
+            if b.bars[cat] then
+                lines[#lines + 1] = "   " .. A.BAR_NAMES[cat] .. ": " .. table.concat(names, ", ")
+            end
         end
         local stars = {}
         for _, e in ipairs(b.cp) do stars[#stars + 1] = e.n end
         lines[#lines + 1] = GetString(SI_FURYSARMORY_CHAMPION_BAR_3) .. table.concat(stars, ", ")
-        lines[#lines + 1] = GetString(SI_FURYSARMORY_OUTFIT) .. (b.outfit and Clean(GetOutfitName(GAMEPLAY_ACTOR_CATEGORY_PLAYER, b.outfit)) or GetString(SI_FURYSARMORY_NONE_OUTFIT))
+        lines[#lines + 1] = GetString(SI_FURYSARMORY_OUTFIT)
+            .. (b.outfit and Clean(GetOutfitName(GAMEPLAY_ACTOR_CATEGORY_PLAYER, b.outfit)) or GetString(SI_FURYSARMORY_NONE_OUTFIT))
         for _, g in ipairs(b.gear) do
             lines[#lines + 1] = "   " .. Clean(GetString("SI_EQUIPSLOT", g.e)) .. ": " .. g.n
         end
@@ -241,10 +250,15 @@ function A.ArmoryToVariations()
         end
         if blank then blankDone = true end
     end
-    if kept > 0 then A.Msg(((kept == 1) and zo_strformat(GetString(SI_FURYSARMORY_FULL_VARIATION_KEPT_AS_THEY_ARE_THEY), kept) or zo_strformat(GetString(SI_FURYSARMORY_FULL_VARIATIONS_KEPT_AS_THEY_ARE_THEY), kept))) end
+    if kept > 0 then
+        A.Msg(((kept == 1) and zo_strformat(GetString(SI_FURYSARMORY_FULL_VARIATION_KEPT_AS_THEY_ARE_THEY), kept)
+            or zo_strformat(GetString(SI_FURYSARMORY_FULL_VARIATIONS_KEPT_AS_THEY_ARE_THEY), kept)))
+    end
     local text = zo_strformat(GetString(SI_FURYSARMORY_MADE_VARIATIONS_FROM_YOUR_ARMORY_BUILDS),
         made, updated > 0 and zo_strformat(GetString(SI_FURYSARMORY_UPDATED), updated) or "")
-    if unread > 0 then text = text .. zo_strformat(GetString(SI_FURYSARMORY_BAR_SLOTS_SCRIBED_SKILLS_COULDN_T), unread) end
+    if unread > 0 then
+        text = text .. zo_strformat(GetString(SI_FURYSARMORY_BAR_SLOTS_SCRIBED_SKILLS_COULDN_T), unread)
+    end
     A.Msg(text)
     -- the bases, and which slots could be freed (one slot per base is enough)
     c.bases = {}
@@ -254,7 +268,8 @@ function A.ArmoryToVariations()
         lines[#lines + 1] = zo_strformat(GetString(SI_FURYSARMORY_SLOT), A.BaseText(base), table.concat(base.slots, ", "))
         for i = 2, #base.slots do spare[#spare + 1] = base.slots[i] end
     end
-    local baseText = zo_strformat(GetString(SI_FURYSARMORY_YOUR_ARMORY_HOLDS), #baseList, #baseList == 1 and (GetString(SI_FURYSARMORY_BASE_2)) or GetString(SI_FURYSARMORY_BASES_2), table.concat(lines, "; "))
+    local baseText = zo_strformat(GetString(SI_FURYSARMORY_YOUR_ARMORY_HOLDS), #baseList, #baseList == 1
+        and (GetString(SI_FURYSARMORY_BASE_2)) or GetString(SI_FURYSARMORY_BASES_2), table.concat(lines, "; "))
     if #spare > 0 then
         baseText = baseText .. zo_strformat(GetString(SI_FURYSARMORY_ONE_SLOT_PER_BASE_IS_ENOUGH), table.concat(spare, ", "))
     end

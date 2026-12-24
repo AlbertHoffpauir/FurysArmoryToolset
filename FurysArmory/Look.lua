@@ -10,8 +10,10 @@ local PLAYER = GAMEPLAY_ACTOR_CATEGORY_PLAYER
 local WAIT_MS, GAP_MS = 3000, 250
 
 local KIND_NAMES = {
-    { "COSTUME", GetString(SI_FURYSARMORY_KIND_COSTUME) }, { "HAT", GetString(SI_FURYSARMORY_KIND_HAT) }, { "HAIR", GetString(SI_FURYSARMORY_KIND_HAIR) }, { "SKIN", GetString(SI_FURYSARMORY_KIND_SKIN) },
-    { "POLYMORPH", GetString(SI_FURYSARMORY_KIND_POLYMORPH) }, { "HEAD_MARKING", GetString(SI_LIBFURY_W_HEAD_MARKINGS) }, { "BODY_MARKING", GetString(SI_LIBFURY_W_BODY_MARKINGS) },
+    { "COSTUME", GetString(SI_FURYSARMORY_KIND_COSTUME) }, { "HAT", GetString(SI_FURYSARMORY_KIND_HAT) },
+        { "HAIR", GetString(SI_FURYSARMORY_KIND_HAIR) }, { "SKIN", GetString(SI_FURYSARMORY_KIND_SKIN) },
+    { "POLYMORPH", GetString(SI_FURYSARMORY_KIND_POLYMORPH) }, { "HEAD_MARKING", GetString(SI_LIBFURY_W_HEAD_MARKINGS) },
+        { "BODY_MARKING", GetString(SI_LIBFURY_W_BODY_MARKINGS) },
     { "FACIAL_HAIR_HORNS", GetString(SI_LIBFURY_W_FACIAL_HAIR_OR_HORNS) }, { "FACIAL_ACCESSORY", GetString(SI_FURYSARMORY_MAJOR_ADORNMENT) },
     { "PIERCING_JEWELRY", GetString(SI_FURYSARMORY_MINOR_ADORNMENT) }, { "PERSONALITY", GetString(SI_FURYSARMORY_KIND_PERSONALITY) },
     { "MOUNT", GetString(SI_FURYSARMORY_KIND_MOUNT) }, { "VANITY_PET", GetString(SI_FURYSARMORY_KIND_PET) },
@@ -89,8 +91,12 @@ end
 function A.LookText(look)
     if not look then return GetString(SI_FURYSARMORY_LOOK_NOT_SAVED_FURY_S_ARMORY) end
     local parts = {}
-    if (look.outfit or 0) > 0 then parts[#parts + 1] = zo_strformat(GetString(SI_FURYSARMORY_OUTFIT_4), tostring(look.outfit)) end
-    if look.title and look.title ~= "" then parts[#parts + 1] = zo_strformat(GetString(SI_FURYSARMORY_TITLE_3), tostring(look.title)) end
+    if (look.outfit or 0) > 0 then
+        parts[#parts + 1] = zo_strformat(GetString(SI_FURYSARMORY_OUTFIT_4), tostring(look.outfit))
+    end
+    if look.title and look.title ~= "" then
+        parts[#parts + 1] = zo_strformat(GetString(SI_FURYSARMORY_TITLE_3), tostring(look.title))
+    end
     for _, kind in ipairs(KINDS) do
         local id = (look.c or {})[kind.type]
         if id and id ~= 0 then parts[#parts + 1] = kind.words .. " " .. Name(id) end
@@ -99,8 +105,12 @@ function A.LookText(look)
     for _, id in pairs(look.styles or {}) do
         if id ~= 0 then k = k + 1 end
     end
-    if k > 0 then parts[#parts + 1] = ((k == 1) and zo_strformat(GetString(SI_FURYSARMORY_SKILL_STYLE_6), tostring(k)) or zo_strformat(GetString(SI_FURYSARMORY_SKILL_STYLES_3), tostring(k))) end
-    return zo_strformat(GetString(SI_FURYSARMORY_LOOK_3), tostring((#parts > 0 and table.concat(parts, ", ") or GetString(SI_FURYSARMORY_NOTHING_OUT))))
+    if k > 0 then
+        parts[#parts + 1] = ((k == 1) and zo_strformat(GetString(SI_FURYSARMORY_SKILL_STYLE_6), tostring(k))
+            or zo_strformat(GetString(SI_FURYSARMORY_SKILL_STYLES_3), tostring(k)))
+    end
+    return zo_strformat(GetString(SI_FURYSARMORY_LOOK_3),
+        tostring((#parts > 0 and table.concat(parts, ", ") or GetString(SI_FURYSARMORY_NOTHING_OUT))))
 end
 
 -- Putting it back
@@ -112,7 +122,9 @@ local NextStep
 function A.LookBusy() return current ~= nil or #queue > 0 end
 
 local function IsDone(step)
-    if step.style then return (GetActiveProgressionSkillAbilityFxOverrideCollectibleId(step.style)) == step.id end
+    if step.style then
+        return (GetActiveProgressionSkillAbilityFxOverrideCollectibleId(step.style)) == step.id
+    end
     if step.id ~= 0 and IsCollectibleActive(step.id, PLAYER) then return true end
     return (GetActiveCollectibleByType(step.type, PLAYER)) == step.id
 end
@@ -151,7 +163,8 @@ local function Finish()
     if wantRandom ~= nil then SetRandom(wantRandom) end
     wantRandom = nil
     if putBack > 0 then
-        A.Msg(zo_strformat(GetString(SI_FURYSARMORY_LOOK_FOR_PUT_BACK), forName or GetString(SI_FURYSARMORY_THIS_VARIATION), putBack == 1 and (GetString(SI_FURYSARMORY_N1_THING)) or (zo_strformat(GetString(SI_FURYSARMORY_THINGS_2), tostring(putBack)))))
+        A.Msg(zo_strformat(GetString(SI_FURYSARMORY_LOOK_FOR_PUT_BACK), forName or GetString(SI_FURYSARMORY_THIS_VARIATION), putBack == 1
+            and (GetString(SI_FURYSARMORY_N1_THING)) or (zo_strformat(GetString(SI_FURYSARMORY_THINGS_2), tostring(putBack)))))
     end
     putBack = 0
     EVENT_MANAGER:UnregisterForUpdate(WATCH)
@@ -212,7 +225,8 @@ NextStep = function()
             Later(GAP_MS)
             return
         end
-        lastDid = ((step.style) and zo_strformat(GetString(SI_FURYSARMORY_SKILL_STYLE_5), tostring(Name(step.id))) or zo_strformat(GetString(SI_FURYSARMORY_TEXT), tostring(Name(step.id))))
+        lastDid = ((step.style) and zo_strformat(GetString(SI_FURYSARMORY_SKILL_STYLE_5), tostring(Name(step.id)))
+            or zo_strformat(GetString(SI_FURYSARMORY_TEXT), tostring(Name(step.id))))
         data:Use(PLAYER)
     end
     current = step
@@ -287,7 +301,8 @@ function A.StyleGone()
     if FurysQualityOfLife ~= nil then return false end   -- its own pop-up says what came back
     local st = A.StyleSV()
     if not (st.armoryLoaded or st.armoryLock or st.armorySort or st.armoryNames) then return false end
-    A.Theme.Confirm(GetString(SI_LIBFURY_W_ARMORY_STYLE), GetString(SI_FURYSARMORY_STYLE_GONE), GetString(SI_FURYSARMORY_GOT_IT), function() end, nil, "info")
+    A.Theme.Confirm(GetString(SI_LIBFURY_W_ARMORY_STYLE), GetString(SI_FURYSARMORY_STYLE_GONE), GetString(SI_FURYSARMORY_GOT_IT),
+        function() end, nil, "info")
     return true
 end
 
@@ -367,9 +382,13 @@ function A.MoveLooks(quiet)
     end
     if moved == 0 then return nil end
     A.RefreshWindow()
-    local text = ((moved == 1) and zo_strformat(GetString(SI_FURYSARMORY_LOOKS_NOW_GO_WITH_YOUR_VARIATIONS_1), moved) or zo_strformat(GetString(SI_FURYSARMORY_LOOKS_NOW_GO_WITH_YOUR_VARIATIONS_1_2), moved))
-    if roles > 0 then text = text .. zo_strformat(GetString(SI_FURYSARMORY_ALSO_GOT_ITS_GROUP_FINDER_ROLE), roles) end
+    local text = ((moved == 1) and zo_strformat(GetString(SI_FURYSARMORY_LOOKS_NOW_GO_WITH_YOUR_VARIATIONS_1), moved)
+        or zo_strformat(GetString(SI_FURYSARMORY_LOOKS_NOW_GO_WITH_YOUR_VARIATIONS_1_2), moved))
+    if roles > 0 then
+        text = text .. zo_strformat(GetString(SI_FURYSARMORY_ALSO_GOT_ITS_GROUP_FINDER_ROLE), roles)
+    end
     if quiet then return text end
-    A.Theme.Confirm(GetString(SI_FURYSARMORY_LOOKS_MOVED_TO_YOUR_VARIATIONS), text, GetString(SI_FURYSARMORY_GOT_IT), function() end, nil, "info")
+    A.Theme.Confirm(GetString(SI_FURYSARMORY_LOOKS_MOVED_TO_YOUR_VARIATIONS), text, GetString(SI_FURYSARMORY_GOT_IT), function() end, nil,
+        "info")
     return text
 end
