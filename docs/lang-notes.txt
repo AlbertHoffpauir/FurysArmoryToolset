@@ -52,16 +52,13 @@ SI_FURYSARMORY_ESO_HUBS_MUNDUS	whole sentence: mundus names, build details; <<1>
 SI_FURYSARMORY_SKILLS_BOUGHT	heading line in build details, <<1>> = count | no limit | skills
 SI_FURYSARMORY_NOT_FOUND_NO_COPY_IS_ON	grey note line in build details | no limit | gear storage
 SI_FURYSARMORY_SCRIBED_SKILLS	section heading in build details | no limit | scribing
-SI_FURYSARMORY_A_STORAGE_CHEST	fallback name for a house storage chest in lists | ~20 chars | bank and storage chests
 SI_FURYSARMORY_WORN	status text of a gear piece in a list (colored) | tight, ~15 chars | gear storage
 SI_FURYSARMORY_WORN_OTHER_SLOT	status text of a gear piece in a list (colored) | tight, ~25 chars | gear storage
 SI_FURYSARMORY_BAG	status text of a gear piece in a list (colored) | tight, ~10 chars | gear storage
 SI_FURYSARMORY_NOT_FOUND	status text of a gear piece in a list (colored) | tight, ~15 chars | gear storage
 SI_FURYSARMORY_COPIES_2	whole sentence: joined as where, N .. in a gear piece status; <<1>> copies | - | gear storage
 SI_FURYSARMORY_NEAR_MATCH_2	whole sentence: added after a gear piece status (colored); <<1>> text | tight, ~15 chars | gear storage
-SI_FURYSARMORY_STILL_STORING_TRY_AGAIN_IN_A	chat line | no limit | gear storage in the bank
 SI_FURYSARMORY_STILL_LOADING_TRY_AGAIN_IN_A	chat line | no limit | loading a variation
-SI_FURYSARMORY_THE_BANK_IS_CLOSED_SO_NOTHING	chat line | no limit | gear storage in the bank
 SI_FURYSARMORY_N1_PIECE	fragment: <<1>> of gear templates, with goes / it goes / itself | no limit | gear to bank
 SI_FURYSARMORY_PIECES_5	whole sentence: number .. , <<1>> of gear templates; <<1>> n | no limit | gear pieces
 SI_FURYSARMORY_OUT_OF_THE_BANK_AND_ON_3	whole sentence: joined as N pieces .. , listed in the Finish pop-up; <<1>> Count(out) | - | gear waiting in the bank
@@ -191,7 +188,6 @@ SI_FURYSARMORY_NONE_OF_YOUR_ARMORY_BUILDS_HAS	hint text; Bases is a tab name | w
 SI_FURYSARMORY_ARMORY_SLOT	short text in a base heading of a list: slot number, build name | one line, ~40 chars | armory bases
 SI_FURYSARMORY_NOT_IN_YOUR_ARMORY_SPARE_SLOT	short text in a base heading of a list | one line, ~60 chars | armory bases
 SI_FURYSARMORY_NOT_IN_YOUR_ARMORY_YET_SEE	short text in a base heading of a list; Bases is a tab name | one line, ~40 chars | armory bases
-SI_FURYSARMORY_OTHER	champion tree name fallback in a list | short | champion points
 SI_FURYSARMORY_SAVE_EVERY_BASE_AT_THE_ARMORY	advice text: gold cost | wraps | champion points, armory bases
 SI_FURYSARMORY_SKILL_POINTS_4	whole sentence: number .. skill points, in a comma list; <<1>> skills | wraps | armory bases
 SI_FURYSARMORY_CHAMPION_POINTS_5	whole sentence: number .. champion points, in a comma list; <<1>> cp | wraps | armory bases
@@ -203,14 +199,7 @@ SI_FURYSARMORY_BOUGHT_FOR_YOU_FROM_YOUR_UNSPENT	advice text start, champion star
 SI_FURYSARMORY_NEEDS_ABOUT_FREE	list item: tree name, needed points, free points | wraps | champion points
 SI_FURYSARMORY_NOT_ENOUGH_UNSPENT_POINTS_FOR_YOUR	advice text: star names, short list, gold cost | wraps | champion points, armory bases
 SI_FURYSARMORY_NO_VARIATIONS_SAVED_YET	text in the Bases view | wraps | variations
-SI_FURYSARMORY_SLOT_2	list line: base text, slot number, build name | one line, wraps | armory bases
-SI_FURYSARMORY_YOUR_VARIATIONS_USE_OF_THEM_NEED	text in the Bases view: counts, base/bases word | wraps | armory bases
-SI_FURYSARMORY_ADD_TO_YOUR_ARMORY	section heading in Bases report | no limit | armory slots and bases
-SI_FURYSARMORY_ALREADY_IN_YOUR_ARMORY	section heading in Bases report | no limit | armory slots and bases
-SI_FURYSARMORY_CLEAN_NO_SLOT_NEEDED_FREE_CURE	section heading in Bases report | no limit | curse cure and mundus
-SI_FURYSARMORY_FEWEST_SLOTS_POSSIBLE_ONE_PER_CURSE	line in Bases report, <<1>> = number | no limit | armory slots per curse
 SI_FURYSARMORY_SLOT_3	list item: slot number, build name, base text | no limit | armory slots
-SI_FURYSARMORY_NOT_USED_BY_ANY_VARIATION_3	whole sentence: list of slots .. period, in Bases report; <<1>> table.concat(unused, "; ") | no limit | armory slots
 SI_FURYSARMORY_BASE_3	box heading in the guide and checklist label | short, ~15 chars | armory bases
 SI_FURYSARMORY_VARIATIONS_2	drop-down choice in the bank side window | ~25 chars | variations
 SI_FURYSARMORY_SLOT_4	value: slot number and build name | no limit | armory slots
@@ -757,42 +746,7 @@ SI_FURYSARMORY_SKIP_BASE	button in the base row of load checklist | tight, ~90 p
 SI_FURYSARMORY_IS_ON_2	whole sentence: variation name .. , checklist title; <<1>> var.name | ~40 chars | loading builds
 SI_FURYSARMORY_LOADING_3	whole sentence: variation name, checklist title; <<1>> var.name | ~40 chars | loading builds
 SI_FURYSARMORY_LOADING_ARMORY_BUILD_FOR	chat line, <<1>> = armory build, <<2>> = variation | no limit | loading builds
-SI_FURYSARMORY_NO_PIECES	list row status, colored | ~25 chars | where gear pieces are
-SI_FURYSARMORY_C_NOT_FOUND	whole sentence: colored count .. not found; <<1>> A.Theme.HEX.BAD, <<2>> missing | list row, tight | where gear pieces are
-SI_FURYSARMORY_C_IN	whole sentence: color code start, keep; <<1>> color[place], <<2>> count[place], <<3>> place | none | code
-SI_FURYSARMORY_C_ON	whole sentence: count .. on (worn now); <<1>> A.Theme.HEX.GOOD, <<2>> on | list row, tight | where gear pieces are
-SI_FURYSARMORY_PICK_A_ROW_THEN_WEAR_DOUBLE	detail text in the bank side window | wraps | wear gear
-SI_FURYSARMORY_SET_8	whole sentence: set kind name .. set (e.g. body set); <<1>> A.KindName(A.Sets()[id].kind) | detail text | gear sets
-SI_FURYSARMORY_WHAT_THE_LIST_SHOWS_YOUR_GEAR	drop-down tooltip | wraps | bank side window
 SI_FURYSARMORY_YOUR_BASE_NOW_3	whole sentence (when h.first): after a group heading in the list; <<1>> h.text | one line | armory bases
-SI_FURYSARMORY_NO_VARIATIONS_YET_PRESS_FULL_WINDOW	detail text | wraps; Full window is a button name | variations
-SI_FURYSARMORY_NO_GROUPS_YET_PRESS_FULL_WINDOW	detail text | wraps; Full window and Groups are names in the UI | groups of gear sets
-SI_FURYSARMORY_NO_GEAR_SETS_YET_PRESS_FULL	detail text | wraps; Full window and Gear sets are names in the UI | gear sets
-SI_FURYSARMORY_OPEN_YOUR_BANK_OR_A_STORAGE	chat line | no limit | store gear in bank
-SI_FURYSARMORY_NO_PIECE_OF_IS_ON_YOU_OR	whole sentence: No piece of .. set name .. this; <<1>> name | chat | store gear in bank
-SI_FURYSARMORY_PUT_OF_INTO_THIS_BANK	confirm dialog text: this piece / these N pieces, set name | wraps | store gear in bank
-SI_FURYSARMORY_THIS_PIECE	fragment: <<1>> of the store question, one piece | short | store gear in bank
-SI_FURYSARMORY_THESE_PIECES	whole sentence: these .. N .. pieces; <<1>> total | short | store gear in bank
-SI_FURYSARMORY_FROM_YOUR_BAG	dialog text fragment, item list follows | wraps | store gear in bank
-SI_FURYSARMORY_YOU_ARE_WEARING_THIS_ONE_IT_COMES	whole sentence (when #wornNames == 1): dialog fragment: You are wearing .. this one .. off and .. N .. into the bank too, and .. empty; <<1>> text, <<2>> table.concat(wornNames, "\n") | wraps | store gear
-SI_FURYSARMORY_YOU_ARE_WEARING_THESE_THEY_COME_OFF	whole sentence (when not #wornNames == 1): dialog fragment: You are wearing .. this one .. off and .. N .. into the bank too, and .. empty; <<1>> text, <<2>> table.concat(wornNames, "\n") | wraps | store gear
-SI_FURYSARMORY_THE_BANK_WAS_CLOSED_BEFORE_STORE	chat line: stored count, total, item list | no limit | store gear in bank
-SI_FURYSARMORY_THE_BANK_DID_NOT_ANSWER_IN_2	chat line: stored count, total, item list | no limit | store gear in bank
-SI_FURYSARMORY_STORED_OF_STAYED_IN_YOUR_BAG	chat line: stored count, total, item list | no limit | store gear in bank
-SI_FURYSARMORY_STORED_OF	chat line: count, piece/pieces, set name | no limit | store gear in bank
-SI_FURYSARMORY_STORE	dialog title and button in the bank side window, 150 px | ~14 chars, font shrinks | store gear in bank
-SI_FURYSARMORY_STORE_1_PIECE	dialog confirm button | ~20 chars | store gear in bank
-SI_FURYSARMORY_STORE_PIECES	whole sentence: dialog confirm button start: Store .. N .. pieces; <<1>> total | ~20 chars | store gear in bank
-SI_FURYSARMORY_DIDN_T_COME_OFF_IS_YOUR	chat line start, item list follows | no limit | store gear in bank
-SI_FURYSARMORY_WHERE_ITS_PIECES_ARE	row tooltip start, place list follows | wraps | where gear pieces are
-SI_FURYSARMORY_DOUBLE_CLICK_TO	row tooltip fragment: new line, Double-click to .. load/wear .. it | wraps | bank side window
-SI_FURYSARMORY_LOAD_3	verb inside Double-click to .. it | short | variations
-SI_FURYSARMORY_WEAR_2	verb inside Double-click to .. it | short | gear sets
-SI_FURYSARMORY_IT_2	end of Double-click to .. load/wear .. it | short | bank side window
-SI_FURYSARMORY_CLOSE_IT_OPENS_AGAIN_THE_NEXT	tooltip of the window close button | wraps | bank side window
-SI_FURYSARMORY_TYPE_PART_OF_A_NAME_TO	search box tooltip | wraps | bank side window search
-SI_FURYSARMORY_PUTS_THE_PICKED_ROW_ON_RIGHT	button tooltip (Wear) | wraps | wear gear from the bank
-SI_FURYSARMORY_PUTS_THE_PICKED_ROW_S_PIECES	button tooltip (Store) | wraps | store gear in bank
 SI_FURYSARMORY_FULL_WINDOW	button in the bank side window | ~14 chars (guess), font shrinks | open main window
 SI_FURYSARMORY_OPENS_THE_WHOLE_FURY_S_ARMORY	button tooltip (Full window) | wraps | open main window
 SI_FURYSARMORY_S_2	countdown number in a small wait window, <<1>> seconds | very tight, ~5 chars | wait between changes
@@ -854,9 +808,7 @@ SI_FURYSARMORY_AFTER_THE_NEW_GEAR_IS_ON	LAM checkbox tooltip | wraps | gear stor
 SI_FURYSARMORY_KEEP_GEAR_OTHER_VARIATIONS_OF_THIS	LAM checkbox label | ~45 chars, wraps (2 lines ok) | gear storage in bank
 SI_FURYSARMORY_ON_A_PIECE_ANOTHER_VARIATION_OF	LAM checkbox tooltip | wraps | gear storage in bank
 SI_FURYSARMORY_SIDE_WINDOW_AT_THE_BANK	LAM checkbox label | ~45 chars | bank side window
-SI_FURYSARMORY_A_SMALL_FURY_S_ARMORY_TOOLSET	LAM checkbox tooltip | wraps | bank side window
 SI_FURYSARMORY_SIDE_WINDOW_AT_THE_INVENTORY	settings checkbox label, also a line in a summary list | ~45 chars, wraps | inventory side window
-SI_FURYSARMORY_THE_SAME_SMALL_WINDOW_OPENS_NEXT	LAM checkbox tooltip | wraps | inventory side window
 SI_FURYSARMORY_DUPLICATE_SETS_KEEP_AS_MANY_COPIES	LAM description | wraps, no limit | duplicate gear in bank
 SI_FURYSARMORY_SAVE_NEW_AND_UPDATE_ALSO_KEEP	LAM description | wraps, no limit | appearance (outfit, collectibles) per variation
 SI_FURYSARMORY_SAVE_AND_PUT_BACK_MY_LOOK	settings checkbox label | ~45 chars, wraps | appearance (look)

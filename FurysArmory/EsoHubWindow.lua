@@ -68,7 +68,7 @@ local function Lines(b)
     -- bars
     for _, cat in ipairs({ HOTBAR_CATEGORY_PRIMARY, HOTBAR_CATEGORY_BACKUP }) do
         local names = b.barNames[cat] or {}
-        local status, color, tip = zo_strformat(GetString(SI_FURYSARMORY_OF_3), #names, A.LAST_SLOT - A.FIRST_SLOT + 1), T().GOOD, nil
+        local status, color = zo_strformat(GetString(SI_FURYSARMORY_OF_3), #names, A.LAST_SLOT - A.FIRST_SLOT + 1), T().GOOD
         Add(A.BAR_NAMES[cat], #names > 0 and table.concat(names, ", ") or GetString(SI_FURYSARMORY_EMPTY_3), status, color,
             table.concat(names, "\n"))
     end

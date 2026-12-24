@@ -509,34 +509,7 @@ function A.Capture()
     return s
 end
 
--- Comparing
-function A.SkillsKey(s)
-    local parts = {}
-    for _, e in ipairs(A.Skills(s)) do parts[#parts + 1] = e.l .. ":" .. e.i .. ":" .. tostring(e.k or 0) end
-    table.sort(parts)
-    return table.concat(parts, ",")
-end
-
-function A.BarsKey(s)
-    local parts = {}
-    for _, cat in ipairs(A.BARS) do
-        for _, e in ipairs((s.bars or {})[cat] or {}) do
-            if not e.keep then
-                parts[#parts + 1] = cat .. ":" .. e.s .. ":" .. (e.l and (e.l .. "." .. e.i) or "-")
-            end
-        end
-    end
-    return table.concat(parts, ",")
-end
-
 function A.AttrKey(s) return table.concat(s.attr or {}, ",") end
-
-function A.GearKey(s)
-    local parts = {}
-    for _, g in ipairs(s.gear or {}) do parts[#parts + 1] = g.e .. ":" .. g.u end
-    table.sort(parts)
-    return table.concat(parts, ",")
-end
 
 -- Has every star the variation spent points on at least that many now? (Points you have on
 -- top don't count against it: removing points costs gold, so a load never does.)

@@ -1403,8 +1403,6 @@ function A.HideSetup(done)
     if back then A.ShowWalkthrough(done == true and back + 1 or back) end
 end
 
-function A.SetupShowing() return built and not win:IsHidden() end
-
 -- Per character, not once per PC. The first time the window opens on a character with no variations
 -- yet, Start here opens. The next time (or the first time, on a character that has variations), the
 -- bases guide is offered once.

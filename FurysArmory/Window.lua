@@ -46,10 +46,6 @@ end
 -- A favorite keeps var.fav = true on the variation itself (a shared build's star shows on every
 -- character). Gold, so it can't be mixed up with the violet marks.
 local FAV = ZO_ColorDef:New("F2C94C")
-function A.IsFav(id)
-    local var = A.Var(id)
-    return var ~= nil and var.fav == true
-end
 
 function A.SetFav(id, on)
     local var = A.Var(id)
@@ -842,9 +838,6 @@ local BUTTONS = {
         fn = function(self) A.HubMenu(buttons.Hub, A.Var(picked) or A.Var(A.Char().current)) end,
       tip = GetString(SI_FURYSARMORY_IMPORT_A_BUILD_FROM_ESO_HUB) },
 }
-
--- the variation picked in the list (or nil)
-function A.PickedVar() return A.Var(picked) end
 
 -- Building the window
 local function MakeHeads()
