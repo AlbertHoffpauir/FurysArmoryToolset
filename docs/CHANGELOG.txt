@@ -1,3 +1,6 @@
+2026.12.23.05
+- Behind the scenes: two set-name lines written the plain way ESOUI's code checker asks for. Nothing you see changes.
+
 2026.12.23.04
 - Transmute window: a piece that another saved variation, shared build or gear set uses with the trait it has now is no longer picked for a trait change by the window itself, and its row says so. You can still choose it by hand.
 

@@ -329,7 +329,7 @@ function A.PieceInfo(link)
     if hasSet then
         -- 2026.12.23.02: the plain set's own name by set id, so both kinds are one set in every
         -- game language (taking the English word "Perfected" off only worked on an English client)
-        local plain = setId and GetItemSetUnperfectedSetId(setId) or 0
+        local plain = GetItemSetUnperfectedSetId(setId)
         if plain ~= 0 then setName = GetItemSetName(plain) end
         info.set = (Clean(setName):gsub("^Perfected ", ""))
         info.max = maxEquipped

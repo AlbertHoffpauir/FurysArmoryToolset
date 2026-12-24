@@ -278,7 +278,7 @@ local function SetCounts(gear)
         local hasSet, setName, _, _, maxEquipped, setId = GetItemLinkSetInfo(g.link)
         if hasSet then
             -- 2026.12.23.02: Perfected and plain pieces count as one set, as the game counts them
-            local plain = setId and GetItemSetUnperfectedSetId(setId) or 0
+            local plain = GetItemSetUnperfectedSetId(setId)
             if plain ~= 0 then setName = GetItemSetName(plain) end
             local name = Clean(setName)
             local e = sets[name]
