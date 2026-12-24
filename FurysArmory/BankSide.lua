@@ -55,12 +55,26 @@ local function MoveSwitches()
     if o.bagSide == nil and sv.sideBag == true then o.bagSide = true end
 end
 
+-- Once: the place, size and list pick of the side window, kept by this addon before the window moved
+-- to LibFury. What you set in the new window since then wins.
+local function MovePlace()
+    local sv = A.SV()
+    if sv.sidePlaceMoved then return end
+    sv.sidePlaceMoved = true
+    local o = G.Opts()
+    o.spot = o.spot or sv.sideSpot
+    o.bagSpot = o.bagSpot or sv.sideBagSpot
+    o.size = o.size or sv.sideSize
+    o.show = o.show or sv.sideShow
+end
+
 local function AddHost()
     if added then return end
     added = true
     G.Store(A.SV())   -- the sets and groups kept here before move to LibFury once; this copy stays
     G.SeedChests(A.Storage().chests)
     MoveSwitches()
+    MovePlace()
     G:AddHost({
         name = "Fury's Armory Toolset",
         T = A.Theme,

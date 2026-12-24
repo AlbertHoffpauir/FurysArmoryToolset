@@ -1,3 +1,6 @@
+2026.12.24.02
+- The small side window at the bank and the inventory: the last update forgot where you had put it, its size and what its list was set to show (Variations, for example). They come back, unless you have set them again since.
+
 2026.12.23.05
 - Behind the scenes: two set-name lines written the plain way ESOUI's code checker asks for. Nothing you see changes.
 
