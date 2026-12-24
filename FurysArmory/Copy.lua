@@ -4,14 +4,14 @@
 local A = FurysArmory
 local built
 local win, edit, rawText
--- 2026.12.21.17 (Albert: "The dots are still there in a copy/paste"): a list with tabs shows
--- " · " between its columns (the box draws a tab as nothing), and the text with only the tabs
--- sits in a second, unseen box. Select all selects that one for Ctrl+C. (Same as Guild Toolset.)
+-- A list with tabs shows " · " between its columns (the box draws a tab as nothing), and the text with
+-- only the tabs sits in a second, unseen box. Select all selects that one for Ctrl+C. (Same as Guild
+-- Toolset.)
 local copyBox, copyText
 local SEP_SHOWN = " · "
 local shownBackup, page = nil, 0   -- page 0 = all builds, then one build per page
--- 2026.12.21.04 (Albert: "missing gear list button doesn't do anything when clicked"): opened from
--- the load checklist, this window sits above it (the checklist sits above every Fury window)
+-- Opened from the load checklist, this window sits above it (the checklist sits above every Fury
+-- window)
 local above = false
 local function Raise(self)
     if not above then return end
@@ -21,9 +21,9 @@ end
 
 local function Clean(text) return zo_strformat("<<1>>", text or "") end
 
--- One build as lines of "Part:<tab>Value". The tab makes it paste into two spreadsheet columns;
--- the colon is the separator you see on screen, where the box draws a tab as nothing
--- (2026.12.14.08: "BuildPartValue" ran together in the window).
+-- One build as lines of "Part:<tab>Value". The tab makes it paste into two spreadsheet columns; the
+-- colon is the separator you see on screen, where the box draws a tab as nothing ("BuildPartValue" ran
+-- together in the window).
 function A.BackupTable(backup, only)
     local rows = {}
     local function Add(part, value) rows[#rows + 1] = part .. ":\t" .. value end
@@ -63,11 +63,11 @@ local function Build()
     edit:SetAnchor(TOPLEFT, box, TOPLEFT, 8, 6)
     edit:SetAnchor(BOTTOMRIGHT, box, BOTTOMRIGHT, -8, -6)
     edit:SetFont(T.FONT_SMALL)
-    -- 2026.12.14.06: the box held only about 3,000 characters (the copy stopped in build 2)
+    -- The box held only about 3,000 characters (the copy stopped in build 2)
     edit:SetMaxInputChars(60000)
-    -- 2026.12.14.05: no "read only" handler any more. It put the text back on every change, but the
-    -- box never reads back exactly what was put in, so it called itself until the game stopped it
-    -- (C stack overflow on Ctrl+A). Typing in the box changes nothing saved; Show it again to reset.
+    -- No "read only" handler any more. It put the text back on every change, but the box never reads
+    -- back exactly what was put in, so it called itself until the game stopped it (C stack overflow on
+    -- Ctrl+A). Typing in the box changes nothing saved; Show it again to reset.
     copyBox = WINDOW_MANAGER:CreateControl("FurysArmoryCopyTabs", win, CT_EDITBOX)
     copyBox:SetFont(T.FONT_SMALL)
     copyBox:SetDimensions(1, 1)
@@ -93,7 +93,7 @@ local function Build()
     local close = T.Button("FurysArmoryCopyDone", win, GetString(SI_FURYSARMORY_CLOSE), function() A.HideCopy() end, GetString(SI_FURYSARMORY_CLOSES_THIS_WINDOW))
     close:SetAnchor(LEFT, select, RIGHT, 8, 0)
     edit:SetHandler("OnEscape", function() A.HideCopy() end)
-    -- one build per page, with left and right arrows (2026.12.14.07, Albert)
+    -- one build per page, with left and right arrows
     local function Arrow(name, side, step, tip)
         local b = WINDOW_MANAGER:CreateControl(name, win, CT_BUTTON)
         b:SetDimensions(40, 40)
@@ -171,8 +171,8 @@ function A.CopyPage(step)
     edit:SetCursorPosition(0)
 end
 
--- Any text in the copy window, one page, no arrows (2026.12.15.04: Bases).
--- onTop: above the load checklist (opened from it)
+-- Any text in the copy window, one page, no arrows (Bases). onTop: above the load checklist (opened
+-- from it)
 function A.ShowCopyText(title, hint, text, onTop)
     Build()
     above = onTop == true

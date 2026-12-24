@@ -1,11 +1,7 @@
--- Fury's Armory Toolset: the set list window (2026.12.15.41 group editor, made over 2026.12.18.18).
+-- Fury's Armory Toolset: the set list window (group editor, made over).
 --   One window for a group's gear sets and for a variation's: Set 1, Set 2... in order. Add set
 --   lists every gear set A to Z with a search box. A set that needs a slot an earlier set has, or
 --   a second mythic, is greyed out with the reason; picking it anyway warns and adds nothing.
---   New set opens the set editor with the slots the list already uses greyed out, and adds the set
---   when you save it. From what I wear (Albert: "make the sets from the gear they are wearing ...
---   and assign it to the build") finds the sets you have on, makes the missing ones and lists them.
---   A group also has a name and tags. A variation's sets go on over its saved gear when it loads.
 local A = FurysArmory
 
 local ROW_H, MAX_ROWS, MAX_MENU = 32, 10, 30
@@ -67,8 +63,7 @@ local function Draw()
             or GetString(SI_FURYSARMORY_WEAR_PUTS_EVERY_SET_ON_IN))
     end
     win:SetHeight(y + 40 + zo_max(40, note:GetTextHeight()) + 62)
-    -- 2026.12.15.49 (Albert: "fill in the name with abbr of the sets in the group ... let the user
-    -- change it still"): a new group's name follows its sets until you type one of your own
+    -- A new group's name follows its sets until you type one of your own
     if grp and not st.id then
         local now = nameBox.edit:GetText()
         if now == "" or now == st.auto then
@@ -313,9 +308,8 @@ local function MakeSteps()
     return list
 end
 
--- 2026.12.19.32 (Albert, profiler B1): the window used to be built on the first click (~150 ms).
--- Opening the Gear sets page now builds it in the background, one piece per frame; a click
--- before that is done builds the rest at once.
+-- The window used to be built on the first click (~150 ms). Opening the Gear sets page now builds it
+-- in the background, one piece per frame; a click before that is done builds the rest at once.
 local steps, nextStep, prebuilding = nil, 1, false
 local function Build()
     if built then return end
@@ -351,7 +345,7 @@ end
 
 -- id = the group to change, or nil for a new one.
 function A.ShowGroupEdit(id)
-    -- 2026.12.22.03: a carry only group (its sets may share slots) has LibFury's simple editor
+    -- A carry only group (its sets may share slots) has LibFury's simple editor
     if id and A.Groups()[id] and A.Groups()[id].carry then LibFury.Gear.Edit("groups", id) return end
     Build()
     A.HideSetEdit()
@@ -370,7 +364,7 @@ function A.ShowGroupEdit(id)
     Open()
 end
 
--- A variation's gear sets (2026.12.18.18).
+-- A variation's gear sets.
 function A.ShowVarSets(id)
     local var = A.Var(id)
     if not var then return end

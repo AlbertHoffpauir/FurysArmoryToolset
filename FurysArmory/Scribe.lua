@@ -1,11 +1,4 @@
--- Fury's Armory Toolset: scribing at an altar (2026.12.19.14).
---   Albert: "if the build calls for a different scribe skill than you have, give them the option
---   ... ensure a warning pop-up gets their click to confirm before making the new scribed skill".
---   Modeled on Caro's Skill Point Saver (Irniben): the game only scribes while you stand at a
---   scribing altar, so when you open one, the variation you loaded last is checked. Its scribed
---   skills on the bars whose scripts differ from yours are offered in one confirm pop-up with
---   the ink cost; nothing is scribed without that click. They are scribed one at a time, each
---   after the game says the last one is done; the first failure stops it with the game's reason.
+-- Fury's Armory Toolset: scribing at an altar.
 local A = FurysArmory
 
 local function T() return A.Theme end
@@ -74,7 +67,7 @@ local function Next()
         Stop()
         A.Msg(GetString(SI_FURYSARMORY_SCRIBE_ALL_DONE))
         A.RefreshPicked()
-        A.RefreshChecklist(true)   -- 2026.12.19.26: the Scribing step ticks
+        A.RefreshChecklist(true)   -- the Scribing step ticks
         return
     end
     A.Msg(zo_strformat(GetString(SI_FURYSARMORY_SCRIBE_GO), e.name, A.ScriptText(e.scripts)))
@@ -94,8 +87,8 @@ local function Start(list)
     Next()
 end
 
--- At a scribing altar: offer to scribe what the variation you loaded last needs.
--- (2026.12.19.26: also called by the load checklist when you are at the altar already.)
+-- At a scribing altar: offer to scribe what the variation you loaded last needs. (also called by the
+-- load checklist when you are at the altar already.)
 function A.ScribeOffer()
     if queue or not IsScribingEnabled() then return end
     local var = A.Var(A.Char().current)

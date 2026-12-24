@@ -1,10 +1,8 @@
--- Fury's Armory Toolset: bases (2026.12.14.11, Albert; champion stars 2026.12.15.02).
+-- Fury's Armory Toolset: bases.
 --   A base is a curse and mundus pair. Clean needs no armory slot (the Crown Store cure is free and
 --   any mundus stone sets the mundus), so only Vampire and Werewolf bases take a slot.
 --   - A.ArmoryBases(): what your armory slots hold now, read fresh each time.
 --   - A.BaseHint(snap): where to get a variation's base.
---   - A.BasesText(): the fewest bases that cover every saved variation, and which ones your
---     armory already has.
 local A = FurysArmory
 
 local function Clean(text) return zo_strformat("<<1>>", text or "") end
@@ -29,8 +27,8 @@ local function FindInArmory(snap, armory)
     end
 end
 
--- 2026.12.21.19 (Albert: "the addon knows what the bases are and what isn't a base"): the armory
--- slots the Bases list shows for your variations' bases. Every other slot is room for a new base.
+-- The armory slots the Bases list shows for your variations' bases. Every other slot is room for a new
+-- base.
 function A.ProtectedSlots()
     local armory, out = A.ArmoryBases(), {}
     for _, var in pairs(A.Char().vars) do
@@ -40,8 +38,8 @@ function A.ProtectedSlots()
     return out
 end
 
--- 2026.12.15.05 (Albert): any base, Clean too, loads from the armory when a slot holds it. The
--- Crown Store cure and mundus stones are only for when there aren't enough armory slots.
+-- Any base, Clean too, loads from the armory when a slot holds it. The Crown Store cure and mundus
+-- stones are only for when there aren't enough armory slots.
 function A.BaseHint(snap)
     local base = FindInArmory(snap, A.ArmoryBases())
     if base then return zo_strformat(GetString(SI_FURYSARMORY_LOAD_ARMORY_BUILD_SLOT_FOR_IT), base.name, base.slot) end
@@ -59,11 +57,7 @@ function A.BaseShort(snap, armory)
     return GetString(SI_FURYSARMORY_NOT_IN_YOUR_ARMORY_YET_SEE)
 end
 
-------------------------------------------------------------------------------
--- Champion stars per base (2026.12.15.02, Albert: the armory keeps your champion points, so a
--- base can hold the stars its variations slot. Never a block: players with few points are told
--- what it costs and how to avoid the cost.)
-------------------------------------------------------------------------------
+-- Champion stars per base
 local starTree   -- star id -> its tree (discipline id), made once
 local treeOrder = {}   -- tree -> its place in the game's own order
 
@@ -83,8 +77,8 @@ function A.StarTree(id)
     return starTree[id]
 end
 
--- The stars grouped by tree, trees in the game's order, stars A to Z (2026.12.15.06, Albert).
--- Returns { { name = "Warfare", stars = "A, B", fits = true }, ... }
+-- The stars grouped by tree, trees in the game's order, stars A to Z. Returns { { name = "Warfare",
+-- stars = "A, B", fits = true }, ... }
 function A.StarsByTree(need)
     local byTree, trees = {}, {}
     for _, st in ipairs(need.stars) do
@@ -153,16 +147,15 @@ function A.StarNames(need)
     return table.concat(names, ", ")
 end
 
--- Every base saved with no champion points spent (2026.12.15.28, Albert: "we are all about pushing
--- all the bases to have no champion points spent so we can assign them as needed without cost").
--- Loading it at the armory gives every point back unspent (free), and a load spends them on what
--- the variation needs (free). Only removing points costs gold.
+-- Every base saved with no champion points spent. Loading it at the armory gives every point back
+-- unspent (free), and a load spends them on what the variation needs (free). Only removing points
+-- costs gold.
 function A.ZeroBaseAdvice()
     return zo_strformat(GetString(SI_FURYSARMORY_SAVE_EVERY_BASE_AT_THE_ARMORY),
         LibFury.Num(GetChampionRespecCost()))
 end
 
--- Champion points spent in an armory build, all trees (2026.12.15.28).
+-- Champion points spent in an armory build, all trees.
 function A.ArmoryCpSpent(slot)
     local total = 0
     for d = 1, GetNumChampionDisciplines() do
@@ -171,8 +164,7 @@ function A.ArmoryCpSpent(slot)
     return total
 end
 
--- 2026.12.17.15 (Albert: "make the base check also check to insure nothing but curse and mundus
--- are there"): what else an armory build holds, as short phrases ({} when only curse + mundus).
+-- What else an armory build holds, as short phrases ({} when only curse + mundus).
 function A.ArmoryExtras(slot)
     local out = {}
     local skills = GetArmoryBuildSkillsTotalSpentPoints(slot)
@@ -198,8 +190,8 @@ function A.ArmoryExtrasText(slot)
         slot.name, table.concat(extras, ", "))
 end
 
--- 2026.12.17.16 (Albert: "have it check the skill point ... first"): what a saved skill costs,
--- the way the game counts it (auto granted ranks free, morph one more, class mastery apart).
+-- What a saved skill costs, the way the game counts it (auto granted ranks free, morph one more, class
+-- mastery apart).
 local function EntryCost(e)
     local skill = A.SkillData(e.l, e.i)
     if not skill or skill:IsCraftedAbility() then return 0 end
@@ -227,10 +219,9 @@ function A.SkillFit(target)
     return { total = total, need = need, short = zo_max(0, need - total) }
 end
 
--- 2026.12.16.16 (Albert, AP2-AP5): every star the variation spent points on, tree by tree,
--- against what you have unspent. stuck = points on stars the variation doesn't use (or more than
--- it uses); an armory load of a base saved with no points spent gives them back for free.
--- Returns { trees = { { name, need, free, stuck, full, total, reset } }, short, reset }.
+-- Every star the variation spent points on, tree by tree, against what you have unspent. stuck =
+-- points on stars the variation doesn't use (or more than it uses); an armory load of a base saved
+-- with no points spent gives them back for free.
 function A.CpCheck(target)
     local out = { trees = {}, short = false, reset = false }
     if not IsChampionSystemUnlocked() then return out end
@@ -284,9 +275,8 @@ function A.ArmorySlotFor(snap)
     end
 end
 
--- 2026.12.18.13 (Albert: "always prefer the mundus if both bases are cursed and the build needs a
--- clean build"): for a Clean base with no Clean slot, the armory slot with the same mundus. Loading
--- it sets the mundus; the free Crown Store cure then takes the curse off.
+-- For a Clean base with no Clean slot, the armory slot with the same mundus. Loading it sets the
+-- mundus; the free Crown Store cure then takes the curse off.
 function A.ArmoryMundusSlotFor(snap)
     if snap.curse ~= CURSE_TYPE_NONE or #(snap.mundus or {}) == 0 then return nil end
     for _, b in ipairs(A.ArmoryBases()) do
@@ -329,7 +319,7 @@ function A.BasesText()
         local n = needed[key]
         table.sort(n.names)
         local line = key .. "  (" .. table.concat(n.names, ", ") .. ")"
-        -- stars its variations slot that you haven't bought (2026.12.15.02)
+        -- stars its variations slot that you haven't bought
         local snaps = {}
         for _, var in pairs(A.Char().vars) do
             if A.BaseText(var.snap) == key then snaps[#snaps + 1] = var.snap end
@@ -389,8 +379,7 @@ function A.BasesText()
     return table.concat(lines, "\n")
 end
 
--- Bases as copy text (2026.12.15.04, Albert: "make bases a copy/paste window like the back up
--- armory list"): one block per base, lines "Part:<tab>Value", a blank line between bases.
+-- Bases as copy text: one block per base, lines "Part:<tab>Value", a blank line between bases.
 function A.BasesCopyText()
     local armory = A.ArmoryBases()
     local needed, order = {}, {}
@@ -405,8 +394,7 @@ function A.BasesCopyText()
     end
     if #order == 0 then return GetString(SI_FURYSARMORY_NO_VARIATIONS_SAVED_YET) end
     table.sort(order)
-    -- which bases get a slot (2026.12.15.05, Albert: spare slots go to Clean too, the store cure
-    -- only when slots run out): the ones already in your armory, then Vampire and Werewolf, then Clean
+    -- which bases get a slot: the ones already in your armory, then Vampire and Werewolf, then Clean
     local total = GetNumUnlockedArmoryBuilds()
     local where, free = {}, total
     for _, key in ipairs(order) do
@@ -442,7 +430,7 @@ function A.BasesCopyText()
         else
             Add(GetString(SI_ARMORY_TITLE), GetString(SI_FURYSARMORY_NO_SLOT_LEFT_FOR_IT))
         end
-        -- 2026.12.15.28: bases hold no champion points; each variation's stars are bought on load
+        -- Bases hold no champion points; each variation's stars are bought on load
         if type(w) == "table" then
             local spent = A.ArmoryCpSpent(w.slot)
             if spent > 0 then

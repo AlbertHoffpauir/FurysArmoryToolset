@@ -1,12 +1,7 @@
--- Fury's Armory Toolset: builds shared with every character on this PC (2026.12.16.02, Albert's go on
--- the shared builds mockup, SB1-SB11).
+-- Fury's Armory Toolset: builds shared with every character on this PC.
 --   One build, no copies: sv.shared.vars holds them, outside any character, so every character on
 --   every account on this PC sees the same build. Their ids are text ("s3") so they never mix
 --   with a character's own variation ids (numbers). A.Var(id) finds either kind.
---   A shared build goes on whatever base you are on (snap.anyBase) and finds its gear by
---   description (snap.hubGear, the same as an ESO-Hub import), so each character uses its own
---   copies. Save new with a shared build picked makes a variation of it (var.parent), listed
---   under it: its own build from then on.
 local A = FurysArmory
 
 local function T() return A.Theme end
@@ -58,7 +53,7 @@ function A.ToShared(snap)
     snap.gear = {}
     if not snap.hubMundus and #(snap.mundus or {}) > 0 then snap.hubMundus = snap.mundus end
     snap.anyBase = true
-    snap.cpFill = true   -- 2026.12.16.05: another character may have fewer points: fill in order
+    snap.cpFill = true   -- another character may have fewer points: fill in order
     if snap.look then snap.look.outfit = nil end
     return snap
 end
@@ -92,8 +87,8 @@ function A.ShareVar(id, done)
         GetString(SI_FURYSARMORY_SHARE), function()
             local n = NewSharedId()
             A.Shared().vars[n] = { name = var.name, snap = A.ToShared(var.snap), at = os.time(), class = GetUnitClassId("player"),
-                                   who = GetUnitName("player"), from = GetCurrentCharacterId(),   -- 2026.12.19.01: Unshare sends it back here
-                                   fav = var.fav, bag = var.keep == "bag" or nil, sets = var.sets }   -- 2026.12.18.18: its gear sets come along
+                                   who = GetUnitName("player"), from = GetCurrentCharacterId(),   -- Unshare sends it back here
+                                   fav = var.fav, bag = var.keep == "bag" or nil, sets = var.sets }   -- its gear sets come along
             c.vars[id] = nil
             if c.current == id then c.current = "s" .. n end
             A.Msg(zo_strformat(GetString(SI_FURYSARMORY_IS_SHARED_WITH_ALL_YOUR_CHARACTERS_NOW), tostring(var.name)))
@@ -101,13 +96,8 @@ function A.ShareVar(id, done)
         end)
 end
 
--- 2026.12.16.09 (Albert: "how do I stop sharing a build?"): Unshare moves a shared build into one
--- character's own list. It still loads on any base with gear found by description.
--- Variations saved under it stay shared and move up a level, as with Delete.
--- 2026.12.19.01 (Albert lost two Arcanist builds: unshared on his Nightblade, they landed there and
--- looked like clutter): it goes back to the character that shared or made it (var.from; older
--- builds: the character named in var.who), and the pop-up names that character. Only when that
--- character can't be found does it go to the one you are on.
+-- Unshare moves a shared build into one character's own list. It still loads on any base with gear
+-- found by description. Variations saved under it stay shared and move up a level, as with Delete.
 local function HomeOf(var)
     local chars = A.SV().chars or {}
     if var.from and chars[var.from] then return var.from end
@@ -231,9 +221,6 @@ function A.SharedDelete(id, done)
 end
 
 -- SB5: before a shared build made on another class loads, what will and won't come along.
--- 2026.12.16.08: a build (shared or from ESO-Hub) with more lines of other classes than the game
--- allows opens the pick class lines pop-up instead (Lines.lua); the summary counts the lines that
--- really load (A.LineWant), and lines you can switch to count as usable (AH8).
 function A.SharedCheck(id, go)
     local var = A.Var(id)
     if not var then return end
@@ -251,15 +238,9 @@ function A.SharedCheck(id, go)
         GetString(SI_FURYSARMORY_LOAD), go)
 end
 
-------------------------------------------------------------------------------
--- 2026.12.17.22 (Albert: handle Account Sync's character builds "the same way we are doing QoL"):
--- the first time Fury's Armory Toolset is on with Account Sync's saved builds found, each one is brought
--- over as a shared build, once. Account Sync's copy is only read. Its builds section steps aside
--- while Fury's Armory Toolset is on. Account Sync kept only the bars, the champion bar, the quickslots and
--- the gear, so the imported builds are partial (like a build made from an armory slot: loading one
--- buys and slots the bar skills and leaves your other skills alone), go on any base, and keep the
--- attributes you have (snap.noAttr).
-------------------------------------------------------------------------------
+-- The first time Fury's Armory Toolset is on with Account Sync's saved builds found, each one is
+-- brought over as a shared build, once. Account Sync's copy is only read. Its builds section steps
+-- aside while Fury's Armory Toolset is on.
 local AS_TAG = GetString(SI_FURYSARMORY_ACCOUNT_SYNC)
 
 -- Account Sync's saved builds: { [name] = build }, or nil when it isn't on at this login or has none.

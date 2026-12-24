@@ -1,13 +1,4 @@
--- Fury's Armory Toolset: class skill lines for a build from another class (2026.12.16.08, Albert's go on
--- the pick class lines mockup, AH1-AH8 and AI1-AI3).
---   The game's subclassing rules (its own Skills window says so): a character keeps at least one
---   line of its own class, and carries at most one line from each other class. So a build with
---   three lines from other classes brings two of them, and a pure build of another class brings
---   one. Before such a build loads, a pop-up warns and lets you pick which lines come along; your
---   own class lines fill the other slots. Class mastery only works with all three of your own
---   class lines, so it is lost whenever a line of another class is on.
---   Only builds from ESO-Hub or shared from another character get here (snap.hub or
---   snap.anyBase): your own variations hold lines that already fit your character.
+-- Fury's Armory Toolset: class skill lines for a build from another class.
 local A = FurysArmory
 
 local function T() return A.Theme end
@@ -53,10 +44,8 @@ local function OwnLines()
     return list
 end
 
--- What the build asks of your class lines:
---   foreign = lines of other classes (mastery included, never pickable), own = your class's lines,
---   each { id, name, class, bars, skills, ok, mastery }; allowed = how many of the foreign lines
---   can come along; need = true when you have to pick.
+-- What the build asks of your class lines: foreign and own lines, how many foreign ones can come
+-- along, and whether you have to pick.
 function A.LineFacts(snap)
     local my = GetUnitClassId("player")
     local bars, skills, onBar = {}, {}, {}
@@ -219,17 +208,14 @@ function A.LineReport(snap, want)
     end
     if snap.hubMundus then
         local same = A.MundusText(snap.hubMundus) == A.MundusText(A.LiveMundus())
-        -- 2026.12.21.03: an import's base holds the build's mundus: visit it (shared builds keep
-        -- yours, as before)
+        -- An import's base holds the build's mundus: visit it (shared builds keep yours, as before)
         local visit = (not snap.anyBase and A.MundusText(snap.mundus) == A.MundusText(snap.hubMundus)) and SI_FURYSARMORY_HUB_MUNDUS_VISIT or SI_FURYSARMORY_MUNDUS_YOURS_STAYS_AS_IT_IS_VISIT
         out[#out + 1] = ((same) and zo_strformat(GetString(SI_FURYSARMORY_MUNDUS_YOU_HAVE_IT), tostring(A.MundusText(snap.hubMundus))) or zo_strformat(GetString(visit), tostring(A.MundusText(snap.hubMundus))))
     end
     return out
 end
 
-------------------------------------------------------------------------------
 -- The pop-up (AH1-AH7, AI1-AI3)
-------------------------------------------------------------------------------
 local built, win, warning, foreignHead, foreignCount, ownHead, ownCount, summary, tipText, loadBtn
 local foreignRows, ownRows = {}, {}
 local st                 -- { id, var, facts, picks, go }

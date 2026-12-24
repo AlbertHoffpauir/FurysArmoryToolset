@@ -1,12 +1,7 @@
--- Fury's Armory Toolset: the gear set editor (2026.12.15.36, made over 2026.12.18.18).
+-- Fury's Armory Toolset: the gear set editor (made over).
 --   Step 1, the slots: Armor, Jewelry and Monster tick their slots for you; Custom starts with
---   none. Tick or untick any of the 14 slots (Albert: "some set bonuses go up to 14").
+--   none. Tick or untick any of the 14 slots.
 --   Step 2, the pieces: each ticked slot's button opens a list of the pieces you own that fit it.
---   Auto-fill (Albert: "if I pick Turning tide chest, auto fill the other slots with the other
---   turning tide pieces then let me change them if I want"): picking a piece fills the ticked
---   slots you have not picked yourself with pieces of the same set you own.
---   A set holds one mythic at most (the game allows one).
---   Sets are one list for all your characters: a set made here shows on every character.
 local A = FurysArmory
 
 local ROW_H, ROWS_Y, MAX_MENU = 32, 196, 30
@@ -39,12 +34,8 @@ local function Ticked()
     return out
 end
 
-------------------------------------------------------------------------------
 -- Drawing
-------------------------------------------------------------------------------
--- A name for the set: the game set most of the pieces belong to. An Armor set or a set of one
--- mythic gets just that name; any other adds its type ("Pearlescent Ward jewelry"), since one game
--- set often makes several gear sets. A name already taken gets a number.
+-- A name for the set: the game set most of the pieces belong to.
 local function SuggestName(gear)
     local count, best, bestCount = {}, nil, 0
     for _, g in ipairs(gear) do
@@ -70,9 +61,8 @@ local function SuggestName(gear)
     return try
 end
 
--- 2026.12.15.49 (Albert: "auto fill in the name of the set with the set picked ... let the user
--- change it still"): a new set's name fills in from its pieces and follows them while you pick.
--- Once you type a name of your own it is left alone. st.auto = the name that was filled in.
+-- A new set's name fills in from its pieces and follows them while you pick. Once you type a name of
+-- your own it is left alone. st.auto = the name that was filled in.
 local function AutoName()
     if st.id then return end
     local now = nameBox.edit:GetText()
@@ -126,9 +116,7 @@ local function Draw()
     AutoName()
 end
 
-------------------------------------------------------------------------------
 -- Picking
-------------------------------------------------------------------------------
 -- Fills the ticked slots you did not pick yourself with pieces of this set.
 local function AutoFill(set, from)
     local used = {}
@@ -233,9 +221,8 @@ local function Toggle(e)
     Draw()
 end
 
--- 2026.12.15.54 (Albert: "it should pick the slot based on the name I search for"): while no slot
--- is ticked or no piece is picked yet, Find a piece ticks the slots for what it finds: a mythic
--- its own slot (a ring: Ring 1), anything else the preset that holds most of the slots it fits.
+-- While no slot is ticked or no piece is picked yet, Find a piece ticks the slots for what it finds: a
+-- mythic its own slot (a ring: Ring 1), anything else the preset that holds most of the slots it fits.
 function A.SetEditFound()
     if not st then return end
     local filter = filterBox:GetSearch()
@@ -274,9 +261,7 @@ local function FillFromWorn()
     Draw()
 end
 
-------------------------------------------------------------------------------
 -- Saving
-------------------------------------------------------------------------------
 local function Save()
     local slots, gear = Ticked(), {}
     for _, e in ipairs(slots) do
@@ -306,9 +291,7 @@ local function Save()
     if onSaved then onSaved(id) end
 end
 
-------------------------------------------------------------------------------
 -- Building the editor
-------------------------------------------------------------------------------
 local function Caption(name, text, y)
     local label = WINDOW_MANAGER:CreateControl(name, win, CT_LABEL)
     label:SetFont(T().FONT_BODY)
@@ -437,9 +420,8 @@ local function MakeSteps()
     return list
 end
 
--- 2026.12.19.32 (Albert, profiler B1): the window used to be built on the first click (~260 ms).
--- Opening the Gear sets page now builds it in the background, one piece per frame; a click
--- before that is done builds the rest at once.
+-- The window used to be built on the first click (~260 ms). Opening the Gear sets page now builds it
+-- in the background, one piece per frame; a click before that is done builds the rest at once.
 local steps, nextStep, prebuilding = nil, 1, false
 local function Build()
     if built then return end
@@ -470,7 +452,7 @@ end
 -- with. onSaved(id) (optional): runs after a save, for the set list that opened the editor.
 -- taken (optional): { [slot] = "Set 1: name" }, slots that list already uses (greyed out).
 function A.ShowSetEdit(id, ticks, onSaved, taken)
-    -- 2026.12.22.03: a carry kit (any pieces, any slots) has LibFury's simple editor
+    -- A carry kit (any pieces, any slots) has LibFury's simple editor
     if id and A.Sets()[id] and A.Sets()[id].kit then LibFury.Gear.Edit("sets", id) return end
     Build()
     if not onSaved then A.HideGroupEdit() end

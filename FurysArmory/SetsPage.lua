@@ -1,10 +1,8 @@
--- Fury's Armory Toolset: the Gear sets page of the window (2026.12.15.36).
+-- Fury's Armory Toolset: the Gear sets page of the window.
 --   Two tabs under the title: Variations and Gear sets. The Gear sets page lists the gear sets
---   (2026.12.18.18: one list for all your characters) under three headings, DPS, Heal and Tank. The headings are only tags to
---   keep the list in order (Albert: "it's just a organizational tag"): any set can have any tag,
+--   (one list for all your characters) under three headings, DPS, Heal and Tank. The headings are only tags to
+--   keep the list in order: any set can have any tag,
 --   several, or none. Click a set to see its pieces and where they are, double-click to wear it.
---   2026.12.15.41: a third tab, Groups, on the same page: a group is a list of gear sets, worn in
---   one go. mode says which of the two lists the page shows.
 local A = FurysArmory
 
 local ROW_TYPE, ROW_H = 1, 28
@@ -33,9 +31,7 @@ local function T() return A.Theme end
 
 function A.SetsPageOn() return onSets end
 
-------------------------------------------------------------------------------
 -- The side panel
-------------------------------------------------------------------------------
 function A.ShowSetSide()
     if mode == "groups" then
         local group = pickedId.groups and A.Groups()[pickedId.groups]
@@ -64,11 +60,9 @@ function A.ShowSetSide()
     A.ShowText(lastSide)
 end
 
-------------------------------------------------------------------------------
 -- Rows
-------------------------------------------------------------------------------
 local function SetupRow(row, data)
-    A.ThemeRow(row, "FurysArmorySetRow")   -- 2026.12.19: ESO theme
+    A.ThemeRow(row, "FurysArmorySetRow")   -- ESO theme
     row:GetNamedChild("Name"):SetText((data.on and "|t18:18:EsoUI/Art/Inventory/inventory_icon_equipped.dds|t " or "") .. data.name)
     row:GetNamedChild("Loc"):SetText(data.locText)
     row:GetNamedChild("Where"):SetText(data.where)
@@ -77,7 +71,7 @@ local function SetupRow(row, data)
 end
 
 local function SetupGroup(row, data)
-    A.ThemeRow(row, "FurysArmoryGroup")   -- 2026.12.19: ESO theme
+    A.ThemeRow(row, "FurysArmoryGroup")   -- ESO theme
     local name, hint, line = row:GetNamedChild("Name"), row:GetNamedChild("Hint"), row:GetNamedChild("Line")
     name:SetText(data.text)
     hint:SetText(data.hint)
@@ -132,8 +126,8 @@ local function FillMythic()
         onPick = function(id)
             if id == "none" then A.MythicOff() else A.WearMythic(mythics[id]) end
         end })
-    -- 2026.12.19.12: a long mythic name (Russian) made the button stick out of the window. Cap it at the
-    -- room to the window's right edge; LibFury then draws the text smaller to fit.
+    -- A long mythic name (Russian) made the button stick out of the window. Cap it at the room to the
+    -- window's right edge; LibFury then draws the text smaller to fit.
     if mythicDrop:GetWidth() > MYTHIC_MAX_W then mythicDrop:SetWidth(MYTHIC_MAX_W) end
 end
 
@@ -209,9 +203,7 @@ function A.RefreshSets(force)
     if mine then A.ShowSetSide() end
 end
 
-------------------------------------------------------------------------------
 -- Row mouse
-------------------------------------------------------------------------------
 function A.SetRowEnter(row)
     ZO_ScrollList_MouseEnter(list, row)
     local data = row.data
@@ -272,9 +264,7 @@ function A.GroupSaved(id)
     A.RefreshSets(true)
 end
 
-------------------------------------------------------------------------------
 -- Buttons
-------------------------------------------------------------------------------
 local function Delete()
     local id = pickedId[mode]
     if mode == "groups" then
@@ -290,7 +280,7 @@ local function Delete()
     end
     local set = id and A.Sets()[id]
     if not set then return end
-    -- 2026.12.18.18: the variations (this character's and shared ones) and groups that hold it
+    -- The variations (this character's and shared ones) and groups that hold it
     local users = {}
     local function Holds(list)
         for _, setId in ipairs(list or {}) do
@@ -371,8 +361,8 @@ function ShowPage(which)
     T().HideTip()
     A.HideSetWindows()
     if sets then
-        -- 2026.12.19.32: build the set and group editors now, a piece per frame, so the first
-        -- New/Edit click opens them at once
+        -- Build the set and group editors now, a piece per frame, so the first New/Edit click opens
+        -- them at once
         A.PrebuildSetEdit()
         A.PrebuildGroupEdit()
         A.RoleOff()   -- the role pick belongs to the Variations page
@@ -389,9 +379,7 @@ function A.HideSetWindows()
     A.HideGroupEdit()
 end
 
-------------------------------------------------------------------------------
 -- Building the page (called once, when the window is built)
-------------------------------------------------------------------------------
 local function MakeTab(name, text, width, onClick, tip)
     local tab = T().Tab(name, win)
     tab:SetDimensions(width, 30)
@@ -463,7 +451,7 @@ function A.BuildSetsPage(window)
     ZO_ScrollList_AddDataType(list, ROW_TYPE, "FurysArmorySetRow", ROW_H, SetupRow)
     ZO_ScrollList_AddDataType(list, GROUP_TYPE, "FurysArmoryGroup", GROUP_H, SetupGroup)
     ZO_ScrollList_EnableHighlight(list, "ZO_ThinListHighlight")
-    ZO_ScrollList_AddCommitOnHeightChange(list)   -- 2026.12.20.04: the window can be resized
+    ZO_ScrollList_AddCommitOnHeightChange(list)   -- the window can be resized
 
     local prev
     for _, def in ipairs(BUTTONS) do

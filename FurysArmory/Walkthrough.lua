@@ -1,17 +1,6 @@
--- Fury's Armory Toolset: Start here (2026.12.15.27), the first-time guide in LibFury's guide window.
---   Step 1 turns Fury's Armory Toolset on with your own click (Albert: "ask if you want to turn on Fury's
---   Armory and do it as the first step"). Start here in the settings, /farmory start, and /farmory
+-- Fury's Armory Toolset: Start here, the first-time guide in LibFury's guide window.
+--   Step 1 turns Fury's Armory Toolset on with your own click. Start here in the settings, /farmory start, and /farmory
 --   while it is off open it. Nothing changes without a click.
--- 2026.12.18.01: rewritten in plain words, one idea per step, and now covers every part: loading,
---   Undo and Update, favorites, gear storage, gear sets and groups, look and quickslots, saved gear
---   locks, armory trips (auto load, armory assistant), shared builds and ESO-Hub. The switches are
---   the same saved settings as Fury's Armory Toolset settings.
--- 2026.12.21.38 (Albert, Start here review): the order a new player meets things. 12 steps: welcome,
---   base and variation, Set up my bases (with your own plan only), first build (icon view), loading
---   (Skip, Undo, Update, favorites), another base (auto load, armory assistant, Save as a new base),
---   gear in the bank (Keep in: Bag or Bank, banker assistant, side window), gear sets (From what I
---   wear first), missing gear (Missing gear list, help at the transmute station), extras (look,
---   quickslots, role, locks, marks), sharing and ESO-Hub, and the on/off list.
 local A = FurysArmory
 local walk
 
@@ -19,12 +8,11 @@ local NOTE_FIRST = GetString(SI_FURYSARMORY_THIS_GUIDE_SHOWS_YOU_EVERY_PART)
 local NOTE_MIDDLE = GetString(SI_FURYSARMORY_EVERY_SWITCH_HERE_IS_ALSO_IN)
 local NOTE_LAST = GetString(SI_FURYSARMORY_YOU_CAN_OPEN_THIS_GUIDE_AGAIN)
 local GUILD_HALL_OWNER, GUILD_HALL_HOUSE = "@Furyous", 129   -- nUber Guild Hall
--- 2026.12.18.17 (Albert): visit the hall the way the game's own house link does. JumpToSpecificHouse
--- is for other people's houses; for your own the game uses RequestJumpToHouse. VisitHouse picks the right one.
+-- Visit the hall the way the game's own house link does. JumpToSpecificHouse is for other people's
+-- houses; for your own the game uses RequestJumpToHouse. VisitHouse picks the right one.
 
 local function Text(text) return { type = "description", text = text } end
--- A note in a box of its own (LibFury 2026121501; Albert: "I like the separation of thought").
--- kind: nil (blue), "warn", "good" or "accent".
+-- A note in a box of its own. kind: nil (blue), "warn", "good" or "accent".
 local function Box(text, kind, title) return { type = "description", text = text, title = title, box = kind or true } end
 local function Off() return not A.IsOn() end
 
@@ -72,8 +60,8 @@ end
 local PLANS = { GetString(SI_FURYSARMORY_SH_PLAN_2), GetString(SI_FURYSARMORY_SH_PLAN_4),
     GetString(SI_FURYSARMORY_SH_PLAN_6), GetString(SI_FURYSARMORY_SH_PLAN_10) }
 
--- 2026.12.21.38: Set up my bases leads (it backs up the armory and makes the variations itself), and
--- only your own plan shows, as one live line.
+-- Set up my bases leads (it backs up the armory and makes the variations itself), and only your own
+-- plan shows, as one live line.
 local SETUP_STEP = 3   -- where "Set up my bases" sits in the steps below
 local function StepSetup()
     return { title = GetString(SI_FURYSARMORY_SH_SETUP_TITLE),
@@ -90,8 +78,7 @@ local function StepSetup()
             { type = "button", name = GetString(SI_FURYSARMORY_SETUP_TITLE), width = "half", disabled = Off,
               tooltip = GetString(SI_FURYSARMORY_SETUP_STARTHERE_TIP),
               func = function()
-                  -- 2026.12.21.57 (Albert: "it doesn't send you back to the start here window"):
-                  -- the guide closes this window; it comes back when the guide closes
+                  -- The guide closes this window; it comes back when the guide closes
                   A.walkBack = SETUP_STEP
                   A.ShowSetup()
               end },
@@ -170,7 +157,7 @@ local function StepSets()
         } }
 end
 
--- 2026.12.21.38: the missing gear help of 2026.12.21 (Missing gear list, the transmute window).
+-- The missing gear help (Missing gear list, the transmute window).
 local function StepMissing()
     return { title = GetString(SI_FURYSARMORY_SH_MISSING_TITLE), note = NOTE_MIDDLE,
         intro = GetString(SI_FURYSARMORY_SH_MISSING_INTRO),
@@ -266,7 +253,7 @@ function A.ShowWalkthrough(step)
                 StepStorage(), StepSets(), StepMissing(), StepExtras(), StepShare(), StepDone() },
         })
     end
-    -- 2026.12.21.56: seen on this character, so the first open of the window doesn't bring it up again
+    -- Seen on this character, so the first open of the window doesn't bring it up again
     A.Char().startShown = true
     walk:Show(step or 1)
 end

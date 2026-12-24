@@ -1,14 +1,7 @@
--- Fury's Armory Toolset: your look with each variation (2026.12.15.59, Albert: "it should also be saving
--- skill styles and more ... QoL only applies to the base, it won't save skill styles for skills
--- that aren't there and the base has none of them. Fix it").
+-- Fury's Armory Toolset: your look with each variation.
 --   Saved with a variation (Save new, Update): the skill style on every skill it has bought,
 --   your outfit, your title, and what you have out of costume, hat, hair, skin, polymorph,
 --   markings, adornments, personality, mount (and random mount) and non-combat pet.
---   Loading the variation puts them back at the end, one at a time: each waits until the game
---   confirms it. Nothing is changed in a fight or while you talk to someone (a banker, the
---   armory); it carries on once you step away. A pet or mount the game won't take where you are
---   is skipped. Off until you turn it on.
---   The way of putting things back is the one Quality of Life's armory style uses, tested there.
 local A = FurysArmory
 
 local STEP = A.name .. "LookStep"
@@ -51,9 +44,7 @@ local function ActiveHidden(kindType)
     return 0
 end
 
-------------------------------------------------------------------------------
 -- Saving
-------------------------------------------------------------------------------
 -- { c = { [kind] = id }, random, outfit (0 = none), title (by name), styles = { [progressionId] = id (0 = none) } }
 function A.LookCapture()
     local look = { c = {}, random = GetRandomMountType(PLAYER), outfit = GetEquippedOutfitIndex(PLAYER) or 0,
@@ -112,14 +103,12 @@ function A.LookText(look)
     return zo_strformat(GetString(SI_FURYSARMORY_LOOK_3), tostring((#parts > 0 and table.concat(parts, ", ") or GetString(SI_FURYSARMORY_NOTHING_OUT))))
 end
 
-------------------------------------------------------------------------------
 -- Putting it back
-------------------------------------------------------------------------------
 local queue, current, putBack, wantRandom, lastDid, forName = {}, nil, 0, nil, nil, nil
 local NextStep
 
--- 2026.12.20.05 (Albert: the banker call failed every first try): true while the look is still
--- going back on, so the banker call waits its turn (the game refuses a second collectible then)
+-- True while the look is still going back on, so the banker call waits its turn (the game refuses a
+-- second collectible then)
 function A.LookBusy() return current ~= nil or #queue > 0 end
 
 local function IsDone(step)
@@ -272,16 +261,9 @@ function A.LookPut(look, name)
     Later(GAP_MS)
 end
 
-------------------------------------------------------------------------------
--- 2026.12.22.02 (Albert: "taking the feature out of armory entirely"): Armory style lives in
+-- Armory style lives in
 -- Fury's Quality of Life again and this addon has no copy of it. What stays here:
---   FurysArmory_SV.style: the settings and armory looks from the days this addon ran it
---     (2026.12.16 to 2026.12.22). Never changed again. Quality of Life copies it back once.
---   A.MoveLooks: each character's armory looks go onto its variations the first time it logs in
---     (2026.12.16.14). Characters that haven't logged in since still get that, from the kept data.
---   A.StyleGone: one pop-up for people who used the armory screen extras here and don't have
---     Quality of Life.
-------------------------------------------------------------------------------
+--   FurysArmory_SV.style: the settings and armory looks from the days this addon ran it.
 function A.StyleSV()
     local sv = A.SV()
     sv.style = sv.style or {}

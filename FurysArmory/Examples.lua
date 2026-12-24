@@ -1,9 +1,8 @@
--- Fury's Armory Toolset: example builds for the Import from ESO-Hub window (2026.12.21.38).
--- One per class, role and pure class / subclass. Made once from public build guides and never kept
--- up to date: the window says so in orange. Each code is an ESO-Hub string; A.ExampleCode adds the
--- passives and champion points every example shares (PASSIVES, POINTS) to fields 10 and 12.
--- Any rank id of a passive takes it at top rank, "id:rank" at that rank; racial ids map to your race.
---   c = class id, r = role (LFG_ROLE_*), sub = subclass build, u = game update it was made for,
+-- Fury's Armory Toolset: example builds for the Import from ESO-Hub window. One per class, role and
+-- pure class / subclass. Made once from public build guides and never kept up to date: the window says
+-- so in orange. Each code is an ESO-Hub string; A.ExampleCode adds the passives and champion points
+-- every example shares (PASSIVES, POINTS) to fields 10 and 12. Any rank id of a passive takes it at
+-- top rank, "id:rank" at that rank; racial ids map to your race.
 local A = FurysArmory
 local PASSIVES = "39269,39266,39263,139942,139777,29062,74580,76451,76452,76453,78219,77396,77400,77401,55584,55366,29061,103793,36247,35995,36266,36303,39248:1"
 local POINTS = "66:50,2:50,35:50,34:50,270:50,279:50,68:10,78:75,79:50,75:50,85:30,86:50,91:25,70:50,81:50,92:50,83:50,67:40,74:45,69:50,87:30,1:50,11:20,108:20,262:50,263:50,24:50,28:50,10:10,17:40,6:20,20:20,14:20,15:20,16:20,99:20,38:20,42:16,113:20,58:50,45:30,53:50,39:20,40:30,50:20,44:6,43:30,37:30,128:20"

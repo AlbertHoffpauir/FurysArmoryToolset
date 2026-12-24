@@ -104,16 +104,16 @@ function A.BackupText(backup)
     return table.concat(lines, "\n")
 end
 
--- Every press saves a new copy. The very first copy is also kept for good (c.firstBackup), so a
--- later press after you reused slots never loses the builds you started with.
--- quiet (2026.12.19.16, Set up my bases): saves the copy without opening the text window.
+-- Every press saves a new copy. The very first copy is also kept for good (c.firstBackup), so a later
+-- press after you reused slots never loses the builds you started with. quiet (Set up my bases): saves
+-- the copy without opening the text window.
 function A.BackupArmory(quiet)
     local count = GetNumUnlockedArmoryBuilds()
     local builds = {}
     for b = 1, count do builds[#builds + 1] = ReadBuild(b) end
     local c = A.Char()
     local backup = { at = os.time(), who = GetUnitName("player"), builds = builds }
-    -- 2026.12.15.46: the first copy is saved once; "latest" is kept apart only when it is a later one
+    -- The first copy is saved once; "latest" is kept apart only when it is a later one
     if c.firstBackup then c.backup = backup else c.firstBackup = backup end
     A.Msg(zo_strformat(GetString(SI_FURYSARMORY_SAVED_A_WRITTEN_COPY_OF_YOUR), count))
     if not quiet then A.ShowText(A.BackupText(backup)) end
@@ -124,13 +124,8 @@ function A.ShowFirstBackup()
     A.ShowText(A.BackupText(c.firstBackup))
 end
 
-------------------------------------------------------------------------------
--- Armory builds to variations (2026.12.14.04, Albert): one variation per armory build, so you
--- only keep bases in the armory and load the rest from here. Without loading a slot the game only
--- tells which skills sit on its bars (with their morphs), not every passive or skill bought, so
--- these variations are "partial": loading one buys and morphs the bar skills you lack and leaves
--- the rest of your skills alone. For a full copy, load the slot at the armory and press Save new.
-------------------------------------------------------------------------------
+-- Armory builds to variations: one variation per armory build, so you only keep bases in the armory
+-- and load the rest from here.
 local function ArmorySnap(b)
     local snap = { at = os.time(), partial = true, curse = GetArmoryBuildCurseType(b), mundus = {},
                    skills = {}, lines = {}, bars = {}, attr = {}, gear = {}, cp = {} }
@@ -191,8 +186,7 @@ end
 
 function A.ArmoryToVariations()
     local c = A.Char()
-    -- 2026.12.15.26 (Albert: "if the armory is all blank, only save one copy ... and call it
-    -- Blank"): empty slots make one variation named Blank, not one each
+    -- Empty slots make one variation named Blank, not one each
     local blankDone = false
     local count = GetNumUnlockedArmoryBuilds()
     local made, updated, unread, kept = 0, 0, 0, 0
@@ -228,8 +222,8 @@ function A.ArmoryToVariations()
         if blank and blankDone then
             -- one Blank is enough
         elseif found and c.vars[found].fromArmory and not c.vars[found].snap.partial then
-            -- 2026.12.15.10: a full copy (every passive, saved after loading that armory build) is
-            -- never swapped for the armory's partial one
+            -- A full copy (every passive, saved after loading that armory build) is never swapped for
+            -- the armory's partial one
             kept = kept + 1
         elseif found and c.vars[found].fromArmory then
             c.vars[found].snap, c.vars[found].at = snap, os.time()
@@ -238,7 +232,7 @@ function A.ArmoryToVariations()
             if found then name = name .. " (armory)" end
             local id = c.nextId
             c.nextId = id + 1
-            -- 2026.12.18.14 (Albert): gear of a variation made from the armory is kept in the bag
+            -- Gear of a variation made from the armory is kept in the bag
             c.vars[id] = { name = name, snap = snap, at = os.time(), fromArmory = true, keep = "bag" }
             made = made + 1
         end

@@ -1,14 +1,14 @@
--- Fury's Armory Toolset: the Import from ESO-Hub window (2026.12.16.01, EH2).
+-- Fury's Armory Toolset: the Import from ESO-Hub window.
 --   Paste an ESO-Hub string; the window reads it at once and lists what the build holds, checked
 --   against this character. Nothing is saved until Save as variation; nothing on your character
 --   changes until you load that variation, the same as any variation.
 local A = FurysArmory
 local built, win, paste, nameBox, rows, note, gearText, saveBtn, gearBtn
-local classDrop, buildDrop   -- 2026.12.21.38: example builds
+local classDrop, buildDrop   -- example builds
 local current          -- what the pasted text gave: the build, or nil
 local showingGear = false
 local ROW_COUNT = 9
-local TOP = 322         -- first row of What this build holds (2026.12.21.38: was 234, examples above)
+local TOP = 322         -- first row of What this build holds (was 234, examples above)
 
 local function T() return A.Theme end
 local function Clean(text) return zo_strformat("<<1>>", text or "") end
@@ -35,9 +35,7 @@ local function Label(name, parent, font, color)
     return l
 end
 
-------------------------------------------------------------------------------
 -- What the build holds
-------------------------------------------------------------------------------
 local function Count(n, one, many) return n == 1 and ("1 " .. one) or (LibFury.Num(n) .. " " .. many) end
 
 -- One line per part: { part, value, status, color, tip }
@@ -99,7 +97,7 @@ local function Lines(b)
     -- mundus
     if s.hubMundus then
         local same = A.MundusText(s.hubMundus) == A.MundusText(live.mundus)
-        -- 2026.12.21.03: the variation's base is your curse with this mundus
+        -- The variation's base is your curse with this mundus
         Add(GetString(SI_STATS_MUNDUS_TITLE), A.MundusText(s.hubMundus), same and (GetString(SI_FURYSARMORY_SAME_AS_YOUR_BASE)) or GetString(SI_FURYSARMORY_HUB_NEW_BASE), same and T().GOOD or T().ORANGE,
             same and nil or (zo_strformat(GetString(SI_FURYSARMORY_HUB_BASE_TIP), tostring(A.BaseText(s)), tostring(A.MundusText(s.hubMundus)))))
     else
@@ -166,10 +164,7 @@ local function Draw()
     note:SetText(text)
 end
 
-------------------------------------------------------------------------------
--- Example builds (2026.12.21.38, Albert: "a pick list that users can try out but I don't want to
--- upkeep it"): a class and a build; picking fills the paste box as if the code had been pasted.
-------------------------------------------------------------------------------
+-- Example builds: a class and a build; picking fills the paste box as if the code had been pasted.
 local exClass, exPick       -- the class shown, the example picked (index in A.EXAMPLES) or nil
 -- "Tank, pure class": the game's role name, then which kind
 local function KindText(e) return zo_strformat(GetString(e.sub and SI_FURYSARMORY_EX_SUB or SI_FURYSARMORY_EX_PURE), A.RoleName(e.r)) end
@@ -285,7 +280,7 @@ local function Build()
     win = FurysArmoryHub
     T().Window(win)
     T().CloseTip(win:GetNamedChild("Close"))
-    -- 2026.12.21.38: example builds, with a warning that always shows
+    -- Example builds, with a warning that always shows
     local exHead = Label("FurysArmoryHubExHead", win, T().FONT_BODY, T().BLUE)
     exHead:SetText(GetString(SI_FURYSARMORY_EX_HEAD))
     exHead:SetAnchor(TOPLEFT, win, TOPLEFT, 18, 64)

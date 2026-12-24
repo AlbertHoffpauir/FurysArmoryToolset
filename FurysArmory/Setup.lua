@@ -1,27 +1,11 @@
--- Fury's Armory Toolset: Set up my bases (2026.12.19.16, Albert: "Armory Toolset's purpose in life is
--- to save and load builds, why are we having the user make all the base builds?").
+-- Fury's Armory Toolset: Set up my bases.
 --   A guide window that makes the bases for the player. The addon does every step the game lets an
 --   addon do; the player only does what it can't: walk to a mundus stone, do a curse quest, and
 --   answer the yes/no questions for gold or for overwriting an armory slot.
---   Steps (each ticks by itself):
---     1. Back up: a written copy of the armory, a variation from each armory build, and a variation
---        "Before base setup" of what you have on now.
---     2. (only when you carry a curse no armory build holds) that curse's base first, while you
---        still have it: loading the other builds would take it away.
---     3. Passives: each armory build is loaded once at the armory; A.KeepArmoryFull copies its
---        passives into its variation.
---     4. The bases your variations use, one armory slot each (curses first, Clean last).
---     5. A curse no armory build holds and you don't have: how to get it (Update 49 shrines).
---     6. Each base: curse (loads the armory build that holds it), mundus (guild hall stone),
---        points cleared with the game's respec where you stand, then saved to its armory slot.
---   The place is kept per character (c.setup); /farmory setup and Start here open it again.
 local A = FurysArmory
 
-------------------------------------------------------------------------------
--- A name for a base in an armory slot: "B3 Vamp Thief". (Until 2026.12.22.01 this sat in
--- ArmoryStyle.lua; Armory style itself lives in Fury's Quality of Life, which asks for this name
--- when both addons are on.)
-------------------------------------------------------------------------------
+-- A name for a base in an armory slot: "B3 Vamp Thief". (Until this sat in ArmoryStyle.lua, Armory
+-- style itself lives in Fury's Quality of Life, which asks for this name when both addons are on.)
 local CURSE_SHORT = { [CURSE_TYPE_VAMPIRE] = GetString(SI_FURYSARMORY_VAMP), [CURSE_TYPE_WEREWOLF] = "WW" }
 local function BaseNumber(buildIndex)
     local own = tonumber(string.match(GetArmoryBuildName(buildIndex) .. " ", "^B(%d+) "))
@@ -60,9 +44,8 @@ local EVENTS = A.name .. "Setup"
 local GUILD_HALL_OWNER, GUILD_HALL_HOUSE = "@Furyous", 129   -- nUber Guild Hall
 local CURE_SEARCH = GetString(SI_FURYSARMORY_VAMPIRE_WEREWOLF_CURE)
 local RESPEC_GAP_MS = 7000     -- the same gap Load.lua waits after a respec or an armory load
--- 2026.12.19.18 (Albert: "the first attribute respec gives the error the attribute respec is not
--- ready yet but it does try again"): 7 s after the skill respec the game still answers "Attribute
--- respec is currently on cooldown"; the retry 7 s later worked, so the attributes wait 15 s.
+-- 7 s after the skill respec the game still answers "Attribute respec is currently on cooldown"; the
+-- retry 7 s later worked, so the attributes wait 15 s.
 local ATTR_GAP_MS = 15000
 local PASSIVE_WAIT_MS = 4000   -- A.KeepArmoryFull copies the passives 3 s after a load
 local MAX_STEPS = 16
@@ -83,8 +66,7 @@ local function Hex(color) return "|c" .. color:ToHex() end
 local function Paint(text, color) return Hex(color) .. text .. "|r" end
 
 local function CooldownLeft(gap)
-    -- 2026.12.19.20 (Albert: "Equip failed: You are on cooldown" right after a save): the game's
-    -- own armory cooldown counts too (a save starts it)
+    -- The game's own armory cooldown counts too (a save starts it)
     local armory = GetArmoryOperationsCooldownRemaining()
     local last = A.SV().lastRespecMs
     if not last then return armory end
@@ -93,9 +75,8 @@ local function CooldownLeft(gap)
     return zo_max(armory, (gap or RESPEC_GAP_MS) - since)
 end
 
--- 2026.12.19.22 (Albert: "Save failed: not interacting with an armory" at an open armory; closing
--- and opening it again worked): the respec's Skills window ends the armory interaction while the
--- armory list can still show, so the armory counts as open only while the game still links you to it.
+-- The respec's Skills window ends the armory interaction while the armory list can still show, so the
+-- armory counts as open only while the game still links you to it.
 local function ArmoryOpen() return ARMORY_KEYBOARD_FRAGMENT:IsShowing() and GetInteractionType() == INTERACTION_ARMORY end
 local function ArmoryStale() return ARMORY_KEYBOARD_FRAGMENT:IsShowing() and GetInteractionType() ~= INTERACTION_ARMORY end
 local function SlotName(b)
@@ -151,9 +132,8 @@ local function BothSource(base)
     end
 end
 
--- 2026.12.21.09 (Albert: "If it has me load the Clean Lady base, all my points will be wiped for
--- free"): an armory slot with this curse and nothing spent. Loading it clears skills, attributes
--- and champion points at no cost (a respec from the addon costs gold for champion points).
+-- An armory slot with this curse and nothing spent. Loading it clears skills, attributes and champion
+-- points at no cost (a respec from the addon costs gold for champion points).
 local function EmptySource(curse)
     for b = 1, GetNumUnlockedArmoryBuilds() do
         if GetArmoryBuildCurseType(b) == curse and GetArmoryBuildSkillsTotalSpentPoints(b) == 0 then
@@ -190,8 +170,7 @@ local function SpentChampion()
     return n
 end
 
--- 2026.12.21.16 (Albert: "make sure you check that everything is clear"): points saved in an
--- armory slot (skills, attributes, champion)
+-- Points saved in an armory slot (skills, attributes, champion)
 local function SlotSpent(b)
     local attr, cp = 0, 0
     for _, a in ipairs(A.ATTRS) do attr = attr + GetArmoryBuildAttributeSpentPoints(b, a) end
@@ -199,18 +178,16 @@ local function SlotSpent(b)
     return GetArmoryBuildSkillsTotalSpentPoints(b), attr, cp
 end
 
-------------------------------------------------------------------------------
 -- The plan: the bases the variations use, one armory slot each
-------------------------------------------------------------------------------
 local function MakePlan()
     local needed, order, noStone = {}, {}, {}
     for _, var in pairs(A.Char().vars) do
         local snap = var.snap
         -- a variation made from a never saved armory slot ("Blank") needs no base
         local empty = var.fromArmory and #(snap and snap.skills or {}) == 0
-        -- 2026.12.19.18 (Albert: "it also built me two clean lady bases"): a variation saved with
-        -- no mundus doesn't get a base of its own (a mundus can't be taken off, so that base was
-        -- saved with the stone you had on and doubled another one); it joins a base with its curse.
+        -- A variation saved with no mundus doesn't get a base of its own (a mundus can't be taken off,
+        -- so that base was saved with the stone you had on and doubled another one); it joins a base
+        -- with its curse.
         if snap and not snap.anyBase and snap.curse ~= nil and not empty then
             if #(snap.mundus or {}) == 0 then
                 noStone[#noStone + 1] = { curse = snap.curse, name = var.name }
@@ -241,10 +218,8 @@ local function MakePlan()
         end
         table.insert(home.names, v.name)
     end
-    -- 2026.12.19.18 (Albert: "it never offered to make me a WW and a Vamp build for the first two
-    -- slots. this should be the first recommendation as it give the most possibilities"): with two or
-    -- more armory slots, a Vampire and a Werewolf base are always in the plan, on the mundus your
-    -- variations use most (or the one you have on).
+    -- With two or more armory slots, a Vampire and a Werewolf base are always in the plan, on the
+    -- mundus your variations use most (or the one you have on).
     if GetNumUnlockedArmoryBuilds() >= 2 then
         for _, curse in ipairs({ CURSE_TYPE_VAMPIRE, CURSE_TYPE_WEREWOLF }) do
             local have = false
@@ -296,9 +271,7 @@ local function MakePlan()
     return plan
 end
 
-------------------------------------------------------------------------------
 -- What each step needs, and whether it is done
-------------------------------------------------------------------------------
 local function PassiveSlots()
     local s = S()
     local list = {}
@@ -322,8 +295,7 @@ local function BaseLines(base, early)
     local out = {}
     local live = GetPlayerCurseType()
     local curseName = A.CurseName(base.curse)
-    -- 2026.12.19.17 (Albert: "I already have a build in the armory with that mundus"): a slot with
-    -- the curse and the mundus both is loaded for both
+    -- A slot with the curse and the mundus both is loaded for both
     local both = not early and BothSource(base)
     local mundusOk = early or #(base.mundus or {}) == 0 or MundusKey(A.LiveMundus()) == MundusKey(base.mundus)
     local spent = not (s.keep and not early) and (SpentSkills() > 0 or SpentAttributes() > 0 or SpentChampion() > 0)
@@ -344,9 +316,7 @@ local function BaseLines(base, early)
         elseif base.curse == CURSE_TYPE_NONE then
             out[#out + 1] = { key = "curse", cure = true, text = GetString(SI_FURYSARMORY_SETUP_L_CURSE_CURE) }
         elseif live ~= CURSE_TYPE_NONE then
-            -- 2026.12.19.18 (Albert: "you can't get WW as long as you are vamp ... get curse, save to
-            -- game armory, cleanse, get second curse"): the curse you have goes first; an armory slot
-            -- with no curse takes it off for free
+            -- The curse you have goes first; an armory slot with no curse takes it off for free
             local clean = CurseSource(CURSE_TYPE_NONE)
             if clean then
                 out[#out + 1] = { key = "curse", src = clean, text = zo_strformat(GetString(SI_FURYSARMORY_SETUP_L_CURSE_SWAP), A.CurseName(live), clean) }
@@ -376,8 +346,7 @@ local function BaseLines(base, early)
         -- the points line is above, before the mundus
     elseif s.keep and not early then
         out[#out + 1] = { key = "points", done = true, text = GetString(SI_FURYSARMORY_SETUP_L_POINTS_KEEP) }
-    -- 2026.12.19.25 (Albert: "it keeps asking me to clear ... even after loading a clean base ...
-    -- put in a check to see if they are already clear"): nothing spent counts, however it got there
+    -- Nothing spent counts, however it got there
     elseif SpentSkills() == 0 and SpentAttributes() == 0 and SpentChampion() == 0 then
         out[#out + 1] = { key = "points", done = true, text = GetString(SI_FURYSARMORY_SETUP_L_POINTS_OK) }
     else
@@ -405,7 +374,7 @@ local function Steps()
         Add({ key = "early", name = zo_strformat(GetString(SI_FURYSARMORY_SETUP_S_EARLY), A.CurseName(s.early.curse)),
               base = s.early, done = s.early.made or s.early.skip })
     end
-    -- 2026.12.21.05: one new base (from the load checklist) doesn't read the other slots' passives
+    -- One new base (from the load checklist) doesn't read the other slots' passives
     local passDone = s and s.started and (s.oneBase or NextPassive() == nil)
     Add({ key = "passives", name = GetString(SI_FURYSARMORY_SETUP_S_PASSIVES), done = passDone })
     Add({ key = "plan", name = GetString(SI_FURYSARMORY_SETUP_S_PLAN), done = s and s.plan ~= nil })
@@ -428,9 +397,7 @@ local function Current(steps)
     return #steps, steps[#steps]
 end
 
-------------------------------------------------------------------------------
 -- What the addon does by itself
-------------------------------------------------------------------------------
 local function ResultText(prefix, result)
     local text = GetString(prefix, result)
     if text == nil or text == "" then text = tostring(result) end
@@ -506,7 +473,7 @@ local function OnSaved(_, result, b)
             if base.slot == b and base.saving then base.made, base.saving = true, nil end
         end
         if s.early and s.early.slot == b and s.early.saving then s.early.made, s.early.saving = true, nil end
-        -- 2026.12.21.16: read the saved slot back; a base with points in it is not made
+        -- Read the saved slot back; a base with points in it is not made
         if checkSlot == b then
             checkSlot = nil
             zo_callLater(function()
@@ -520,13 +487,11 @@ local function OnSaved(_, result, b)
             end, 1000)
         end
         local name = A.SuggestBuildName(b)
-        -- 2026.12.19.21 (Albert: "Save failed: You can't save builds when you are not interacting
-        -- with an armory" right after "Saved B2 Clean Thief"): the rename looks like the cause when the
-        -- slot already had that name, so a slot keeps a name that is already right
+        -- The rename looks like the cause when the slot already had that name, so a slot keeps a name
+        -- that is already right
         if Clean(GetArmoryBuildName(b)) ~= name and #{ IsValidArmoryBuildName(name) } == 0 then   -- no naming errors
             SetArmoryBuildName(b, name)
-            -- 2026.12.21.54 (Albert: "it doesn't show right away, I had to open and close it"): the
-            -- game's open list is not told about a new name (its own rename window redraws the
+            -- The game's open list is not told about a new name (its own rename window redraws the
             -- list itself), so it is redrawn a moment later
             zo_callLater(function()
                 if ARMORY_KEYBOARD_FRAGMENT:IsShowing() then ARMORY_KEYBOARD:RefreshBuilds() end
@@ -552,8 +517,7 @@ local function SaveBase(base)
     T().Confirm(GetString(SI_FURYSARMORY_SETUP_TITLE), zo_strformat(GetString(SI_FURYSARMORY_SETUP_SAVE_ASK), base.slot, SlotName(base.slot)),
         zo_strformat(GetString(SI_FURYSARMORY_SETUP_SAVE_BTN), base.slot), function()
             if busy or not ArmoryOpen() then return end
-            -- 2026.12.19.17 (Albert: "It didn't take off all the gear"): a base holds no gear, so
-            -- every worn piece goes into the bag first
+            -- A base holds no gear, so every worn piece goes into the bag first
             local worn = {}
             for _, slot in ipairs(A.GEAR) do
                 if GetItemLink(BAG_WORN, slot) ~= "" then worn[#worn + 1] = slot end
@@ -570,11 +534,11 @@ local function SaveBase(base)
                     Refresh()
                     return
                 end
-                -- 2026.12.19.20: wait out the game's armory cooldown (a load just before starts it)
+                -- Wait out the game's armory cooldown (a load just before starts it)
                 local wait = GetArmoryOperationsCooldownRemaining()
                 if wait > 0 then zo_callLater(Save, wait + 200) return end
-                -- 2026.12.21.16 (Albert: "make sure you check that everything is clear"): a base
-                -- holds no points; nothing is saved while any are spent (unless you chose to keep them)
+                -- A base holds no points; nothing is saved while any are spent (unless you chose to
+                -- keep them)
                 if clear then
                     local sk, at, cp = SpentSkills(), SpentAttributes(), SpentChampion()
                     if sk + at + cp > 0 then
@@ -840,12 +804,8 @@ local function ClearPoints()
     end)
 end
 
-------------------------------------------------------------------------------
--- Starting, and the variation of what you had on
-------------------------------------------------------------------------------
--- oneBase (2026.12.21.48, Save as a new base): an unfinished guide is put aside and comes back
--- when this one base is done (s.resume), and no new "Before base setup" copy is made when a
--- variation you saved already holds exactly what you have on.
+-- Starting, and the variation of what you had on. With oneBase an unfinished guide is put aside and
+-- comes back when this one base is done (s.resume).
 local function Start(oneBase)
     local c = A.Char()
     local old = c.setup
@@ -908,9 +868,7 @@ local function UsePlan()
     s.cleared = nil
 end
 
-------------------------------------------------------------------------------
 -- The window
-------------------------------------------------------------------------------
 local function SetButtons(list)
     for i = 1, MAX_BUTTONS do
         local b, spec = buttons[i], list[i]
@@ -925,7 +883,7 @@ local function SetButtons(list)
             b:SetHidden(true)
         end
     end
-    -- 2026.12.19.19: buttons wrap to a new row when the row is full
+    -- Buttons wrap to a new row when the row is full
     local x, y, maxW = 0, 0, buttonBar:GetWidth()
     for i = 1, MAX_BUTTONS do
         local b = buttons[i]
@@ -939,9 +897,7 @@ local function SetButtons(list)
     end
 end
 
--- 2026.12.19.19 (Albert: "this step should offer you the choice to go to a guild hall for the
--- armory or explain that they can set up their own armory in their own home"): every way to an
--- armory station: your armory assistant (if you have one) and the nUber guild hall.
+-- Every way to an armory station: your armory assistant (if you have one) and the nUber guild hall.
 local function ArmoryWays(specs)
     local id = A.ArmoryHelperOwned()
     if id then
@@ -1120,8 +1076,8 @@ local function DrawPlan()
     })
 end
 
--- 2026.12.21.48: one base made from the checklist is done: the guide it put aside comes back, with
--- that base ticked when it was in its plan
+-- One base made from the checklist is done: the guide it put aside comes back, with that base ticked
+-- when it was in its plan
 local function Finish(s)
     s.finished = true
     local old = s.resume
@@ -1153,7 +1109,7 @@ local function DrawDone()
     body:SetText(text)
     lines:SetText("")
     local specs = {}
-    -- 2026.12.21.05: one new base made from the load checklist: back to that load
+    -- One new base made from the load checklist: back to that load
     if s.oneBase and s.loadId and A.Var(s.loadId) then
         specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_NEWBASE_LOAD), tip = zo_strformat(GetString(SI_FURYSARMORY_NEWBASE_LOAD_TIP), A.Var(s.loadId).name),
                               click = function() local loadId = s.loadId Finish(s) A.walkBack = nil A.HideSetup() A.TryLoad(loadId) end }
@@ -1267,7 +1223,7 @@ local function Build()
     header = WINDOW_MANAGER:CreateControl("FurysArmorySetupHeader", win, CT_LABEL)
     header:SetFont(T().FONT_SECTION)
     header:SetColor(T().BLUE:UnpackRGBA())
-    -- 2026.12.19.17 (Albert's screenshot: the step title sat on the window title): one anchor and a width
+    -- One anchor and a width
     header:SetAnchor(TOPLEFT, intro, BOTTOMLEFT, LEFT_W + 10, 10)
     header:SetWidth(W - LEFT_W - 70)
     header:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)
@@ -1303,18 +1259,8 @@ local function Build()
     end
 end
 
-------------------------------------------------------------------------------
--- 2026.12.21.05 (Albert: "I want to be able to save a new base if I import a new build that needs
--- a new base and I have the armory slots free for it (non base slots)"; "also slots holding a full
--- build, with a confirm naming what gets overwritten")
-------------------------------------------------------------------------------
 -- The armory slot a new base can go into: a never saved slot first, else one holding a full build
 -- (skill points spent; a base holds none). Returns slot, full (true when it holds a build).
--- 2026.12.21.15 (Albert: "why is it trying to overwrite a base in use for one of my current
--- variations?"): a slot whose curse and mundus a variation uses as its base is never offered, even
--- when points were saved in it (B4 WW Thief had skill points).
--- 2026.12.21.19 (Albert: "the addon knows what the bases are and what isn't a base"): protected =
--- the slots the Bases list shows for your variations' bases (A.ProtectedSlots), nothing else.
 local function UsedAsBase(b, protected)
     return (protected or A.ProtectedSlots())[b] == true
 end
@@ -1334,8 +1280,8 @@ function A.SlotReport()
     end
 end
 
--- 2026.12.21.18 (Albert picked "Offer unused bases too"): last, a base slot (nothing spent) that
--- no variation uses, also after a confirm. Third return: "base" for such a slot.
+-- Last, a base slot (nothing spent) that no variation uses, also after a confirm. Third return: "base"
+-- for such a slot.
 function A.NewBaseSlot()
     local full, spare
     local protected = A.ProtectedSlots()
@@ -1370,8 +1316,8 @@ function A.SetupOneBase(curse, mundus, loadId)
     if full then
         local ask = kind == "base" and GetString(SI_FURYSARMORY_NEWBASE_ASK_BASE) or GetString(SI_FURYSARMORY_NEWBASE_ASK)
         local text = zo_strformat(ask, slot, SlotName(slot), A.BaseText(base))
-        -- 2026.12.21.33 (Albert: "warn"): the copy kept of a full build has no passives unless
-        -- that build was loaded at the armory once (A.KeepArmoryFull). Say so before it is gone.
+        -- The copy kept of a full build has no passives unless that build was loaded at the armory
+        -- once (A.KeepArmoryFull). Say so before it is gone.
         if kind ~= "base" then
             local low, hasFull = zo_strlower(SlotName(slot)), false
             for _, var in pairs(A.Char().vars) do
@@ -1394,9 +1340,8 @@ function A.ShowSetup()
     -- a wait from before a reload is over
     local s = S()
     if s and not busy then s.passWait = nil end
-    -- 2026.12.19.22 (Albert: "when the checklist starts, close all the other windows, there is too
-    -- much on the screen"): the guide is the only Fury's Armory Toolset window left open (a load
-    -- that is running keeps its checklist)
+    -- The guide is the only Fury's Armory Toolset window left open (a load that is running keeps its
+    -- checklist)
     A.HideWalkthrough()
     A.CloseWindowKeepMouse()
     A.HideBankSide()
@@ -1410,8 +1355,8 @@ function A.ShowSetup()
     Refresh()
 end
 
--- done (2026.12.21.57): the guide was finished, not just closed. Opened from Start here, that
--- window comes back: on its next step when the guide is done, else on the step it left.
+-- done: the guide was finished, not just closed. Opened from Start here, that window comes back: on
+-- its next step when the guide is done, else on the step it left.
 function A.HideSetup(done)
     if not built then return end
     win:SetHidden(true)
@@ -1423,9 +1368,9 @@ end
 
 function A.SetupShowing() return built and not win:IsHidden() end
 
--- 2026.12.21.55 (Albert picked both): per character, not once per PC. The first time the window
--- opens on a character with no variations yet, Start here opens. The next time (or the first
--- time, on a character that has variations), the bases guide is offered once.
+-- Per character, not once per PC. The first time the window opens on a character with no variations
+-- yet, Start here opens. The next time (or the first time, on a character that has variations), the
+-- bases guide is offered once.
 function A.OfferSetup()
     local c = A.Char()
     if not c.startShown then
@@ -1443,18 +1388,8 @@ function A.OfferSetup()
     end, 500)
 end
 
-------------------------------------------------------------------------------
--- 2026.12.21.34 (Albert, Command Center review A1-A6): this addon's tiles in Fury's Command
--- Center (an optional addon), registered once every addon has loaded. Each counts only while
--- Armory Toolset is on, for the character you are on.
---   A1 Build not fully on       steps of the last load you skipped or that couldn't be done
---   A2 Gear to put back         pieces you took off, waiting in your bag for the bank
---   A3 Pieces waiting to be made crafted pieces queued for a station, glyphs for an enchanting table
---   A4 Set up my bases          started and not finished
---   A5 Builds with no passives  "From armory" builds whose passives were never read (red: loading
---                               over them, or making a base from their slot, loses those passives)
---   A6 Enchants still wrong     worn pieces with another enchant than the build you are on wants
-------------------------------------------------------------------------------
+-- This addon's tiles in Fury's Command Center (an optional addon), registered once every addon has
+-- loaded. Each counts only while Armory Toolset is on, for the character you are on.
 local ENCHANT_EVERY = 30   -- seconds between enchant checks (each one matches the whole build)
 
 -- "From armory" builds that still have no passives (A.KeepArmoryFull fills them in when the
