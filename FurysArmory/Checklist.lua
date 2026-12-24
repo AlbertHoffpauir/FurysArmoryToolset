@@ -114,6 +114,14 @@ local STEPS = {
 }
 
 -- What each step shows: state = "done", "skip" (not needed) or "todo", and how to do it.
+local function MissingSlotNames(list)
+    local slots = {}
+    for _, r in ipairs(list) do
+        if r.missing then slots[#slots + 1] = A.SlotName(r.e) end
+    end
+    return slots
+end
+
 local function Evaluate(target, live)
     local st = {}
     -- A shared build waits for the base it was made on, like your own variations (Skip base loads it
@@ -147,8 +155,8 @@ local function Evaluate(target, live)
             local newSlot, full, kind = A.NewBaseSlot()
             if newSlot then
                 st.newBase = true
-                local id = SI_FURYSARMORY_NEWBASE_STEP_ON
-                if kind == "base" then id = SI_FURYSARMORY_NEWBASE_STEP_ON_BASE elseif full then id = SI_FURYSARMORY_NEWBASE_STEP_ON_FULL end
+                local id = kind == "base" and SI_FURYSARMORY_NEWBASE_STEP_ON_BASE or full and SI_FURYSARMORY_NEWBASE_STEP_ON_FULL
+                    or SI_FURYSARMORY_NEWBASE_STEP_ON
                 local text = GetString(id)
                 st.armory = { state = "todo", how = zo_strformat(text, A.BaseText(target), newSlot) }
             else
@@ -325,10 +333,7 @@ local function Evaluate(target, live)
         local list, notFound = A.GearToMake(target)
         if #list > 0 then st.gearList = list end
         if notFound > 0 and target.hubGear and st.gear.state == "done" then
-            local slots = {}
-            for _, r in ipairs(list) do
-                if r.missing then slots[#slots + 1] = A.SlotName(r.e) end
-            end
+            local slots = MissingSlotNames(list)
             st.gear = { state = "todo", how = zo_strformat(GetString(SI_FURYSARMORY_GEAR_LIST_STEP), table.concat(slots, ", ")) }
         end
         -- How many of the missing pieces a Transmute Station can reconstruct
@@ -624,10 +629,8 @@ local function Draw()
         if running then
             state = "run"
             how = GetString(SI_FURYSARMORY_WORKING_ON_IT_NOW)
-            if load.waitText and load.waitUntil then
-                local left = zo_max(0, load.waitUntil - GetGameTimeMilliseconds())
-                if left > 0 then how = zo_strformat(GetString(SI_FURYSARMORY_S), load.waitText, math.ceil(left / 1000)) end
-            end
+            local left = load.waitText and load.waitUntil and zo_max(0, load.waitUntil - GetGameTimeMilliseconds()) or 0
+            if left > 0 then how = zo_strformat(GetString(SI_FURYSARMORY_S), load.waitText, math.ceil(left / 1000)) end
         end
         if notes[step.key] and #notes[step.key] > 0 then
             how = table.concat(notes[step.key], " ")
@@ -734,11 +737,10 @@ function A.RefreshChecklist(fast)
             local id = A.BankerOwned()
             local out = id and GetActiveCollectibleByType(COLLECTIBLE_CATEGORY_TYPE_ASSISTANT, GAMEPLAY_ACTOR_CATEGORY_PLAYER) == id
             local nowMs = GetGameTimeMilliseconds()
-            if id and not out and bankerTries < 5 and (not bankerCalled or nowMs - bankerCalled >= 4000) then
-                if A.CallAssistant(id, true) then
-                    bankerCalled, bankerTries = nowMs, bankerTries + 1
-                    zo_callLater(function() A.RefreshChecklist(true) end, 4100)
-                end
+            local due = id and not out and bankerTries < 5 and (not bankerCalled or nowMs - bankerCalled >= 4000)
+            if due and A.CallAssistant(id, true) then
+                bankerCalled, bankerTries = nowMs, bankerTries + 1
+                zo_callLater(function() A.RefreshChecklist(true) end, 4100)
             end
         end
         -- Already standing at a scribing altar once the load is done: offer it now

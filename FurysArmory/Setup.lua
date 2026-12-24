@@ -188,18 +188,15 @@ local function MakePlan()
         -- A variation saved with no mundus doesn't get a base of its own (a mundus can't be taken off,
         -- so that base was saved with the stone you had on and doubled another one); it joins a base
         -- with its curse.
-        if snap and not snap.anyBase and snap.curse ~= nil and not empty then
-            if #(snap.mundus or {}) == 0 then
-                noStone[#noStone + 1] = { curse = snap.curse, name = var.name }
-            else
-                local key = A.BaseText(snap)
-                if not needed[key] then
-                    needed[key] = { curse = snap.curse, mundus = snap.mundus, names = {} }
-                    order[#order + 1] = needed[key]
-                end
-                table.insert(needed[key].names, var.name)
-            end
+        local wanted = snap and not snap.anyBase and snap.curse ~= nil and not empty
+        local stoneless = wanted and #(snap.mundus or {}) == 0
+        if stoneless then noStone[#noStone + 1] = { curse = snap.curse, name = var.name } end
+        local key = wanted and not stoneless and A.BaseText(snap)
+        if key and not needed[key] then
+            needed[key] = { curse = snap.curse, mundus = snap.mundus, names = {} }
+            order[#order + 1] = needed[key]
         end
+        if key then table.insert(needed[key].names, var.name) end
     end
     -- the mundus the variations use most (or the one you have on)
     local stone, most = nil, -1
@@ -220,16 +217,10 @@ local function MakePlan()
     end
     -- With two or more armory slots, a Vampire and a Werewolf base are always in the plan, on the
     -- mundus your variations use most (or the one you have on).
-    if GetNumUnlockedArmoryBuilds() >= 2 then
-        for _, curse in ipairs({ CURSE_TYPE_VAMPIRE, CURSE_TYPE_WEREWOLF }) do
-            local have = false
-            for _, base in ipairs(order) do
-                if base.curse == curse then have = true break end
-            end
-            if not have then
-                order[#order + 1] = { curse = curse, mundus = stone, names = {}, suggested = true }
-            end
-        end
+    local hasCurse = {}
+    for _, base in ipairs(order) do hasCurse[base.curse] = true end
+    for _, curse in ipairs(GetNumUnlockedArmoryBuilds() >= 2 and { CURSE_TYPE_VAMPIRE, CURSE_TYPE_WEREWOLF } or {}) do
+        if not hasCurse[curse] then order[#order + 1] = { curse = curse, mundus = stone, names = {}, suggested = true } end
     end
     -- Vampire, then Werewolf (only the armory gives a curse back), then the most used first
     table.sort(order, function(a, b)
@@ -806,6 +797,17 @@ end
 
 -- Starting, and the variation of what you had on. With oneBase an unfinished guide is put aside and
 -- comes back when this one base is done (s.resume).
+-- The slot a carried curse is saved to first: a blank one, else the build loaded last, else the last.
+local function EarlySlot(c)
+    for b = 1, GetNumUnlockedArmoryBuilds() do
+        if IsBlankSlot(b) then return b end
+    end
+    for b = 1, c.lastArmory and GetNumUnlockedArmoryBuilds() or 0 do
+        if SlotName(b) == c.lastArmory then return b end
+    end
+    return GetNumUnlockedArmoryBuilds()
+end
+
 local function Start(oneBase)
     local c = A.Char()
     local old = c.setup
@@ -847,17 +849,7 @@ local function Start(oneBase)
     -- a curse you carry that no armory build holds: its base comes first
     local live = GetPlayerCurseType()
     if live ~= CURSE_TYPE_NONE and not CurseSource(live) then
-        local slot
-        for b = 1, GetNumUnlockedArmoryBuilds() do
-            if IsBlankSlot(b) then slot = b break end
-        end
-        if not slot and c.lastArmory then
-            for b = 1, GetNumUnlockedArmoryBuilds() do
-                if SlotName(b) == c.lastArmory then slot = b break end
-            end
-        end
-        slot = slot or GetNumUnlockedArmoryBuilds()
-        s.early = { curse = live, mundus = A.LiveMundus(), slot = slot }
+        s.early = { curse = live, mundus = A.LiveMundus(), slot = EarlySlot(c) }
     end
     A.RefreshWindow()
 end
@@ -1300,6 +1292,17 @@ function A.NewBaseSlot()
 end
 
 -- Opens the base guide for this one base (curse + mundus), then back to loading the variation.
+-- Whether a full copy of the armory build of this name (lower case) is kept as a variation.
+local function HasFullCopy(low)
+    for _, var in pairs(A.Char().vars) do
+        if var.fromArmory and var.snap and not var.snap.partial
+           and (zo_strlower(var.name) == low or zo_strlower(var.name) == low .. " (armory)") then
+            return true
+        end
+    end
+    return false
+end
+
 function A.SetupOneBase(curse, mundus, loadId)
     local slot, full, kind = A.NewBaseSlot()
     if not slot then return end
@@ -1318,15 +1321,8 @@ function A.SetupOneBase(curse, mundus, loadId)
         local text = zo_strformat(ask, slot, SlotName(slot), A.BaseText(base))
         -- The copy kept of a full build has no passives unless that build was loaded at the armory
         -- once (A.KeepArmoryFull). Say so before it is gone.
-        if kind ~= "base" then
-            local low, hasFull = zo_strlower(SlotName(slot)), false
-            for _, var in pairs(A.Char().vars) do
-                if var.fromArmory and var.snap and not var.snap.partial
-                   and (zo_strlower(var.name) == low or zo_strlower(var.name) == low .. " (armory)") then
-                    hasFull = true
-                end
-            end
-            if not hasFull then text = text .. "\n\n" .. zo_strformat(GetString(SI_FURYSARMORY_NEWBASE_ASK_PASSIVES), SlotName(slot)) end
+        if kind ~= "base" and not HasFullCopy(zo_strlower(SlotName(slot))) then
+            text = text .. "\n\n" .. zo_strformat(GetString(SI_FURYSARMORY_NEWBASE_ASK_PASSIVES), SlotName(slot))
         end
         T().Confirm(GetString(SI_FURYSARMORY_SETUP_TITLE), text, GetString(SI_FURYSARMORY_NEWBASE_BTN), Go)
     else

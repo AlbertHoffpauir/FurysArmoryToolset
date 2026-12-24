@@ -143,15 +143,13 @@ function A.LineWant(snap, picks)
         end
     end
     -- with only your own lines, your class mastery stays (when it is on now or in the build)
-    if foreign == 0 and own >= #f.own then
-        local typeData = SKILLS_DATA_MANAGER:GetSkillTypeData(SKILL_TYPE_CLASS)
-        local inBuild = {}
-        for _, id in ipairs(snap.lines or {}) do inBuild[id] = true end
-        if typeData then
-            for _, line in typeData:SkillLineIterator() do
-                if IsMastery(line) and line:GetClassId() == GetUnitClassId("player") and (line:IsActive() or inBuild[line:GetId()]) then
-                    want[line:GetId()] = true
-                end
+    local typeData = foreign == 0 and own >= #f.own and SKILLS_DATA_MANAGER:GetSkillTypeData(SKILL_TYPE_CLASS)
+    local inBuild = {}
+    for _, id in ipairs(typeData and snap.lines or {}) do inBuild[id] = true end
+    if typeData then
+        for _, line in typeData:SkillLineIterator() do
+            if IsMastery(line) and line:GetClassId() == GetUnitClassId("player") and (line:IsActive() or inBuild[line:GetId()]) then
+                want[line:GetId()] = true
             end
         end
     end
@@ -179,10 +177,8 @@ function A.LineSummary(snap, want)
     local onBars, total = 0, 0
     for _, cat in ipairs({ HOTBAR_CATEGORY_PRIMARY, HOTBAR_CATEGORY_BACKUP }) do
         for _, e in ipairs((snap.bars or {})[cat] or {}) do
-            if e.l then
-                total = total + 1
-                if not Off(e.l) then onBars = onBars + 1 end
-            end
+            if e.l then total = total + 1 end
+            if e.l and not Off(e.l) then onBars = onBars + 1 end
         end
     end
     return { lines = leftNames, skills = leftSkills, onBars = onBars, total = total }
@@ -251,11 +247,9 @@ local function Toggle(kind, row)
         Drop(row.id)
     else
         local limit = kind == "foreign" and NeedForeign(st.facts) or (st.facts.slots - NeedForeign(st.facts))
-        if kind == "foreign" then
-            -- the game allows one line from each other class: a second one takes its place
-            for _, other in ipairs(st.facts.foreign) do
-                if other.class == row.class and set[other.id] then Drop(other.id) end
-            end
+        -- the game allows one line from each other class: a second one takes its place
+        for _, other in ipairs(kind == "foreign" and st.facts.foreign or {}) do
+            if other.class == row.class and set[other.id] then Drop(other.id) end
         end
         if CountOf(set) >= limit and order[1] then Drop(order[1]) end   -- AH4: the oldest tick gives way
         set[row.id] = true

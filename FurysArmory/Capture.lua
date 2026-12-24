@@ -52,19 +52,21 @@ function A.StoneName(stone) return Clean(GetString("SI_MUNDUSSTONE", stone)) end
 
 -- The mundus stones you have on now (one, or two with the Twice-Born Star), by the stone's name, so
 -- they compare with what the armory lists. A boon whose stone isn't found keeps its own name.
+-- The game's own name of the mundus stone a buff name carries, or the buff name as it is.
+local function StoneOf(name)
+    local low = zo_strlower(name)
+    for _, stone in ipairs(STONES) do
+        local stoneName = A.StoneName(stone)
+        if stoneName ~= "" and zo_plainstrfind(low, zo_strlower(stoneName)) then return stoneName end
+    end
+    return name
+end
+
 function A.LiveMundus()
     local names = {}
     for _, index in ipairs({ GetUnitActiveMundusStoneBuffIndices("player") }) do
         local name = GetUnitBuffInfo("player", index)
-        if name and name ~= "" then
-            name = Clean(name)
-            local low = zo_strlower(name)
-            for _, stone in ipairs(STONES) do
-                local stoneName = A.StoneName(stone)
-                if stoneName ~= "" and zo_plainstrfind(low, zo_strlower(stoneName)) then name = stoneName break end
-            end
-            names[#names + 1] = name
-        end
+        if name and name ~= "" then names[#names + 1] = StoneOf(Clean(name)) end
     end
     table.sort(names)
     return names
@@ -114,24 +116,26 @@ local function PackSkills(list)
     return Chunks(records)
 end
 
+-- One saved record, in either of the two forms that were written.
+local function UnpackRecord(list, record)
+    if string.find(record, "^", 1, true) then
+        -- And .47 wrote one skill a record: line^skill^rank^passive^name
+        local l, i, k, p = string.match(record, "^(%d+)%^(%d+)%^(%-?%d+)%^(%d)")
+        if l then list[#list + 1] = { l = tonumber(l), i = tonumber(i), k = tonumber(k), p = p == "1" or nil } end
+        return
+    end
+    local l, rest = string.match(record, "^(%d+):(.*)$")
+    l = tonumber(l)
+    if not l then return end
+    for i, k, p in string.gmatch(rest, "(%d+)%.(%-?%d+)(p?)") do
+        list[#list + 1] = { l = l, i = tonumber(i), k = tonumber(k), p = p == "p" or nil }
+    end
+end
+
 local function UnpackSkills(chunks)
     local list = {}
     for _, chunk in ipairs(chunks) do
-        for record in string.gmatch(chunk, "[^~]+") do
-            if string.find(record, "^", 1, true) then
-                -- And .47 wrote one skill a record: line^skill^rank^passive^name
-                local l, i, k, p = string.match(record, "^(%d+)%^(%d+)%^(%-?%d+)%^(%d)")
-                if l then list[#list + 1] = { l = tonumber(l), i = tonumber(i), k = tonumber(k), p = p == "1" or nil } end
-            else
-                local l, rest = string.match(record, "^(%d+):(.*)$")
-                l = tonumber(l)
-                if l then
-                    for i, k, p in string.gmatch(rest, "(%d+)%.(%-?%d+)(p?)") do
-                        list[#list + 1] = { l = l, i = tonumber(i), k = tonumber(k), p = p == "p" or nil }
-                    end
-                end
-            end
-        end
+        for record in string.gmatch(chunk, "[^~]+") do UnpackRecord(list, record) end
     end
     return list
 end
@@ -357,22 +361,26 @@ end
 
 -- When the addon loads: what an older version saved as tables is tidied and put to rest. A character
 -- already at rest is not touched (and not read), so this costs nothing from then on.
+-- Once per character: the old armory copies go, and every saved skill list is written in today's form.
+local function Reform(c)
+    if c.form == 48 then return end
+    c.armoryFull = nil
+    if c.firstBackup then c.backup = nil elseif c.backup then c.firstBackup, c.backup = c.backup, nil end
+    local function Renew(s)
+        if type(s) == "table" and (s.sk or s.skills) then A.SetSkills(s, A.Skills(s)) end
+    end
+    for _, var in pairs(c.vars or {}) do Renew(var.snap) end
+    if c.undo then Renew(c.undo.snap) end
+    c.form = 48
+end
+
 function A.TidySaved()
     -- The game-id lists read once by /script for the example builds
     local sv = A.SV()
     for _, key in ipairs({ "passiveDump", "skillDump", "scribeDump", "setDump", "glyphDump", "miscDump", "craftDump" }) do sv[key] = nil end
     for _, c in pairs(A.SV().chars or {}) do
         if not c.z then
-            if c.form ~= 48 then   -- once per character
-                c.armoryFull = nil
-                if c.firstBackup then c.backup = nil elseif c.backup then c.firstBackup, c.backup = c.backup, nil end
-                local function Renew(s)
-                    if type(s) == "table" and (s.sk or s.skills) then A.SetSkills(s, A.Skills(s)) end
-                end
-                for _, var in pairs(c.vars or {}) do Renew(var.snap) end
-                if c.undo then Renew(c.undo.snap) end
-                c.form = 48
-            end
+            Reform(c)
             A.Rest(c)
         end
     end
@@ -380,15 +388,20 @@ function A.TidySaved()
 end
 
 -- The scripts on every scribed skill you have bought: { ["line:index"] = "script:script:script" }.
+-- "script:script:script" for a bought scribed skill with any script on it, else nil.
+local function ScriptsOf(skill)
+    if not (skill:IsCraftedAbility() and skill:IsPurchased()) then return nil end
+    local a, b, c = GetCraftedAbilityActiveScriptIds(skill:GetCraftedAbilityId())
+    if a == 0 and b == 0 and c == 0 then return nil end
+    return a .. ":" .. b .. ":" .. c
+end
+
 function A.LiveScripts()
     local out = {}
     for _, typeData in SKILLS_DATA_MANAGER:SkillTypeIterator() do
         for _, line in typeData:SkillLineIterator() do
             for _, skill in line:SkillIterator() do
-                if skill:IsCraftedAbility() and skill:IsPurchased() then
-                    local a, b, c = GetCraftedAbilityActiveScriptIds(skill:GetCraftedAbilityId())
-                    if a ~= 0 or b ~= 0 or c ~= 0 then out[line:GetId() .. ":" .. skill:GetSkillIndex()] = a .. ":" .. b .. ":" .. c end
-                end
+                out[line:GetId() .. ":" .. skill:GetSkillIndex()] = ScriptsOf(skill)
             end
         end
     end
@@ -416,6 +429,29 @@ function A.ScriptNotes(s)
     return zo_strformat(GetString(SI_FURYSARMORY_SCRIBED_WITH_OTHER_SCRIPTS_THAN_SAVED_2), table.concat(out, "; "), zo_strformat(GetString(SI_FURYSARMORY_SCRIBE_AT_ALTAR), A.ScribeCost(needs)))
 end
 
+-- One available skill line: an active class line is noted, then every bought skill, with the three
+-- scripts of a scribed one.
+local function CaptureLine(s, line)
+    local lineId = line:GetId()
+    if line:IsClassSkillLine() and line:IsActive() then s.lines[#s.lines + 1] = lineId end
+    for _, skill in line:SkillIterator() do
+        local bought = skill:IsPurchased()
+        local scripts = bought and ScriptsOf(skill)
+        if scripts then
+            s.scripts = s.scripts or {}
+            s.scripts[lineId .. ":" .. skill:GetSkillIndex()] = scripts
+        end
+        if bought then
+            s.skills[#s.skills + 1] = {
+                l = lineId, i = skill:GetSkillIndex(),
+                k = skill:GetCurrentSkillProgressionKey() or 0,   -- scribed skills have no key
+                p = skill:IsPassive() or nil,
+                n = SkillName(skill),
+            }
+        end
+    end
+end
+
 function A.Capture()
     local s = { at = os.time(), curse = GetPlayerCurseType(), mundus = A.LiveMundus(),
                 skills = {}, lines = {}, bars = {}, attr = {}, gear = {}, cp = {} }
@@ -424,28 +460,7 @@ function A.Capture()
     if role and role ~= LFG_ROLE_INVALID then s.role = role end
     for _, typeData in SKILLS_DATA_MANAGER:SkillTypeIterator() do
         for _, line in typeData:SkillLineIterator() do
-            if line:IsAvailable() then
-                local lineId = line:GetId()
-                if line:IsClassSkillLine() and line:IsActive() then s.lines[#s.lines + 1] = lineId end
-                for _, skill in line:SkillIterator() do
-                    if skill:IsPurchased() then
-                        -- The three scripts on each scribed skill
-                        if skill:IsCraftedAbility() then
-                            local x, y, z = GetCraftedAbilityActiveScriptIds(skill:GetCraftedAbilityId())
-                            if x ~= 0 or y ~= 0 or z ~= 0 then
-                                s.scripts = s.scripts or {}
-                                s.scripts[lineId .. ":" .. skill:GetSkillIndex()] = x .. ":" .. y .. ":" .. z
-                            end
-                        end
-                        s.skills[#s.skills + 1] = {
-                            l = lineId, i = skill:GetSkillIndex(),
-                            k = skill:GetCurrentSkillProgressionKey() or 0,   -- scribed skills have no key
-                            p = skill:IsPassive() or nil,
-                            n = SkillName(skill),
-                        }
-                    end
-                end
-            end
+            if line:IsAvailable() then CaptureLine(s, line) end
         end
     end
     table.sort(s.lines)
@@ -455,11 +470,8 @@ function A.Capture()
             local bar = {}
             for slot = A.FIRST_SLOT, A.LAST_SLOT do
                 local skill = hotbar:GetSlotData(slot):GetPlayerSkillData()
-                if skill then
-                    bar[#bar + 1] = { s = slot, l = skill:GetSkillLineData():GetId(), i = skill:GetSkillIndex(), n = SkillName(skill) }
-                else
-                    bar[#bar + 1] = { s = slot }
-                end
+                bar[#bar + 1] = skill and { s = slot, l = skill:GetSkillLineData():GetId(), i = skill:GetSkillIndex(), n = SkillName(skill) }
+                    or { s = slot }
             end
             if cat ~= HOTBAR_CATEGORY_WEREWOLF or A.BarHasAny(bar) then s.bars[cat] = bar end
         end
@@ -478,13 +490,11 @@ function A.Capture()
     -- Every champion point spent, star by star, so a load can buy them again from unspent points
     -- (free) after the base is loaded
     s.cpSpent = {}
-    if IsChampionSystemUnlocked() then
-        for d = 1, GetNumChampionDisciplines() do
-            for k = 1, GetNumChampionDisciplineSkills(d) do
-                local id = GetChampionSkillId(d, k)
-                local p = GetNumPointsSpentOnChampionSkill(id)
-                if p > 0 then s.cpSpent[#s.cpSpent + 1] = { id = id, p = p } end
-            end
+    for d = 1, IsChampionSystemUnlocked() and GetNumChampionDisciplines() or 0 do
+        for k = 1, GetNumChampionDisciplineSkills(d) do
+            local id = GetChampionSkillId(d, k)
+            local p = GetNumPointsSpentOnChampionSkill(id)
+            if p > 0 then s.cpSpent[#s.cpSpent + 1] = { id = id, p = p } end
         end
     end
     return s
@@ -605,11 +615,10 @@ function A.BarsMatch(target, live)
             local h = have[e.s]
             -- an empty werewolf slot in a variation means "leave it"
             local skip = cat == HOTBAR_CATEGORY_WEREWOLF and not e.l
-            if not skip and not e.keep and not (h and h.keep) then
-                local want = e.l and (e.l .. "." .. e.i) or "-"
-                local got = h and h.l and (h.l .. "." .. h.i) or "-"
-                if want ~= got then return false end
-            end
+            local compared = not skip and not e.keep and not (h and h.keep)
+            local wantKey = compared and (e.l and (e.l .. "." .. e.i) or "-")
+            local gotKey = compared and (h and h.l and (h.l .. "." .. h.i) or "-")
+            if compared and wantKey ~= gotKey then return false end
         end
     end
     return true
@@ -750,6 +759,19 @@ local ATTR_NAMES = { GetString("SI_ATTRIBUTES", ATTRIBUTE_HEALTH), GetString("SI
 
 -- A plain text summary of a snapshot, for the window's side panel. where (optional): a tag per equip
 -- slot saying where that piece is now (A.GearWhere).
+-- One champion tree's passive stars with points in them, as lines under the tree's name.
+local function PassiveStars(d, points)
+    local stars = {}
+    for k = 1, GetNumChampionDisciplineSkills(d) do
+        local id = GetChampionSkillId(d, k)
+        if points[id] and not CanChampionSkillTypeBeSlotted(GetChampionSkillType(id)) then
+            stars[#stars + 1] = "      " .. Clean(GetChampionSkillName(id)) .. " " .. points[id]
+        end
+    end
+    if #stars > 0 then table.insert(stars, 1, "   " .. Clean(GetChampionDisciplineName(d)) .. ":") end
+    return stars
+end
+
 function A.Describe(s, where, icons, allScribed)
     local lines = { zo_strformat(GetString(SI_FURYSARMORY_BASE_4), tostring(A.BaseText(s))), zo_strformat(GetString(SI_FURYSARMORY_ROLE_6), tostring(A.RoleName(s.role))) }
     if A.LookOn() or s.look then lines[#lines + 1] = A.LookText(s.look) end
@@ -786,17 +808,7 @@ function A.Describe(s, where, icons, allScribed)
         for _, e in ipairs(spent) do points[e.id] = e.p end
         local passive = {}
         for d = 1, GetNumChampionDisciplines() do
-            local stars = {}
-            for k = 1, GetNumChampionDisciplineSkills(d) do
-                local id = GetChampionSkillId(d, k)
-                if points[id] and not CanChampionSkillTypeBeSlotted(GetChampionSkillType(id)) then
-                    stars[#stars + 1] = "      " .. Clean(GetChampionSkillName(id)) .. " " .. points[id]
-                end
-            end
-            if #stars > 0 then
-                passive[#passive + 1] = "   " .. Clean(GetChampionDisciplineName(d)) .. ":"
-                for _, line in ipairs(stars) do passive[#passive + 1] = line end
-            end
+            for _, line in ipairs(PassiveStars(d, points)) do passive[#passive + 1] = line end
         end
         if #passive > 0 then
             lines[#lines + 1] = ""

@@ -129,6 +129,35 @@ local function EntryAbility(e, morph)
     return nil
 end
 
+-- One skill's cell on a bar: its icon and tooltip, a warning edge when its scripts differ from
+-- what you have scribed now, a gold edge on the ultimate.
+local function DrawSkillCell(n, y, e, s, morph, live)
+    local cell = Cell(SKILL)
+    cell:SetAnchor(TOPLEFT, pane, TOPLEFT, (n - 1) * (SKILL + SKILL_GAP), y)
+    local id = EntryAbility(e, morph)
+    local key = e.l and (e.l .. ":" .. e.i)
+    local saved = key and s.scripts and s.scripts[key]
+    local skill = saved and A.SkillData(e.l, e.i)
+    if id and skill and skill:IsCraftedAbility() then
+        cell.icon:SetTexture(GetAbilityIcon(id))
+        local a, b, c = saved:match("(%d+):(%d+):(%d+)")
+        cell.tip = { kind = "crafted", value = skill:GetCraftedAbilityId(), a = tonumber(a) or 0, b = tonumber(b) or 0, c = tonumber(c) or 0 }
+        -- other scripts than you have scribed now: a warning edge (rescribe at an altar)
+        if live[key] ~= saved then
+            cell:SetEdgeColor(T().WARN:UnpackRGBA())
+            cell.tip.differs = true
+        end
+    elseif id then
+        cell.icon:SetTexture(GetAbilityIcon(id))
+        cell.tip = { kind = "ability", value = id }
+    else
+        cell.icon:SetTexture("EsoUI/Art/ActionBar/abilityFrame64_up.dds")
+        cell.icon:SetColor(1, 1, 1, 0.35)
+    end
+    -- the ultimate gets a gold edge
+    if (e.s or (A.FIRST_SLOT + n - 1)) == A.LAST_SLOT then cell:SetEdgeColor(T().GOLD:UnpackRGBA()) end
+end
+
 local function DrawBars(s, y)
     local live = A.LiveScripts()
     local morph = {}
@@ -137,33 +166,7 @@ local function DrawBars(s, y)
         local bar = (s.bars or {})[cat]
         if bar and (cat ~= HOTBAR_CATEGORY_WEREWOLF or A.BarHasAny(bar)) then
             y = Head(A.BAR_NAMES[cat], y)
-            for n = 1, A.LAST_SLOT - A.FIRST_SLOT + 1 do
-                local e = bar[n] or {}
-                local cell = Cell(SKILL)
-                cell:SetAnchor(TOPLEFT, pane, TOPLEFT, (n - 1) * (SKILL + SKILL_GAP), y)
-                local id = EntryAbility(e, morph)
-                local key = e.l and (e.l .. ":" .. e.i)
-                local saved = key and s.scripts and s.scripts[key]
-                local skill = saved and A.SkillData(e.l, e.i)
-                if id and skill and skill:IsCraftedAbility() then
-                    cell.icon:SetTexture(GetAbilityIcon(id))
-                    local a, b, c = saved:match("(%d+):(%d+):(%d+)")
-                    cell.tip = { kind = "crafted", value = skill:GetCraftedAbilityId(), a = tonumber(a) or 0, b = tonumber(b) or 0, c = tonumber(c) or 0 }
-                    -- other scripts than you have scribed now: a warning edge (rescribe at an altar)
-                    if live[key] ~= saved then
-                        cell:SetEdgeColor(T().WARN:UnpackRGBA())
-                        cell.tip.differs = true
-                    end
-                elseif id then
-                    cell.icon:SetTexture(GetAbilityIcon(id))
-                    cell.tip = { kind = "ability", value = id }
-                else
-                    cell.icon:SetTexture("EsoUI/Art/ActionBar/abilityFrame64_up.dds")
-                    cell.icon:SetColor(1, 1, 1, 0.35)
-                end
-                -- the ultimate gets a gold edge
-                if (e.s or (A.FIRST_SLOT + n - 1)) == A.LAST_SLOT then cell:SetEdgeColor(T().GOLD:UnpackRGBA()) end
-            end
+            for n = 1, A.LAST_SLOT - A.FIRST_SLOT + 1 do DrawSkillCell(n, y, bar[n] or {}, s, morph, live) end
             y = y + SKILL + 8
         end
     end

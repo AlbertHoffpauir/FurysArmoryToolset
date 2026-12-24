@@ -46,6 +46,16 @@ end
 
 -- Saving
 -- { c = { [kind] = id }, random, outfit (0 = none), title (by name), styles = { [progressionId] = id (0 = none) } }
+-- Every bought active skill of a line that has styles (scribed skills have no progression, so none).
+local function NoteStyles(look, line)
+    for _, skill in line:SkillIterator() do
+        local pid = skill:IsPurchased() and not skill:IsPassive() and skill.GetProgressionId and skill:GetProgressionId()
+        if pid and pid ~= 0 and GetNumProgressionSkillAbilityFxOverrides(pid) > 0 then
+            look.styles[pid] = GetActiveProgressionSkillAbilityFxOverrideCollectibleId(pid)
+        end
+    end
+end
+
 function A.LookCapture()
     local look = { c = {}, random = GetRandomMountType(PLAYER), outfit = GetEquippedOutfitIndex(PLAYER) or 0,
                    title = TitleName(), styles = {} }
@@ -58,17 +68,7 @@ function A.LookCapture()
     end
     -- every skill bought that has styles, on the bars or not
     for _, typeData in SKILLS_DATA_MANAGER:SkillTypeIterator() do
-        for _, line in typeData:SkillLineIterator() do
-            for _, skill in line:SkillIterator() do
-                if skill:IsPurchased() and not skill:IsPassive() then
-                    -- scribed skills have no progression (and no styles)
-                    local pid = skill.GetProgressionId and skill:GetProgressionId()
-                    if pid and pid ~= 0 and GetNumProgressionSkillAbilityFxOverrides(pid) > 0 then
-                        look.styles[pid] = GetActiveProgressionSkillAbilityFxOverrideCollectibleId(pid)
-                    end
-                end
-            end
-        end
+        for _, line in typeData:SkillLineIterator() do NoteStyles(look, line) end
     end
     return look
 end
@@ -224,6 +224,16 @@ local function OnCollectibleUpdated()
 end
 
 -- Puts a saved look back (after a variation loaded). name = the variation, for the chat line.
+local function PickTitle(title)
+    if title == "" then
+        SelectTitle(nil)
+        return
+    end
+    for i = 1, GetNumTitles() do
+        if GetTitle(i) == title then SelectTitle(i) break end
+    end
+end
+
 function A.LookPut(look, name)
     if not look or not A.LookOn() then return end
     forName = name
@@ -244,13 +254,7 @@ function A.LookPut(look, name)
         putBack = putBack + 1
     end
     if look.title ~= nil and TitleName() ~= look.title then
-        if look.title == "" then
-            SelectTitle(nil)
-        else
-            for i = 1, GetNumTitles() do
-                if GetTitle(i) == look.title then SelectTitle(i) break end
-            end
-        end
+        PickTitle(look.title)
         putBack = putBack + 1
     end
     StopWatch()
@@ -350,16 +354,14 @@ function A.MoveLooks(quiet)
     for _, var in pairs(A.Shared().vars) do vars[#vars + 1] = var end
     local moved, roles = 0, 0
     for _, var in ipairs(vars) do
-        if var.snap and not var.snap.look then
-            local slot = SlotFor(var, armory)
-            local old = slot and store[slot]
-            if old then
-                var.snap.look = VarLook(old, var.snap, slot)
-                moved = moved + 1
-                if var.snap.role == nil and old.role and old.role ~= LFG_ROLE_INVALID then
-                    var.snap.role = old.role
-                    roles = roles + 1
-                end
+        local slot = var.snap and not var.snap.look and SlotFor(var, armory)
+        local old = slot and store[slot]
+        if old then
+            var.snap.look = VarLook(old, var.snap, slot)
+            moved = moved + 1
+            if var.snap.role == nil and old.role and old.role ~= LFG_ROLE_INVALID then
+                var.snap.role = old.role
+                roles = roles + 1
             end
         end
     end

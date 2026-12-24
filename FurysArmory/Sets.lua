@@ -187,6 +187,16 @@ end
 
 -- Why set id can't join the list, or nil when it can: a slot an earlier set has, or a second
 -- mythic. ("Feet is used by Ansuul's Torment.")
+-- The names of the slots another set shares with these.
+local function SharedSlots(mine, other)
+    local theirs, clash = {}, {}
+    for _, x in ipairs(A.SetSlots(other)) do theirs[x] = true end
+    for _, e in ipairs(A.SET_SLOTS) do
+        if mine[e] and theirs[e] then clash[#clash + 1] = A.SlotName(e) end
+    end
+    return clash
+end
+
 function A.StackProblem(list, id)
     local all = A.Sets()
     local set = all[id]
@@ -199,14 +209,7 @@ function A.StackProblem(list, id)
         local other = all[otherId]
         if otherId == id then return GetString(SI_FURYSARMORY_IT_IS_IN_THE_LIST_ALREADY) end
         if other then
-            local clash = {}
-            for _, e in ipairs(A.SET_SLOTS) do
-                if mine[e] then
-                    for _, x in ipairs(A.SetSlots(other)) do
-                        if x == e then clash[#clash + 1] = A.SlotName(e) end
-                    end
-                end
-            end
+            local clash = SharedSlots(mine, other)
             if #clash > 0 then
                 return zo_strformat(GetString(SI_FURYSARMORY_USED_BY), table.concat(clash, ", "), #clash == 1 and (GetString(SI_FURYSARMORY_IS)) or GetString(SI_FURYSARMORY_ARE), other.name)
             end
@@ -376,18 +379,16 @@ end
 function A.PieceChoices(pool, e, filter, used)
     local best, out = {}, {}
     for _, it in ipairs(pool) do
-        if not (used and used[it.u]) and A.PieceFits(it.link, e) then
-            local info = A.PieceInfo(it.link)
-            local words = zo_strlower(info.name .. " " .. (info.set or "") .. " " .. info.trait)
-            if not filter or filter == "" or zo_plainstrfind(words, filter) then
-                local sig = A.ItemSig(it.link)
-                local have = best[sig]
-                if not have then
-                    best[sig] = it
-                    out[#out + 1] = sig
-                elseif RANK[it.kind] > RANK[have.kind] then
-                    best[sig] = it
-                end
+        local info = not (used and used[it.u]) and A.PieceFits(it.link, e) and A.PieceInfo(it.link)
+        local words = info and zo_strlower(info.name .. " " .. (info.set or "") .. " " .. info.trait)
+        if words and (not filter or filter == "" or zo_plainstrfind(words, filter)) then
+            local sig = A.ItemSig(it.link)
+            local have = best[sig]
+            if not have then
+                best[sig] = it
+                out[#out + 1] = sig
+            elseif RANK[it.kind] > RANK[have.kind] then
+                best[sig] = it
             end
         end
     end
@@ -421,13 +422,11 @@ end
 function A.SetPieceFor(pool, set, e, used)
     local pick
     for _, it in ipairs(pool) do
-        if not used[it.u] and A.PieceFits(it.link, e) then
-            local info = A.PieceInfo(it.link)
-            if info.set == set then
-                if not pick or RANK[it.kind] > RANK[pick.kind]
-                   or (RANK[it.kind] == RANK[pick.kind] and info.quality > A.PieceInfo(pick.link).quality) then
-                    pick = it
-                end
+        local info = not used[it.u] and A.PieceFits(it.link, e) and A.PieceInfo(it.link)
+        if info and info.set == set then
+            if not pick or RANK[it.kind] > RANK[pick.kind]
+               or (RANK[it.kind] == RANK[pick.kind] and info.quality > A.PieceInfo(pick.link).quality) then
+                pick = it
             end
         end
     end
@@ -499,9 +498,9 @@ local function RestoreFor(e, outfit)
     for id, set in pairs(A.Sets()) do
         local piece, on = nil, 0
         for _, g in ipairs(set.gear or {}) do
-            if g.e == e then
-                if not A.PieceInfo(g.link).mythic then piece = g end
-            elseif SamePiece(outfit[g.e], g) then
+            if g.e == e and not A.PieceInfo(g.link).mythic then
+                piece = g
+            elseif g.e ~= e and SamePiece(outfit[g.e], g) then
                 on = on + 1
             end
         end
@@ -866,22 +865,31 @@ local function WornSetName(name, gear)
     return table.concat(parts, " ")
 end
 
+-- Whether a saved set holds exactly these worn pieces (the same item, or one that reads the same).
+local function SameGear(set, gear)
+    local mine = {}
+    for _, g in ipairs(set.gear) do mine[g.e] = g end
+    for _, g in ipairs(gear) do
+        local s = mine[g.e]
+        if not s or (s.u ~= g.u and A.ItemSig(s.link) ~= A.ItemSig(g.link)) then return false end
+    end
+    return true
+end
+
 function A.SetsFromWorn()
     local all = A.Sets()
     local bySet, order = {}, {}
     for _, e in ipairs(A.SET_SLOTS) do
         local link = GetItemLink(BAG_WORN, e)
-        if link ~= "" then
-            local name = A.PieceInfo(link).set
-            if name then
-                if not bySet[name] then
-                    bySet[name] = { name = name, slots = {}, gear = {} }
-                    order[#order + 1] = name
-                end
-                local b = bySet[name]
-                b.slots[#b.slots + 1] = e
-                b.gear[#b.gear + 1] = { e = e, u = Id64ToString(GetItemUniqueId(BAG_WORN, e)), link = link }
-            end
+        local name = link ~= "" and A.PieceInfo(link).set
+        if name and not bySet[name] then
+            bySet[name] = { name = name, slots = {}, gear = {} }
+            order[#order + 1] = name
+        end
+        local b = name and bySet[name]
+        if b then
+            b.slots[#b.slots + 1] = e
+            b.gear[#b.gear + 1] = { e = e, u = Id64ToString(GetItemUniqueId(BAG_WORN, e)), link = link }
         end
     end
     table.sort(order, function(a, b)
@@ -895,15 +903,8 @@ function A.SetsFromWorn()
         local b = bySet[name]
         local key, have = SlotKey(b.slots), nil
         for id, set in pairs(all) do
-            if not have and SlotKey(A.SetSlots(set)) == key and #(set.gear or {}) == #b.gear then
-                local same = true
-                local mine = {}
-                for _, g in ipairs(set.gear) do mine[g.e] = g end
-                for _, g in ipairs(b.gear) do
-                    local s = mine[g.e]
-                    if not s or (s.u ~= g.u and A.ItemSig(s.link) ~= A.ItemSig(g.link)) then same = false end
-                end
-                if same then have = id end
+            if not have and SlotKey(A.SetSlots(set)) == key and #(set.gear or {}) == #b.gear and SameGear(set, b.gear) then
+                have = id
             end
         end
         if have then

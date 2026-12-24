@@ -110,6 +110,17 @@ local function StarCost(id)
     return zo_max(0, need - GetNumPointsSpentOnChampionSkill(id))
 end
 
+-- A star's cost added to what its tree needs (a star with no tree adds nothing).
+local function AddTreeNeed(trees, tree, cost)
+    if not tree then return end
+    local t = trees[tree]
+    if not t then
+        t = { need = 0, free = GetNumUnspentChampionPoints(tree), name = Clean(GetChampionDisciplineName(tree)) }
+        trees[tree] = t
+    end
+    t.need = t.need + cost
+end
+
 -- The stars a list of snapshots put on the champion bar that you haven't bought.
 -- Returns { stars = { {id, name, tree, cost} }, trees = { [tree] = { need, free, name } }, fits }
 -- fits = every tree has enough unspent points to buy them now (free).
@@ -123,14 +134,7 @@ function A.StarsNeeded(snaps)
                 seen[c.id] = true
                 local tree, cost = StarTree(c.id), StarCost(c.id)
                 out.stars[#out.stars + 1] = { id = c.id, name = Clean(GetChampionSkillName(c.id)), tree = tree, cost = cost }
-                if tree then
-                    local t = out.trees[tree]
-                    if not t then
-                        t = { need = 0, free = GetNumUnspentChampionPoints(tree), name = Clean(GetChampionDisciplineName(tree)) }
-                        out.trees[tree] = t
-                    end
-                    t.need = t.need + cost
-                end
+                AddTreeNeed(out.trees, tree, cost)
             end
         end
     end
@@ -247,12 +251,10 @@ function A.CpCheck(target)
     end
     for d = 1, GetNumChampionDisciplines() do
         local tree = GetChampionDisciplineId(d)
-        if byTree[tree] then
-            for k = 1, GetNumChampionDisciplineSkills(d) do
-                local id = GetChampionSkillId(d, k)
-                local now = GetNumPointsSpentOnChampionSkill(id)
-                if now > (want[id] or 0) then byTree[tree].stuck = byTree[tree].stuck + now - (want[id] or 0) end
-            end
+        for k = 1, byTree[tree] and GetNumChampionDisciplineSkills(d) or 0 do
+            local id = GetChampionSkillId(d, k)
+            local now = GetNumPointsSpentOnChampionSkill(id)
+            if now > (want[id] or 0) then byTree[tree].stuck = byTree[tree].stuck + now - (want[id] or 0) end
         end
     end
     table.sort(order, function(a, b) return (treeOrder[a] or 99) < (treeOrder[b] or 99) end)
@@ -321,7 +323,7 @@ function A.BasesText()
         local line = key .. "  (" .. table.concat(n.names, ", ") .. ")"
         -- stars its variations slot that you haven't bought
         local snaps = {}
-        for _, var in pairs(A.Char().vars) do
+        for _, var in pairs(A.Char().vars) do   -- lean-ok: takes every variation on this base, searches for nothing
             if A.BaseText(var.snap) == key then snaps[#snaps + 1] = var.snap end
         end
         local stars = A.StarsNeeded(snaps)

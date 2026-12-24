@@ -85,6 +85,15 @@ end
 local function RespecFailText(result) return ResultText("SI_RESPECRESULT", result) end
 
 -- Step 1: skills, morphs, bars
+local function SlotSkill(hotbar, e, missing)
+    local skill = A.SkillData(e.l, e.i)
+    if skill then
+        hotbar:AssignSkillToSlot(e.s, skill)
+    else
+        missing[#missing + 1] = e.n or "?"
+    end
+end
+
 local function AssignBars(target)
     local missing = {}
     for _, cat in ipairs(A.BARS) do
@@ -101,12 +110,7 @@ local function AssignBars(target)
             elseif e.l and job and job.offLine and job.offLine[e.l] then
                 -- A skill of a class line that stays home (named in the notes)
             elseif e.l then
-                local skill = A.SkillData(e.l, e.i)
-                if skill then
-                    hotbar:AssignSkillToSlot(e.s, skill)
-                else
-                    missing[#missing + 1] = e.n or "?"
-                end
+                SlotSkill(hotbar, e, missing)
             elseif cat ~= HOTBAR_CATEGORY_WEREWOLF and not hotbar:GetSlotData(e.s):IsEmpty() then
                 -- Werewolf slots saved empty are left as they are, never emptied
                 hotbar:ClearSlot(e.s)
@@ -305,9 +309,8 @@ local function SecondPass()
         for _, e in ipairs(A.Capture().skills) do have[e.l .. ":" .. e.i] = e.k or 0 end
         for _, e in ipairs(A.Skills(job.target)) do
             local now = have[e.l .. ":" .. e.i]
-            if (now == nil or now ~= (e.k or 0)) and not (job.offLine and job.offLine[e.l]) then
-                if not BuyEntry(e) then failed[#failed + 1] = A.SkillLabel(e) end
-            end
+            local wrong = (now == nil or now ~= (e.k or 0)) and not (job.offLine and job.offLine[e.l])
+            if wrong and not BuyEntry(e) then failed[#failed + 1] = A.SkillLabel(e) end
         end
         local barMissing = AssignBars(job.target)
         for _, n in ipairs(barMissing) do failed[#failed + 1] = n end
@@ -685,34 +688,53 @@ local function FillPending(target)
         table.insert(idle and last or first, e)
     end
     for _, e in ipairs(last) do first[#first + 1] = e end
+    -- part of a star's points: what is left in its tree once its path is paid
+    local function GivePart(e)
+        local p = Copy()
+        local tree = A.StarTree(e.id) or 0
+        if not (OpenWith(e.id, p) or IsChampionSkillRootNode(e.id) or OwnPath(e.id, p, own)) then return end
+        local used = 0
+        for id, want in pairs(p) do
+            if (A.StarTree(id) or 0) == tree and id ~= e.id then used = used + zo_max(0, want - GetNumPointsSpentOnChampionSkill(id)) end
+        end
+        local room = GetNumUnspentChampionPoints(tree) - used
+        local now = GetNumPointsSpentOnChampionSkill(e.id)
+        local give = JumpFit(e.id, zo_min(e.p, now + zo_max(0, room)))
+        if give > PointsOn(e.id, pending) then
+            p[e.id] = give
+            if Fits(p) then pending = p end
+        end
+    end
     for _, e in ipairs(first) do
-        if PointsOn(e.id, pending) < e.p then
-            local done = Try(function(p)
-                if not OpenWith(e.id, p) and not IsChampionSkillRootNode(e.id) and not OwnPath(e.id, p, own) then return false end
-                p[e.id] = zo_max(PointsOn(e.id, p), e.p)
-            end)
-            if not done then
-                -- part of its points: what is left in its tree once its path is paid
-                local p = Copy()
-                local tree = A.StarTree(e.id) or 0
-                if OpenWith(e.id, p) or IsChampionSkillRootNode(e.id) or OwnPath(e.id, p, own) then
-                    local used = 0
-                    for id, want in pairs(p) do
-                        if (A.StarTree(id) or 0) == tree and id ~= e.id then used = used + zo_max(0, want - GetNumPointsSpentOnChampionSkill(id)) end
-                    end
-                    local room = GetNumUnspentChampionPoints(tree) - used
-                    local now = GetNumPointsSpentOnChampionSkill(e.id)
-                    local give = JumpFit(e.id, zo_min(e.p, now + zo_max(0, room)))
-                    if give > PointsOn(e.id, pending) then
-                        p[e.id] = give
-                        if Fits(p) then pending = p end
-                    end
-                end
-                left[#left + 1] = Clean(GetChampionSkillName(e.id))
-            end
+        local done = PointsOn(e.id, pending) >= e.p or Try(function(p)
+            if not OpenWith(e.id, p) and not IsChampionSkillRootNode(e.id) and not OwnPath(e.id, p, own) then return false end
+            p[e.id] = zo_max(PointsOn(e.id, p), e.p)
+        end)
+        if not done then
+            GivePart(e)
+            left[#left + 1] = Clean(GetChampionSkillName(e.id))
         end
     end
     return pending, left
+end
+
+-- Each tree only as far as its unspent points go: a tree that asks for more buys nothing, and says so.
+local function TrimToFree(pending)
+    local byTree = {}
+    for id, p in pairs(pending) do
+        local tree = A.StarTree(id) or 0
+        byTree[tree] = byTree[tree] or { add = 0, ids = {} }
+        byTree[tree].add = byTree[tree].add + p - GetNumPointsSpentOnChampionSkill(id)
+        table.insert(byTree[tree].ids, id)
+    end
+    for tree, t in pairs(byTree) do
+        local free = GetNumUnspentChampionPoints(tree)
+        for _, id in ipairs(t.add > free and t.ids or {}) do pending[id] = nil end
+        if t.add > free then
+            Note(zo_strformat(GetString(SI_FURYSARMORY_NEEDS_UNSPENT_CHAMPION_POINTS_YOU_HAVE),
+                zo_strformat("<<1>>", GetChampionDisciplineName(tree)), t.add, free))
+        end
+    end
 end
 
 local function DoChampion()
@@ -734,22 +756,7 @@ local function DoChampion()
                 OwnPath(c.id, pending, BuildStars(target))
             end
         end
-        -- each tree only as far as its unspent points go
-        local byTree = {}
-        for id, p in pairs(pending) do
-            local tree = A.StarTree(id) or 0
-            byTree[tree] = byTree[tree] or { add = 0, ids = {} }
-            byTree[tree].add = byTree[tree].add + p - GetNumPointsSpentOnChampionSkill(id)
-            table.insert(byTree[tree].ids, id)
-        end
-        for tree, t in pairs(byTree) do
-            local free = GetNumUnspentChampionPoints(tree)
-            if t.add > free then
-                for _, id in ipairs(t.ids) do pending[id] = nil end
-                Note(zo_strformat(GetString(SI_FURYSARMORY_NEEDS_UNSPENT_CHAMPION_POINTS_YOU_HAVE),
-                    zo_strformat("<<1>>", GetChampionDisciplineName(tree)), t.add, free))
-            end
-        end
+        TrimToFree(pending)
     end
     local changes, missing = {}, {}
     for _, c in ipairs(target.cp or {}) do
@@ -912,12 +919,10 @@ local function SettleGear(backLeft)
     local c = A.Char()
     if storage and (job.id or job.wear) and (waiting > 0 or waitCount > 0) then
         -- old pieces still worn (their replacement waits in the bank) go back once they come off
-        if A.Storage().putBack and waiting > 0 then
-            for _, e in ipairs(A.GEAR) do
-                local id = GetItemUniqueId(BAG_WORN, e)
-                local u = id and Id64ToString(id)
-                if u and job.back[u] then wait[u] = job.back[u] end
-            end
+        for _, e in ipairs(A.Storage().putBack and waiting > 0 and A.GEAR or {}) do
+            local id = GetItemUniqueId(BAG_WORN, e)
+            local u = id and Id64ToString(id)
+            if u and job.back[u] then wait[u] = job.back[u] end
         end
         if job.wear then
             c.pending = { gear = job.wear.gear, name = job.wear.name, back = wait }
@@ -1093,22 +1098,19 @@ local function Finish()
     -- checklist, the checklist keeps it)
     if j.id and not A.ChecklistShowing(j.id) then
         local gaps, c2 = {}, A.Char()
-        if j.gearOnly then
-            for _, g in ipairs((c2.gaps and c2.gaps.id == j.id and c2.gaps.steps) or {}) do
-                if g.key ~= "gear" then gaps[#gaps + 1] = g end
+        for _, g in ipairs(j.gearOnly and c2.gaps and c2.gaps.id == j.id and c2.gaps.steps or {}) do
+            if g.key ~= "gear" then gaps[#gaps + 1] = g end
+        end
+        for key in pairs(not j.gearOnly and j.skip or {}) do
+            local step = key == "base" and "armory" or key
+            -- a build saved with no attributes keeps yours: not something you skipped
+            if not (key == "attributes" and j.target.noAttr) then
+                gaps[#gaps + 1] = { key = step, name = A.StepName(step), how = GetString(SI_FURYSARMORY_SKIPPED_LEFT_AS_YOU_HAVE_IT), skipped = true }
             end
-        else
-            for key in pairs(j.skip or {}) do
-                -- a build saved with no attributes keeps yours: not something you skipped
-                if not (key == "attributes" and j.target.noAttr) then
-                    local step = key == "base" and "armory" or key
-                    gaps[#gaps + 1] = { key = step, name = A.StepName(step), how = GetString(SI_FURYSARMORY_SKIPPED_LEFT_AS_YOU_HAVE_IT), skipped = true }
-                end
-            end
-            if not (j.skip or {}).base and not A.SameBase(j.target, live) then
-                gaps[#gaps + 1] = { key = "armory", name = A.StepName("armory"), how = zo_strformat(GetString(SI_FURYSARMORY_BASE_THIS_VARIATION_WAS_SAVED_ON_YOU),
-                    tostring(A.BaseText(j.target)), tostring(A.BaseText(live)), tostring(A.BaseHint(j.target))) }
-            end
+        end
+        if not j.gearOnly and not (j.skip or {}).base and not A.SameBase(j.target, live) then
+            gaps[#gaps + 1] = { key = "armory", name = A.StepName("armory"), how = zo_strformat(GetString(SI_FURYSARMORY_BASE_THIS_VARIATION_WAS_SAVED_ON_YOU),
+                tostring(A.BaseText(j.target)), tostring(A.BaseText(live)), tostring(A.BaseHint(j.target))) }
         end
         for key, list in pairs(j.stepNotes) do
             if #list > 0 then gaps[#gaps + 1] = { key = key, name = A.StepName(key), how = table.concat(list, " ") } end

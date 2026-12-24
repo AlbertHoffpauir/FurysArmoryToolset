@@ -11,6 +11,27 @@ local function InkName() return Clean(GetItemLinkName(InkLink())) end
 
 -- The scribed skills on snapshot s's bars whose saved scripts differ from yours:
 -- { { craftedId, a, b, c, name, scripts, cost, why } } (why = nil when it can be scribed).
+-- What one scribed skill needs to carry the wanted scripts: its cost, or why it can't be scribed.
+local function NeedFor(skill, want)
+    local craftedId = skill:GetCraftedAbilityId()
+    local a, b, c = want:match("(%d+):(%d+):(%d+)")
+    a, b, c = tonumber(a) or 0, tonumber(b) or 0, tonumber(c) or 0
+    local e = { craftedId = craftedId, a = a, b = b, c = c, scripts = want,
+                name = Clean(GetCraftedAbilityDisplayName(craftedId)), cost = 0 }
+    local locked = not IsCraftedAbilityUnlocked(craftedId)
+    for _, id in ipairs({ a, b, c }) do
+        if id ~= 0 and not IsCraftedAbilityScriptUnlocked(id) then locked = true end
+    end
+    if locked then
+        e.why = GetString(SI_FURYSARMORY_SCRIBE_WHY_LOCKED)
+    elseif not IsScribableScriptCombinationForCraftedAbility(craftedId, a, b, c) then
+        e.why = GetString(SI_FURYSARMORY_SCRIBE_WHY_COMBO)
+    else
+        e.cost = GetCostToScribeScripts(craftedId, a, b, c)
+    end
+    return e
+end
+
 function A.ScribeNeeds(s)
     local out = {}
     if not s or not s.scripts then return out end
@@ -19,25 +40,7 @@ function A.ScribeNeeds(s)
         if slotted[key] and live[key] ~= want then
             local l, i = key:match("(%d+):(%d+)")
             local skill = A.SkillData(tonumber(l), tonumber(i))
-            if skill and skill:IsCraftedAbility() then
-                local craftedId = skill:GetCraftedAbilityId()
-                local a, b, c = want:match("(%d+):(%d+):(%d+)")
-                a, b, c = tonumber(a) or 0, tonumber(b) or 0, tonumber(c) or 0
-                local e = { craftedId = craftedId, a = a, b = b, c = c, scripts = want,
-                            name = Clean(GetCraftedAbilityDisplayName(craftedId)), cost = 0 }
-                local locked = not IsCraftedAbilityUnlocked(craftedId)
-                for _, id in ipairs({ a, b, c }) do
-                    if id ~= 0 and not IsCraftedAbilityScriptUnlocked(id) then locked = true end
-                end
-                if locked then
-                    e.why = GetString(SI_FURYSARMORY_SCRIBE_WHY_LOCKED)
-                elseif not IsScribableScriptCombinationForCraftedAbility(craftedId, a, b, c) then
-                    e.why = GetString(SI_FURYSARMORY_SCRIBE_WHY_COMBO)
-                else
-                    e.cost = GetCostToScribeScripts(craftedId, a, b, c)
-                end
-                out[#out + 1] = e
-            end
+            if skill and skill:IsCraftedAbility() then out[#out + 1] = NeedFor(skill, want) end
         end
     end
     table.sort(out, function(x, y) return x.name < y.name end)

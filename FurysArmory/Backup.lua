@@ -86,11 +86,9 @@ function A.BackupText(backup)
         for _, d in ipairs(b.cpPoints) do cp[#cp + 1] = d.name .. " " .. d.points end
         lines[#lines + 1] = GetString(SI_FURYSARMORY_CHAMPION_POINTS_2) .. table.concat(cp, ", ")
         for _, cat in ipairs(A.BARS) do
-            if b.bars[cat] then
-                local names = {}
-                for _, e in ipairs(b.bars[cat]) do names[#names + 1] = e.n end
-                lines[#lines + 1] = "   " .. A.BAR_NAMES[cat] .. ": " .. table.concat(names, ", ")
-            end
+            local names = {}
+            for _, e in ipairs(b.bars[cat] or {}) do names[#names + 1] = e.n end
+            if b.bars[cat] then lines[#lines + 1] = "   " .. A.BAR_NAMES[cat] .. ": " .. table.concat(names, ", ") end
         end
         local stars = {}
         for _, e in ipairs(b.cp) do stars[#stars + 1] = e.n end
@@ -126,6 +124,13 @@ end
 
 -- Armory builds to variations: one variation per armory build, so you only keep bases in the armory
 -- and load the rest from here.
+-- A skill named once in the snapshot's skill list, however many bars slot it.
+local function NoteSkill(snap, seen, lineId, index, progression, name)
+    if seen[lineId .. ":" .. index] then return end
+    seen[lineId .. ":" .. index] = true
+    snap.skills[#snap.skills + 1] = { l = lineId, i = index, k = progression:GetSkillProgressionKey() or 0, n = name }
+end
+
 local function ArmorySnap(b)
     local snap = { at = os.time(), partial = true, curse = GetArmoryBuildCurseType(b), mundus = {},
                    skills = {}, lines = {}, bars = {}, attr = {}, gear = {}, cp = {} }
@@ -144,10 +149,7 @@ local function ArmorySnap(b)
                 local lineId, index = skill:GetSkillLineData():GetId(), skill:GetSkillIndex()
                 local name = Clean(progression:GetName())
                 bar[#bar + 1] = { s = slot, l = lineId, i = index, n = name }
-                if not seen[lineId .. ":" .. index] then
-                    seen[lineId .. ":" .. index] = true
-                    snap.skills[#snap.skills + 1] = { l = lineId, i = index, k = progression:GetSkillProgressionKey() or 0, n = name }
-                end
+                NoteSkill(snap, seen, lineId, index, progression, name)
             elseif id ~= 0 then
                 unread = unread + 1
                 bar[#bar + 1] = { s = slot, keep = true, n = AbilityText(id) }
@@ -184,6 +186,19 @@ local function IsBlank(snap)
     return true
 end
 
+-- The variation an armory build was copied to before: the copy made from the armory first (also
+-- the "(armory)" one made beside your own variation of that name), then any variation of that name.
+local function FindCopy(vars, lower)
+    for id, var in pairs(vars) do
+        local vn = zo_strlower(var.name)
+        if var.fromArmory and (vn == lower or vn == lower .. " (armory)") then return id end
+    end
+    for id, var in pairs(vars) do   -- lean-ok: names are compared without case, so no lookup by key
+        if zo_strlower(var.name) == lower then return id end
+    end
+    return nil
+end
+
 function A.ArmoryToVariations()
     local c = A.Char()
     -- Empty slots make one variation named Blank, not one each
@@ -206,19 +221,7 @@ function A.ArmoryToVariations()
         table.insert(bases[key].names, name)
         local blank = IsBlank(snap)
         if blank then name = GetString(SI_FURYSARMORY_BLANK) end
-        -- the copy made from the armory first (also the "(armory)" one made beside your own
-        -- variation of that name), then any variation of that name
-        local found
-        local lower = zo_strlower(name)
-        for id, var in pairs(c.vars) do
-            local vn = zo_strlower(var.name)
-            if var.fromArmory and (vn == lower or vn == lower .. " (armory)") then found = id break end
-        end
-        if not found then
-            for id, var in pairs(c.vars) do
-                if zo_strlower(var.name) == lower then found = id break end
-            end
-        end
+        local found = FindCopy(c.vars, zo_strlower(name))
         if blank and blankDone then
             -- one Blank is enough
         elseif found and c.vars[found].fromArmory and not c.vars[found].snap.partial then

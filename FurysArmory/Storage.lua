@@ -40,6 +40,15 @@ end
 
 -- The side panel's tag per piece, by equip slot: Worn, Bag, Bank (with the number of copies), the
 -- chest's name, or Not found.
+-- Where a piece that waits in the bank or a chest lies, with how many copies lie there.
+local function AwayText(p, pool)
+    local copies, sig = 0, A.ItemSig(p.item.link)
+    for _, it in ipairs(pool) do
+        if it.where == p.item.where and AWAY[it.kind] == AWAY[p.item.kind] and A.ItemSig(it.link) == sig then copies = copies + 1 end
+    end
+    return "|c" .. A.Theme.HEX.WARN .. p.item.where .. (copies > 1 and (zo_strformat(GetString(SI_FURYSARMORY_COPIES_2), tostring(copies))) or "") .. "|r"
+end
+
 function A.GearWhere(target)
     local where = {}
     local plan, pool = A.GearPlan(target)
@@ -54,11 +63,7 @@ function A.GearWhere(target)
         elseif p.src == "missing" then
             text = GetString(SI_FURYSARMORY_NOT_FOUND)
         else
-            local copies, sig = 0, A.ItemSig(p.item.link)
-            for _, it in ipairs(pool) do
-                if it.where == p.item.where and AWAY[it.kind] == AWAY[p.item.kind] and A.ItemSig(it.link) == sig then copies = copies + 1 end
-            end
-            text = "|c" .. A.Theme.HEX.WARN .. p.item.where .. (copies > 1 and (zo_strformat(GetString(SI_FURYSARMORY_COPIES_2), tostring(copies))) or "") .. "|r"
+            text = AwayText(p, pool)
         end
         if p.near then text = zo_strformat(GetString(SI_FURYSARMORY_NEAR_MATCH_2), tostring(text)) end
         where[p.g.e] = text
@@ -72,13 +77,11 @@ function A.GearWhere(target)
             local id = p.src == "missing" and GetItemLinkItemId(p.g.link)
             if id and id > 0 then ids[id], any = true, true end
         end
-        if any then
-            local places = ledger.WhereIds(ids)
-            for _, p in ipairs(plan) do
-                local at = p.src == "missing" and places[GetItemLinkItemId(p.g.link)]
-                if at then
-                    where[p.g.e] = "|c" .. A.Theme.HEX.WARN .. zo_strformat(GetString(SI_FURYSARMORY_ELSEWHERE), at) .. "|r"
-                end
+        local places = any and ledger.WhereIds(ids)
+        for _, p in ipairs(any and plan or {}) do
+            local at = p.src == "missing" and places[GetItemLinkItemId(p.g.link)]
+            if at then
+                where[p.g.e] = "|c" .. A.Theme.HEX.WARN .. zo_strformat(GetString(SI_FURYSARMORY_ELSEWHERE), at) .. "|r"
             end
         end
     end
@@ -152,10 +155,8 @@ end
 local function UsedByOther(u, link, id)
     local sig = A.ItemSig(link)
     for otherId, var in pairs(A.Char().vars) do
-        if otherId ~= id then
-            for _, g in ipairs(A.VarSnap(var).gear or {}) do
-                if g.u == u or A.ItemSig(g.link) == sig then return true end
-            end
+        for _, g in ipairs(otherId ~= id and A.VarSnap(var).gear or {}) do
+            if g.u == u or A.ItemSig(g.link) == sig then return true end
         end
     end
     return false

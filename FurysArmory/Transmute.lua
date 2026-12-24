@@ -90,15 +90,17 @@ end
 -- Where a glyph for this enchant is: "bag", "bank" or nil.
 -- MinCP = the piece's champion rank; a glyph below it doesn't count (FindGlyph never
 -- uses one, so it used to stop the right glyph from being made)
+local function GlyphFits(link, id, minCP)
+    if link == "" or GetItemLinkItemId(link) ~= id then return false end
+    local _, glyphCP = GetItemLinkGlyphMinLevels(link)
+    return (glyphCP or 0) >= (minCP or 0)
+end
+
 local function GlyphWhere(kind, minCP)
     local id = GLYPH[kind]
     for _, bag in ipairs({ BAG_BACKPACK, BAG_BANK, BAG_SUBSCRIBER_BANK }) do
         for slot = 0, GetBagSize(bag) - 1 do
-            local link = GetItemLink(bag, slot)
-            if link ~= "" and GetItemLinkItemId(link) == id then
-                local _, glyphCP = GetItemLinkGlyphMinLevels(link)
-                if (glyphCP or 0) >= (minCP or 0) then return bag == BAG_BACKPACK and "bag" or "bank" end
-            end
+            if GlyphFits(GetItemLink(bag, slot), id, minCP) then return bag == BAG_BACKPACK and "bag" or "bank" end
         end
     end
     return nil
@@ -199,23 +201,20 @@ function A.GlyphRun()
     for i = #list, 1, -1 do
         local g = list[i]
         local bag, slot = FindByUid(g.u)
+        local done = bag and A.EnchantKind(GetItemLinkFinalEnchantId(GetItemLink(bag, slot))) == g.k
+        local glyph = bag and not done and FindGlyph(bag, slot, g)
         if not bag and not PieceKept(g.u) then
             -- Sold, deconstructed or given away: it no longer waits for a glyph
             table.remove(list, i)
-        elseif bag then
-            if A.EnchantKind(GetItemLinkFinalEnchantId(GetItemLink(bag, slot))) == g.k then
-                table.remove(list, i)
-            else
-                local glyph = FindGlyph(bag, slot, g)
-                if glyph then
-                    EnchantItem(bag, slot, BAG_BACKPACK, glyph)
-                    table.remove(list, i)
-                    A.Msg(zo_strformat(GetString(SI_FURYSARMORY_TM_GLYPH_ON), KindName(g.k), Clean(GetItemLinkName(GetItemLink(bag, slot)))))
-                    -- the next one once the game has answered this one
-                    zo_callLater(function() A.GlyphRun() end, 700)
-                    return
-                end
-            end
+        elseif done then
+            table.remove(list, i)
+        elseif glyph then
+            EnchantItem(bag, slot, BAG_BACKPACK, glyph)
+            table.remove(list, i)
+            A.Msg(zo_strformat(GetString(SI_FURYSARMORY_TM_GLYPH_ON), KindName(g.k), Clean(GetItemLinkName(GetItemLink(bag, slot)))))
+            -- the next one once the game has answered this one
+            zo_callLater(function() A.GlyphRun() end, 700)
+            return
         end
     end
     QueueGlyphs(list)
@@ -411,6 +410,19 @@ end
 
 -- The improvement materials the craftable rows take at quality q, summed per material, and how many
 -- pieces.
+-- The improvement materials one crafted piece takes up to a quality, added to the totals.
+local function AddMats(need, order, station, q)
+    for step = ITEM_FUNCTIONAL_QUALITY_NORMAL, q - 1 do
+        local key = station .. ":" .. step
+        if not need[key] then
+            local name, _, have = GetSmithingImprovementItemInfo(station, step)
+            need[key] = { name = Clean(name), count = 0, have = have }
+            order[#order + 1] = need[key]
+        end
+        need[key].count = need[key].count + GetSmithingGuaranteedImprovementItemAmount(station, step)
+    end
+end
+
 local function CraftMats(rows, q)
     local need, order, n = {}, {}, 0
     for _, r in ipairs(rows or {}) do
@@ -418,15 +430,7 @@ local function CraftMats(rows, q)
         if r.missing and IsCraftedSet(r.d) then station = CraftPattern(r.d) end
         if station then
             n = n + 1
-            for step = ITEM_FUNCTIONAL_QUALITY_NORMAL, q - 1 do
-                local key = station .. ":" .. step
-                if not need[key] then
-                    local name, _, have = GetSmithingImprovementItemInfo(station, step)
-                    need[key] = { name = Clean(name), count = 0, have = have }
-                    order[#order + 1] = need[key]
-                end
-                need[key].count = need[key].count + GetSmithingGuaranteedImprovementItemAmount(station, step)
-            end
+            AddMats(need, order, station, q)
         end
     end
     return order, n
@@ -757,59 +761,71 @@ local function Draw_()
         y = y + 38
     end
     local need, mats = {}, {}
+    -- the quality drop-down of a reconstructed piece; its materials join the totals
+    local function DrawQuality(row, o, i)
+        local qd = Ctl("qdrop", i)
+        local qs = {}
+        for q = o.min, ITEM_FUNCTIONAL_QUALITY_LEGENDARY do qs[#qs + 1] = { id = q, label = QualityText(o, q) } end
+        qd:ClearAnchors()
+        qd:SetAnchor(TOPLEFT, win, TOPLEFT, 24 + LEFT_W + 12, y + 38)
+        T().SetDrop(qd, { choices = qs, value = row.q, allId = -1, min = WIN_W - LEFT_W - 60,
+            tip = GetString(SI_FURYSARMORY_TM_QUALITY_TIP),
+            onPick = function(v)
+                row.q = v
+                Draw()
+            end })
+        qd:SetHidden(run ~= nil)
+        for _, m in ipairs(Mats(o, row.q)) do
+            local key = m.name
+            mats[key] = mats[key] or { count = 0, have = m.have }
+            mats[key].count = mats[key].count + m.count
+        end
+        y = y + 34
+    end
+    -- a row the station can fix: its choice drop-down; its cost joins the totals
+    local function DrawPick(row, i)
+        local drop = Ctl("drop", i)
+        local choices = {}
+        for _, o in ipairs(row.opts) do choices[#choices + 1] = { id = o.kind, label = OptText(row, o) } end
+        choices[#choices + 1] = { id = "skip", label = GetString(SI_FURYSARMORY_TM_SKIP) }
+        drop:ClearAnchors()
+        drop:SetAnchor(TOPLEFT, win, TOPLEFT, 24 + LEFT_W + 12, y + 4)
+        T().SetDrop(drop, { choices = choices, value = row.pick, allId = "", min = WIN_W - LEFT_W - 60,
+            tip = GetString(SI_FURYSARMORY_TM_PICK_TIP),
+            onPick = function(v)
+                row.pick = v
+                Draw()
+            end })
+        drop:SetHidden(run ~= nil)
+        local o = Picked(row)
+        if o then need[o.cur] = (need[o.cur] or 0) + o.cost end
+        if o and o.kind == "rebuild" then DrawQuality(row, o, i) end
+    end
+    local function DrawWhy(row, i)
+        local why = Ctl("why", i)
+        why:ClearAnchors()
+        why:SetAnchor(TOPLEFT, win, TOPLEFT, 24 + LEFT_W + 12, y + 8)
+        why:SetDimensions(WIN_W - LEFT_W - 60, ROW_H - 10)
+        why:SetColor(T().BAD:UnpackRGBA())
+        why:SetText(row.why or "")
+        why:SetHidden(false)
+    end
+    local function DrawRow(row)
+        local i = Left(row.name, row.want)
+        if #row.opts > 0 then
+            DrawPick(row, i)
+        else
+            DrawWhy(row, i)
+        end
+        y = y + ROW_H
+    end
     for _, g in ipairs(groups) do
         local any = false
         for _, row in ipairs(rows) do
-            if g.test(row) then
-                if not any then Head(g.head) any = true end
-                local i = Left(row.name, row.want)
-                if #row.opts > 0 then
-                    local drop = Ctl("drop", i)
-                    local choices = {}
-                    for _, o in ipairs(row.opts) do choices[#choices + 1] = { id = o.kind, label = OptText(row, o) } end
-                    choices[#choices + 1] = { id = "skip", label = GetString(SI_FURYSARMORY_TM_SKIP) }
-                    drop:ClearAnchors()
-                    drop:SetAnchor(TOPLEFT, win, TOPLEFT, 24 + LEFT_W + 12, y + 4)
-                    T().SetDrop(drop, { choices = choices, value = row.pick, allId = "", min = WIN_W - LEFT_W - 60,
-                        tip = GetString(SI_FURYSARMORY_TM_PICK_TIP),
-                        onPick = function(v)
-                            row.pick = v
-                            Draw()
-                        end })
-                    drop:SetHidden(run ~= nil)
-                    local o = Picked(row)
-                    if o then need[o.cur] = (need[o.cur] or 0) + o.cost end
-                    if o and o.kind == "rebuild" then
-                        local qd = Ctl("qdrop", i)
-                        local qs = {}
-                        for q = o.min, ITEM_FUNCTIONAL_QUALITY_LEGENDARY do qs[#qs + 1] = { id = q, label = QualityText(o, q) } end
-                        qd:ClearAnchors()
-                        qd:SetAnchor(TOPLEFT, win, TOPLEFT, 24 + LEFT_W + 12, y + 38)
-                        T().SetDrop(qd, { choices = qs, value = row.q, allId = -1, min = WIN_W - LEFT_W - 60,
-                            tip = GetString(SI_FURYSARMORY_TM_QUALITY_TIP),
-                            onPick = function(v)
-                                row.q = v
-                                Draw()
-                            end })
-                        qd:SetHidden(run ~= nil)
-                        for _, m in ipairs(Mats(o, row.q)) do
-                            local key = m.name
-                            mats[key] = mats[key] or { count = 0, have = m.have }
-                            mats[key].count = mats[key].count + m.count
-                        end
-                        y = y + 34
-                    end
-                else
-                    local why = Ctl("why", i)
-                    why:ClearAnchors()
-                    why:SetAnchor(TOPLEFT, win, TOPLEFT, 24 + LEFT_W + 12, y + 8)
-                    why:SetDimensions(WIN_W - LEFT_W - 60, ROW_H - 10)
-                    why:SetColor(T().BAD:UnpackRGBA())
-                    why:SetText(row.why or "")
-                    why:SetHidden(false)
-                end
-                y = y + ROW_H
-            end
+            local on = g.test(row)
+            if on and not any then Head(g.head) end
+            any = any or on
+            if on then DrawRow(row) end
         end
     end
     -- the enchants these pieces will need

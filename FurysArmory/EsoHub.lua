@@ -50,17 +50,19 @@ end
 
 -- Skills: ability ids to (line, skill, morph) and back
 local scribed   -- [crafted ability id] = { l, i }
+local function NoteScribed(line)
+    for _, skill in line:SkillIterator() do
+        if skill:IsCraftedAbility() then
+            scribed[skill:GetCraftedAbilityId()] = { l = line:GetId(), i = skill:GetSkillIndex() }
+        end
+    end
+end
+
 local function ScribedSkill(craftedId)
     if not scribed then
         scribed = {}
         for _, typeData in SKILLS_DATA_MANAGER:SkillTypeIterator() do
-            for _, line in typeData:SkillLineIterator() do
-                for _, skill in line:SkillIterator() do
-                    if skill:IsCraftedAbility() then
-                        scribed[skill:GetCraftedAbilityId()] = { l = line:GetId(), i = skill:GetSkillIndex() }
-                    end
-                end
-            end
+            for _, line in typeData:SkillLineIterator() do NoteScribed(line) end
         end
     end
     return scribed[craftedId]
@@ -272,27 +274,28 @@ function A.HubMatch(hubGear, items, noNear)
     local rows, gear = {}, {}
     -- exact matches first for every slot, then close ones, so a close pick never takes the
     -- piece another slot matches exactly
+    -- The best piece of the pool that nothing has taken yet for one wanted piece, or nil.
+    local function BestFor(d, exactOnly)
+        local best
+        for _, it in ipairs(pool) do
+            local why = not it.taken and Differs(d, it.link)
+            if why and (#why == 0 or not exactOnly) then
+                local c = { it = it, why = why, q = GetItemLinkFunctionalQuality(it.link),
+                            cp = GetItemLinkRequiredChampionPoints(it.link), lvl = GetItemLinkRequiredLevel(it.link),
+                            here = it.bag == BAG_WORN and it.slot == d.e }
+                if not best or Better(c, best) then best = c end
+            end
+        end
+        return best
+    end
     local function Pass(exactOnly)
         for n, d in ipairs(hubGear or {}) do
             local row = rows[n] or { d = d }
             rows[n] = row
-            if not row.item then
-                local best
-                for _, it in ipairs(pool) do
-                    if not it.taken then
-                        local why = Differs(d, it.link)
-                        if why and (#why == 0 or not exactOnly) then
-                            local c = { it = it, why = why, q = GetItemLinkFunctionalQuality(it.link),
-                                        cp = GetItemLinkRequiredChampionPoints(it.link), lvl = GetItemLinkRequiredLevel(it.link),
-                                        here = it.bag == BAG_WORN and it.slot == d.e }
-                            if not best or Better(c, best) then best = c end
-                        end
-                    end
-                end
-                if best then
-                    best.it.taken = true
-                    row.item, row.why, row.where = best.it, best.why, best.it.where or GetString(SI_FURYSARMORY_BAG_2)
-                end
+            local best = not row.item and BestFor(d, exactOnly)
+            if best then
+                best.it.taken = true
+                row.item, row.why, row.where = best.it, best.why, best.it.where or GetString(SI_FURYSARMORY_BAG_2)
             end
         end
     end
@@ -448,13 +451,13 @@ function A.HubRead(text)
             local e, name, why = ReadSkill(entries[k] or "0")
             if e then
                 Keep(e)
-                if e.scriptsDiffer then b.scriptsDiffer = (b.scriptsDiffer or 0) + 1 end
                 bar[#bar + 1] = { s = slot, l = e.l, i = e.i, n = e.name }
                 names[#names + 1] = e.name
             else
                 Skip(name, why)
                 bar[#bar + 1] = { s = slot }
             end
+            if e and e.scriptsDiffer then b.scriptsDiffer = (b.scriptsDiffer or 0) + 1 end
         end
         s.bars[cat] = bar
         b.barNames[cat] = names
@@ -491,7 +494,7 @@ function A.HubRead(text)
         if w.slot <= last and TreeOfSlot(w.slot) == A.StarTree(w.id) then Place(w.id, w.slot) else later[#later + 1] = w end
     end
     for _, w in ipairs(later) do
-        for _, slot in ipairs(free) do
+        for _, slot in ipairs(free) do   -- lean-ok: the free slots change with every star placed, so no fixed lookup
             if TreeOfSlot(slot) == A.StarTree(w.id) then Place(w.id, slot) break end
         end
     end
@@ -610,7 +613,7 @@ function A.HubString(var)
     local slotted = {}
     for d = 1, GetNumChampionDisciplines() do
         local tree = GetChampionDisciplineId(d)
-        for _, c in ipairs(s.cp or {}) do
+        for _, c in ipairs(s.cp or {}) do   -- lean-ok: takes every star of the tree, searches for nothing
             if GetRequiredChampionDisciplineIdForSlot(c.s, HOTBAR_CATEGORY_CHAMPION) == tree then slotted[#slotted + 1] = c.id end
         end
     end

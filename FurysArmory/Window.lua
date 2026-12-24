@@ -259,6 +259,13 @@ end
 
 -- Your other characters that have every class skill line this build's bars use, from Character
 -- Tracker's saved skill lines. "" without that addon or a match.
+local function HasAll(lines, need)
+    for lineId in pairs(need) do
+        if not lines[lineId] then return false end
+    end
+    return true
+end
+
 local function AlsoOn(snap)
     local tracker = rawget(_G, "FurysCharacterTracker")
     if not (tracker and tracker.ClassLineIds) then return "" end
@@ -274,13 +281,7 @@ local function AlsoOn(snap)
     if type(list) ~= "table" then return "" end
     local me, names = GetCurrentCharacterId(), {}
     for _, who in ipairs(list) do
-        local has = who.id ~= me
-        if has then
-            for lineId in pairs(need) do
-                if not who.lines[lineId] then has = false break end
-            end
-        end
-        if has then names[#names + 1] = who.name end
+        if who.id ~= me and HasAll(who.lines, need) then names[#names + 1] = who.name end
     end
     if #names == 0 then return "" end
     table.sort(names)
@@ -428,10 +429,8 @@ function A.RefreshWindow()
         SortRows(tops)
         for _, r in ipairs(tops) do
             data[#data + 1] = ZO_ScrollList_CreateDataEntry(ROW_TYPE, r)
-            if kids[r.id] then
-                SortRows(kids[r.id])
-                for _, k in ipairs(kids[r.id]) do data[#data + 1] = ZO_ScrollList_CreateDataEntry(ROW_TYPE, k) end
-            end
+            if kids[r.id] then SortRows(kids[r.id]) end
+            for _, k in ipairs(kids[r.id] or {}) do data[#data + 1] = ZO_ScrollList_CreateDataEntry(ROW_TYPE, k) end
         end
     end
     for _, g in ipairs(order) do
@@ -600,40 +599,56 @@ TidyClassSkills = function()
     tidied = true
     local removed = 0
     for _, var in pairs(Vars()) do
-        if not var.snap.partial then
-            local keep, list = {}, A.Skills(var.snap)
-            for _, e in ipairs(list) do
-                if Fits(e, var.snap) then keep[#keep + 1] = e end
-            end
-            if #keep < #list then
-                removed = removed + #list - #keep
-                A.SetSkills(var.snap, keep)
-            end
+        local keep, list = {}, not var.snap.partial and A.Skills(var.snap) or {}
+        for _, e in ipairs(list) do
+            if Fits(e, var.snap) then keep[#keep + 1] = e end
+        end
+        if #keep < #list then
+            removed = removed + #list - #keep
+            A.SetSkills(var.snap, keep)
         end
     end
     if removed > 0 then A.Msg(zo_strformat(GetString(SI_FURYSARMORY_TOOK_OUT_CLASS_FROM_VARIATIONS_THAT), removed, removed == 1 and (GetString(SI_FURYSARMORY_SKILL)) or GetString(SI_FURYSARMORY_SKILLS_2))) end
 end
 
 -- What each other full variation would get: { [otherId] = { entries } }, and per skill how many.
+-- The added skills another variation can take and lacks (or holds at a lower rank), counted per skill.
+local function LackedBy(other, added, per)
+    local have = {}
+    for _, e in ipairs(A.Skills(other.snap)) do have[e.l .. ":" .. e.i] = e end
+    local list = {}
+    for _, e in ipairs(added) do
+        local h = have[e.l .. ":" .. e.i]
+        if Fits(e, other.snap) and (not h or (e.p and (h.k or 0) < (e.k or 0))) then
+            list[#list + 1] = e
+            local label = A.SkillLabel(e)
+            per[label] = (per[label] or 0) + 1
+        end
+    end
+    return list
+end
+
 local function PlanOthers(id, added)
     local plan, per, varCount = {}, {}, 0
     for otherId, other in pairs(Vars()) do
-        if otherId ~= id and not other.snap.partial then
-            local have = {}
-            for _, e in ipairs(A.Skills(other.snap)) do have[e.l .. ":" .. e.i] = e end
-            local list = {}
-            for _, e in ipairs(added) do
-                local h = have[e.l .. ":" .. e.i]
-                if Fits(e, other.snap) and (not h or (e.p and (h.k or 0) < (e.k or 0))) then
-                    list[#list + 1] = e
-                    local label = A.SkillLabel(e)
-                    per[label] = (per[label] or 0) + 1
-                end
-            end
-            if #list > 0 then plan[otherId], varCount = list, varCount + 1 end
-        end
+        local list = otherId ~= id and not other.snap.partial and LackedBy(other, added, per) or {}
+        if #list > 0 then plan[otherId], varCount = list, varCount + 1 end
     end
     return plan, per, varCount
+end
+
+-- Adds the listed skills to a skill list, or raises the rank of a passive it holds lower.
+local function MergeSkills(skills, list)
+    local have = {}
+    for _, e in ipairs(skills) do have[e.l .. ":" .. e.i] = e end
+    for _, e in ipairs(list) do
+        local h = have[e.l .. ":" .. e.i]
+        if not h then
+            table.insert(skills, { l = e.l, i = e.i, k = e.k, p = e.p })
+        elseif e.p and (h.k or 0) < (e.k or 0) then
+            h.k = e.k
+        end
+    end
 end
 
 local function AddToOthers(plan)
@@ -641,16 +656,8 @@ local function AddToOthers(plan)
     for otherId, list in pairs(plan) do
         local other = Vars()[otherId]
         if other then
-            local have, skills = {}, A.Skills(other.snap)
-            for _, e in ipairs(skills) do have[e.l .. ":" .. e.i] = e end
-            for _, e in ipairs(list) do
-                local h = have[e.l .. ":" .. e.i]
-                if not h then
-                    table.insert(skills, { l = e.l, i = e.i, k = e.k, p = e.p })
-                elseif e.p and (h.k or 0) < (e.k or 0) then
-                    h.k = e.k
-                end
-            end
+            local skills = A.Skills(other.snap)
+            MergeSkills(skills, list)
             A.SetSkills(other.snap, skills)   -- changed: saved as text again when the game saves
             count = count + 1
         end

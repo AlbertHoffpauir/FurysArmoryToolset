@@ -127,14 +127,13 @@ local function AutoFill(set, from)
         local pick = st.pick[e]
         if e ~= from and not (pick and pick.how == "picked") then
             st.pick[e], st.none[e] = nil, nil
-            if not Blocked(e) then
-                local it = A.SetPieceFor(pool, set, e, used)
-                if it then
-                    st.pick[e] = { u = it.u, link = it.link, how = "filled", where = it.where }
-                    used[it.u] = true
-                else
-                    st.none[e] = true
-                end
+            local blocked = Blocked(e)
+            local it = not blocked and A.SetPieceFor(pool, set, e, used)
+            if it then
+                st.pick[e] = { u = it.u, link = it.link, how = "filled", where = it.where }
+                used[it.u] = true
+            elseif not blocked then
+                st.none[e] = true
             end
         end
     end
