@@ -139,6 +139,7 @@ Good to know:
 - **Attributes**: when a variation only adds your unspent points, they are spent with no respec and no wait.
 - **Skip**: while the checklist waits, the Armory row (it skips the whole base), Champion points, Gear, Attributes and Role each have a Skip button, to load the rest as it is.
 - **Save as a new base**: when no armory slot holds a variation's base yet, this button on the checklist's Armory row saves the base into a free slot for you, then loads the variation.
+- **Its place**: drag the checklist where you want it. It also shows on the Move my boxes screen of Fury's other addons, so you can place it without a load.
 - **Role**: each variation keeps its group role (Tank, Healer or Damage). Loading it sets your role. The Role drop-down at the bottom of a variation's details changes it.
 - **Base check**: the checklist tells you when an armory base holds more than a curse and mundus, and what to take off.
 - **Scribed skills**: when a variation's scribed skills on the bars need other scripts than yours, open a scribing altar. A pop-up names them and the ink it uses, and scribes them when you click Scribe. Nothing is scribed without that click. (Idea from Caro's Skill Point Saver by Irniben.)

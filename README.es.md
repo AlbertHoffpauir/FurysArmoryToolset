@@ -139,6 +139,7 @@ Bueno saber:
 - **Atributos**: cuando una variante solo añade tus puntos sin gastar, se gastan sin redistribuir y sin esperar.
 - **Saltar**: mientras la lista espera, la fila Armería (salta toda la base), Puntos de campeón, Equipo, Atributos y Rol tienen cada una un botón Saltar, para cargar el resto tal cual.
 - **Guardar como base nueva**: cuando ninguna ranura de armería tiene aún la base de una variante, este botón de la fila Armería de la lista guarda la base en una ranura libre por ti y luego carga la variante.
+- **Su sitio**: arrastra la lista a donde quieras. También aparece en la pantalla «Mover mis cuadros» de los otros addons de Fury, así que puedes colocarla sin cargar nada.
 - **Rol**: cada variante guarda su rol de grupo (Tanque, Sanador o Daño). Al cargarla se pone tu rol. La casilla Rol al final de los detalles de una variante lo cambia.
 - **Comprobación de base**: la lista te dice cuándo una base de armería tiene más que una maldición y un Mundus, y qué quitar.
 - **Cura**: cuando una variante necesita Limpio y ningún arquetipo de armería lo tiene, la lista abre la Tienda de coronas en la cura gratuita. La compras tú. Los addons nunca compran nada.

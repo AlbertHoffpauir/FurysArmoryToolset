@@ -5,7 +5,7 @@
 
 FurysArmory = {
     name    = "FurysArmory",
-    version = "2026.12.24.02",
+    version = "2026.12.24.03",
 }
 local A = FurysArmory
 local sv
@@ -191,6 +191,7 @@ local function OnLoaded(_, name)
     A.Theme.Slash(Slash, "/furyarmory", "/farmory")
     A.InitSettings()
     A.Listen(A.IsOn())
+    A.Theme.AddMover(A.PlaceChecklist)   -- the load checklist joins Move my boxes
     -- This addon's tiles.
     if FurysCommandCenter then A.RegisterTiles(FurysCommandCenter) end
     -- A key in Controls > Keybindings > Fury's Armory Toolset (its name is in lang/en.lua)

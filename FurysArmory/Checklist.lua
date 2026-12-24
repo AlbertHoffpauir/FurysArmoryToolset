@@ -94,6 +94,7 @@ local POLL = A.name .. "Checklist"
 local CHECKED = "EsoUI/Art/Buttons/checkbox_checked.dds"
 local UNCHECKED = "EsoUI/Art/Buttons/checkbox_unchecked.dds"
 local ROW_TOP, ROW_H, WIDTH = 82, 58, 560
+local ABOVE_ALL = 1000   -- its draw level: in front of the other Fury windows
 -- The rows stack to fit their text (Layout), and the buttons sit on the step's title line, measured
 -- from its box: RIGHT = the window's right edge
 local ROW_GAP = 12
@@ -515,7 +516,7 @@ local function Build()
     win:SetHandler("OnEffectivelyShown", nil, "FuryOnTop")
     win:SetHandler("OnMouseDown", nil, "FuryOnTop")
     win:SetDrawTier(T().WINDOW_TIER)
-    win:SetDrawLevel(1000)
+    win:SetDrawLevel(ABOVE_ALL)
     T().CloseTip(win:GetNamedChild("Close"))
     for i, step in ipairs(STEPS) do MakeRow(i, step) end
     -- Back on screen when the Crown Store closes, if the load is still open
@@ -635,8 +636,11 @@ function A.ChecklistMoved()
     if win then A.SV().checklistSpot = { x = zo_round(win:GetLeft()), y = zo_round(win:GetTop()) } end
 end
 
+-- A load's checklist is on screen (not the sample that Move my boxes shows)
+local function Live() return built and open and not win:IsHidden() end
+
 function A.ChecklistShowing(id)
-    return built and id ~= nil and targetId == id and not win:IsHidden()
+    return id ~= nil and targetId == id and Live()
 end
 
 
@@ -762,9 +766,43 @@ local function Draw()
     return all
 end
 
+-- Every step without its notes and buttons, as tall as a usual load's checklist.
+local function DrawSample()
+    win:GetNamedChild("Title"):SetText(GetString(SI_FURYSARMORY_CHECKLIST))
+    win:GetNamedChild("Target"):SetText(GetString(SI_FURYSARMORY_CHECKLIST_PLACE))
+    for i, step in ipairs(STEPS) do
+        local r = rows[step.key]
+        r.box:ClearAnchors()
+        r.box:SetAnchor(TOPLEFT, win, TOPLEFT, 40, ROW_TOP + (i - 1) * ROW_H)
+        r.box:SetTexture(UNCHECKED)
+        r.box:SetAlpha(1)
+        r.name:SetColor(T().TEXT:UnpackRGBA())
+        r.num:SetColor(T().TEXT:UnpackRGBA())
+        r.how:SetText("")
+    end
+    for _, b in pairs(skipBtns) do b:SetHidden(true) end
+    for _, c in ipairs({ travelBtn, storeBtn, helperBtn, newBaseBtn, bankerBtn, listBtn, backSkipBtn, nowBtn, craftBtn,
+        cancelCraftBtn, gearCount, gearBar, gearFill }) do
+        c:SetHidden(true)
+    end
+    win:SetHeight(ROW_TOP + #STEPS * ROW_H + 60)
+end
+
+-- Move my boxes (LibFury's move screen): the checklist shows as a sample, so it gets its place without
+-- a load. One that is open for a load stays as it is. The small boxes can be reached in front of it.
+function A.PlaceChecklist(on)
+    on = on and (open or A.IsOn())
+    if not on and not built then return end
+    Build()
+    win:SetDrawLevel(on and 0 or ABOVE_ALL)
+    if open then return end
+    if on then DrawSample() end
+    win:SetHidden(not on)
+end
+
 -- fast = look at what you have on right now (a load step just changed something)
 function A.RefreshChecklist(fast)
-    if not built or win:IsHidden() then return end
+    if not Live() then return end
     local var = targetId and A.Var(targetId)
     if not var then A.HideChecklist() return end
     local now = GetFrameTimeSeconds()
@@ -889,7 +927,7 @@ end
 -- only while a load waits on its base (the checklist's Armory step, or champion points waiting on a
 -- free armory load) and loads the armory build the checklist names.
 function A.ArmoryWant()
-    if not built or win:IsHidden() or started or finished or not st then return nil end
+    if not Live() or started or finished or not st then return nil end
     if st.armory and st.armory.state == "todo" and st.armorySlot then return st.armorySlot end
     if st.cpWait and st.cpSlot then return st.cpSlot end
 end

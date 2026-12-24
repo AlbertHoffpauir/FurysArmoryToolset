@@ -1,3 +1,6 @@
+2026.12.24.03
+- The load checklist now shows on the Move my boxes screen (the one Quality of Life, Command Center and the Tank, Healer and DPS Toolsets open), so you can place it without loading a build. Before, you could only drag it while a load was open.
+
 2026.12.24.02
 - The small side window at the bank and the inventory: the last update forgot where you had put it, its size and what its list was set to show (Variations, for example). They come back, unless you have set them again since.
 
