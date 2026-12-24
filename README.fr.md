@@ -139,6 +139,7 @@ Bon à savoir :
 - **Caractéristiques** : quand une variante ajoute seulement vos points non dépensés, ils sont dépensés sans redistribution ni attente.
 - **Passer** : tant que la liste attend, la ligne Armurerie (elle passe toute la base), Points de champion, Équipement, Caractéristiques et Rôle ont chacune un bouton Passer, pour charger le reste tel quel.
 - **Enregistrer comme nouvelle base** : quand aucun emplacement d'armurerie ne contient encore la base d'une variante, ce bouton sur la ligne Armurerie de la liste enregistre la base dans un emplacement libre pour vous, puis charge la variante.
+- **Sa place** : faites glisser la liste où vous voulez. Elle apparaît aussi sur l'écran « Déplacer mes cadres » des autres extensions de Fury, vous pouvez donc la placer sans chargement.
 - **Rôle** : chaque variante garde son rôle de groupe (Tank, Soigneur ou Dégâts). La charger règle votre rôle. La case Rôle en bas des détails d'une variante le change.
 - **Vérification de la base** : la liste de contrôle vous dit quand une base d'armurerie contient plus qu'une malédiction et un Mundus, et quoi enlever.
 - **Remède** : quand une variante a besoin de Sain et qu'aucun archétype d'armurerie ne l'a, la liste de contrôle ouvre la boutique à couronnes sur le remède gratuit. Vous l'achetez vous-même. Les addons n'achètent jamais rien.

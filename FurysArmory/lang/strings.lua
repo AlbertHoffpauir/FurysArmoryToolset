@@ -1244,5 +1244,7 @@ SI_FURYSARMORY_STYLE_IN_QOL = "Armory style lives in Fury's Quality of Life: typ
 SI_FURYSARMORY_STYLE_GONE = "Armory style (Current build, the lock, the sort order and Suggest a name on the game's armory screen) has moved back to Fury's Quality of Life, where it started. Fury's Armory Toolset no longer has it.\n\nTo keep using it, get Fury's Quality of Life: in Minion, search for Fury's Quality of Life. Your settings come over by themselves the first time both addons are on.",
 SI_FURYSARMORY_TM_LOCKED_NOT_PICKED = "locked, so no trait change is picked for it",
 SI_FURYSARMORY_TM_USED_NOT_PICKED = "another build uses this piece as it is, so no trait change is picked for it",
+SI_FURYSARMORY_CHECKLIST = "Load checklist",
+SI_FURYSARMORY_CHECKLIST_PLACE = "Opens when you load a variation. Drag it where you want it.",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end

@@ -139,6 +139,7 @@ Gut zu wissen:
 - **Attribute**: Wenn eine Variante nur deine nicht ausgegebenen Punkte hinzufügt, werden sie ohne Neuverteilung und ohne Wartezeit ausgegeben.
 - **Überspringen**: Solange die Checkliste wartet, haben die Zeile Arsenal (sie überspringt die ganze Basis), Championpunkte, Ausrüstung, Attribute und Rolle je einen Überspringen-Knopf, um den Rest so zu laden, wie er ist.
 - **Als neue Basis speichern**: Enthält noch kein Arsenal-Platz die Basis einer Variante, speichert dieser Knopf in der Zeile Arsenal der Checkliste die Basis für dich in einem freien Platz und lädt dann die Variante.
+- **Ihr Platz**: Zieh die Checkliste dorthin, wo du sie haben willst. Sie erscheint auch auf dem Bildschirm „Meine Boxen verschieben“ von Furys anderen Addons, du kannst sie also ohne Ladevorgang platzieren.
 - **Rolle**: Jede Variante merkt sich ihre Gruppenrolle (Tank, Heiler oder Schaden). Beim Laden wird deine Rolle gesetzt. Das Feld Rolle unten in den Details einer Variante ändert sie.
 - **Basis-Prüfung**: Die Checkliste sagt dir, wenn eine Arsenal-Basis mehr als Fluch und Mundus enthält, und was du entfernen solltest.
 - **Heilung**: Braucht eine Variante Rein und keine Arsenal-Zusammenstellung hat das, öffnet die Checkliste den Kronen-Shop bei der kostenlosen Heilung. Du kaufst sie selbst. Addons kaufen nie etwas.

@@ -169,6 +169,16 @@ waiting on a free armory load) and loads the armory build the checklist names.
 The armory build a waiting load wants, or nil.
 ```
 
+Above `function A.PlaceChecklist(on)`:
+
+```text
+LibFury's move screen only shows windows an addon hands to it (T.AddMover). The checklist was never
+handed over, so it could be dragged only while a load was open. Now it shows there as a sample:
+every step, no notes, no buttons. The poll and every check read Live() (open for a load), so the
+sample never starts, refreshes or counts as a load. Its draw level drops while moving, because at
+1000 it covered the small boxes of the other addons.
+```
+
 ## EsoHub.lua
 
 Above `local A = FurysArmory`:
