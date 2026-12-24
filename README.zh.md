@@ -320,3 +320,7 @@ ZOS 把大部分方案更改改成免费之后，我有了这个想法：在游�
 ## 许可证
 
 PolyForm Noncommercial 1.0.0。源代码：https://github.com/AlbertHoffpauir/FurysArmoryToolset
+
+## Disclaimer
+
+This Add-on is not created by, affiliated with or sponsored by ZeniMax Media Inc. or its affiliates. The Elder Scrolls® and related logos are registered trademarks or trademarks of ZeniMax Media Inc. in the United States and/or other countries. All rights reserved.
