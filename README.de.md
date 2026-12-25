@@ -42,28 +42,24 @@ Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es wede
 
 ## Die Anleitung „Hier starten“
 
-Hier starten ist eine kurze Tour, Schritt für Schritt. Jeder Schritt erklärt einen Teil in wenigen Zeilen, mit den echten Schaltern und Knöpfen direkt daneben. Was du in der Anleitung einstellst, ist wirklich eingestellt.
+Hier starten ist eine kurze Anleitung mit den echten Schaltern des Addons. Was du in der Anleitung einstellst, ist wirklich eingestellt. Sie hat 7 Schritte und dauert etwa 2 Minuten.
 
 - Sie öffnet sich, wenn du `/farmory` eingibst, solange Fury's Armory Toolset aus ist.
-- Du kannst jederzeit **Zurück**, **Weiter** oder **Überspringen** wählen.
+- **Zurück**, **Weiter** und **Überspringen** sind unten. **Überspringen** führt zum letzten Schritt. Klicke einen Punkt an, um zu einem Schritt zu springen.
 - Nichts schaltet sich von selbst ein. Ein Schalter mit **(empfohlen)** ist einer, den die meisten Spieler wollen. Auch er wartet auf deinen Klick.
-- Der letzte Schritt zeigt, was eingeschaltet und was ausgeschaltet ist.
+- Der erste und der letzte Schritt haben einen Knopf für das Einführungsvideo.
+- Der letzte Schritt zeigt, was an und was aus ist.
 - Noch einmal? Fury's Armory Toolset-Einstellungen > **Hier starten**, oder gib `/farmory start` ein.
 
-Die 12 Schritte:
+Die 7 Schritte:
 
-1. **Willkommen**: Fury's Armory Toolset einschalten.
-2. **Zwei Begriffe: Basis und Variante**: was im Arsenal liegt und was Fury's Armory Toolset behält.
-3. **Lass es deine Basen einrichten**: der Knopf **Meine Basen einrichten**, der Plan für deine Anzahl an Arsenal-Plätzen und **Zur nUber-Gildenhalle reisen**, falls du eine Arsenalstation brauchst.
-4. **Speichere deinen ersten Build**: **Neu speichern** und die Symbolansicht eines Builds.
-5. **Einen Build laden**: die Checkliste, **Überspringen**, **Rückgängig**, **Aktualisieren** und Favoriten.
-6. **Wenn ein Build eine andere Basis braucht**: die Basis am Arsenal automatisch laden, dein Arsenal-Gehilfe und **Als neue Basis speichern**.
-7. **Ausrüstung in der Bank lagern**: Bank und Lagertruhen, **Bleibt in: Inventar oder Bank**, dein Bankier-Gehilfe und das Seitenfenster am Inventar.
-8. **Ausrüstungssets**: **Aus dem, was ich trage**, **Tragen** und Gruppen.
-9. **Fehlt dir ein Teil?**: die Liste **Fehlende Ausrüstung** und die Hilfe an der Transmutationsstation.
-10. **Extras, die mit einem Build mitkommen**: Aussehen, Schnellzugriff, Rolle sowie Sperren und Markierungen für gespeicherte Ausrüstung.
-11. **Builds teilen und importieren**: geteilte Builds und ESO-Hub.
-12. **Fertig**: was an ist, was aus ist, und wo du eine Taste festlegst.
+1. **Willkommen bei Fury's Armory Toolset**: Das Arsenal des Spiels hat nur wenige Plätze. Mit diesem Toolset behältst du so viele Builds, wie du willst.
+2. **Zwei neue Wörter**: Ein Build hat zwei Teile. Lerne diese zwei Wörter, dann ist der Rest leicht.
+3. **Lass es deine Basen einrichten**: Ein Knopf macht den schwierigen Teil, Schritt für Schritt.
+4. **Einen Build speichern, einen Build laden**: Speichere, was du gerade trägst. Lade es jederzeit mit einem Klick wieder.
+5. **Ausrüstungshelfer**: Diese Schalter schützen deine gespeicherte Ausrüstung und sparen dir Klicks.
+6. **Mehr zu entdecken**: Vier Extras für später. Jedes ist nur einen Klick entfernt.
+7. **Alles bereit**: Gut gemacht. Das hast du eingeschaltet.
 
 ## Basis und Variante
 

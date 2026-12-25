@@ -42,28 +42,24 @@ El addon está hecho para teclado y ratón. No está hecho ni probado para el mo
 
 ## La guía «Empieza aquí»
 
-Empieza aquí es un recorrido corto, paso a paso. Cada paso explica una parte en pocas líneas, con sus interruptores y botones reales justo ahí. Lo que ajustas en la guía queda ajustado de verdad.
+Empieza aquí es una guía corta con los interruptores reales del addon. Lo que ajustas en la guía queda ajustado de verdad. Tiene 7 pasos y lleva unos 2 minutos.
 
 - Se abre cuando escribes `/farmory` mientras Fury's Armory Toolset está apagado.
-- Puedes ir **Atrás**, **Siguiente** o **Saltar** en cualquier momento.
+- **Atrás**, **Siguiente** y **Saltar** están abajo. **Saltar** lleva al último paso. Haz clic en un punto para ir a cualquier paso.
 - Nada se enciende solo. Un interruptor marcado **(sugerido)** es uno que la mayoría de los jugadores quiere. También espera tu clic.
-- El último paso lista lo que está encendido y lo que está apagado.
+- El primer paso y el último tienen un botón para el vídeo de introducción.
+- El último paso muestra qué está activado y qué no.
 - ¿Otra vez? Ajustes de Fury's Armory Toolset > **Empieza aquí**, o escribe `/farmory start`.
 
-Los 12 pasos:
+Los 7 pasos:
 
-1. **Bienvenida**: encender Fury's Armory Toolset.
-2. **Dos palabras: base y variante**: lo que vive en la armería y lo que guarda Fury's Armory Toolset.
-3. **Deja que cree tus bases**: el botón **Crear mis bases**, el plan para tu número de ranuras de armería y **Viajar a la sede de nUber** si necesitas una estación de armería.
-4. **Guarda tu primera build**: **Guardar nueva** y la vista de iconos de una build.
-5. **Cargar una build**: la lista, **Saltar**, **Deshacer**, **Actualizar** y favoritas.
-6. **Cuando una build necesita otra base**: cargar la base sola en la armería, tu ayudante de armería y **Guardar como base nueva**.
-7. **Guarda el equipo en el banco**: el banco y los cofres de almacenamiento, **Guardar en: Bolsa o Banco**, tu ayudante banquero y la ventana lateral del inventario.
-8. **Conjuntos de equipo**: **De lo que llevo**, **Llevar** y grupos.
-9. **¿Te falta una pieza?**: la lista **Equipo que falta** y la ayuda en la estación de transmutación.
-10. **Extras que viajan con una build**: aspecto, accesos rápidos, rol, y bloqueos y marcas en el equipo guardado.
-11. **Compartir e importar builds**: builds compartidas y ESO-Hub.
-12. **Todo listo**: lo que está encendido, lo que está apagado y dónde asignar una tecla.
+1. **Bienvenido a Fury's Armory Toolset**: La armería del juego solo tiene unas pocas ranuras. Este toolset te deja guardar tantas builds como quieras.
+2. **Dos palabras nuevas**: Una build tiene dos partes. Aprende estas dos palabras y lo demás es fácil.
+3. **Deja que cree tus bases**: Un botón hace lo difícil, paso a paso.
+4. **Guarda una build, carga una build**: Guarda lo que llevas ahora. Vuelve a cargarlo cuando quieras con un clic.
+5. **Ayudas para el equipo**: Estos interruptores protegen tu equipo guardado y te ahorran clics.
+6. **Más por descubrir**: Cuatro extras para después. Cada uno está a un clic.
+7. **Todo listo**: Buen trabajo. Esto es lo que has activado.
 
 ## Base y variante
 

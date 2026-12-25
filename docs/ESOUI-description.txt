@@ -47,28 +47,24 @@ The game's armory has only a few slots. Fury's Armory Toolset keeps as many buil
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Everything else[/B][/COLOR][/FONT][/SIZE]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysArmoryToolset/main/docs/images/divider.png[/IMG]
 [B]The Start here guide[/B]
-[SPOILER]Start here is a short tour, one step at a time. Each step explains one thing in a few lines, with its real switches and buttons right there. What you set in the guide is really set.
+[SPOILER]Start here is a short guide with the addon's real switches in it. What you set in the guide is really set. It has 7 steps and takes about 2 minutes.
 [LIST]
 [*]It opens when you type [FONT="Courier New"][B]/farmory[/B][/FONT] while Fury's Armory Toolset is off.
-[*]You can go [B]Back[/B], [B]Next[/B] or [B]Skip[/B] at any time.
+[*][B]Back[/B], [B]Next[/B] and [B]Skip[/B] are at the bottom. [B]Skip[/B] goes to the last step. Click a dot to jump to any step.
 [*]Nothing turns on by itself. A switch marked [B](suggested)[/B] is one most players want. It still waits for your click.
-[*]The last step lists what is on and what is off.
+[*]The first and the last step have a button for the intro video.
+[*]The last step shows what is on and what is off.
 [*]Want it again? Fury's Armory Toolset settings > [B]Start here[/B], or type [FONT="Courier New"][B]/farmory start[/B][/FONT].
 [/LIST]
-The 12 steps:
+The 7 steps:
 [LIST=1]
-[*][B]Welcome[/B]: turn Fury's Armory Toolset on.
-[*][B]Two words: base and variation[/B]: what lives in the armory, and what Fury's Armory Toolset keeps.
-[*][B]Let it set up your bases[/B]: the [B]Set up my bases[/B] button, the plan for your number of armory slots, and [B]Travel to nUber Guild Hall[/B] if you need an armory station.
-[*][B]Save your first build[/B]: [B]Save new[/B], and the icon view of a build.
-[*][B]Load a build[/B]: the checklist, [B]Skip[/B], [B]Undo[/B], [B]Update[/B] and favorites.
-[*][B]When a build needs another base[/B]: auto load the base at the armory, your armory assistant, and [B]Save as a new base[/B].
-[*][B]Keep gear in the bank[/B]: the bank and storage chests, [B]Keep in: Bag or Bank[/B], your banker assistant and the side window at the inventory.
-[*][B]Gear sets[/B]: [B]From what I wear[/B], [B]Wear[/B] and groups.
-[*][B]Missing a piece?[/B]: the [B]Missing gear list[/B] and help at the transmute station.
-[*][B]Extras that travel with a build[/B]: look, quickslots, role, and locks and marks on saved gear.
-[*][B]Share and import builds[/B]: shared builds and ESO-Hub.
-[*][B]You're set[/B]: what is on, what is off, and where to set a key.
+[*][B]Welcome to Fury's Armory Toolset[/B]: The game's armory has only a few slots. This toolset lets you keep as many builds as you like.
+[*][B]Two new words[/B]: A build has two parts. Learn these two words and the rest is easy.
+[*][B]Let it set up your bases[/B]: One button does the hard part, one step at a time.
+[*][B]Save a build, load a build[/B]: Save what you have on now. Load it again any time with one click.
+[*][B]Gear helpers[/B]: These switches keep your saved gear safe and save you clicks.
+[*][B]More to explore[/B]: Four extras for later. Each one is a click away.
+[*][B]You're set[/B]: Good work. Here is what you turned on.
 [/LIST][/SPOILER]
 [B]Every feature[/B]
 [SPOILER]The same text, with jump links, is in the [URL="https://github.com/AlbertHoffpauir/FurysArmoryToolset/blob/main/README.md"]README on GitHub[/URL].

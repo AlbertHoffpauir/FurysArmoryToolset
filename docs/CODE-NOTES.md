@@ -765,19 +765,13 @@ is saved somewhere with the trait it has right now is wanted as it is by that bu
 Above `local A = FurysArmory`:
 
 ```text
-Fury's Armory Toolset: Start here, the first-time guide in LibFury's guide window.
-  Step 1 turns Fury's Armory Toolset on with your own click. Start here in the settings, /farmory start, and /farmory
-  while it is off open it. Nothing changes without a click.
-Rewritten in plain words, one idea per step, and now covers every part: loading,
-  Undo and Update, favorites, gear storage, gear sets and groups, look and quickslots, saved gear
-  locks, armory trips (auto load, armory assistant), shared builds and ESO-Hub. The switches are
-  the same saved settings as Fury's Armory Toolset settings.
-The order a new player meets things. 12 steps: welcome,
-  base and variation, Set up my bases (with your own plan only), first build (icon view), loading
-  (Skip, Undo, Update, favorites), another base (auto load, armory assistant, Save as a new base),
-  gear in the bank (Keep in: Bag or Bank, banker assistant, side window), gear sets (From what I
-  wear first), missing gear (Missing gear list, help at the transmute station), extras (look,
-  quickslots, role, locks, marks), sharing and ESO-Hub, and the on/off list.
+Start here in LibFury's guide window (opts.dots, T.Guide): short steps, one big idea each, at most six real
+switches with a plain line under each (hint), and a recap with three things to remember on the last step. It opens
+with /farmory while the addon is off, with Start here in the settings and /farmory start. Step 1 turns the addon on.
+Every switch reads and writes the same saved setting as the settings page; nothing turns itself on, and (suggested)
+is only a word. T.Guide is made with the theme, so the file-level G is filled in when the guide is first shown.
+The intro video's link is `video` in the window's options; no link, no button.
+A button that opens the window brings the guide back when the window closes.
 ```
 
 ## Window.lua

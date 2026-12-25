@@ -535,10 +535,6 @@ SI_FURYSARMORY_ALL_BUILDS	page label between arrows, <<1>> = count | tight, ~20 
 SI_FURYSARMORY_BUILD_OF	page label between arrows | tight, ~20 chars | armory backup pages
 SI_FURYSARMORY_NO_SET	gear piece description part when no set | short | ESO-Hub gear
 SI_FURYSARMORY_PERFECTED_OR_NOT	short reason in near match list | short | ESO-Hub gear sets
-SI_FURYSARMORY_OTHER_WEAPON	short reason in near match list | short | ESO-Hub gear
-SI_FURYSARMORY_OTHER_WEIGHT	short reason in near match list (armor weight) | short | ESO-Hub gear
-SI_FURYSARMORY_OTHER_TRAIT	short reason in near match list (item trait) | short | ESO-Hub gear
-SI_FURYSARMORY_OTHER_ENCHANT	short reason in near match list | short | ESO-Hub gear
 SI_FURYSARMORY_CLOSE_MATCHES_USED_2	whole sentence: list .. period, import notes; <<1>> table.concat(close, "; ") | no limit | ESO-Hub gear
 SI_FURYSARMORY_NO_PIECE_FOUND_FOR_LEFT_AS_IT	whole sentence: slot list .. left as it is; <<1>> table.concat(missing, ", ") | no limit | ESO-Hub gear
 SI_FURYSARMORY_THAT_ISN_T_AN_ESO_HUB	error line under the paste box (ESO-Hub button names stay English) | wraps, long ok | ESO-Hub import
@@ -583,8 +579,6 @@ SI_FURYSARMORY_PIECE	count word singular, 1 piece (gear), summary and chat | sho
 SI_FURYSARMORY_PIECES_4	count word plural, N pieces (gear), summary and chat | short | gear
 SI_FURYSARMORY_PRESS_SHOW_GEAR_TO_SEE_EACH	tooltip on the gear row | wraps, no limit | gear matching
 SI_FURYSARMORY_SAME_AS_YOUR_BASE	ESO-Hub import window, summary table status column (green), mundus row | ~20 chars | mundus, bases
-SI_FURYSARMORY_NOT_YOUR_BASE	ESO-Hub import window, summary table status column (orange), mundus row | ~20 chars | mundus, bases
-SI_FURYSARMORY_THE_VARIATION_IS_SAVED_ON_THE_BASE	whole sentence: tooltip .. base name .. Loading it reminds you to visit .. mundus; <<1>> A.BaseText(live), <<2>> A.MundusText(s.hubMundus) | no limit | mundus, bases
 SI_FURYSARMORY_NONE_IN_THE_BUILD	ESO-Hub import window, summary table value column: no mundus in the build | ~20 chars | mundus
 SI_FURYSARMORY_YOUR_BASE_KEPT	ESO-Hub import window, summary table status column (grey), mundus row | ~20 chars | mundus, bases
 SI_FURYSARMORY_NOT_USED	ESO-Hub import window, summary table row label | tight, ~12 chars | food, potions
@@ -662,8 +656,6 @@ SI_FURYSARMORY_BUILD_LINES_PICK	section heading in the pick lines window | ~30 c
 SI_FURYSARMORY_OF_PICKED	small count right of a section heading | ~15 chars | subclassing
 SI_FURYSARMORY_YOUR_LINES_PICK	section heading, <<1>> is a class name | ~35 chars | subclassing
 SI_FURYSARMORY_TIP_FILL_THE_EMPTY_BAR_SLOTS_2	grey tip at the bottom of the pick lines window (584 px) | wraps | subclassing, variations
-SI_FURYSARMORY_FOREIGN	row tag for skill lines of another class (guess) | tight, ~8 chars | subclassing
-SI_FURYSARMORY_OWN	row tag for skill lines of your own class (guess) | tight, ~8 chars | subclassing
 SI_FURYSARMORY_LOADS_THE_BUILD_WITH_THE_LINES	tooltip on Load | no limit | subclassing
 SI_FURYSARMORY_CLOSES_THIS_WINDOW_NOTHING_CHANGES	tooltip on Cancel | no limit | generic
 SI_FURYSARMORY_YOUR_ASSISTANT_ISN_T_READY_YET	alert, <<1>> = seconds | no limit | armory assistant
@@ -834,37 +826,18 @@ SI_FURYSARMORY_WHEN_THE_LOAD_CHECKLIST_S_GEAR	LAM checkbox tooltip | wraps | ban
 SI_FURYSARMORY_ACCOUNT_SYNC_BUILDS	LAM header | one line, ~40 chars | builds from addon Account Sync
 SI_FURYSARMORY_FURY_S_ACCOUNT_SYNC_USED_TO	LAM description | wraps, no limit | builds from addon Account Sync
 SI_FURYSARMORY_BRINGS_ACCOUNT_SYNC_S_SAVED_BUILDS	LAM button tooltip | wraps | builds from addon Account Sync
-SI_FURYSARMORY_THIS_GUIDE_SHOWS_YOU_EVERY_PART	guide note on the first step | long, wraps | walkthrough
-SI_FURYSARMORY_EVERY_SWITCH_HERE_IS_ALSO_IN	guide note on middle steps | long, wraps | walkthrough
-SI_FURYSARMORY_YOU_CAN_OPEN_THIS_GUIDE_AGAIN	guide note on the last step | long, wraps | walkthrough
 SI_FURYSARMORY_OPEN_FURY_S_ARMORY_TOOLSET	LAM half width button | ~14 chars, English is already longer | main window
 SI_FURYSARMORY_WELCOME_TO_FURY_S_ARMORY_TOOLSET	guide step title | one line, ~40 chars | walkthrough
-SI_FURYSARMORY_THE_GAME_S_ARMORY_HAS_ONLY	guide intro text | long, wraps | walkthrough
-SI_FURYSARMORY_IT_STARTS_TURNED_OFF_WHILE_IT	guide text | long, wraps | addon on/off
 SI_FURYSARMORY_OFF_IT_DOES_NOTHING_AT_ALL	tooltip of the turn on checkbox | long, wraps | addon on/off
 SI_FURYSARMORY_TRAVELS_TO_FURY_S_GUILD_HALL_2	tooltip of the guild hall travel button | long, wraps | guild hall travel
-SI_FURYSARMORY_N1_SET_UP_YOUR_CHARACTER_THE	guide text | long, wraps | saving a variation
-SI_FURYSARMORY_N2_CLICK_OPEN_FURY_S_ARMORY	guide text, names the Open button | long, wraps | saving a variation
-SI_FURYSARMORY_N3_CLICK_SAVE_NEW_AND_GIVE	guide text, names the Save new button | long, wraps | saving a variation
 SI_FURYSARMORY_N2_CLICK_LOAD_OR_DOUBLE_CLICK	guide text | long, wraps | loading a variation
-SI_FURYSARMORY_A_SMALL_FURY_S_ARMORY_TOOLSET_2	text under a guide switch | long, wraps | inventory side window
-SI_FURYSARMORY_WANT_TO_SWAP_JUST_ONE_SET	guide intro text | long, wraps | gear sets
 SI_FURYSARMORY_SAVE_NEW_AND_UPDATE_ALSO_KEEP_3	text under a guide switch | long, wraps | appearance (look)
 SI_FURYSARMORY_SAVE_NEW_AND_UPDATE_ALSO_KEEP_4	text under a guide switch | long, wraps | quickslots
 SI_FURYSARMORY_EVERY_PIECE_YOU_SAVE_IN_A_2	text under a guide switch | long, wraps | item lock
 SI_FURYSARMORY_IF_YOU_HAVE_AN_ADDON_THAT	guide text | long, wraps | item lock and marks
 SI_FURYSARMORY_WHEN_A_LOAD_WAITS_FOR_ITS_2	text under a guide switch | long, wraps | armory bases
-SI_FURYSARMORY_WHEN_A_LOAD_WAITS_FOR_AN_2	text under a guide switch | long, wraps | armory assistant
-SI_FURYSARMORY_WHEN_THE_CHECKLIST_S_GEAR_STEP	text under a guide switch | long, wraps | banker assistant
-SI_FURYSARMORY_SHARED_BUILDS	guide box heading | one line, ~40 chars | sharing builds
-SI_FURYSARMORY_ESO_HUB_BUILDS	guide box heading | one line, ~40 chars | ESO-Hub import
-SI_FURYSARMORY_ON_4	whole sentence (when on): colored on prefix, joined as .. setting name in a summary list; <<1>> name | very tight | settings summary
-SI_FURYSARMORY_OFF_4	whole sentence (when not on): colored on prefix, joined as .. setting name in a summary list; <<1>> name | very tight | settings summary
 SI_FURYSARMORY_GEAR_IN_THE_BANK	walkthrough summary line after an on/off mark | one line, ~40 chars | gear storage feature
 SI_FURYSARMORY_MARK_SAVED_GEAR	walkthrough summary line after an on/off mark | one line, ~40 chars | inventory icons on saved gear
-SI_FURYSARMORY_WANT_A_KEY_TO_OPEN_THE	walkthrough step text, wraps | no limit | keybinds, Controls menu
-SI_FURYSARMORY_OPENS_FURY_S_ARMORY_TOOLSET_SETTINGS	button tooltip | long, wraps | addon settings
-SI_FURYSARMORY_OPENS_THE_VIDEO_TUTORIAL_ON_YOUTUBE	button tooltip | long, wraps | help video, opens web browser
 SI_FURYSARMORY_FURY_S_ARMORY_TOOLSET_START_HERE	window title of the walkthrough | one line, ~50 chars | armory setup guide
 SI_FURYSARMORY_LOADING_2	window title placeholder (XML) | one line, ~30 chars | load checklist
 SI_FURYSARMORY_ARMORY_BACKUP_2	window title placeholder (XML) | one line, ~35 chars | armory backup
@@ -1135,54 +1108,20 @@ SI_FURYSARMORY_CC_ENCH_NONE	card line | one line | glyphs
 SI_FURYSARMORY_CC_ENCH_TIP	tile hover text | wraps | glyphs
 SI_FURYSARMORY_CC_ENCH_ACTION_TIP	button hover text | one line | glyphs
 SI_FURYSARMORY_SH_OPEN_TIP	Start here: tooltip of the Open window button | wraps | open the addon window, key binding path
-SI_FURYSARMORY_SH_WORDS_TITLE	Start here step 2 title | ~45 chars | base and variation
-SI_FURYSARMORY_SH_WORDS_BASE	Start here step 2, box under the title Base | wraps, keep short | what a base is
-SI_FURYSARMORY_SH_WORDS_VAR	Start here step 2, box under the title Variation | wraps, keep short | what a variation is (a saved build)
 SI_FURYSARMORY_SH_WORDS_FREE	Start here step 2 line | wraps | variation is free, base needs the armory
-SI_FURYSARMORY_SH_WORDS_ZERO	Start here step 2 green box | wraps | bases saved with no points spent, no champion point respec
 SI_FURYSARMORY_SH_SETUP_TITLE	Start here step 3 title | ~45 chars | Set up my bases
-SI_FURYSARMORY_SH_SETUP_INTRO	Start here step 3 intro | one line | Set up my bases
 SI_FURYSARMORY_SH_SETUP_1	Start here step 3 numbered line; the button name must match SI_FURYSARMORY_SETUP_TITLE | one line | Set up my bases
 SI_FURYSARMORY_SH_SETUP_2	Start here step 3 numbered line | one line | armory backup, builds kept
 SI_FURYSARMORY_SH_SETUP_3	Start here step 3 numbered line | wraps | bases, mundus stone
-SI_FURYSARMORY_SH_PLAN_TITLE	Start here step 3, title of the plan box | short | base plan
 SI_FURYSARMORY_SH_PLAN_SLOT	Start here step 3 plan box, first sentence, one slot; <<1>> number of armory slots | one line | armory slots
 SI_FURYSARMORY_SH_PLAN_SLOTS	Start here step 3 plan box, first sentence, several slots; <<1>> number of armory slots | one line | armory slots
 SI_FURYSARMORY_SH_PLAN_2	Start here step 3 plan box, second sentence with 2 or 3 armory slots | wraps | base plan
 SI_FURYSARMORY_SH_PLAN_4	Start here step 3 plan box, second sentence with 4 or 5 armory slots | wraps | base plan
 SI_FURYSARMORY_SH_PLAN_6	Start here step 3 plan box, second sentence with 6 to 9 armory slots | wraps | base plan
 SI_FURYSARMORY_SH_PLAN_10	Start here step 3 plan box, second sentence with 10 or more armory slots | wraps | base plan
-SI_FURYSARMORY_SH_SETUP_LATER	Start here step 3 line; the button name must match SI_FURYSARMORY_SETUP_CLOSE | wraps | stopping Set up my bases
-SI_FURYSARMORY_SH_FIRST_TITLE	Start here step 4 title | ~45 chars | first saved build
-SI_FURYSARMORY_SH_FIRST_ICONS	Start here step 4 green box; View must match SI_FURYSARMORY_VIEW | wraps | icon view of a build
-SI_FURYSARMORY_SH_LOAD_TITLE	Start here step 5 title | ~45 chars | loading
 SI_FURYSARMORY_SH_LOAD_1	Start here step 5 numbered line | one line | loading
 SI_FURYSARMORY_SH_LOAD_3	Start here step 5 numbered line | one line | load checklist
-SI_FURYSARMORY_SH_LOAD_SKIP	Start here step 5 green box; Skip and Undo must match SI_FURYSARMORY_SKIP and SI_FURYSARMORY_UNDO | wraps | Skip on a checklist row, Undo
-SI_FURYSARMORY_SH_LOAD_AFTER	Start here step 5 line; Update must match SI_FURYSARMORY_UPDATE_2 | wraps | Update, favorites
-SI_FURYSARMORY_SH_TRIPS_TITLE	Start here step 6 title | ~45 chars | armory trips
-SI_FURYSARMORY_SH_TRIPS_INTRO	Start here step 6 intro, above two switches | wraps | armory trips
-SI_FURYSARMORY_SH_TRIPS_NEWBASE	Start here step 6 line; the button name must match SI_FURYSARMORY_NEWBASE_BTN | wraps | Save as a new base
-SI_FURYSARMORY_SH_BANK_TITLE	Start here step 7 title | ~45 chars | gear storage
-SI_FURYSARMORY_SH_BANK_INTRO	Start here step 7 intro | wraps | gear storage
 SI_FURYSARMORY_SH_BANK_TIP	Start here step 7, tooltip of the bank switch; Bank must match the Keep in choice | wraps | gear storage
-SI_FURYSARMORY_SH_BANK_KEEP	Start here step 7 line; Keep in, Bag and Bank must match SI_FURYSARMORY_KEEP_IN, SI_FURYSARMORY_BAG_2 and the game word for Bank | wraps | Keep in per build
-SI_FURYSARMORY_SH_BANK_MORE	Start here step 7 pointer line; the section must match SI_FURYSARMORY_GEAR_STORAGE | one line | settings path
-SI_FURYSARMORY_SH_SETS_1	Start here step 8 numbered line; tab and button must match SI_FURYSARMORY_GEAR_SETS_2 and SI_FURYSARMORY_FROM_WHAT_I_WEAR | wraps | gear sets
-SI_FURYSARMORY_SH_SETS_2	Start here step 8 numbered line; Wear must match SI_FURYSARMORY_WEAR | wraps | gear sets
-SI_FURYSARMORY_SH_SETS_MORE	Start here step 8 line; Groups and New set must match SI_FURYSARMORY_GROUPS_3 and SI_FURYSARMORY_NEW_SET | wraps | groups, new set
-SI_FURYSARMORY_SH_MISSING_TITLE	Start here step 9 title | ~45 chars | missing gear
-SI_FURYSARMORY_SH_MISSING_INTRO	Start here step 9 intro | wraps | missing gear
-SI_FURYSARMORY_SH_MISSING_1	Start here step 9 numbered line; the button must match SI_FURYSARMORY_GEAR_LIST_BTN | wraps | Missing gear list
-SI_FURYSARMORY_SH_MISSING_2	Start here step 9 numbered line; retrait and reconstruct are the game words of the transmute station | wraps | transmute station
-SI_FURYSARMORY_SH_MORE_TITLE	Start here step 9, title of the pointer box | short | settings pointer
-SI_FURYSARMORY_SH_MISSING_MORE	Start here step 9 pointer box; the section must match SI_FURYSARMORY_TM_SETTING_HEAD. Do not name another addon or library here | wraps | near matches, crafting, settings path
-SI_FURYSARMORY_SH_EXTRAS_TITLE	Start here step 10 title | ~45 chars | look, quickslots, saved gear
-SI_FURYSARMORY_SH_EXTRAS_INTRO	Start here step 10 intro | wraps | look, quickslots, group role
-SI_FURYSARMORY_SH_EXTRAS_GEAR	Start here step 10 line above the lock and mark switches | wraps | locks and marks
-SI_FURYSARMORY_SH_SHARE_TITLE	Start here step 11 title | ~45 chars | sharing, ESO-Hub import
-SI_FURYSARMORY_SH_SHARE_TEXT	Start here step 11 box; Share must match SI_FURYSARMORY_SHARE | wraps | shared builds
-SI_FURYSARMORY_SH_HUB_TEXT	Start here step 11 box; Addon Export is the English label on the ESO-Hub website, keep it | wraps | ESO-Hub import
 SI_FURYSARMORY_EX_HEAD	Import from ESO-Hub window, label left of two drop-downs | short | example builds
 SI_FURYSARMORY_EX_CLASS_PREFIX	drop-down text before the class name | short, keep the space | class
 SI_FURYSARMORY_EX_CLASS_TIP	drop-down hover text | wraps | class
@@ -1193,7 +1132,6 @@ SI_FURYSARMORY_EX_PURE	drop-down entry, <<1>> = the game's role name | short | p
 SI_FURYSARMORY_EX_SUB	drop-down entry, <<1>> = the game's role name | short | subclassing build
 SI_FURYSARMORY_EX_TIP_LINES	hover text, <<1>> = skill line names | wraps | example build
 SI_FURYSARMORY_EX_TIP_UPDATE	hover text, <<1>> = a game update number | one line | example build
-SI_FURYSARMORY_EX_TIP_ADAPTED	hover text | wraps | example healer build
 SI_FURYSARMORY_EX_NAME	variation name, <<1>> = class, <<2>> = role | ~40 chars | example build
 SI_FURYSARMORY_EX_NAME_SUB	variation name, <<1>> = class, <<2>> = role | ~50 chars | example build
 SI_FURYSARMORY_EX_SIDE	side panel, orange, under the variation name | wraps | example build
@@ -1201,3 +1139,47 @@ SI_FURYSARMORY_STYLE_IN_QOL	Chat line | one line | /farmory styles or armorychec
 SI_FURYSARMORY_STYLE_GONE	Pop-up, once | wraps, blank line between paragraphs | Armory style moved back to Fury's Quality of Life; Minion search hint
 SI_FURYSARMORY_CHECKLIST	Title of the load checklist's sample on the Move my boxes screen | short, ~30 chars | the checklist that opens with every load
 SI_FURYSARMORY_CHECKLIST_PLACE	Line under that title | one line of ~80 chars, else it wraps into the first step | same
+SI_FURYSARMORY_SH1_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH1_2_1	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSARMORY_SH1_2_2	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSARMORY_SH1_2_3	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSARMORY_SH1_2_4	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSARMORY_SH1_2_5	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSARMORY_SH1_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH2_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
+SI_FURYSARMORY_SH2_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH2_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH2_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH2_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH3_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH3_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH3_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH3_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH3_5	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH4_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
+SI_FURYSARMORY_SH4_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH4_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH4_2_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH4_2_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH4_2_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH4_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH4_5	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH4_6	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH5_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
+SI_FURYSARMORY_SH5_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH5_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH5_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH5_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH5_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH5_5	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH6_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
+SI_FURYSARMORY_SH6_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH6_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH6_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH6_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH6_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH6_5	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH7_2_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH7_2_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH7_2_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_SH7_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
