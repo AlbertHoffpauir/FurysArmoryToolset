@@ -56,16 +56,21 @@ The game's armory has only a few slots. Fury's Armory Toolset keeps as many buil
 [*]The last step shows what is on and what is off.
 [*]Want it again? Fury's Armory Toolset settings > [B]Start here[/B], or type [FONT="Courier New"][B]/farmory start[/B][/FONT].
 [/LIST]
-The 7 steps:
-[LIST=1]
-[*][B]Welcome to Fury's Armory Toolset[/B]: The game's armory has only a few slots. This toolset lets you keep as many builds as you like.
-[*][B]Two new words[/B]: A build has two parts. Learn these two words and the rest is easy.
-[*][B]Let it set up your bases[/B]: One button does the hard part, one step at a time.
-[*][B]Save a build, load a build[/B]: Save what you have on now. Load it again any time with one click.
-[*][B]Gear helpers[/B]: These switches keep your saved gear safe and save you clicks.
-[*][B]More to explore[/B]: Four extras for later. Each one is a click away.
-[*][B]You're set[/B]: Good work. Here is what you turned on.
-[/LIST][/SPOILER]
+The 7 steps. The pictures are examples, with the suggested switches clicked on.
+[B]1. Welcome to Fury's Armory Toolset[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysArmoryToolset/main/docs/images/start-1.jpg[/IMG]
+[B]2. Two new words[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysArmoryToolset/main/docs/images/start-2.jpg[/IMG]
+[B]3. Let it set up your bases[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysArmoryToolset/main/docs/images/start-3.jpg[/IMG]
+[B]4. Save a build, load a build[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysArmoryToolset/main/docs/images/start-4.jpg[/IMG]
+[B]5. Gear helpers[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysArmoryToolset/main/docs/images/start-5.jpg[/IMG]
+[B]6. More to explore[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysArmoryToolset/main/docs/images/start-6.jpg[/IMG]
+[B]7. You're set[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysArmoryToolset/main/docs/images/start-7.jpg[/IMG][/SPOILER]
 [B]Every feature[/B]
 [SPOILER]The same text, with jump links, is in the [URL="https://github.com/AlbertHoffpauir/FurysArmoryToolset/blob/main/README.md"]README on GitHub[/URL].
 
