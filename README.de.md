@@ -6,7 +6,7 @@
 
 *Maschinelle Übersetzung des englischen README. Bei Abweichungen gilt das englische Original. Das Addon zeigt seine Texte in der Sprache deines Spielclients.*
 
-**KI-Hinweis:** Der Code dieses Addons wurde mit Hilfe eines KI-Programmierassistenten (Claude von Anthropic) nach meinen Entwürfen und Anweisungen geschrieben. Ich teste jede Version im Spiel mit meinen eigenen Charakteren, bevor sie erscheint, und ich pflege sie. Bitte melde jedes Problem in den Kommentaren.
+**KI-Hinweis:** Der Code dieses Addons wurde mit Hilfe von KI nach meinen Entwürfen und Vorgaben geschrieben. Ich teste jede Version im Spiel mit meinen eigenen Charakteren, bevor sie erscheint, und ich pflege sie.
 
 **Mehr Zusammenstellungen, als das Arsenal Plätze hat.**
 
@@ -27,7 +27,7 @@ Und keine Gebühren für die Neuverteilung von Championpunkten\*: Speichere dein
 Du brauchst drei kleine Bibliotheken. Sie sind kostenlos, und ohne sie lädt das Addon nicht. Suche in Minion nach jeder einzelnen und installiere sie.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (Version 43 oder neuer). Sie erstellt die Einstellungsseite.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.07 oder neuer). Sie enthält den Look, die Fenster und Einstellungsfenster, die alle Fury-Addons teilen.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.24.13 oder neuer). Sie enthält den Look, die Fenster und Einstellungsfenster, die alle Fury-Addons teilen.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 oder neuer), von votan, Sharlikran und Dack. LibFury braucht sie.
 
 Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es weder gebaut noch getestet.
@@ -95,11 +95,11 @@ Keine Gildenhalle in der Nähe? Hol dir die Arsenalstation kostenlos im Kronen-S
 
 Öffne es in Schritt 3 von Hier starten, mit `/farmory setup`, oder sag Ja, wenn es dir beim ersten Öffnen des Fensters angeboten wird. Das Addon macht jeden Schritt, den das Spiel einem Addon erlaubt. Du machst nur, was es nicht darf: einen Mundusstein benutzen, einen Fluch holen, falls du keinen hast, und Ja sagen, wenn etwas Gold kostet oder einen Arsenal-Platz überschreibt.
 
-1. **Sichern**: eine geschriebene Kopie deines Arsenals, eine Variante aus jeder Arsenal-Zusammenstellung und eine Variante von dem, was du gerade trägst.
+1. **Sichern**: eine geschriebene Kopie deines Arsenals, eine Variante aus jeder Arsenal-Zusammenstellung und eine Variante namens „Vor dem Basen-Setup“ von dem, was du gerade trägst.
 2. **Deinen Fluch behalten**: nur wenn du Vampir oder Werwolf bist und keine Arsenal-Zusammenstellung diesen Fluch enthält. Diese Basis wird zuerst erstellt, weil das Laden deiner anderen Zusammenstellungen den Fluch entfernen würde.
 3. **Die Passiven jeder Zusammenstellung sichern**: Öffne eine Arsenalstation (oder rufe deinen Arsenal-Gehilfen), und das Addon lädt jede Arsenal-Zusammenstellung einmal und kopiert jede Passive.
 4. **Deine Basen wählen**: die Basen, die deine Varianten nutzen, je ein Arsenal-Platz. Mit zwei oder mehr Plätzen kommen eine Vampir-Basis und eine Werwolf-Basis zuerst, damit jede Variante in beide Richtungen kann.
-5. **Jede Basis erstellen**, eine nach der anderen: Das Addon lädt die Arsenal-Zusammenstellung mit dem Fluch. Enthält keine den Fluch, sagt die Anleitung, wo du ihn bekommst, und wartet, solange die Quest dauert. Dann schickt es dich zu einem Mundusstein, setzt deine Fertigkeits-, Attribut- und Championpunkte mit der Neuverteilung des Spiels zurück und speichert die Basis in ihrem Arsenal-Platz.
+5. **Jede Basis erstellen**, eine nach der anderen: Das Addon lädt die Arsenal-Zusammenstellung mit dem Fluch. Enthält keine den Fluch, sagt die Anleitung, wo du ihn bekommst (die Schreine aus Update 49 in Auridon, Glenumbra und Stonefalls), und wartet, solange die Quest dauert. Du kannst nur einen Fluch tragen. Vor dem zweiten lädt es deshalb eine Zusammenstellung ohne Fluch, um den ersten zu entfernen. Dann schickt es dich zu einem Mundusstein (die meisten Gildenhallen haben alle; hat deine sie nicht, gibt es den Knopf zur nUber-Gildenhalle), setzt deine Fertigkeits-, Attribut- und Championpunkte dort, wo du stehst, mit der Neuverteilung des Spiels zurück und speichert die Basis in ihrem Arsenal-Platz.
 
 Schließe es jederzeit; es öffnet sich wieder beim selben Schritt.
 
@@ -123,7 +123,7 @@ Ein guter Anfang: eine DPS-Variante und eine Handwerks-Variante (Handwerkspassiv
 
 ## Eine Variante laden
 
-1. Wähle eine Variante in der Liste.
+1. Wähle eine Variante in der Liste. Der Seitenbereich zeigt ihre Fertigkeitsleisten, Championleiste und Ausrüstung als Symbole; fahre mit der Maus über eines, um den Tooltip des Spiels zu sehen. Das Auswahlfeld Ansicht darüber wechselt zu einer Textliste.
 2. Klicke **Laden** oder doppelklicke sie.
 3. Eine Checkliste öffnet sich: Arsenal, Fluch, Mundus, Championpunkte, Fertigkeiten und Leisten, Schreibkunst, Ausrüstung, Attribute und Rolle.
 4. Schritte, die schon stimmen, haken sich selbst ab. Der nächste Schritt leuchtet auf und sagt, was zu tun ist.
@@ -142,6 +142,7 @@ Gut zu wissen:
 - **Ihr Platz**: Zieh die Checkliste dorthin, wo du sie haben willst. Sie erscheint auch auf dem Bildschirm „Meine Boxen verschieben“ von Furys anderen Addons, du kannst sie also ohne Ladevorgang platzieren.
 - **Rolle**: Jede Variante merkt sich ihre Gruppenrolle (Tank, Heiler oder Schaden). Beim Laden wird deine Rolle gesetzt. Das Feld Rolle unten in den Details einer Variante ändert sie.
 - **Basis-Prüfung**: Die Checkliste sagt dir, wenn eine Arsenal-Basis mehr als Fluch und Mundus enthält, und was du entfernen solltest.
+- **Geschriebene Fertigkeiten**: Brauchen die geschriebenen Fertigkeiten auf den Leisten einer Variante andere Skripte als deine, öffne einen Schreibaltar. Ein Fenster nennt sie und die benötigte Tinte und schreibt sie, wenn du auf Schreiben klickst. Ohne diesen Klick wird nichts geschrieben. (Idee aus Caro's Skill Point Saver von Irniben.)
 - **Heilung**: Braucht eine Variante Rein und keine Arsenal-Zusammenstellung hat das, öffnet die Checkliste den Kronen-Shop bei der kostenlosen Heilung. Du kaufst sie selbst. Addons kaufen nie etwas.
 
 ## Nie mehr Gebühren für die Neuverteilung von Championpunkten\*
@@ -173,6 +174,7 @@ Optional, aus, bis du es einschaltest: Fury's Armory Toolset-Einstellungen > Aus
 - **Seitenfenster an der Bank**: Ein kleines Fury's Armory Toolset-Fenster öffnet sich neben deiner Bank. Wähle dort ein Ausrüstungsset, eine Gruppe oder Variante, und es wird angelegt, ohne die Bank zu verlassen. **Einlagern** legt die Teile eines Sets in die Bank.
 - **Seitenfenster am Inventar** (eigener Schalter, aus): dasselbe kleine Fenster neben deinem Inventar.
 - **Ganzes Fenster** im Seitenfenster öffnet dort das ganze Fury's Armory Toolset-Fenster.
+- **Herausnehmen** im Seitenfenster bringt die Teile eines Sets oder Tragesets aus der Bank oder Truhe in dein Inventar, ohne sie anzulegen. **Neu** erstellt ein Trageset, ein Set aus dem, was du trägst, oder eine Gruppe. Rechtsklicke eine Zeile, um sie zu bearbeiten oder zu löschen.
 - **Doppelte Sets**: Behalte so viele Kopien eines Sets in der Bank, wie du willst, damit mehrere Charaktere dieselbe Zusammenstellung nutzen können. Zwei gleiche Ringe brauchen zwei Kopien.
 - Nur die Ausrüstung der Variante, die du verlassen hast, wird je zurückgelegt. Was nicht passt, bleibt, wo es ist, und wird genannt.
 
@@ -183,7 +185,7 @@ Einen Build importiert und dir fehlt Ausrüstung, oder ein Teil ist verschwunden
 - **Fehlende Ausrüstung** (ein Knopf in der Zeile Ausrüstung der Checkliste): jedes Teil, das der Variante noch fehlt, mit Platz, Set, Gewicht oder Waffe, Eigenschaft, Verzauberung und Qualität, und ein Hinweis, wie du es bekommst. Lässt sich in eine Tabelle kopieren.
 - **Fast passend**: Keine genaue Kopie? Ein Teil mit demselben Gegenstand und Eigenschaft, aber anderer Verzauberung oder Qualität wird genutzt und genannt. **Ähnliche: Nutzen / Nur exakt** oben in den Details einer Variante legt das für jede Variante fest. Mit Nur exakt springt nichts ein, und das Teil steht in der Liste Fehlende Ausrüstung.
 - **Transmutationsstation** (eigener Schalter, aus): An einer Transmutationsstation zeigt ein Fenster, was der geladenen Variante noch fehlt und die Station beheben kann. Ein ähnliches Teil mit falscher Eigenschaft kann transmutiert werden, ein fehlendes Teil kann aus deinen Setsammlungen rekonstruiert werden, jeweils mit den Kosten in Transmutationskristallen. Der günstigere Weg ist vorgewählt. Ein Klick erledigt sie nacheinander. Danach bekommen Teile mit anderer Verzauberung die richtige Glyphe aus deinem Inventar, oder eine, die an deinem nächsten Verzauberungstisch hergestellt wird, wenn LibLazyCrafting installiert ist.
-- **Fehlende Teile herstellen**: Stammen die fehlenden Teile einer Variante aus herstellbaren Sets, bietet die Lade-Checkliste an, sie herzustellen (braucht LibLazyCrafting): CP160, Eigenschaft und Gewicht des Builds, die gespeicherte Qualität (sonst Legendär). Sie werden an den Handwerksstationen des Sets hergestellt und von selbst angelegt, ihre Glyphen danach.
+- **Fehlende Teile herstellen**: Stammen die fehlenden Teile einer Variante aus herstellbaren Sets, bietet die Lade-Checkliste an, sie herzustellen (braucht LibLazyCrafting): CP160, Eigenschaft und Gewicht des Builds, die gespeicherte Qualität (sonst Legendär), in dem Stil, für den du die meisten Stilsteine hast. Sie werden an den Handwerksstationen des Sets hergestellt und von selbst angelegt, ihre Glyphen danach.
 
 ## Ausrüstungssets und Gruppen
 
@@ -204,6 +206,11 @@ Mehr über Sets:
 - **Set-Prüfung**: Bevor sich etwas bewegt, wird das Outfit gezählt, das du am Ende tragen würdest. Ein Set mit zu wenigen oder zu vielen Teilen wird genannt, und du entscheidest, ob du weitermachst oder abbrichst.
 - **Gruppen** (der Reiter Gruppen): mehrere Sets unter einem Namen, wie dein Off-Tank-Outfit. **Tragen** legt sie alle auf einmal an.
 - **DPS-, Heiler- und Tank**-Etiketten halten die Liste in Ordnung.
+- **Tragesets**: ein Set mit beliebigen Teilen, beliebig vielen, für beliebige Plätze, für dein Inventar. Gedacht für ein Trainingsset: Nimm es an der Bank heraus, tausche Teile unterwegs ein, wenn eine Fertigkeitslinie voll ist, und lagere es wieder ein. Erstelle eines mit **Neu** im Seitenfenster, oder setze den Haken bei **Trageset** im Fenster „Zu einem Ausrüstungsset hinzufügen“. Ein Trageset wird nie als Ganzes angelegt.
+- Gruppen mit **Nur tragen**: Ihre Sets dürfen sich Plätze teilen. Die Gruppe wird zusammen herausgenommen und eingelagert, nie angelegt.
+- **Rechtsklick** auf ein Teil in Inventar, Bank oder Truhe (Schalter in Ausrüstungslager, braucht [LibCustomMenu](https://www.esoui.com/downloads/info1146-LibCustomMenu.html)): **Zu** dem zuletzt genutzten Set **hinzufügen**, **Zu einem Ausrüstungsset hinzufügen...** (wähle eines oder benenne ein neues) oder **Aus** einem Set **entfernen**, in dem es ist.
+- **Ausrüstungstasten 1 bis 5** (Steuerung > Fury's Addons): Gib jeder in ihrem Editor ein Set, ein Trageset oder eine Gruppe. Ein Set oder eine Gruppe wird angelegt; ein Trageset wird an der Bank herausgenommen, oder eingelagert, wenn es in deinem Inventar ist.
+- **Mit Fury's Quality of Life geteilt**: Die Liste liegt in LibFury, daher zeigt Quality of Life dieselben Sets, Tragesets und Gruppen im selben Seitenfenster, auch ohne dieses Addon.
 - Sets aus früheren Versionen wurden einmal pro Charakter in die gemeinsame Liste verschoben: Ein Set mit denselben Plätzen wie Rüstung, Schmuck oder Monster wurde zu diesem Typ, der Rest wurde zu Eigenes.
 
 ![Der Reiter Gruppen](docs/images/groups.png)

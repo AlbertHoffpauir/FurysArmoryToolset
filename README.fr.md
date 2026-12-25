@@ -6,7 +6,7 @@
 
 *Traduction automatique du README anglais. En cas de différence, l'original anglais fait foi. L'addon affiche ses textes dans la langue de votre client de jeu.*
 
-**À propos de l'IA :** le code de cet addon a été écrit avec l'aide d'un assistant de programmation IA (Claude d'Anthropic), à partir de mes conceptions et de mes instructions. Je teste chaque version en jeu sur mes propres personnages avant sa sortie, et je la maintiens. Signalez tout problème dans les commentaires.
+**Mention IA :** Le code de cet addon a été écrit avec l'aide de l'IA, selon mes conceptions et mes directives. Je teste chaque version en jeu avec mes propres personnages avant sa sortie, et j'en assure la maintenance.
 
 **Plus d'archétypes que l'armurerie n'a d'emplacements.**
 
@@ -27,7 +27,7 @@ Et aucun frais de redistribution des points de champion\* : enregistrez vos base
 Il vous faut trois petites bibliothèques. Elles sont gratuites, et l'addon ne se charge pas sans elles. Cherchez chacune dans Minion et installez-la.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 ou plus récente). Elle crée la page de paramètres.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.07 ou plus récente). Elle contient l'apparence, les fenêtres et les fenêtres de paramètres que partagent tous les addons de Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.24.13 ou plus récente). Elle contient l'apparence, les fenêtres et les fenêtres de paramètres que partagent tous les addons de Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 ou plus récente), par votan, Sharlikran et Dack. LibFury en a besoin.
 
 L'addon est conçu pour le clavier et la souris. Il n'est ni conçu ni testé pour le mode manette.
@@ -95,11 +95,11 @@ Pas de maison de guilde à portée ? Obtenez la station d'armurerie gratuitement
 
 Ouvrez-le à l'étape 3 de Commencer ici, avec `/farmory setup`, ou répondez oui quand il est proposé à la première ouverture de la fenêtre. L'addon fait chaque étape que le jeu permet à un addon. Vous ne faites que ce qu'il n'a pas le droit de faire : utiliser une pierre de Mundus, obtenir une malédiction si vous n'en avez pas, et répondre oui quand quelque chose coûte de l'or ou écrase un emplacement d'armurerie.
 
-1. **Sauvegarder** : une copie écrite de votre armurerie, une variante pour chaque archétype d'armurerie, et une variante de ce que vous portez maintenant.
+1. **Sauvegarder** : une copie écrite de votre armurerie, une variante pour chaque archétype d'armurerie, et une variante nommée « Avant les bases » de ce que vous portez maintenant.
 2. **Garder votre malédiction** : seulement si vous êtes Vampire ou Loup-garou et qu'aucun archétype d'armurerie ne contient cette malédiction. Cette base est créée en premier, car charger vos autres archétypes enlèverait la malédiction.
 3. **Enregistrer les passifs de chaque archétype** : ouvrez une station d'armurerie (ou invoquez votre assistant d'armurerie) et l'addon charge chaque archétype une fois et copie chaque passif.
 4. **Choisir vos bases** : les bases que vos variantes utilisent, un emplacement d'armurerie chacune. Avec deux emplacements ou plus, une base Vampire et une base Loup-garou passent en premier, pour que chaque variante puisse aller dans les deux sens.
-5. **Créer chaque base**, une à la fois : l'addon charge l'archétype qui contient la malédiction. Si aucun ne la contient, le guide dit où l'obtenir et attend le temps que prend la quête. Puis il vous envoie à une pierre de Mundus, remet à zéro vos points de compétence, de caractéristique et de champion avec la redistribution du jeu, et enregistre la base dans son emplacement d'armurerie.
+5. **Créer chaque base**, une à la fois : l'addon charge l'archétype qui contient la malédiction. Si aucun ne la contient, le guide dit où l'obtenir (les sanctuaires de la mise à jour 49 à Auridon, Glenumbra et Stonefalls) et attend le temps que prend la quête. Vous ne pouvez porter qu'une malédiction : avant la deuxième, il charge donc un archétype sans malédiction pour retirer la première. Puis il vous envoie à une pierre de Mundus (la plupart des maisons de guilde les ont toutes ; le bouton de la maison de guilde nUber est là si la vôtre ne les a pas), remet à zéro sur place vos points de compétence, de caractéristique et de champion avec la redistribution du jeu, et enregistre la base dans son emplacement d'armurerie.
 
 Fermez-le à tout moment ; il se rouvre à la même étape.
 
@@ -123,7 +123,7 @@ Un bon début : une variante DPS et une variante Artisanat (passifs d'artisanat 
 
 ## Charger une variante
 
-1. Choisissez une variante dans la liste.
+1. Choisissez une variante dans la liste. Le panneau latéral montre ses barres de compétences, sa barre de champion et son équipement en icônes ; survolez-en une pour voir l'infobulle du jeu. Le menu déroulant Vue au-dessus passe à une liste en texte.
 2. Cliquez sur **Charger**, ou double-cliquez dessus.
 3. Une liste de contrôle s'ouvre : Armurerie, Malédiction, Mundus, Points de champion, Compétences et barres, Écriture, Équipement, Caractéristiques et Rôle.
 4. Les étapes déjà correctes se cochent toutes seules. L'étape suivante s'allume avec ce qu'il faut faire.
@@ -142,6 +142,7 @@ Bon à savoir :
 - **Sa place** : faites glisser la liste où vous voulez. Elle apparaît aussi sur l'écran « Déplacer mes cadres » des autres extensions de Fury, vous pouvez donc la placer sans chargement.
 - **Rôle** : chaque variante garde son rôle de groupe (Tank, Soigneur ou Dégâts). La charger règle votre rôle. La case Rôle en bas des détails d'une variante le change.
 - **Vérification de la base** : la liste de contrôle vous dit quand une base d'armurerie contient plus qu'une malédiction et un Mundus, et quoi enlever.
+- **Compétences écrites** : quand les compétences écrites sur les barres d'une variante demandent d'autres scripts que les vôtres, ouvrez un autel d'écriture. Une fenêtre les nomme avec l'encre nécessaire, et les écrit quand vous cliquez sur Écrire. Rien n'est écrit sans ce clic. (Idée tirée de Caro's Skill Point Saver par Irniben.)
 - **Remède** : quand une variante a besoin de Sain et qu'aucun archétype d'armurerie ne l'a, la liste de contrôle ouvre la boutique à couronnes sur le remède gratuit. Vous l'achetez vous-même. Les addons n'achètent jamais rien.
 
 ## Plus jamais de frais de redistribution des points de champion\*
@@ -173,6 +174,7 @@ Facultatif, désactivé jusqu'à ce que vous l'activiez : paramètres de Fury's 
 - **Fenêtre latérale à la banque** : une petite fenêtre Fury's Armory Toolset s'ouvre à côté de votre banque. Choisissez-y un ensemble d'équipement, un groupe ou une variante et il s'équipe sans quitter la banque. **Ranger** met les pièces d'un ensemble en banque.
 - **Fenêtre latérale à l'inventaire** (son propre interrupteur, désactivé) : la même petite fenêtre à côté de votre inventaire.
 - **Fenêtre complète** dans la fenêtre latérale ouvre toute la fenêtre de Fury's Armory Toolset sur place.
+- **Sortir** dans la fenêtre latérale déplace les pièces d'un ensemble ou d'un kit de la banque ou du coffre vers votre sac, sans les porter. **Nouveau** crée un kit de transport, un ensemble depuis ce que vous portez, ou un groupe. Faites un clic droit sur une ligne pour la modifier ou la supprimer.
 - **Ensembles en double** : gardez autant de copies d'un ensemble en banque que vous voulez, pour que plusieurs personnages utilisent le même archétype. Deux anneaux identiques demandent deux copies.
 - Seul l'équipement de la variante que vous quittez est remis en banque. Ce qui ne rentre pas reste où il est, et est nommé.
 
@@ -183,7 +185,7 @@ Vous avez importé un build sans avoir tout l'équipement, ou une pièce a dispa
 - **Équipement manquant** (un bouton sur la ligne Équipement de la liste) : chaque pièce qui manque encore à la variante, avec son emplacement, son ensemble, son poids ou son arme, son trait, son enchantement et sa qualité, et une note sur la façon de l'obtenir. Se copie dans un tableur.
 - **Correspondance proche** : pas de copie exacte ? Une pièce du même objet et du même trait, mais avec un autre enchantement ou une autre qualité, est utilisée et nommée. **Équivalents : Utiliser / Exact seul**, en haut des détails d'une variante, règle cela pour chaque variante. Avec Exact seul, rien ne remplace la pièce, et elle apparaît dans la liste Équipement manquant.
 - **Station de transmutation** (son propre interrupteur, désactivé) : à une station de transmutation, une fenêtre liste ce dont la variante chargée a encore besoin et que la station peut régler. Une pièce proche avec le mauvais trait peut être transmutée, et une pièce manquante peut être reconstruite depuis vos collections d'ensembles, chacune avec son coût en cristaux de transmutation. Le moyen le moins cher est choisi d'avance. Un clic les fait une par une. Ensuite, les pièces dont l'enchantement diffère reçoivent le bon glyphe depuis votre sac, ou un glyphe fabriqué à votre prochaine table d'enchantement si LibLazyCrafting est installé.
-- **Fabriquer les pièces** : quand les pièces manquantes d'une variante viennent d'ensembles fabriqués, la liste de chargement propose de les fabriquer (nécessite LibLazyCrafting) : CP160, le trait et le poids du build, la qualité enregistrée (sinon Légendaire). Elles sont fabriquées aux stations d'artisanat de l'ensemble et s'équipent toutes seules, leurs glyphes ensuite.
+- **Fabriquer les pièces** : quand les pièces manquantes d'une variante viennent d'ensembles fabriqués, la liste de chargement propose de les fabriquer (nécessite LibLazyCrafting) : CP160, le trait et le poids du build, la qualité enregistrée (sinon Légendaire), dans le style dont vous avez le plus de pierres. Elles sont fabriquées aux stations d'artisanat de l'ensemble et s'équipent toutes seules, leurs glyphes ensuite.
 
 ## Ensembles d'équipement et groupes
 
@@ -204,6 +206,11 @@ Plus sur les ensembles :
 - **Vérification des ensembles** : avant que rien ne bouge, la tenue finale est comptée. Un ensemble incomplet ou en trop est nommé, et vous choisissez de continuer ou d'annuler.
 - **Groupes** (l'onglet Groupes) : plusieurs ensembles sous un même nom, comme votre tenue de tank secondaire. **Porter** les équipe tous d'un coup.
 - Les étiquettes **DPS, Soin et Tank** gardent la liste en ordre.
+- **Kits de transport** : un ensemble qui contient n'importe quelles pièces, en tout nombre, pour tout emplacement, pour votre sac. Pensé pour un kit d'entraînement : sortez-le à la banque, changez des pièces au fil du jeu quand une ligne de compétences est au maximum, puis rangez-le. Créez-en un avec **Nouveau** dans la fenêtre latérale, ou cochez **Kit de transport** dans la fenêtre Ajouter à un ensemble. Un kit n'est jamais porté en entier.
+- Groupes en **Transport seulement** : leurs ensembles peuvent partager des emplacements. Le groupe est sorti et rangé ensemble, jamais porté.
+- **Clic droit** sur une pièce de votre sac, banque ou coffre (interrupteur dans Rangement de l'équipement, demande [LibCustomMenu](https://www.esoui.com/downloads/info1146-LibCustomMenu.html)) : **Ajouter à** l'ensemble utilisé en dernier, **Ajouter à un ensemble...** (choisissez-en un ou nommez-en un nouveau), ou **Retirer de** l'ensemble où elle se trouve.
+- **Touches d'équipement 1 à 5** (Commandes > Fury's Addons) : donnez à chacune un ensemble, un kit ou un groupe dans son éditeur. Un ensemble ou un groupe est porté ; à la banque, un kit est sorti, ou rangé s'il est dans votre sac.
+- **Partagé avec Fury's Quality of Life** : la liste est dans LibFury, donc Quality of Life montre les mêmes ensembles, kits et groupes dans la même fenêtre latérale, même sans cet addon.
 - Les ensembles créés avant cette version ont été déplacés dans la liste commune une fois par personnage : un ensemble avec les mêmes emplacements qu'Armure, Bijoux ou Monstre a pris ce type, les autres sont devenus Personnalisé.
 
 ![L'onglet Groupes](docs/images/groups.png)

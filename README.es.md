@@ -6,7 +6,7 @@
 
 *Traducción automática del README en inglés. Si hay diferencias, vale el original en inglés. El addon muestra sus textos en el idioma de tu cliente del juego.*
 
-**Sobre la IA:** el código de este addon se escribió con la ayuda de un asistente de programación con IA (Claude de Anthropic), a partir de mis diseños e instrucciones. Pruebo cada versión en el juego con mis propios personajes antes de publicarla, y la mantengo. Por favor, informa de cualquier problema en los comentarios.
+**Aviso sobre IA:** El código de este addon se escribió con la ayuda de IA, a partir de mis diseños y mi dirección. Pruebo cada versión en el juego con mis propios personajes antes de publicarla, y yo la mantengo.
 
 **Más arquetipos que ranuras en la armería.**
 
@@ -27,7 +27,7 @@ Y sin cargos por redistribuir puntos de campeón\*: guarda tus bases sin puntos 
 Necesitas tres bibliotecas pequeñas. Son gratis, y el addon no carga sin ellas. Busca cada una en Minion e instálala.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (versión 43 o más reciente). Crea la página de ajustes.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.07 o más reciente). Contiene el aspecto, las ventanas emergentes y las ventanas de ajustes que comparten todos los addons de Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.24.13 o más reciente). Contiene el aspecto, las ventanas emergentes y las ventanas de ajustes que comparten todos los addons de Fury.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 o más reciente), de votan, Sharlikran y Dack. LibFury la necesita.
 
 El addon está hecho para teclado y ratón. No está hecho ni probado para el modo mando.
@@ -95,11 +95,11 @@ Las dos primeras ranuras son gratis. Las demás se compran en la Tienda de coron
 
 Ábrelo en el paso 3 de Empieza aquí, con `/farmory setup`, o di que sí cuando se ofrece la primera vez que abres la ventana. El addon hace cada paso que el juego permite a un addon. Tú solo haces lo que no puede: usar una piedra de Mundus, conseguir una maldición si no la tienes, y decir que sí cuando algo cuesta oro o sobrescribe una ranura de armería.
 
-1. **Copia de seguridad**: una copia escrita de tu armería, una variante de cada arquetipo de la armería y una variante de lo que llevas ahora.
+1. **Copia de seguridad**: una copia escrita de tu armería, una variante de cada arquetipo de la armería y una variante llamada «Antes de las bases» de lo que llevas ahora.
 2. **Conservar tu maldición**: solo si eres Vampiro u Hombre lobo y ningún arquetipo de la armería tiene esa maldición. Esa base se crea primero, porque cargar tus otros arquetipos te quitaría la maldición.
 3. **Guardar las pasivas de cada arquetipo**: abre una estación de armería (o invoca a tu ayudante de armería) y el addon carga cada arquetipo una vez y copia cada pasiva.
 4. **Elegir tus bases**: las bases que usan tus variantes, una ranura de armería cada una. Con dos o más ranuras, una base de Vampiro y una de Hombre lobo van primero, para que cualquier variante pueda ir en ambos sentidos.
-5. **Crear cada base**, de una en una: el addon carga el arquetipo que tiene la maldición. Si ninguno la tiene, la guía dice dónde conseguirla y espera lo que dure la misión. Luego te manda a una piedra de Mundus, pone a cero tus puntos de habilidad, de atributo y de campeón con la redistribución del juego, y guarda la base en su ranura de armería.
+5. **Crear cada base**, de una en una: el addon carga el arquetipo que tiene la maldición. Si ninguno la tiene, la guía dice dónde conseguirla (los santuarios de la actualización 49 en Auridon, Glenumbra y Stonefalls) y espera lo que dure la misión. Solo puedes tener una maldición, así que antes de la segunda carga un arquetipo sin maldición para quitar la primera. Luego te manda a una piedra de Mundus (la mayoría de las sedes de hermandad las tienen todas; si la tuya no, ahí está el botón de la sede de nUber), pone a cero, allí donde estés, tus puntos de habilidad, de atributo y de campeón con la redistribución del juego, y guarda la base en su ranura de armería.
 
 Ciérralo cuando quieras; se abre de nuevo en el mismo paso.
 
@@ -123,7 +123,7 @@ Un buen comienzo: una variante de DPS y una de Artesanía (pasivas de artesanía
 
 ## Cargar una variante
 
-1. Elige una variante en la lista.
+1. Elige una variante en la lista. El panel lateral muestra sus barras de habilidades, su barra de campeón y su equipo como iconos; pasa el ratón por uno para ver la descripción del juego. El menú desplegable Vista de encima cambia a una lista de texto.
 2. Haz clic en **Cargar**, o haz doble clic en ella.
 3. Se abre una lista de pasos: Armería, Maldición, Mundus, Puntos de campeón, Habilidades y barras, Escritura, Equipo, Atributos y Rol.
 4. Los pasos que ya están bien se marcan solos. El siguiente paso se ilumina con lo que hay que hacer.
@@ -142,6 +142,7 @@ Bueno saber:
 - **Su sitio**: arrastra la lista a donde quieras. También aparece en la pantalla «Mover mis cuadros» de los otros addons de Fury, así que puedes colocarla sin cargar nada.
 - **Rol**: cada variante guarda su rol de grupo (Tanque, Sanador o Daño). Al cargarla se pone tu rol. La casilla Rol al final de los detalles de una variante lo cambia.
 - **Comprobación de base**: la lista te dice cuándo una base de armería tiene más que una maldición y un Mundus, y qué quitar.
+- **Habilidades de escritura**: cuando las habilidades de escritura en las barras de una variante necesitan otros guiones que los tuyos, abre un altar de escritura. Una ventana las nombra con la tinta que usa, y las escribe cuando haces clic en Escribir. No se escribe nada sin ese clic. (Idea de Caro's Skill Point Saver, de Irniben.)
 - **Cura**: cuando una variante necesita Limpio y ningún arquetipo de armería lo tiene, la lista abre la Tienda de coronas en la cura gratuita. La compras tú. Los addons nunca compran nada.
 
 ## Nunca más cargos por redistribuir puntos de campeón\*
@@ -173,6 +174,7 @@ Opcional, apagado hasta que lo enciendas: ajustes de Fury's Armory Toolset > Alm
 - **Ventana lateral en el banco**: se abre una pequeña ventana de Fury's Armory Toolset junto a tu banco. Elige ahí un conjunto de equipo, grupo o variante y se equipa sin salir del banco. **Guardar** mete las piezas de un conjunto en el banco.
 - **Ventana lateral en el inventario** (con su propio interruptor, apagado): la misma ventana pequeña junto a tu inventario.
 - **Ventana completa** en la ventana lateral abre ahí mismo toda la ventana de Fury's Armory Toolset.
+- **Sacar** en la ventana lateral mueve las piezas de un conjunto o kit del banco o cofre a tu bolsa, sin ponértelas. **Nuevo** crea un kit de transporte, un conjunto de lo que llevas, o un grupo. Haz clic derecho en una fila para editarla o borrarla.
 - **Conjuntos duplicados**: guarda en el banco tantas copias de un conjunto como quieras, para que varios personajes usen el mismo arquetipo. Dos anillos iguales necesitan dos copias.
 - Solo se devuelve el equipo de la variante que dejas. Lo que no cabe se queda donde está, y se nombra.
 
@@ -183,7 +185,7 @@ Opcional, apagado hasta que lo enciendas: ajustes de Fury's Armory Toolset > Alm
 - **Equipo que falta** (un botón en la fila Equipo de la lista): cada pieza que aún le falta a la variante, con su ranura, conjunto, peso o arma, rasgo, encantamiento y calidad, y una nota sobre cómo conseguirla. Se copia a una hoja de cálculo.
 - **Coincidencia cercana**: ¿no hay copia exacta? Se usa una pieza del mismo objeto y rasgo pero con otro encantamiento o calidad, y se nombra. **Parecidas: Usar / Solo exactas**, arriba en los detalles de una variante, lo ajusta para cada variante. Con Solo exactas nada la sustituye, y la pieza aparece en la lista Equipo que falta.
 - **Estación de transmutación** (su propio interruptor, apagado): en una estación de transmutación, una ventana lista lo que la variante cargada aún necesita y la estación puede arreglar. Una pieza parecida con el rasgo equivocado se puede transmutar, y una pieza que falta se puede reconstruir desde tus colecciones de conjuntos, cada una con su coste en cristales de transmutación. La opción más barata viene elegida. Un clic las hace de una en una. Después, las piezas con otro encantamiento reciben el glifo correcto de tu bolsa, o uno fabricado en tu próxima mesa de encantamiento si LibLazyCrafting está instalado.
-- **Fabricar piezas que faltan**: cuando las piezas que le faltan a una variante son de conjuntos fabricables, la lista de carga ofrece fabricarlas (necesita LibLazyCrafting): CP160, el rasgo y el peso de la build, la calidad guardada (si no, Legendaria). Se fabrican en las estaciones de artesanía del conjunto y se ponen solas, y sus glifos después.
+- **Fabricar piezas que faltan**: cuando las piezas que le faltan a una variante son de conjuntos fabricables, la lista de carga ofrece fabricarlas (necesita LibLazyCrafting): CP160, el rasgo y el peso de la build, la calidad guardada (si no, Legendaria), en el estilo del que tengas más piedras. Se fabrican en las estaciones de artesanía del conjunto y se ponen solas, y sus glifos después.
 
 ## Conjuntos de equipo y grupos
 
@@ -204,6 +206,11 @@ Más sobre conjuntos:
 - **Comprobación de conjuntos**: antes de mover nada, se cuenta el atuendo con el que acabarías. Un conjunto incompleto o sobrante se nombra, y eliges seguir o cancelar.
 - **Grupos** (la pestaña Grupos): varios conjuntos bajo un nombre, como tu atuendo de tanque secundario. **Llevar** los equipa todos a la vez.
 - Las etiquetas **DPS, Sanador y Tanque** mantienen la lista en orden.
+- **Kits de transporte**: un conjunto con cualquier pieza, en cualquier número y para cualquier ranura, para tu bolsa. Pensado para un kit de entrenamiento: sácalo en el banco, cambia piezas sobre la marcha cuando una línea de habilidades llegue al máximo y vuelve a guardarlo. Crea uno con **Nuevo** en la ventana lateral, o marca **Kit de transporte** en la ventana Añadir a un conjunto. Un kit nunca se pone entero.
+- Grupos de **Solo transporte**: sus conjuntos pueden compartir ranuras. El grupo se saca y se guarda junto, nunca se pone.
+- **Clic derecho** en una pieza de tu bolsa, banco o cofre (interruptor en Almacén de equipo, necesita [LibCustomMenu](https://www.esoui.com/downloads/info1146-LibCustomMenu.html)): **Añadir a** el último conjunto que usaste, **Añadir a un conjunto...** (elige uno o ponle nombre a uno nuevo), o **Quitar de** un conjunto en el que esté.
+- **Teclas de equipo 1 a 5** (Controles > Fury's Addons): dale a cada una un conjunto, un kit o un grupo en su editor. Un conjunto o grupo se pone; un kit, en el banco, se saca, o se guarda si está en tu bolsa.
+- **Compartido con Fury's Quality of Life**: la lista está en LibFury, así que Quality of Life muestra los mismos conjuntos, kits y grupos en la misma ventana lateral, sin este addon.
 - Los conjuntos creados antes de esta versión se pasaron a la lista común una vez por personaje: un conjunto con las mismas ranuras que Armadura, Joyería o Monstruo pasó a ese tipo, el resto pasó a Personalizado.
 
 ![La pestaña Grupos](docs/images/groups.png)
