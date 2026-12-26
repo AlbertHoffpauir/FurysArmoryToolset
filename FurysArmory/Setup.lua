@@ -33,9 +33,7 @@ function A.SuggestBuildName(buildIndex)
         end
     end
     if #stones > 0 then parts[#parts + 1] = table.concat(stones, "/") end
-    local text = table.concat(parts, " ")
-    if ZoUTF8StringLength(text) > limit then text = string.sub(text, 1, limit) end
-    return text
+    return LibFury.Cut(table.concat(parts, " "), limit)
 end
 local function T() return A.Theme end
 local function Clean(text) return zo_strformat("<<1>>", text or "") end
