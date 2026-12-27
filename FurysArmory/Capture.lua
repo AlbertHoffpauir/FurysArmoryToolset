@@ -43,37 +43,6 @@ A.GEAR = {
 
 local function Clean(text) return zo_strformat("<<1>>", text or "") end
 
-local STONES = {
-    MUNDUS_STONE_APPRENTICE, MUNDUS_STONE_ATRONACH, MUNDUS_STONE_LADY, MUNDUS_STONE_LORD, MUNDUS_STONE_LOVER,
-    MUNDUS_STONE_MAGE, MUNDUS_STONE_RITUAL, MUNDUS_STONE_SERPENT, MUNDUS_STONE_SHADOW, MUNDUS_STONE_STEED,
-    MUNDUS_STONE_THIEF, MUNDUS_STONE_TOWER, MUNDUS_STONE_WARRIOR,
-}
-
--- The game's name of a mundus stone ("The Thief"), the same words the armory uses.
-function A.StoneName(stone) return Clean(GetString("SI_MUNDUSSTONE", stone)) end
-
--- The mundus stones you have on now (one, or two with the Twice-Born Star), by the stone's name, so
--- they compare with what the armory lists. A boon whose stone isn't found keeps its own name.
--- The game's own name of the mundus stone a buff name carries, or the buff name as it is.
-local function StoneOf(name)
-    local low = zo_strlower(name)
-    for _, stone in ipairs(STONES) do
-        local stoneName = A.StoneName(stone)
-        if stoneName ~= "" and zo_plainstrfind(low, zo_strlower(stoneName)) then return stoneName end
-    end
-    return name
-end
-
-function A.LiveMundus()
-    local names = {}
-    for _, index in ipairs({ GetUnitActiveMundusStoneBuffIndices("player") }) do
-        local name = GetUnitBuffInfo("player", index)
-        if name and name ~= "" then names[#names + 1] = StoneOf(Clean(name)) end
-    end
-    table.sort(names)
-    return names
-end
-
 function A.SkillData(lineId, index)
     local line = SKILLS_DATA_MANAGER:GetSkillLineDataById(lineId)
     return line and line:GetSkillDataByIndex(index) or nil
@@ -747,12 +716,7 @@ function A.CurseName(curse)
     return GetString(SI_FURYSARMORY_CLEAN)
 end
 
-function A.MundusText(list)
-    if not list or #list == 0 then return GetString(SI_FURYSARMORY_NO_MUNDUS) end
-    return table.concat(list, " + ")
-end
-
--- "Vampire, Boon: The Thief": the base a snapshot was saved on.
+-- "Vampire, The Thief": the base a snapshot was saved on.
 function A.BaseText(s)
     return A.CurseName(s.curse) .. ", " .. A.MundusText(s.mundus)
 end

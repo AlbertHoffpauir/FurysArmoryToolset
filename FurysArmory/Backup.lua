@@ -141,12 +141,8 @@ local function NoteSkill(snap, seen, lineId, index, progression, name)
 end
 
 local function ArmorySnap(b)
-    local snap = { at = os.time(), partial = true, curse = GetArmoryBuildCurseType(b), mundus = {},
+    local snap = { at = os.time(), partial = true, curse = GetArmoryBuildCurseType(b), mundus = A.SlotMundus(b),
                    skills = {}, lines = {}, bars = {}, attr = {}, gear = {}, cp = {} }
-    for _, stone in ipairs({ GetArmoryBuildPrimaryMundusStone(b), GetArmoryBuildSecondaryMundusStone(b) }) do
-        if stone and stone ~= MUNDUS_STONE_INVALID then snap.mundus[#snap.mundus + 1] = A.StoneName(stone) end
-    end
-    table.sort(snap.mundus)
     local seen, unread = {}, 0
     for _, cat in ipairs(A.BARS) do
         local bar = {}

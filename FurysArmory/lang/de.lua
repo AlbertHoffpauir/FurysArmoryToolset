@@ -1219,5 +1219,8 @@ SI_FURYSARMORY_SH7_2_1 = "Tippe /farmory, um das Armory-Fenster zu öffnen.",
 SI_FURYSARMORY_SH7_2_2 = "Tippe /farmory start, um diese Anleitung wieder zu öffnen. Hier starten im Fenster macht dasselbe.",
 SI_FURYSARMORY_SH7_2_3 = "Fehlt dir ein Ausrüstungsteil? Die Checkliste hat einen Knopf Fehlende Ausrüstung.",
 SI_FURYSARMORY_SH7_4 = "Öffnet die Einstellungen von Fury's Armory Toolset. Jede Funktion hat dort ein eigenes Feld.",
+SI_FURYSARMORY_HALL_NA_ONLY = "Die nUber-Gildenhalle ist auf dem NA-Server. Nimm eine Gildenhalle oder ein Haus auf deinem eigenen Server.",
+SI_FURYSARMORY_SETUP_L_MUNDUS_GO_AWAY = "Mundus: <<1>>. Die meisten Gildenhallen haben alle Mundussteine: Geh in deine Gildenhalle und benutze den passenden.",
+SI_FURYSARMORY_SETUP_ARMORY_WHERE_AWAY = "Dafür brauchst du eine Arsenal-Station. Ruf deinen Arsenal-Gehilfen, falls du einen hast, oder geh in eine Gildenhalle mit Station. Du kannst auch in deinem eigenen Haus eine Arsenal-Station aufstellen und es dort machen.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

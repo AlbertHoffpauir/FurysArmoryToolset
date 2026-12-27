@@ -1183,3 +1183,6 @@ SI_FURYSARMORY_SH7_2_1	Start here guide, plain line, or the small line under a c
 SI_FURYSARMORY_SH7_2_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
 SI_FURYSARMORY_SH7_2_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
 SI_FURYSARMORY_SH7_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSARMORY_HALL_NA_ONLY	line under a button that is off, its hover tip, and the end of the Mundus line in the load checklist | wraps | guild hall, player on another server than NA
+SI_FURYSARMORY_SETUP_L_MUNDUS_GO_AWAY	Set up my bases, mundus line on a server without the nUber hall; <<1>> mundus stone | wraps | mundus
+SI_FURYSARMORY_SETUP_ARMORY_WHERE_AWAY	Set up my bases, under the lines, on a server without the nUber hall | wraps | armory station

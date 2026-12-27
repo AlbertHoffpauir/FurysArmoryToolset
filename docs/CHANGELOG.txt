@@ -1,3 +1,8 @@
+2026.12.27.01
+- Set up my bases ticks a base when any armory slot already holds it with nothing spent, also one you saved by hand at the armory station. Before, only a base saved with the guide's own button counted, and it kept asking for its own slot.
+- Mundus stones are now compared by the game's own number, not by their translated name, so a base is found in the armory in every game language. Saved builds are converted by themselves.
+- The buttons to the nUber guild hall are off outside the NA server, with a line that says why. The house is on NA, so the game answered that you have no permission.
+
 2026.12.25.02
 - The name suggested for an armory build is shortened between two letters. In Russian, Japanese and Chinese the last letter could turn into a broken sign.
 - Needs LibFury 2026.12.25.05.

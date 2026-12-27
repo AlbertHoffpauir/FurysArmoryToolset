@@ -103,9 +103,6 @@ local RIGHT = WIDTH - 16 - 40
 -- open. Now it runs when a load step says so, when one of the cheap signs below changes, and otherwise
 -- every 10 seconds as a safety net.
 local CAPTURE_EVERY = 10
-local GUILD_HALL_OWNER, GUILD_HALL_HOUSE = "@Furyous", 129   -- nUber Guild Hall
--- Visit the hall the way the game's own house link does. JumpToSpecificHouse is for other people's
--- houses; for your own the game uses RequestJumpToHouse. VisitHouse picks the right one.
 
 local function Clean(text) return zo_strformat("<<1>>", text or "") end
 
@@ -243,6 +240,9 @@ local function Evaluate(target, live)
                 and zo_strformat(GetString(SI_FURYSARMORY_VISIT_THE_MUNDUS_STONES_MOST_GUILD_HALLS), tostring(stones))
                 or zo_strformat(GetString(SI_FURYSARMORY_VISIT_THE_MUNDUS_STONE_MOST_GUILD_HALLS), tostring(stones))) }
         st.travel = true
+        if not A.HallHere() then
+            st.mundus.how = st.mundus.how .. " " .. GetString(SI_FURYSARMORY_HALL_NA_ONLY)
+        end
     end
 
     -- champion points
@@ -528,9 +528,9 @@ local function Build()
             A.RefreshChecklist(true)
         end)
     end
-    travelBtn = T().Button("FurysArmoryChecklistTravel", win, GetString(SI_FURYSARMORY_TRAVEL_TO_NUBER_GUILD_HALL), function()
-        HOUSING_SOCIAL_MANAGER:VisitHouse(GUILD_HALL_HOUSE, GUILD_HALL_OWNER)
-    end, GetString(SI_FURYSARMORY_TRAVELS_TO_FURY_S_GUILD_HALL))
+    travelBtn = T().Button("FurysArmoryChecklistTravel", win, GetString(SI_FURYSARMORY_TRAVEL_TO_NUBER_GUILD_HALL),
+        A.VisitHall, GetString(SI_FURYSARMORY_TRAVELS_TO_FURY_S_GUILD_HALL))
+    travelBtn:SetEnabled(A.HallHere())
     travelBtn:SetWidth(220)
     travelBtn:SetAnchor(TOPRIGHT, rows.mundus.box, TOPLEFT, RIGHT, -4)
     travelBtn:SetHidden(true)
@@ -650,6 +650,8 @@ end
 local function Signs()
     local parts = { GetPlayerCurseType(), table.concat(A.LiveMundus(), ","), GetAvailableSkillPoints(), GetSelectedLFGRole(),
         tostring(IsBankOpen()), tostring(A.IsLoading()) }
+    -- An armory build saved by hand can be the base this load looks for
+    for _, base in ipairs(A.ArmoryBases()) do parts[#parts + 1] = A.BaseText(base) end
     -- Unspent champion points, so a free armory load ticks the step at once
     if IsChampionSystemUnlocked() then
         for d = 1, GetNumChampionDisciplines() do parts[#parts + 1] = GetNumUnspentChampionPoints(GetChampionDisciplineId(d)) end

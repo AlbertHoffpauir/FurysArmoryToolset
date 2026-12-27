@@ -1219,5 +1219,8 @@ SI_FURYSARMORY_SH7_2_1 = "Tapez /farmory pour ouvrir la fenêtre Armory.",
 SI_FURYSARMORY_SH7_2_2 = "Tapez /farmory start pour rouvrir ce guide. Commencer ici dans la fenêtre fait la même chose.",
 SI_FURYSARMORY_SH7_2_3 = "Il vous manque une pièce d'équipement ? La liste a un bouton Équipement manquant.",
 SI_FURYSARMORY_SH7_4 = "Ouvre les paramètres de Fury's Armory Toolset. Chaque fonction y a son propre cadre.",
+SI_FURYSARMORY_HALL_NA_ONLY = "Le hall de guilde nUber est sur le serveur NA. Utilisez un hall de guilde ou une maison sur votre propre serveur.",
+SI_FURYSARMORY_SETUP_L_MUNDUS_GO_AWAY = "Mundus : <<1>>. La plupart des halls de guilde ont toutes les pierres : allez dans le vôtre et utilisez-la.",
+SI_FURYSARMORY_SETUP_ARMORY_WHERE_AWAY = "Il faut une station d'armurerie. Invoquez votre assistant d'armurerie si vous en avez un, ou allez dans un hall de guilde qui en a une. Vous pouvez aussi placer une station d'armurerie dans votre maison et le faire là.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

@@ -1219,5 +1219,8 @@ SI_FURYSARMORY_SH7_2_1 = "/farmory と入力すると、Armory のウィンド�
 SI_FURYSARMORY_SH7_2_2 = "/farmory start と入力すると、このガイドがまた開きます。ウィンドウの「ここから開始」でも同じです。",
 SI_FURYSARMORY_SH7_2_3 = "装備が足りないときは、チェックリストに「不足装備リスト」ボタンがあります。",
 SI_FURYSARMORY_SH7_4 = "Fury's Armory Toolset の設定を開きます。機能ごとにボックスがあります。",
+SI_FURYSARMORY_HALL_NA_ONLY = "nUberギルドホールはNAサーバーにあります。自分のサーバーのギルドホールか家を使ってください。",
+SI_FURYSARMORY_SETUP_L_MUNDUS_GO_AWAY = "ムンダス: <<1>>。多くのギルドホールにはすべてのムンダス・ストーンがあります。自分のギルドホールで使ってください。",
+SI_FURYSARMORY_SETUP_ARMORY_WHERE_AWAY = "武装ステーションが必要です。武装助手がいれば呼び出すか、ステーションのあるギルドホールへ行ってください。自分の家に武装ステーションを置いて、そこで行うこともできます。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

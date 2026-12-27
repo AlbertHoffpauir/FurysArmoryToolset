@@ -12,42 +12,6 @@ local function Num(text) return tonumber(zo_strtrim(text or "")) end
 local HUB_SLOTS = {}
 for _, e in ipairs(A.GEAR) do HUB_SLOTS[e] = true end
 
--- Mundus: a stone's name to the boon's ability id and back, read from the game
-local STONES = {
-    MUNDUS_STONE_APPRENTICE, MUNDUS_STONE_ATRONACH, MUNDUS_STONE_LADY, MUNDUS_STONE_LORD, MUNDUS_STONE_LOVER,
-    MUNDUS_STONE_MAGE, MUNDUS_STONE_RITUAL, MUNDUS_STONE_SERPENT, MUNDUS_STONE_SHADOW, MUNDUS_STONE_STEED,
-    MUNDUS_STONE_THIEF, MUNDUS_STONE_TOWER, MUNDUS_STONE_WARRIOR,
-}
-
--- The stone whose name is in an ability's name ("Boon: The Lady" -> "The Lady"), or nil.
-local function StoneOf(abilityName)
-    local low = zo_strlower(Clean(abilityName))
-    if low == "" then return nil end
-    for _, stone in ipairs(STONES) do
-        local name = A.StoneName(stone)
-        if name ~= "" and zo_plainstrfind(low, zo_strlower(name)) then return name end
-    end
-end
-
-local boonIds   -- [stone name] = ability id
-local function BoonIds()
-    if boonIds then return boonIds end
-    boonIds = {}
-    -- the boons you have on now first: their ids come straight from the game
-    for _, index in ipairs({ GetUnitActiveMundusStoneBuffIndices("player") }) do
-        local name = GetUnitBuffInfo("player", index)
-        local abilityId = select(11, GetUnitBuffInfo("player", index))
-        local stone = StoneOf(name)
-        if stone and abilityId ~= 0 then boonIds[stone] = abilityId end
-    end
-    -- the other boons sit in one small block of ability ids
-    for id = 13900, 14000 do
-        local stone = StoneOf(GetAbilityName(id))
-        if stone and not boonIds[stone] then boonIds[stone] = id end
-    end
-    return boonIds
-end
-
 -- Skills: ability ids to (line, skill, morph) and back
 local scribed   -- [crafted ability id] = { l, i }
 local function NoteScribed(line)
@@ -418,9 +382,8 @@ function A.HubRead(text)
     local stones = {}
     for _, id in ipairs(Split(f[6] or "", ",")) do
         local n = Num(id)
-        if n and n ~= 0 then stones[#stones + 1] = StoneOf(GetAbilityName(n)) or Clean(GetAbilityName(n)) end
+        if n and n ~= 0 then stones[#stones + 1] = A.BoonStone(n) end
     end
-    table.sort(stones)
     if #stones > 0 then
         s.hubMundus = stones
         -- The base is your curse with the build's mundus, so the import and the load checklist name
@@ -585,7 +548,7 @@ function A.HubString(var)
     local at = s.attr or {}
     f[4] = table.concat({ at[3] or 0, at[2] or 0, at[1] or 0 }, ":")
     f[5] = s.curse or 0   -- the curse, as Combat Metrics sends it
-    local boons, ids = BoonIds(), {}
+    local boons, ids = A.BoonIds(), {}
     for _, stone in ipairs(s.hubMundus or s.mundus or {}) do
         if boons[stone] then ids[#ids + 1] = boons[stone] end
     end

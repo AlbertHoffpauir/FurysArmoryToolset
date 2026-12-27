@@ -1219,5 +1219,8 @@ SI_FURYSARMORY_SH7_2_1 = "Escribe /farmory para abrir la ventana de Armory.",
 SI_FURYSARMORY_SH7_2_2 = "Escribe /farmory start para abrir esta guía otra vez. Empieza aquí en la ventana hace lo mismo.",
 SI_FURYSARMORY_SH7_2_3 = "¿Te falta una pieza de equipo? La lista tiene un botón Equipo que falta.",
 SI_FURYSARMORY_SH7_4 = "Abre los ajustes de Fury's Armory Toolset. Cada función tiene allí su propio cuadro.",
+SI_FURYSARMORY_HALL_NA_ONLY = "El salón de gremio de nUber está en el servidor de NA. Usa un salón de gremio o una casa de tu propio servidor.",
+SI_FURYSARMORY_SETUP_L_MUNDUS_GO_AWAY = "Mundus: <<1>>. La mayoría de salones de gremio tienen todas las piedras: ve al tuyo y úsala.",
+SI_FURYSARMORY_SETUP_ARMORY_WHERE_AWAY = "Hace falta una estación de armería. Invoca a tu ayudante de armería si tienes uno, o ve a una sede de gremio que tenga una. También puedes colocar una estación de armería en tu propia casa y hacerlo allí.",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

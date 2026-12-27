@@ -1219,5 +1219,8 @@ SI_FURYSARMORY_SH7_2_1 = "输入 /farmory 打开 Armory 窗口。",
 SI_FURYSARMORY_SH7_2_2 = "输入 /farmory start 再次打开本指南。窗口里的“从这里开始”也一样。",
 SI_FURYSARMORY_SH7_2_3 = "缺一件装备？清单上有一个“缺少的装备”按钮。",
 SI_FURYSARMORY_SH7_4 = "打开 Fury's Armory Toolset 设置。每个功能在那里都有自己的框。",
+SI_FURYSARMORY_HALL_NA_ONLY = "nUber 公会大厅在 NA 服务器上。请使用你自己服务器上的公会大厅或房屋。",
+SI_FURYSARMORY_SETUP_L_MUNDUS_GO_AWAY = "曼德斯:<<1>>。大多数公会大厅都有全部曼德斯石:去你的公会大厅使用它。",
+SI_FURYSARMORY_SETUP_ARMORY_WHERE_AWAY = "这需要军械库站。如果你有军械库助手就召唤它,或者前往有军械库站的公会大厅。你也可以在自己的家里放一个军械库站,在那里进行。",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

@@ -1237,5 +1237,8 @@ SI_FURYSARMORY_SH7_2_1 = "Type /farmory to open the Armory window.",
 SI_FURYSARMORY_SH7_2_2 = "Type /farmory start to open this guide again. Start here in the window does the same.",
 SI_FURYSARMORY_SH7_2_3 = "Missing a piece of gear? The checklist has a Missing gear list button.",
 SI_FURYSARMORY_SH7_4 = "Opens Fury's Armory Toolset settings. Every feature has its own box there.",
+SI_FURYSARMORY_HALL_NA_ONLY = "The nUber guild hall is on the NA server. Use a guild hall or house on your own server.",
+SI_FURYSARMORY_SETUP_L_MUNDUS_GO_AWAY = "Mundus: <<1>>. Most guild halls have every mundus stone: go to your guild hall and use it.",
+SI_FURYSARMORY_SETUP_ARMORY_WHERE_AWAY = "This needs an armory station. Summon your armory assistant if you have one, or go to a guild hall that has one. You can also place an armory station in your own home and do this there.",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end

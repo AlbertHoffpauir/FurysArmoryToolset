@@ -26,11 +26,8 @@ function A.SuggestBuildName(buildIndex)
     local limit = MAX_ARMORY_BUILD_NAME_LENGTH or 20
     local parts = { "B" .. BaseNumber(buildIndex), CURSE_SHORT[GetArmoryBuildCurseType(buildIndex)] or GetString(SI_FURYSARMORY_CLEAN) }
     local stones = {}
-    for _, stone in ipairs({ GetArmoryBuildPrimaryMundusStone(buildIndex), GetArmoryBuildSecondaryMundusStone(buildIndex) }) do
-        if stone and stone ~= MUNDUS_STONE_INVALID then
-            local name = string.gsub(A.StoneName(stone), "^[Tt]he ", "")
-            stones[#stones + 1] = name
-        end
+    for i, stone in ipairs(A.SlotMundus(buildIndex)) do
+        stones[i] = string.gsub(A.StoneName(stone), "^[Tt]he ", "")
     end
     if #stones > 0 then parts[#parts + 1] = table.concat(stones, "/") end
     return LibFury.Cut(table.concat(parts, " "), limit)
@@ -39,7 +36,6 @@ local function T() return A.Theme end
 local function Clean(text) return zo_strformat("<<1>>", text or "") end
 
 local EVENTS = A.name .. "Setup"
-local GUILD_HALL_OWNER, GUILD_HALL_HOUSE = "@Furyous", 129   -- nUber Guild Hall
 local CURE_SEARCH = GetString(SI_FURYSARMORY_VAMPIRE_WEREWOLF_CURE)
 local RESPEC_GAP_MS = 7000     -- the same gap Load.lua waits after a respec or an armory load
 -- 7 s after the skill respec the game still answers "Attribute respec is currently on cooldown"; the
@@ -83,26 +79,9 @@ local function SlotName(b)
     return name
 end
 
--- Mundus names in a fixed order, so two lists compare (the Twice-Born Star gives two).
-local function MundusKey(list)
-    local copy = {}
-    for i, name in ipairs(list or {}) do copy[i] = name end
-    table.sort(copy)
-    return A.MundusText(copy)
-end
-
-local function SlotMundus(b)
-    local list = {}
-    for _, stone in ipairs({ GetArmoryBuildPrimaryMundusStone(b), GetArmoryBuildSecondaryMundusStone(b) }) do
-        if stone and stone ~= MUNDUS_STONE_INVALID then list[#list + 1] = A.StoneName(stone) end
-    end
-    table.sort(list)
-    return list
-end
-
 -- An armory slot never saved: no curse, no mundus, no skills, no attributes, no gear.
 local function IsBlankSlot(b)
-    if GetArmoryBuildCurseType(b) ~= CURSE_TYPE_NONE or #SlotMundus(b) > 0 then return false end
+    if GetArmoryBuildCurseType(b) ~= CURSE_TYPE_NONE or #A.SlotMundus(b) > 0 then return false end
     if GetArmoryBuildSkillsTotalSpentPoints(b) > 0 then return false end
     for _, attr in ipairs(A.ATTRS) do
         if GetArmoryBuildAttributeSpentPoints(b, attr) > 0 then return false end
@@ -121,20 +100,25 @@ local function CurseSource(curse)
     end
 end
 
+local function HoldsBase(b, base)
+    return GetArmoryBuildCurseType(b) == base.curse and A.MundusText(A.SlotMundus(b)) == A.MundusText(base.mundus)
+end
+
 -- An armory slot with this curse and this mundus (loading it gives both), or nil.
 local function BothSource(base)
     if #(base.mundus or {}) == 0 then return nil end
-    local want = MundusKey(base.mundus)
     for b = 1, GetNumUnlockedArmoryBuilds() do
-        if GetArmoryBuildCurseType(b) == base.curse and MundusKey(SlotMundus(b)) == want then return b end
+        if HoldsBase(b, base) then return b end
     end
 end
 
--- An armory slot with this curse and nothing spent. Loading it clears skills, attributes and champion
--- points at no cost (a respec from the addon costs gold for champion points).
-local function EmptySource(curse)
+-- An armory slot with this curse and nothing spent (and this mundus, when one is given). Loading it
+-- clears skills, attributes and champion points at no cost (a respec from the addon costs gold).
+local function EmptySource(curse, mundus)
+    local want = mundus and A.MundusText(mundus)
     for b = 1, GetNumUnlockedArmoryBuilds() do
-        if GetArmoryBuildCurseType(b) == curse and GetArmoryBuildSkillsTotalSpentPoints(b) == 0 then
+        if GetArmoryBuildCurseType(b) == curse and GetArmoryBuildSkillsTotalSpentPoints(b) == 0
+           and (not want or A.MundusText(A.SlotMundus(b)) == want) then
             local spent = 0
             for _, attr in ipairs(A.ATTRS) do spent = spent + GetArmoryBuildAttributeSpentPoints(b, attr) end
             for i = 1, GetNumChampionDisciplines() do
@@ -248,7 +232,7 @@ local function MakePlan()
     end
     -- a slot that already holds the base, then one with its curse, then a Clean one, then any
     for _, base in ipairs(plan) do
-        Take(base, function(b) return GetArmoryBuildCurseType(b) == base.curse and MundusKey(SlotMundus(b)) == MundusKey(base.mundus) end)
+        Take(base, function(b) return HoldsBase(b, base) end)
     end
     for _, base in ipairs(plan) do
         Take(base, function(b) return GetArmoryBuildCurseType(b) == base.curse end)
@@ -290,7 +274,7 @@ local function BaseLines(base, early)
     local curseName = A.CurseName(base.curse)
     -- A slot with the curse and the mundus both is loaded for both
     local both = not early and BothSource(base)
-    local mundusOk = early or #(base.mundus or {}) == 0 or MundusKey(A.LiveMundus()) == MundusKey(base.mundus)
+    local mundusOk = early or #(base.mundus or {}) == 0 or A.MundusText(A.LiveMundus()) == A.MundusText(base.mundus)
     local spent = not (s.keep and not early) and (SpentSkills() > 0 or SpentAttributes() > 0 or SpentChampion() > 0)
     local empty = spent and EmptySource(base.curse) or nil
     -- a slot that would bring spent points back is not loaded for its mundus while an empty slot
@@ -336,7 +320,8 @@ local function BaseLines(base, early)
         elseif both then
             out[#out + 1] = { key = "mundus", src = both, text = zo_strformat(GetString(SI_FURYSARMORY_SETUP_L_MUNDUS_LOAD), want, both) }
         else
-            out[#out + 1] = { key = "mundus", text = zo_strformat(GetString(SI_FURYSARMORY_SETUP_L_MUNDUS_GO), want) }
+            out[#out + 1] = { key = "mundus", text = zo_strformat(GetString(A.HallHere() and SI_FURYSARMORY_SETUP_L_MUNDUS_GO
+                or SI_FURYSARMORY_SETUP_L_MUNDUS_GO_AWAY), want) }
         end
     end
     if live == base.curse and empty then
@@ -361,9 +346,35 @@ local function BaseLines(base, early)
     return out
 end
 
+-- The slot this plan base is saved in. A plan base that wanted that slot gets this one's old slot.
+local function KeepIn(plan, base, b)
+    for _, other in ipairs(plan) do
+        if other ~= base and other.slot == b then
+            other.slot, other.made = base.slot, nil
+        end
+    end
+    base.slot, base.made = b, true
+end
+
+-- A base is made when any armory slot holds it with nothing spent, also one saved by hand at the
+-- station.
+local function TickSaved(s)
+    if busy then return end
+    local early = s.early
+    local slot = early and not early.made and EmptySource(early.curse)
+    if slot then
+        early.slot, early.made = slot, true
+    end
+    for _, base in ipairs(s.plan or {}) do
+        local b = not base.made and #(base.mundus or {}) > 0 and EmptySource(base.curse, base.mundus)
+        if b then KeepIn(s.plan, base, b) end
+    end
+end
+
 -- Every step, with done or not. key, name, base (for base steps).
 local function Steps()
     local s = S()
+    if s then TickSaved(s) end
     local list = {}
     local function Add(step) list[#list + 1] = step end
     Add({ key = "backup", name = GetString(SI_FURYSARMORY_SETUP_S_BACKUP), done = s ~= nil and s.started })
@@ -911,6 +922,11 @@ local function SetButtons(list)
     end
 end
 
+local function HallWay(tip)
+    return { text = GetString(SI_FURYSARMORY_TRAVEL_TO_NUBER_GUILD_HALL), enabled = A.HallHere(),
+             tip = GetString(A.HallHere() and tip or SI_FURYSARMORY_HALL_NA_ONLY), click = A.VisitHall }
+end
+
 -- Every way to an armory station: your armory assistant (if you have one) and the nUber guild hall.
 local function ArmoryWays(specs)
     local id = A.ArmoryHelperOwned()
@@ -918,9 +934,11 @@ local function ArmoryWays(specs)
         specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_SUMMON_ARMORY_ASSISTANT), tip = GetString(SI_FURYSARMORY_SETUP_SUMMON_TIP),
                               click = function() A.CallAssistant(id) end }
     end
-    specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_TRAVEL_TO_NUBER_GUILD_HALL),
-        tip = GetString(SI_FURYSARMORY_SETUP_HALL_ARMORY_TIP),
-                          click = function() HOUSING_SOCIAL_MANAGER:VisitHouse(GUILD_HALL_HOUSE, GUILD_HALL_OWNER) end }
+    specs[#specs + 1] = HallWay(SI_FURYSARMORY_SETUP_HALL_ARMORY_TIP)
+end
+
+local function ArmoryWhere()
+    return "\n\n" .. GetString(A.HallHere() and SI_FURYSARMORY_SETUP_ARMORY_WHERE or SI_FURYSARMORY_SETUP_ARMORY_WHERE_AWAY)
 end
 
 local function LineText(list)
@@ -976,7 +994,7 @@ local function DrawBase(step)
                                       click = function() autoFailed[now.src] = nil Restore(now.src) end, enabled = not busy }
             else
                 ArmoryWays(specs)
-                text = text .. "\n\n" .. GetString(SI_FURYSARMORY_SETUP_ARMORY_WHERE)
+                text = text .. ArmoryWhere()
             end
         elseif now.cure then
             specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_OPEN_CROWN_STORE),
@@ -990,12 +1008,10 @@ local function DrawBase(step)
                                   click = function() autoFailed[now.src] = nil Restore(now.src) end, enabled = not busy }
         else
             ArmoryWays(specs)
-            text = text .. "\n\n" .. GetString(SI_FURYSARMORY_SETUP_ARMORY_WHERE)
+            text = text .. ArmoryWhere()
         end
     elseif now and now.key == "mundus" then
-        specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_TRAVEL_TO_NUBER_GUILD_HALL),
-            tip = GetString(SI_FURYSARMORY_TRAVELS_TO_FURY_S_GUILD_HALL),
-                              click = function() HOUSING_SOCIAL_MANAGER:VisitHouse(GUILD_HALL_HOUSE, GUILD_HALL_OWNER) end }
+        specs[#specs + 1] = HallWay(SI_FURYSARMORY_TRAVELS_TO_FURY_S_GUILD_HALL)
     elseif now and now.key == "points" and now.src then
         if ArmoryOpen() then
             specs[#specs + 1] = { text = zo_strformat(GetString(SI_FURYSARMORY_SETUP_LOAD_SLOT_BTN), now.src),
@@ -1003,7 +1019,7 @@ local function DrawBase(step)
                                   click = function() autoFailed[now.src] = nil Restore(now.src) end, enabled = not busy }
         else
             ArmoryWays(specs)
-            text = text .. "\n\n" .. GetString(SI_FURYSARMORY_SETUP_ARMORY_WHERE)
+            text = text .. ArmoryWhere()
         end
     elseif now and now.key == "points" then
         local label = GetString(SI_FURYSARMORY_SETUP_CLEAR_BTN)
@@ -1016,7 +1032,7 @@ local function DrawBase(step)
                               click = function() SaveBase(base) end, enabled = not busy and ArmoryOpen() }
         if not ArmoryOpen() then
             ArmoryWays(specs)
-            text = text .. "\n\n" .. GetString(SI_FURYSARMORY_SETUP_ARMORY_WHERE)
+            text = text .. ArmoryWhere()
         end
     end
     specs[#specs + 1] = { text = GetString(SI_FURYSARMORY_SETUP_SKIP_BASE), tip = GetString(SI_FURYSARMORY_SETUP_SKIP_BASE_TIP),
@@ -1057,7 +1073,7 @@ local function DrawPassives()
     local specs = {}
     if nextSlot and not ArmoryOpen() then
         ArmoryWays(specs)
-        lines:SetText(LineText(list) .. "\n\n" .. GetString(SI_FURYSARMORY_SETUP_ARMORY_WHERE))
+        lines:SetText(LineText(list) .. ArmoryWhere())
     else
         lines:SetText(LineText(list))
     end
@@ -1308,7 +1324,7 @@ function A.SlotReport()
         elseif UsedAsBase(b, protected) then what = GetString(SI_FURYSARMORY_SLOTS_USED)
         elseif GetArmoryBuildSkillsTotalSpentPoints(b) > 0 then what = GetString(SI_FURYSARMORY_SLOTS_BUILD)
         else what = GetString(SI_FURYSARMORY_SLOTS_SPARE) end
-        local mundus = SlotMundus(b)
+        local mundus = A.SlotMundus(b)
         A.Msg(zo_strformat(GetString(SI_FURYSARMORY_SLOTS_LINE), b, SlotName(b), A.CurseName(GetArmoryBuildCurseType(b)),
             #mundus > 0 and A.MundusText(mundus) or GetString(SI_FURYSARMORY_NONE), GetArmoryBuildSkillsTotalSpentPoints(b), what))
     end
