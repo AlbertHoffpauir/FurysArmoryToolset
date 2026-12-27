@@ -82,7 +82,7 @@ end
 -- An armory slot never saved: no curse, no mundus, no skills, no attributes, no gear.
 local function IsBlankSlot(b)
     if GetArmoryBuildCurseType(b) ~= CURSE_TYPE_NONE or #A.SlotMundus(b) > 0 then return false end
-    if GetArmoryBuildSkillsTotalSpentPoints(b) > 0 then return false end
+    if A.SlotSkillPoints(b) > 0 then return false end
     for _, attr in ipairs(A.ATTRS) do
         if GetArmoryBuildAttributeSpentPoints(b, attr) > 0 then return false end
     end
@@ -117,7 +117,7 @@ end
 local function EmptySource(curse, mundus)
     local want = mundus and A.MundusText(mundus)
     for b = 1, GetNumUnlockedArmoryBuilds() do
-        if GetArmoryBuildCurseType(b) == curse and GetArmoryBuildSkillsTotalSpentPoints(b) == 0
+        if GetArmoryBuildCurseType(b) == curse and A.SlotSkillPoints(b) == 0
            and (not want or A.MundusText(A.SlotMundus(b)) == want) then
             local spent = 0
             for _, attr in ipairs(A.ATTRS) do spent = spent + GetArmoryBuildAttributeSpentPoints(b, attr) end
@@ -157,7 +157,7 @@ local function SlotSpent(b)
     local attr, cp = 0, 0
     for _, a in ipairs(A.ATTRS) do attr = attr + GetArmoryBuildAttributeSpentPoints(b, a) end
     for i = 1, GetNumChampionDisciplines() do cp = cp + GetArmoryBuildChampionSpentPointsByDiscipline(b, GetChampionDisciplineId(i)) end
-    return GetArmoryBuildSkillsTotalSpentPoints(b), attr, cp
+    return A.SlotSkillPoints(b), attr, cp
 end
 
 -- The plan: the bases the variations use, one armory slot each
@@ -252,7 +252,7 @@ local function PassiveSlots()
     local list = {}
     for b = 1, GetNumUnlockedArmoryBuilds() do
         -- a slot with no skill points has no passives to read (never saved, or already a base)
-        if GetArmoryBuildSkillsTotalSpentPoints(b) > 0 and not (s.early and s.early.slot == b and s.early.made) then
+        if A.SlotSkillPoints(b) > 0 and not (s.early and s.early.slot == b and s.early.made) then
             list[#list + 1] = b
         end
     end
@@ -1322,11 +1322,11 @@ function A.SlotReport()
         local what
         if IsBlankSlot(b) then what = GetString(SI_FURYSARMORY_SLOTS_BLANK)
         elseif UsedAsBase(b, protected) then what = GetString(SI_FURYSARMORY_SLOTS_USED)
-        elseif GetArmoryBuildSkillsTotalSpentPoints(b) > 0 then what = GetString(SI_FURYSARMORY_SLOTS_BUILD)
+        elseif A.SlotSkillPoints(b) > 0 then what = GetString(SI_FURYSARMORY_SLOTS_BUILD)
         else what = GetString(SI_FURYSARMORY_SLOTS_SPARE) end
         local mundus = A.SlotMundus(b)
         A.Msg(zo_strformat(GetString(SI_FURYSARMORY_SLOTS_LINE), b, SlotName(b), A.CurseName(GetArmoryBuildCurseType(b)),
-            #mundus > 0 and A.MundusText(mundus) or GetString(SI_FURYSARMORY_NONE), GetArmoryBuildSkillsTotalSpentPoints(b), what))
+            #mundus > 0 and A.MundusText(mundus) or GetString(SI_FURYSARMORY_NONE), A.SlotSkillPoints(b), what))
     end
 end
 
@@ -1338,7 +1338,7 @@ function A.NewBaseSlot()
     for b = 1, GetNumUnlockedArmoryBuilds() do
         if IsBlankSlot(b) then return b, false end
         if not UsedAsBase(b, protected) then
-            if GetArmoryBuildSkillsTotalSpentPoints(b) > 0 then
+            if A.SlotSkillPoints(b) > 0 then
                 full = full or b
             else
                 spare = spare or b

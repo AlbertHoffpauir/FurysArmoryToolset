@@ -221,6 +221,10 @@ function A.ZeroBaseAdvice()
         LibFury.Num(GetChampionRespecCost()))
 end
 
+-- Skill points spent in an armory build. The game answered -2147483648 for one slot holding only a
+-- Werewolf base; below zero counts as none.
+function A.SlotSkillPoints(slot) return zo_max(0, GetArmoryBuildSkillsTotalSpentPoints(slot)) end
+
 -- Champion points spent in an armory build, all trees.
 function A.ArmoryCpSpent(slot)
     local total = 0
@@ -233,7 +237,7 @@ end
 -- What else an armory build holds, as short phrases ({} when only curse + mundus).
 function A.ArmoryExtras(slot)
     local out = {}
-    local skills = GetArmoryBuildSkillsTotalSpentPoints(slot)
+    local skills = A.SlotSkillPoints(slot)
     if skills > 0 then
         out[#out + 1] = zo_strformat(GetString(SI_FURYSARMORY_SKILL_POINTS_4), tostring(skills))
     end

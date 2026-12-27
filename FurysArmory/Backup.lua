@@ -39,7 +39,7 @@ local function ReadBuild(b)
         mundus = {},
         outfit = GetArmoryBuildEquippedOutfitIndex(b),
         attr = {},
-        skillPoints = GetArmoryBuildSkillsTotalSpentPoints(b),
+        skillPoints = A.SlotSkillPoints(b),
         cpPoints = {},
         bars = {},
         cp = {},

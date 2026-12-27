@@ -464,6 +464,15 @@ local function Evaluate(target, live)
     return st
 end
 
+-- A label whose text is cut off shows the whole text on hover.
+function A.TipWhenCut(label)
+    label:SetMouseEnabled(true)
+    label:SetHandler("OnMouseEnter", function(self)
+        if self:WasTruncated() then T().ShowTip(self, self:GetText()) end
+    end)
+    label:SetHandler("OnMouseExit", function() T().HideTip() end)
+end
+
 local function MakeRow(i, step)
     local y = ROW_TOP + (i - 1) * ROW_H
     local num = WINDOW_MANAGER:CreateControl("FurysArmoryChecklistNum" .. i, win, CT_LABEL)
@@ -483,12 +492,7 @@ local function MakeRow(i, step)
     how:SetWidth(WIDTH - 72 - 18)
     how:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)
     how:SetMaxLineCount(3)
-    how:SetMouseEnabled(true)
-    -- the whole text on hover, for long gear lists and star advice
-    how:SetHandler("OnMouseEnter", function(self)
-        if self:WasTruncated() then T().ShowTip(self, self:GetText()) end
-    end)
-    how:SetHandler("OnMouseExit", function() T().HideTip() end)
+    A.TipWhenCut(how)   -- long gear lists and star advice
     rows[step.key] = { num = num, box = box, name = name, how = how, y = y }
     -- Skip (or Undo skip) for this load, until the load starts
     local what = SKIPPABLE[step.key]
@@ -500,7 +504,6 @@ local function MakeRow(i, step)
         end, what == "base"
             and (GetString(SI_FURYSARMORY_SKIPS_THE_BASE_ARMORY_CURSE_AND))
             or GetString(SI_FURYSARMORY_SKIPS_THIS_STEP_FOR_THIS_LOAD))
-        b:SetWidth(what == "base" and 110 or 90)
         b:SetAnchor(TOPRIGHT, box, TOPLEFT, RIGHT, -4)
         skipBtns[what] = b
     end
@@ -539,15 +542,15 @@ local function Build()
     helperBtn = T().Button("FurysArmoryChecklistHelper", win, GetString(SI_FURYSARMORY_SUMMON_ARMORY_ASSISTANT),
         function() SummonHelper() end,
         GetString(SI_FURYSARMORY_CALLS_YOUR_ARMORY_ASSISTANT_TALK_TO))
-    helperBtn:SetWidth(220)
-    helperBtn:SetAnchor(TOPRIGHT, rows.armory.box, TOPLEFT, RIGHT - 110 - 8, -4)   -- left of Skip base
+    T().FitButton(helperBtn, 180)
+    helperBtn:SetAnchor(TOPRIGHT, skipBtns.base, TOPLEFT, -8, 0)
     helperBtn:SetHidden(true)
     newBaseBtn = T().Button("FurysArmoryChecklistNewBase", win, GetString(SI_FURYSARMORY_NEWBASE_BTN), function()
         local var = targetId and A.Var(targetId)
         if var then A.SetupOneBase(var.snap.curse, var.snap.mundus, targetId) end
     end, GetString(SI_FURYSARMORY_NEWBASE_TIP))
-    newBaseBtn:SetWidth(220)
-    newBaseBtn:SetAnchor(TOPRIGHT, rows.armory.box, TOPLEFT, RIGHT - 110 - 8, -4)   -- left of Skip base
+    T().FitButton(newBaseBtn, 180)
+    newBaseBtn:SetAnchor(TOPRIGHT, skipBtns.base, TOPLEFT, -8, 0)
     newBaseBtn:SetHidden(true)
     storeBtn = T().Button("FurysArmoryChecklistStore", win, GetString(SI_FURYSARMORY_OPEN_CROWN_STORE), function()
         ShowMarketAndSearch(CURE_SEARCH, MARKET_OPEN_OPERATION_DIRECT)
@@ -558,8 +561,8 @@ local function Build()
     bankerBtn = T().Button("FurysArmoryChecklistBanker", win, GetString(SI_FURYSARMORY_SUMMON_BANKER_ASSISTANT),
         function() A.SummonBanker() end,
         GetString(SI_FURYSARMORY_CALLS_YOUR_BANKER_ASSISTANT_TALK_TO))
-    bankerBtn:SetWidth(220)
-    bankerBtn:SetAnchor(TOPRIGHT, rows.gear.box, TOPLEFT, RIGHT - 90 - 8, -4)   -- left of Skip
+    T().FitButton(bankerBtn, 180)
+    bankerBtn:SetAnchor(TOPRIGHT, skipBtns.gear, TOPLEFT, -8, 0)
     bankerBtn:SetHidden(true)
     listBtn = T().Button("FurysArmoryChecklistGearList", win, GetString(SI_FURYSARMORY_GEAR_LIST_BTN), function()
         local var = targetId and A.Var(targetId)
@@ -593,7 +596,7 @@ local function Build()
         A.SkipBack()
         A.RefreshChecklist(true)
     end, GetString(SI_FURYSARMORY_LEAVES_THE_GEAR_YOU_TOOK_OFF))
-    backSkipBtn:SetWidth(90)
+    T().FitButton(backSkipBtn, 90)
     backSkipBtn:SetAnchor(TOPRIGHT, rows.gear.box, TOPLEFT, RIGHT, -4)
     backSkipBtn:SetHidden(true)
     gearCount = WINDOW_MANAGER:CreateControl("FurysArmoryChecklistGearCount", win, CT_LABEL)
@@ -728,6 +731,7 @@ local function Draw()
         b:SetHidden(started or finished)
         b:SetText(skip[what] and (what == "base" and (GetString(SI_FURYSARMORY_UNDO_SKIP)) or GetString(SI_FURYSARMORY_UNDO))
             or (what == "base" and (GetString(SI_FURYSARMORY_SKIP_BASE)) or GetString(SI_FURYSARMORY_SKIP)))
+        T().FitButton(b, what == "base" and 110 or 90)
     end
     local progress = load and load.step == "gear" and load.progress
     bankerBtn:SetHidden(not st.banker or load ~= nil)

@@ -1,3 +1,8 @@
+2026.12.27.02
+- Load checklist: the Skip, Save as a new base and Summon buttons are as wide as their text. In Russian the end was cut off.
+- The line with your current base shows the whole text when you point at it, if it is cut off.
+- An armory slot the game gives a skill point count below zero for (seen on a Werewolf base) counts as holding none, so Set up my bases can tick it.
+
 2026.12.27.01
 - Set up my bases ticks a base when any armory slot already holds it with nothing spent, also one you saved by hand at the armory station. Before, only a base saved with the guide's own button counted, and it kept asking for its own slot.
 - Mundus stones are now compared by the game's own number, not by their translated name, so a base is found in the armory in every game language. Saved builds are converted by themselves.
