@@ -105,6 +105,67 @@ bar and the gear, which Icons.lua draws, and returns two texts: the lines above 
 the lines under them. The third return: how many scribed skills are left out.
 ```
 
+Above `if target.partial then`:
+
+```text
+A respec gives exactly the variation's skills; skills you had
+before are no longer bought back after them ("bought ahead stay bought" is gone; a load
+with nothing new to buy still swaps bars only and leaves them as they are). Only a
+variation made from an armory build, which knows just its bar skills, still gets your
+other skills back (passives first) as far as the points go.
+```
+
+## LoadChampion.lua
+
+Above `local function UnlockPoints(id)`:
+
+```text
+Champion points: a load spends unspent points on what the
+variation needs, for free: every point it had spent (saved star by star since this version),
+then any bar star still locked plus the stars on the path that open it. Points are never taken
+off (that costs gold); a tree without enough unspent points is left as it is, with a note.
+```
+
+Above `local function OpenPath(id, pending, only)`:
+
+```text
+The stars from an open (or root) star to this one, each brought to the points that open it.
+With `only` (a set of star ids) the path may use only those stars, so a build opens its stars
+through its own stars. The shortest path could go through stars the build doesn't have, and
+the points spent there were missing at the end of the tree.
+```
+
+## LoadGear.lua
+
+Above `local LOOK_MS, EQUIP_MAX_MS = 50, 1500`:
+
+```text
+One piece is sent each frame,
+without waiting for the game to answer (the way the fast gear addons do it), then the load
+waits until every piece shows as worn (1.5 s at most). Anything the game dropped is picked up
+by the second pass.
+```
+
+Above `local function GearPass(second)`:
+
+```text
+A piece you
+wear in another slot (the sword on your front bar that Healer wants on the back bar) is not in
+the bag yet. It goes to the bag when the new piece takes its slot, so a second pass a moment
+later picks it up from there.
+```
+
+## LoadRun.lua
+
+Above `function A.TryLoad(id)`:
+
+```text
+Load with a check of the base first: a variation saved on another base opens the switch
+checklist, which walks you through the base and then loads the rest.
+Every load opens the checklist. With the right base it runs at once; otherwise it starts by
+itself as soon as the base ticks.
+```
+
 ## Checklist.lua
 
 Above `local A = FurysArmory`:
@@ -117,15 +178,6 @@ Fury's Armory Toolset: the load checklist.
   wait, a countdown. With the right base the load starts at once; otherwise it starts by itself
   as soon as the base ticks. It is its own small window, so it stays up at the armory station.
   Closes 3 seconds after everything ticks; if something could not be done it stays open.
-```
-
-Above `if target.hubMundus and not target.anyBase and A.MundusText(target.mundus) ~= A.MundusText(target.hu`:
-
-```text
-A build from ESO-Hub or another character names the mundus it
-was made with; a reminder only, never in the way of the load
-An import's base holds the build's mundus, so this reminder is only for one
-saved on another stone
 ```
 
 Above `win:SetHandler("OnEffectivelyShown", nil, "FuryOnTop")`:
@@ -177,6 +229,17 @@ handed over, so it could be dragged only while a load was open. Now it shows the
 every step, no notes, no buttons. The poll and every check read Live() (open for a load), so the
 sample never starts, refreshes or counts as a load. Its draw level drops while moving, because at
 1000 it covered the small boxes of the other addons.
+```
+
+## ChecklistSteps.lua
+
+Above `if target.hubMundus and not target.anyBase and A.MundusText(target.mundus) ~= A.MundusText(target.hu`:
+
+```text
+A build from ESO-Hub or another character names the mundus it
+was made with; a reminder only, never in the way of the load
+An import's base holds the build's mundus, so this reminder is only for one
+saved on another stone
 ```
 
 ## EditWindow.lua
@@ -335,6 +398,8 @@ Fury's Armory Toolset: loading a variation, one step after the other.
   At the end one chat line says what was loaded and what could not be.
 ```
 
+## LoadSkills.lua
+
 Above `if target.hub or target.anyBase then`:
 
 ```text
@@ -342,61 +407,6 @@ A build from ESO-Hub or another character may name class lines you can't
 switch to: only the usable ones count, and your own lines fill the rest
 The game's subclassing rules (one of your own lines, one per other class)
 and the lines picked in the pop-up (Lines.lua)
-```
-
-Above `if target.partial then`:
-
-```text
-A respec gives exactly the variation's skills; skills you had
-before are no longer bought back after them ("bought ahead stay bought" is gone; a load
-with nothing new to buy still swaps bars only and leaves them as they are). Only a
-variation made from an armory build, which knows just its bar skills, still gets your
-other skills back (passives first) as far as the points go.
-```
-
-Above `local function UnlockPoints(id)`:
-
-```text
-Champion points: a load spends unspent points on what the
-variation needs, for free: every point it had spent (saved star by star since this version),
-then any bar star still locked plus the stars on the path that open it. Points are never taken
-off (that costs gold); a tree without enough unspent points is left as it is, with a note.
-```
-
-Above `local function OpenPath(id, pending, only)`:
-
-```text
-The stars from an open (or root) star to this one, each brought to the points that open it.
-With `only` (a set of star ids) the path may use only those stars, so a build opens its stars
-through its own stars. The shortest path could go through stars the build doesn't have, and
-the points spent there were missing at the end of the tree.
-```
-
-Above `local LOOK_MS, EQUIP_MAX_MS = 50, 1500`:
-
-```text
-One piece is sent each frame,
-without waiting for the game to answer (the way the fast gear addons do it), then the load
-waits until every piece shows as worn (1.5 s at most). Anything the game dropped is picked up
-by the second pass.
-```
-
-Above `local function GearPass(second)`:
-
-```text
-A piece you
-wear in another slot (the sword on your front bar that Healer wants on the back bar) is not in
-the bag yet. It goes to the bag when the new piece takes its slot, so a second pass a moment
-later picks it up from there.
-```
-
-Above `function A.TryLoad(id)`:
-
-```text
-Load with a check of the base first: a variation saved on another base opens the switch
-checklist, which walks you through the base and then loads the rest.
-Every load opens the checklist. With the right base it runs at once; otherwise it starts by
-itself as soon as the base ticks.
 ```
 
 ## Look.lua
@@ -615,6 +625,8 @@ Fury's Armory Toolset: Set up my bases.
   The place is kept per character (c.setup); /farmory setup and Start here open it again.
 ```
 
+## SetupPages.lua
+
 Above `local function Start(oneBase)`:
 
 ```text
@@ -623,6 +635,8 @@ oneBase (Save as a new base): an unfinished guide is put aside and comes back
 when this one base is done (s.resume), and no new "Before base setup" copy is made when a
 variation you saved already holds exactly what you have on.
 ```
+
+## SetupWindow.lua
 
 Above `local function UsedAsBase(b, protected)`:
 
@@ -634,6 +648,8 @@ when points were saved in it (B4 WW Thief had skill points).
 Protected =
 the slots the Bases list shows for your variations' bases (A.ProtectedSlots), nothing else.
 ```
+
+## SetupTiles.lua
 
 Above `local ENCHANT_EVERY = 30   -- seconds between enchant checks (each one matches the whole build)`:
 
@@ -755,6 +771,8 @@ Fury's Armory Toolset: help at a transmute station.
 Off until "Help at the transmute station" is ticked (FurysArmory_SV.transmute).
 ```
 
+## TransmuteWindow.lua
+
 Above `local function SavedAsIs()`:
 
 ```text
@@ -793,6 +811,8 @@ Two tabs under the title, Variations (all of the above) and Gear sets
   (SetsPage.lua).
 ```
 
+## WindowChanges.lua
+
 Above `local lineData = {}`:
 
 ```text
@@ -804,6 +824,8 @@ skill from a class line only goes to variations that have that line on, and a Cl
 passive only to pure class variations (all class lines your own class).
 Each skill line is looked up once a session.
 ```
+
+## WindowBuild.lua
 
 Above `local finishBuild`:
 

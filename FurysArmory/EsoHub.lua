@@ -359,25 +359,8 @@ local function Bare(text)
     return zo_strtrim(text)
 end
 
--- Reads a pasted ESO-Hub string. Returns the build, or nil and why.
---   build = { snap (the new variation), class, race, role, skipped = { names }, scriptsDiffer,
---             barNames = { [cat] = names }, need (champion points), hubMundus }
-function A.HubRead(text)
-    local f = Split(Bare(text), ";")
-    if #f < 14 or not Num(f[1]) or not (f[4] or ""):find(":") then
-        return nil, GetString(SI_FURYSARMORY_THAT_ISN_T_AN_ESO_HUB)
-    end
-    local live = A.Capture()
-    local b = { class = Num(f[1]) or 0, race = Num(Split(f[2], ",")[1]) or 0, role = Num(f[3]), skipped = {}, barNames = {}, lineSkips = 0 }
-    -- EH3: the new variation goes on the base you are on now
-    local s = { at = os.time(), curse = live.curse, mundus = live.mundus, skills = {}, lines = {}, bars = {}, attr = {}, gear = {}, cp = {},
-                hub = true, cpFill = true }
-    if b.role and b.role ~= LFG_ROLE_INVALID and GetString("SI_LFGROLE", b.role) ~= "" then
-        s.role = b.role
-    end
-    -- attributes: stamina, magicka, health there; health, magicka, stamina here
-    local at = Split(f[4], ":")
-    s.attr = { Num(at[3]) or 0, Num(at[2]) or 0, Num(at[1]) or 0 }
+-- The mundus: the ability ids of its boons.
+local function ReadMundus(f, s)
     -- mundus: the boon's ability id(s)
     local stones = {}
     for _, id in ipairs(Split(f[6] or "", ",")) do
@@ -391,6 +374,10 @@ function A.HubRead(text)
         s.mundus = {}
         for i, stone in ipairs(stones) do s.mundus[i] = stone end
     end
+end
+
+-- The class lines.
+local function ReadLines(f, b, s)
     -- class lines
     for _, id in ipairs(Split(f[7] or "", ",")) do
         local n = Num(id)
@@ -403,6 +390,10 @@ function A.HubRead(text)
         end
     end
     table.sort(s.lines)
+end
+
+-- Both bars, then the passives; each skill once.
+local function ReadSkills(f, b, s)
     -- skills: both bars, then passives; each skill once
     local seen = {}
     local function Keep(e)
@@ -444,6 +435,10 @@ function A.HubRead(text)
             if e then Keep(e) else Skip(name, why) end
         end
     end
+end
+
+-- The 12 slotted stars, each in a slot of its own tree, then the points in order.
+local function ReadChampion(f, b, s)
     -- champion: the 12 slotted stars, each in a slot of its own tree, then the points in order
     local first, last = GetAssignableChampionBarStartAndEndSlots()
     local slotted = Split(f[11] or "", ",")
@@ -490,6 +485,10 @@ function A.HubRead(text)
             b.need = b.need + p
         end
     end
+end
+
+-- The gear, by description (poisons left out: Armory doesn't keep them).
+local function ReadGear(f, s)
     -- gear, by description (poisons left out: Armory doesn't keep them)
     s.hubGear = {}
     for _, text in ipairs(Split(f[13] or "", ",")) do
@@ -500,6 +499,32 @@ function A.HubRead(text)
                 en = Num(parts[5]) or 0 }
         end
     end
+end
+
+-- Reads a pasted ESO-Hub string. Returns the build, or nil and why.
+--   build = { snap (the new variation), class, race, role, skipped = { names }, scriptsDiffer,
+--             barNames = { [cat] = names }, need (champion points), hubMundus }
+function A.HubRead(text)
+    local f = Split(Bare(text), ";")
+    if #f < 14 or not Num(f[1]) or not (f[4] or ""):find(":") then
+        return nil, GetString(SI_FURYSARMORY_THAT_ISN_T_AN_ESO_HUB)
+    end
+    local live = A.Capture()
+    local b = { class = Num(f[1]) or 0, race = Num(Split(f[2], ",")[1]) or 0, role = Num(f[3]), skipped = {}, barNames = {}, lineSkips = 0 }
+    -- EH3: the new variation goes on the base you are on now
+    local s = { at = os.time(), curse = live.curse, mundus = live.mundus, skills = {}, lines = {}, bars = {}, attr = {}, gear = {}, cp = {},
+                hub = true, cpFill = true }
+    if b.role and b.role ~= LFG_ROLE_INVALID and GetString("SI_LFGROLE", b.role) ~= "" then
+        s.role = b.role
+    end
+    -- attributes: stamina, magicka, health there; health, magicka, stamina here
+    local at = Split(f[4], ":")
+    s.attr = { Num(at[3]) or 0, Num(at[2]) or 0, Num(at[1]) or 0 }
+    ReadMundus(f, s)
+    ReadLines(f, b, s)
+    ReadSkills(f, b, s)
+    ReadChampion(f, b, s)
+    ReadGear(f, s)
     b.snap = s
     return b
 end
