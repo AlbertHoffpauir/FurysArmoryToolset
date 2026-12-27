@@ -1,3 +1,11 @@
+2026.12.27.03
+- Restart the game once after this update (a reload of the UI is not enough): there is a new file, and the game only finds new files when it starts.
+- Loading a variation that has no saved look now stops the look of the variation you loaded just before. It could go on after you stepped away from the armory and put the wrong costume on.
+- Two loads in a row: the quickslots of the second one are put back. They were skipped while the first ones were still going on.
+- The chat lines about quickslots, outfit, title and glyphs count what the game really did, not what it was asked to do. A glyph that didn't go on stays on the list and is tried again later.
+- Code the windows shared is now in one place. Nothing looks different.
+- Needs LibFury 2026.12.27.07.
+
 2026.12.27.02
 - Load checklist: the Skip, Save as a new base and Summon buttons are as wide as their text. In Russian the end was cut off.
 - The line with your current base shows the whole text when you point at it, if it is cut off.

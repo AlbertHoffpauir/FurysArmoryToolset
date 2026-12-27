@@ -179,6 +179,11 @@ sample never starts, refreshes or counts as a load. Its draw level drops while m
 1000 it covered the small boxes of the other addons.
 ```
 
+## EditWindow.lua
+
+The parts the windows share where you make or change a build, a group or a set: captions, text boxes, the row of
+buttons, the tag buttons and a free name for a copy. Each window keeps its own layout and what Save does.
+
 ## EsoHub.lua
 
 Above `local A = FurysArmory`:

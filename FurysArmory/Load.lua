@@ -1126,8 +1126,8 @@ local function Finish()
         table.insert(j.stepNotes.skills, text)
     end
     -- The look goes back last, one piece at a time, after the load is done
-    if not j.gearOnly and j.target.look then A.LookPut(j.target.look, j.name) end
-    if not j.gearOnly and j.target.quick then A.QuickPut(j.target.quick, j.name) end
+    if not j.gearOnly then A.LookPut(j.target.look, j.name) end   -- without a look it stops the last one
+    if not j.gearOnly then A.QuickPut(j.target.quick, j.name) end
     -- Scribed skills whose scripts differ are named (only an altar changes them) When the skills or
     -- bars still differ after the load, say which, so nothing is left unexplained
     if not j.gearOnly and not A.SkillsMatch(j.target, live) then

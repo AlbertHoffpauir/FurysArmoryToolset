@@ -196,9 +196,34 @@ local function GlyphListen(on)
     end
 end
 
+local function HasGlyph(bag, slot, g)
+    return bag ~= nil and A.EnchantKind(GetItemLinkFinalEnchantId(GetItemLink(bag, slot))) == g.k
+end
+
+-- The game was asked to put a glyph on: chat says so once the piece has it. No answer after a few looks: the piece
+-- keeps waiting for its glyph and the next one goes on.
+local GLYPH_WAIT_MS, GLYPH_LOOKS = 700, 5
+local glyphAsked = false   -- one is on its way: the run goes on by itself after it
+local glyphRefused = {}    -- pieces the game gave no answer for in this run
+local function GlyphAnswer(g, look)
+    zo_callLater(function()
+        local bag, slot = FindByUid(g.u)
+        if HasGlyph(bag, slot, g) then
+            A.Msg(zo_strformat(GetString(SI_FURYSARMORY_TM_GLYPH_ON), KindName(g.k), Clean(GetItemLinkName(GetItemLink(bag, slot)))))
+        elseif look < GLYPH_LOOKS then
+            GlyphAnswer(g, look + 1)
+            return
+        else
+            glyphRefused[g.u] = true
+        end
+        glyphAsked = false
+        A.GlyphRun()
+    end, GLYPH_WAIT_MS)
+end
+
 -- Puts glyphs on the pieces that wait for one, one at a time; queues the ones you don't have.
 function A.GlyphRun()
-    if not A.IsOn() then return end
+    if not A.IsOn() or glyphAsked then return end
     local c = A.Char()
     local list = c.glyphs
     if not list or #list == 0 then
@@ -209,22 +234,21 @@ function A.GlyphRun()
     for i = #list, 1, -1 do
         local g = list[i]
         local bag, slot = FindByUid(g.u)
-        local done = bag and A.EnchantKind(GetItemLinkFinalEnchantId(GetItemLink(bag, slot))) == g.k
-        local glyph = bag and not done and FindGlyph(bag, slot, g)
+        local done = HasGlyph(bag, slot, g)
+        local glyph = bag and not done and not glyphRefused[g.u] and FindGlyph(bag, slot, g)
         if not bag and not PieceKept(g.u) then
             -- Sold, deconstructed or given away: it no longer waits for a glyph
             table.remove(list, i)
         elseif done then
             table.remove(list, i)
         elseif glyph then
+            glyphAsked = true
             EnchantItem(bag, slot, BAG_BACKPACK, glyph)
-            table.remove(list, i)
-            A.Msg(zo_strformat(GetString(SI_FURYSARMORY_TM_GLYPH_ON), KindName(g.k), Clean(GetItemLinkName(GetItemLink(bag, slot)))))
-            -- the next one once the game has answered this one
-            zo_callLater(function() A.GlyphRun() end, 700)
+            GlyphAnswer(g, 1)
             return
         end
     end
+    glyphRefused = {}
     QueueGlyphs(list)
     if #list == 0 then c.glyphs = nil end
     GlyphListen(#list > 0)

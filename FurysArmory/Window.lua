@@ -880,28 +880,8 @@ local function MakeHeads()
 end
 
 local function MakeNameBox()
-    local back = WINDOW_MANAGER:CreateControlFromVirtual("FurysArmoryWindowName", win, "ZO_EditBackdrop")
-    back:SetDimensions(300, 30)
-    back:SetAnchor(TOPLEFT, win, TOPLEFT, 16, 96)
-    local edit = WINDOW_MANAGER:CreateControlFromVirtual("FurysArmoryWindowNameEdit", back, "ZO_DefaultEditForBackdrop")
-    T().SkinEdit(back, edit, T().VIOLET)
-    edit:ClearAnchors()
-    edit:SetAnchor(TOPLEFT, back, TOPLEFT, 8, 5)
-    edit:SetAnchor(BOTTOMRIGHT, back, BOTTOMRIGHT, -8, -4)
-    edit:SetMaxInputChars(40)
-    local hint = WINDOW_MANAGER:CreateControl("FurysArmoryWindowNameHint", back, CT_LABEL)
-    hint:SetFont(T().FONT_BODY)
-    hint:SetColor(T().MUTED:UnpackRGBA())
-    hint:SetText(GetString(SI_FURYSARMORY_NAME_FOR_SAVE_NEW_OR_RENAME))
-    hint:SetAnchor(LEFT, back, LEFT, 10, 0)
-    hint:SetDrawLayer(DL_CONTROLS)
-    hint:SetDrawLevel(10)
-    edit:SetHandler("OnTextChanged", function(self) hint:SetHidden((self:GetText() or "") ~= "") end)
-    edit:SetHandler("OnEnter", function(self) self:LoseFocus() end)
-    edit:SetHandler("OnEscape", function(self) self:LoseFocus() end)
-    T().Tip(back, GetString(SI_FURYSARMORY_TYPE_A_NAME_THEN_PRESS_SAVE))
-    back.edit = edit
-    nameBox = back
+    nameBox = A.EditWindow.NameBox(win, { name = "FurysArmoryWindowName", width = 300, x = 16, y = 96, max = 40,
+        hint = GetString(SI_FURYSARMORY_NAME_FOR_SAVE_NEW_OR_RENAME), tip = GetString(SI_FURYSARMORY_TYPE_A_NAME_THEN_PRESS_SAVE) })
 end
 
 -- Bottom row: the variation buttons. Top right, above the side panel: the armory buttons (nine buttons
