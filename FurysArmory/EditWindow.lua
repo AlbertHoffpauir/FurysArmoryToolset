@@ -71,6 +71,20 @@ function Edit.ButtonRow(win, name, y, width, list)
     return buttons, prev
 end
 
+-- The buttons at the bottom, "what I wear" on the left, Cancel and Save on the right:
+-- o = { worn, cancel, save = { fn, tip, text }, wornWidth, width }.
+function Edit.BottomRow(win, name, o)
+    local function Add(key, text, width, style)
+        local button = T().Button(name .. key, win, text, o[zo_strlower(key)].fn, o[zo_strlower(key)].tip, style)
+        button:SetDimensions(width, 30)
+        return button
+    end
+    Add("Worn", o.worn.text, o.wornWidth):SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 16, -14)
+    local cancel = Add("Cancel", GetString(SI_CANCEL), o.width)
+    cancel:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -16, -14)
+    Add("Save", GetString(SI_SAVE), o.width, "main"):SetAnchor(RIGHT, cancel, LEFT, -8, 0)
+end
+
 -- The DPS / Heal / Tank buttons. toggle(key) runs on a click; tip = the text id of their hover text.
 function Edit.TagButtons(win, name, y, toggle, tip)
     local list = {}

@@ -361,18 +361,11 @@ local function MakeSteps()
         win:SetHeight(ROWS_Y + #A.SET_SLOTS * ROW_H + 8 + 44 + 60)
     end
     list[#list + 1] = function()
-        local worn = T().Button("FurysArmorySetEditWorn", win, GetString(SI_FURYSARMORY_FILL_FROM_WHAT_I_WEAR), FillFromWorn,
-            GetString(SI_FURYSARMORY_PUTS_THE_PIECE_YOU_WEAR_NOW))
-        worn:SetDimensions(200, 30)
-        worn:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 16, -14)
-        local cancel = T().Button("FurysArmorySetEditCancel", win, GetString(SI_CANCEL), function() A.HideSetEdit() end,
-            GetString(SI_FURYSARMORY_CLOSES_WITHOUT_SAVING))
-        cancel:SetDimensions(110, 30)
-        cancel:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -16, -14)
-        local save = T().Button("FurysArmorySetEditSave", win, GetString(SI_SAVE), Save,
-            GetString(SI_FURYSARMORY_SAVES_THE_SET_FOR_ALL_YOUR), "main")
-        save:SetDimensions(110, 30)
-        save:SetAnchor(RIGHT, cancel, LEFT, -8, 0)
+        Edit.BottomRow(win, "FurysArmorySetEdit", { wornWidth = 200, width = 110,
+            worn = { text = GetString(SI_FURYSARMORY_FILL_FROM_WHAT_I_WEAR), fn = FillFromWorn,
+                tip = GetString(SI_FURYSARMORY_PUTS_THE_PIECE_YOU_WEAR_NOW) },
+            cancel = { fn = function() A.HideSetEdit() end, tip = GetString(SI_FURYSARMORY_CLOSES_WITHOUT_SAVING) },
+            save = { fn = Save, tip = GetString(SI_FURYSARMORY_SAVES_THE_SET_FOR_ALL_YOUR) } })
         T().SkinAll(win)
     end
     return list

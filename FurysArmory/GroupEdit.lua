@@ -249,18 +249,11 @@ local function MakeSteps()
         note:SetWidth(584)
     end
     list[#list + 1] = function()
-        local worn = T().Button("FurysArmoryGroupEditWorn", win, GetString(SI_FURYSARMORY_FROM_WHAT_I_WEAR), FromWorn,
-            GetString(SI_FURYSARMORY_FINDS_THE_SETS_YOU_HAVE_ON))
-        worn:SetDimensions(190, 30)
-        worn:SetAnchor(BOTTOMLEFT, win, BOTTOMLEFT, 16, -14)
-        local cancel = T().Button("FurysArmoryGroupEditCancel", win, GetString(SI_CANCEL), function() A.HideGroupEdit() end,
-            GetString(SI_FURYSARMORY_CLOSES_WITHOUT_SAVING_THE_LIST_SETS))
-        cancel:SetDimensions(100, 30)
-        cancel:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -16, -14)
-        local save = T().Button("FurysArmoryGroupEditSave", win, GetString(SI_SAVE), Save,
-            GetString(SI_FURYSARMORY_SAVES_THE_LIST_NOTHING_IS_PUT), "main")
-        save:SetDimensions(100, 30)
-        save:SetAnchor(RIGHT, cancel, LEFT, -8, 0)
+        Edit.BottomRow(win, "FurysArmoryGroupEdit", { wornWidth = 190, width = 100,
+            worn = { text = GetString(SI_FURYSARMORY_FROM_WHAT_I_WEAR), fn = FromWorn,
+                tip = GetString(SI_FURYSARMORY_FINDS_THE_SETS_YOU_HAVE_ON) },
+            cancel = { fn = function() A.HideGroupEdit() end, tip = GetString(SI_FURYSARMORY_CLOSES_WITHOUT_SAVING_THE_LIST_SETS) },
+            save = { fn = Save, tip = GetString(SI_FURYSARMORY_SAVES_THE_LIST_NOTHING_IS_PUT) } })
         T().SkinAll(win)
     end
     return list

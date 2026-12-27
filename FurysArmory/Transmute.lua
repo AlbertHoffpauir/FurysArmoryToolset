@@ -203,8 +203,7 @@ end
 -- The game was asked to put a glyph on: chat says so once the piece has it. No answer after a few looks: the piece
 -- keeps waiting for its glyph and the next one goes on.
 local GLYPH_WAIT_MS, GLYPH_LOOKS = 700, 5
-local glyphAsked = false   -- one is on its way: the run goes on by itself after it
-local glyphRefused = {}    -- pieces the game gave no answer for in this run
+local glyphAsked, glyphRefused = false, {}   -- one is on its way (the run goes on after it); pieces without an answer
 local function GlyphAnswer(g, look)
     zo_callLater(function()
         local bag, slot = FindByUid(g.u)

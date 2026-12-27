@@ -127,6 +127,11 @@ local function LookDone(count)
     zo_callLater(function() if mine == lookRun then LookSay(count) end end, 1000)
 end
 
+local function Refused(what)
+    if not what then return end
+    A.Msg(zo_strformat(GetString(SI_FURYSARMORY_LOOK_THE_GAME_REFUSED_2), tostring(what)))
+end
+
 local queue = LibFury.Look.Queue(A.name, {
     OffStyle = function(name) return zo_strformat(GetString(SI_FURYSARMORY_TAKING_OFF_THE_SKILL_STYLE_2), tostring(name)) end,
     OffPet = function(name) return zo_strformat(GetString(SI_FURYSARMORY_PUTTING_AWAY_YOUR_PET_2), tostring(name)) end,
@@ -134,9 +139,7 @@ local queue = LibFury.Look.Queue(A.name, {
     Style = function(id) return zo_strformat(GetString(SI_FURYSARMORY_SKILL_STYLE_5), tostring(Name(id))) end,
     Item = function(id) return zo_strformat(GetString(SI_FURYSARMORY_TEXT), tostring(Name(id))) end,
 }, {
-    Refused = function(what)
-        if what then A.Msg(zo_strformat(GetString(SI_FURYSARMORY_LOOK_THE_GAME_REFUSED_2), tostring(what))) end
-    end,
+    Refused = Refused,
     CantUse = function(id) A.Msg(zo_strformat(GetString(SI_FURYSARMORY_LOOK_SKIPPED_THE_GAME_WONT_LET_YOU), tostring(Name(id)))) end,
     Done = LookDone,
 })
