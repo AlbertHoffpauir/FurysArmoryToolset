@@ -30,6 +30,7 @@ local function EquipEach(moves, onDone)
         waited = waited + LOOK_MS
         zo_callLater(Look, LOOK_MS)
     end
+    -- check-ok timer-every-frame: one piece of gear per frame while a set goes on; takes itself off after the last piece
     EVENT_MANAGER:RegisterForUpdate(name, 0, function()
         if I.job ~= j then EVENT_MANAGER:UnregisterForUpdate(name) return end
         at = at + 1

@@ -1,3 +1,6 @@
+2026.12.28.01
+- No change you can see. A note in the code says why putting a gear set on works one piece per frame.
+
 2026.12.27.06
 - Load checklist: open your bank or a storage chest while the checklist is still up, and the gear it waits for comes out and goes on without the Finish pop-up.
 - New tick box on the checklist, Move bank gear without asking while the checklist is open. Untick it and the pop-up asks first, as before. It is also under Gear storage in the settings. With the checklist closed, the pop-up always asks.
