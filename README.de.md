@@ -165,7 +165,7 @@ Basen enthalten keine Championpunkte. Speichere jede Basis am Arsenal ohne ausge
 Optional, aus, bis du es einschaltest: Fury's Armory Toolset-Einstellungen > Ausrüstungslager > **Bank und Lagertruhen nutzen**.
 
 - **An der Bank** (oder einer Lagertruhe in deinem Haus): Lade eine Variante, und ihre Ausrüstung kommt heraus und wird angelegt. Die Ausrüstung der Variante, die du verlassen hast, wandert zurück.
-- **Weg von der Bank**: Ausrüstung in deinem Inventar wird angelegt, und die Checkliste sagt, was wartet. Wenn du das nächste Mal die Bank öffnest, fragt ein Fenster, ob du fertig machen willst. Nichts bewegt sich, bis du es sagst.
+- **Weg von der Bank**: Ausrüstung in deinem Inventar wird angelegt, und die Checkliste sagt, was wartet. Öffnest du die Bank, solange die Checkliste offen ist, wird auch diese Ausrüstung bewegt, ohne Nachfrage; nimm auf der Checkliste das Häkchen bei **Bankausrüstung ohne Nachfrage bewegen** weg, dann wird vorher gefragt. Ist die Checkliste geschlossen, fragt immer ein Fenster, und nichts bewegt sich, bis du es sagst.
 - **Bleibt in**: Wähle unten in den Details einer Variante **Inventar**, um ihre Ausrüstung für schnelle Wechsel im Inventar zu behalten, oder **Bank**, um sie in die Bank zurückzulegen. Neue Varianten beginnen mit Inventar.
 - **Seitenfenster an der Bank**: Ein kleines Fury's Armory Toolset-Fenster öffnet sich neben deiner Bank. Wähle dort ein Ausrüstungsset, eine Gruppe oder Variante, und es wird angelegt, ohne die Bank zu verlassen. **Einlagern** legt die Teile eines Sets in die Bank.
 - **Seitenfenster am Inventar** (eigener Schalter, aus): dasselbe kleine Fenster neben deinem Inventar.

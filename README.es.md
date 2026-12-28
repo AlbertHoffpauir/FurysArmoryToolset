@@ -165,7 +165,7 @@ Las bases no tienen puntos de campeón. Guarda cada base en la armería sin ning
 Opcional, apagado hasta que lo enciendas: ajustes de Fury's Armory Toolset > Almacén de equipo > **Usar el banco y los cofres de almacenamiento**.
 
 - **En el banco** (o en un cofre de almacenamiento de tu casa): carga una variante y su equipo sale y se equipa. El equipo de la variante que dejas vuelve dentro.
-- **Lejos del banco**: el equipo de tu bolsa se equipa y la lista dice qué queda pendiente. La próxima vez que abras el banco, una ventana te pregunta si quieres terminar. Nada se mueve hasta que lo digas.
+- **Lejos del banco**: el equipo de tu bolsa se equipa y la lista dice qué queda pendiente. Si abres el banco con la lista aún abierta, ese equipo también se mueve, sin preguntar; desmarca **Mover el equipo del banco sin preguntar** en la lista para que pregunte antes. Con la lista cerrada, una ventana siempre pregunta y nada se mueve hasta que lo digas.
 - **Guardar en**: al final de los detalles de una variante, elige **Bolsa** para tener su equipo en la bolsa para cambios rápidos, o **Banco** para devolverlo al banco. Las variantes nuevas empiezan en Bolsa.
 - **Ventana lateral en el banco**: se abre una pequeña ventana de Fury's Armory Toolset junto a tu banco. Elige ahí un conjunto de equipo, grupo o variante y se equipa sin salir del banco. **Guardar** mete las piezas de un conjunto en el banco.
 - **Ventana lateral en el inventario** (con su propio interruptor, apagado): la misma ventana pequeña junto a tu inventario.

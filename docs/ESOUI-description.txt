@@ -175,7 +175,7 @@ Bases hold no champion points. Save each base at the armory with none spent. A n
 Optional, off until you turn it on: Fury's Armory Toolset settings > Gear storage > [B]Use the bank and storage chests[/B].
 [LIST]
 [*][B]At the bank[/B] (or a storage chest in your house): load a variation, and its gear comes out and goes on. The gear of the variation you left goes back in.
-[*][B]Away from the bank[/B]: gear in your bag goes on, and the checklist says what is waiting. The next time you open the bank, a pop-up asks if you want to finish. Nothing moves until you say so.
+[*][B]Away from the bank[/B]: gear in your bag goes on, and the checklist says what is waiting. Open the bank while the checklist is still up and that gear moves too, without asking; untick [B]Move bank gear without asking[/B] on the checklist to be asked first. With the checklist closed, a pop-up always asks and nothing moves until you say so.
 [*][B]Keep in[/B]: at the bottom of a variation's details, pick [B]Bag[/B] to keep its gear in your bag for fast swaps, or [B]Bank[/B] to put it back into the bank. New variations start at Bag.
 [*][B]Side window at the bank[/B]: a small Fury's Armory Toolset window opens next to your bank. Pick a gear set, group or variation there and it goes on without leaving the bank. [B]Store[/B] puts a set's pieces into the bank.
 [*][B]Side window at the inventory[/B] (its own switch, off): the same small window next to your inventory.

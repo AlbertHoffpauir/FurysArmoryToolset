@@ -1,3 +1,7 @@
+2026.12.27.06
+- Load checklist: open your bank or a storage chest while the checklist is still up, and the gear it waits for comes out and goes on without the Finish pop-up.
+- New tick box on the checklist, Move bank gear without asking while the checklist is open. Untick it and the pop-up asks first, as before. It is also under Gear storage in the settings. With the checklist closed, the pop-up always asks.
+
 2026.12.27.05
 - Load checklist: the text of a step no longer runs up under its Skip button, and the bar that shows how far the gear is sits next to its count.
 

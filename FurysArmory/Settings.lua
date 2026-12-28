@@ -85,6 +85,11 @@ local function StorageBox()
           setFunc = function(v) A.Storage().keepShared = v end,
           default = false, disabled = function() return not A.StorageOn() or A.Storage().putBack == false end,
           tooltip = GetString(SI_FURYSARMORY_ON_A_PIECE_ANOTHER_VARIATION_OF) },
+        { type = "checkbox", name = GetString(SI_FURYSARMORY_BANK_NO_ASK),
+          getFunc = function() return not A.AskAtBank() end,
+          setFunc = function(v) A.SetAskAtBank(not v) end,
+          default = true, disabled = function() return not A.StorageOn() end,
+          tooltip = GetString(SI_FURYSARMORY_BANK_NO_ASK_TIP) },
         -- The side windows are LibFury's now (shared with Fury's Quality of Life), so these switches
         -- are the same ones Quality of Life shows
         { type = "checkbox", name = GetString(SI_FURYSARMORY_SIDE_WINDOW_AT_THE_BANK),

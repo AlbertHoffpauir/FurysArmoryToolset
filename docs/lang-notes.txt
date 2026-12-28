@@ -730,6 +730,8 @@ SI_FURYSARMORY_LEAVES_THE_GEAR_YOU_TOOK_OFF	hover tip on a button | long, wraps 
 SI_FURYSARMORY_LOAD_THE_REST_NOW	button in load checklist | Fury button, font shrinks | loading builds
 SI_FURYSARMORY_LOADS_EVERYTHING_AFTER_THE_BASE_NOW	hover tip on a button | long, wraps | loading builds
 SI_FURYSARMORY_CLOSES_THE_CHECKLIST_A_LOAD_ALREADY	hover tip on a button | long, wraps | load checklist
+SI_FURYSARMORY_BANK_NO_ASK	tick box on the load checklist and settings checkbox label | one line, ~65 chars | load checklist
+SI_FURYSARMORY_BANK_NO_ASK_TIP	hover tip on that tick box | long, wraps | load checklist
 SI_FURYSARMORY_WORKING_ON_IT_NOW	status text in load checklist row | long, wraps | loading builds
 SI_FURYSARMORY_S	status text: wait text and seconds left | long, wraps | loading builds
 SI_FURYSARMORY_NOT_NEEDED_2	whole sentence: status text, checklist row; <<1>> how | long, wraps | load checklist

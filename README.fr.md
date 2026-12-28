@@ -165,7 +165,7 @@ Les bases ne contiennent aucun point de champion. Enregistrez chaque base à l'a
 Facultatif, désactivé jusqu'à ce que vous l'activiez : paramètres de Fury's Armory Toolset > Rangement de l'équipement > **Utiliser la banque et les coffres de rangement**.
 
 - **À la banque** (ou à un coffre de rangement dans votre maison) : chargez une variante, et son équipement sort et s'équipe. L'équipement de la variante que vous quittez y retourne.
-- **Loin de la banque** : l'équipement dans votre sac s'équipe, et la liste de contrôle dit ce qui attend. La prochaine fois que vous ouvrez la banque, une fenêtre vous demande si vous voulez terminer. Rien ne bouge sans votre accord.
+- **Loin de la banque** : l'équipement dans votre sac s'équipe, et la liste de contrôle dit ce qui attend. Ouvrez la banque pendant que la liste est encore ouverte et cet équipement est déplacé aussi, sans demander ; décochez **Déplacer l'équipement de la banque sans demander** sur la liste pour qu'on vous demande d'abord. Une fois la liste fermée, une fenêtre demande toujours et rien ne bouge sans votre accord.
 - **Garder dans** : en bas des détails d'une variante, choisissez **Sac** pour garder son équipement dans votre sac pour des changements rapides, ou **Banque** pour le remettre à la banque. Les nouvelles variantes commencent sur Sac.
 - **Fenêtre latérale à la banque** : une petite fenêtre Fury's Armory Toolset s'ouvre à côté de votre banque. Choisissez-y un ensemble d'équipement, un groupe ou une variante et il s'équipe sans quitter la banque. **Ranger** met les pièces d'un ensemble en banque.
 - **Fenêtre latérale à l'inventaire** (son propre interrupteur, désactivé) : la même petite fenêtre à côté de votre inventaire.

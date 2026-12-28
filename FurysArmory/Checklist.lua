@@ -18,7 +18,7 @@ local storeBtn, cureShown, scribeOffered
 -- The Crown Store is its own screen; the checklist waits while it is up and comes back when it closes
 local open = false
 local startGear   -- the gear you had on when the checklist opened
-local backSkipBtn
+local backSkipBtn, bankTick
 local function InStore() return SCENE_MANAGER:IsShowing("market") end
 local helperBtn, helperCalled
 local bankerWait = false                     -- a recheck is already set
@@ -283,6 +283,7 @@ local function Build()
     end
     MakeStepButtons()
     MakeGearButtons()
+    bankTick = A.MakeBankTick(win)
     nowBtn = T().Button("FurysArmoryChecklistNow", win, GetString(SI_FURYSARMORY_LOAD_THE_REST_NOW), function()
         if targetId and not A.IsLoading() then
             A.Load(targetId, skip, startGear)
@@ -347,7 +348,7 @@ local function Layout()
         local textH = r.how:GetText() ~= "" and r.how:GetTextHeight() or 0
         y = y + 24 + HOW_GAP + textH + ROW_GAP
     end
-    win:SetHeight(y + 60)
+    win:SetHeight(y + (bankTick:IsHidden() and 60 or 88))
 end
 
 -- Draws the rows from the last look plus the running load (countdown, notes).
@@ -432,6 +433,8 @@ local function Draw()
     nowBtn:SetHidden((st.baseOk and not st.cpWait) or started)
     craftBtn:SetHidden(not st.gearList or load ~= nil or (st.craftN or 0) == 0 or craftedFor == targetId or not nowBtn:IsHidden())
     cancelCraftBtn:SetHidden(craftedFor ~= targetId or A.CraftPending() == 0 or not nowBtn:IsHidden())
+    bankTick:SetHidden(not A.StorageOn())
+    ZO_CheckButton_SetCheckState(bankTick, not A.AskAtBank())
     local title = win:GetNamedChild("Title")
     if finished then
         title:SetText(all and (zo_strformat(GetString(SI_FURYSARMORY_IS_ON_2), tostring(var.name)))
@@ -459,7 +462,7 @@ local function DrawSample()
     end
     for _, b in pairs(skipBtns) do b:SetHidden(true) end
     for _, c in ipairs({ travelBtn, storeBtn, helperBtn, newBaseBtn, bankerBtn, listBtn, backSkipBtn, nowBtn, craftBtn,
-        cancelCraftBtn, gearCount, gearBar, gearFill }) do
+        cancelCraftBtn, gearCount, gearBar, gearFill, bankTick }) do
         c:SetHidden(true)
     end
     win:SetHeight(ROW_TOP + #STEPS * ROW_H + 60)
@@ -561,9 +564,9 @@ function A.ChecklistFinished(j)
     A.RefreshChecklist(true)
 end
 
--- Is the checklist waiting on the bank to put gear back for the variation you are on?
-function A.ChecklistWantsBank()
-    return open and finished and st ~= nil and st.putBack == true and targetId == A.Char().current
+-- Is the checklist of this variation still open after its load, with its Gear step not skipped?
+function A.ChecklistWantsBank(id)
+    return open and finished and targetId == id and not skip.gear
 end
 
 function A.HideChecklist()
