@@ -1,3 +1,7 @@
+2026.12.28.02
+- Fixed a false alarm: the Command Center said "Passives never read: 1 (Blank)" and nothing could clear it. Blank stands for an armory slot you never saved, so it has no passives to read. The alarm now only counts builds whose passives can still be read from their armory slot.
+- Build list: copies of an empty armory slot, or of a base with nothing spent, are no longer red.
+
 2026.12.28.01
 - No change you can see. A note in the code says why putting a gear set on works one piece per frame.
 

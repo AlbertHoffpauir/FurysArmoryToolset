@@ -8,12 +8,24 @@ local S = I.S
 -- loaded. Each counts only while Armory Toolset is on, for the character you are on.
 local ENCHANT_EVERY = 30   -- seconds between enchant checks (each one matches the whole build)
 
--- "From armory" builds that still have no passives (A.KeepArmoryFull fills them in when the
--- armory build is loaded once).
+-- Whether an armory slot of this name still holds spent skill points, so loading it reads its passives.
+local function SlotToRead(name)
+    local low = zo_strlower(name)
+    for b = 1, GetNumUnlockedArmoryBuilds() do
+        local slot = zo_strlower(zo_strformat("<<1>>", GetArmoryBuildName(b)))
+        local same = slot ~= "" and (low == slot or low == slot .. " (armory)")
+        if same and A.SlotSkillPoints(b) > 0 then return true end
+    end
+    return false
+end
+
+-- "From armory" builds that still have no passives and can get them (A.KeepArmoryFull fills them in
+-- when the armory build is loaded once). The others would stay here for ever.
 function A.PassivesUnread()
     local list = {}
     for _, var in pairs(A.Char().vars) do
-        if var.fromArmory and var.snap and var.snap.partial then list[#list + 1] = var.name end
+        local partial = var.fromArmory and var.snap and var.snap.partial
+        if partial and SlotToRead(var.name) then list[#list + 1] = var.name end
     end
     table.sort(list)
     return list

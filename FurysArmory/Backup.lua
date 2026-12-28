@@ -181,14 +181,25 @@ local function ArmorySnap(b)
     return snap, unread
 end
 
--- An armory slot never saved: nothing on its bars, no gear, no champion stars.
-local function IsBlank(snap)
+-- No skill on its bars and no champion stars.
+local function IsBare(snap)
     for _, bar in pairs(snap.bars or {}) do
         for _, e in ipairs(bar) do if e.l or e.keep then return false end end
     end
-    if #(snap.gear or {}) > 0 then return false end
     for _, cp in ipairs(snap.cp or {}) do if cp.id and cp.id ~= 0 then return false end end
     return true
+end
+
+-- An armory slot never saved: nothing on its bars, no gear, no champion stars.
+local function IsBlank(snap) return #(snap.gear or {}) == 0 and IsBare(snap) end
+
+-- Whether a variation is a copy of an armory build whose passives were never read. A copy of an empty
+-- slot or of a base (curse and mundus, nothing spent) has none to read.
+function A.PassivesMissing(var)
+    local snap = var.fromArmory and var.snap
+    if not snap or not snap.partial then return false end
+    for _, points in ipairs(snap.attr or {}) do if points > 0 then return true end end
+    return not IsBare(snap)
 end
 
 -- The variation an armory build was copied to before: the copy made from the armory first (also

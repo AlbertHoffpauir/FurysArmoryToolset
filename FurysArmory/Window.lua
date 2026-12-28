@@ -103,7 +103,7 @@ local function SetupRow(row, data)
     local dim = not data.sameBase or data.otherClass
     local fav = var.fav == true
     -- A copy of an armory build whose passives were never read
-    local unread = var.fromArmory and var.snap.partial
+    local unread = A.PassivesMissing(var)
     nameLabel:SetColor((unread and T().BAD or (fav and FAV or (dim and T().MUTED or T().TEXT))):UnpackRGBA())
     local star = row:GetNamedChild("Star")
     -- the game's star is gold already
@@ -314,7 +314,7 @@ local function ShowPicked()
             end
             head = head .. "\n"
         end
-        if var.fromArmory and var.snap.partial then
+        if A.PassivesMissing(var) then
             head = head .. "|c" .. A.Theme.HEX.BAD .. GetString(SI_FURYSARMORY_NO_PASSIVES_TIP) .. "|r\n"
         end
         -- An example build still says it isn't kept up to date
@@ -471,7 +471,7 @@ function A.RowEnter(row)
     local lines = { zo_strformat(GetString(SI_FURYSARMORY_BASE_4),
             tostring((AnyBase(data.var.snap) and (GetString(SI_FURYSARMORY_ANY_BASE_IT_GOES_ON_THE)) or A.BaseText(data.var.snap)))),
         zo_strformat(GetString(SI_FURYSARMORY_SAVED_4), tostring(T().DateTime(data.var.at))) }
-    if data.var.fromArmory and data.var.snap.partial then
+    if A.PassivesMissing(data.var) then
         table.insert(lines, 1, "|c" .. A.Theme.HEX.BAD .. GetString(SI_FURYSARMORY_NO_PASSIVES_TIP) .. "|r\n")
     end
     if data.shared then
