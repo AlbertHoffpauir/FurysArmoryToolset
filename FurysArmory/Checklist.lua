@@ -99,9 +99,10 @@ local UNCHECKED = "EsoUI/Art/Buttons/checkbox_unchecked.dds"
 local ROW_TOP, ROW_H, WIDTH = 82, 58, 560
 local ABOVE_ALL = 1000   -- its draw level: in front of the other Fury windows
 -- The rows stack to fit their text (Layout), and the buttons sit on the step's title line, measured
--- from its box: RIGHT = the window's right edge
+-- from its box: BUTTON_X = the window's right edge
 local ROW_GAP = 12
-local RIGHT = WIDTH - 16 - 40
+local HOW_GAP = 5   -- keeps a row's text clear of the button above it
+local BUTTON_X = WIDTH - 16 - 40
 -- The full look (every skill, the bag, the bank) used to run every 2 seconds while the window was
 -- open. Now it runs when a load step says so, when one of the cheap signs below changes, and otherwise
 -- every 10 seconds as a safety net.
@@ -148,7 +149,7 @@ local function MakeRow(i, step)
     name:SetText(step.name)
     local how = WINDOW_MANAGER:CreateControl("FurysArmoryChecklistHow" .. i, win, CT_LABEL)
     how:SetFont(T().FONT_SMALL)
-    how:SetAnchor(TOPLEFT, name, BOTTOMLEFT, 0, 0)
+    how:SetAnchor(TOPLEFT, name, BOTTOMLEFT, 0, HOW_GAP)
     how:SetWidth(WIDTH - 72 - 18)
     how:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)
     how:SetMaxLineCount(3)
@@ -164,7 +165,7 @@ local function MakeRow(i, step)
         end, what == "base"
             and (GetString(SI_FURYSARMORY_SKIPS_THE_BASE_ARMORY_CURSE_AND))
             or GetString(SI_FURYSARMORY_SKIPS_THIS_STEP_FOR_THIS_LOAD))
-        b:SetAnchor(TOPRIGHT, box, TOPLEFT, RIGHT, -4)
+        b:SetAnchor(TOPRIGHT, box, TOPLEFT, BUTTON_X, -4)
         skipBtns[what] = b
     end
 end
@@ -175,7 +176,7 @@ local function MakeStepButtons()
         A.VisitHall, GetString(SI_FURYSARMORY_TRAVELS_TO_FURY_S_GUILD_HALL))
     travelBtn:SetEnabled(A.HallHere())
     travelBtn:SetWidth(220)
-    travelBtn:SetAnchor(TOPRIGHT, rows.mundus.box, TOPLEFT, RIGHT, -4)
+    travelBtn:SetAnchor(TOPRIGHT, rows.mundus.box, TOPLEFT, BUTTON_X, -4)
     travelBtn:SetHidden(true)
     -- Your banker assistant when gear waits in the bank, and how far a run of bank moves is ("3 of 5"
     -- with a bar) on the Gear row
@@ -196,7 +197,7 @@ local function MakeStepButtons()
         ShowMarketAndSearch(CURE_SEARCH, MARKET_OPEN_OPERATION_DIRECT)
     end, GetString(SI_FURYSARMORY_OPENS_THE_CROWN_STORE_SEARCHED_FOR))
     storeBtn:SetWidth(180)
-    storeBtn:SetAnchor(TOPRIGHT, rows.curse.box, TOPLEFT, RIGHT, -4)
+    storeBtn:SetAnchor(TOPRIGHT, rows.curse.box, TOPLEFT, BUTTON_X, -4)
     storeBtn:SetHidden(true)
     bankerBtn = T().Button("FurysArmoryChecklistBanker", win, GetString(SI_FURYSARMORY_SUMMON_BANKER_ASSISTANT),
         function() A.SummonBanker() end,
@@ -241,12 +242,12 @@ local function MakeGearButtons()
         A.RefreshChecklist(true)
     end, GetString(SI_FURYSARMORY_LEAVES_THE_GEAR_YOU_TOOK_OFF))
     T().FitButton(backSkipBtn, 90)
-    backSkipBtn:SetAnchor(TOPRIGHT, rows.gear.box, TOPLEFT, RIGHT, -4)
+    backSkipBtn:SetAnchor(TOPRIGHT, rows.gear.box, TOPLEFT, BUTTON_X, -4)
     backSkipBtn:SetHidden(true)
     gearCount = WINDOW_MANAGER:CreateControl("FurysArmoryChecklistGearCount", win, CT_LABEL)
     gearCount:SetFont(T().FONT_BODY)
     gearCount:SetColor(T().WARN:UnpackRGBA())
-    gearCount:SetAnchor(TOPRIGHT, rows.gear.box, TOPLEFT, RIGHT - 2, -2)
+    gearCount:SetAnchor(TOPRIGHT, rows.gear.box, TOPLEFT, BUTTON_X - 2, -2)
     gearBar = WINDOW_MANAGER:CreateControl("FurysArmoryChecklistGearBar", win, CT_TEXTURE)
     gearBar:SetDimensions(BAR_W, 6)
     gearBar:SetColor(T().HOVER:UnpackRGBA())   -- theme color (was 211D44)
@@ -344,7 +345,7 @@ local function Layout()
         r.num:ClearAnchors()
         r.num:SetAnchor(TOPRIGHT, r.box, TOPLEFT, -4, -2)
         local textH = r.how:GetText() ~= "" and r.how:GetTextHeight() or 0
-        y = y + 24 + textH + ROW_GAP
+        y = y + 24 + HOW_GAP + textH + ROW_GAP
     end
     win:SetHeight(y + 60)
 end

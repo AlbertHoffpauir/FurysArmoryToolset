@@ -1,3 +1,6 @@
+2026.12.27.05
+- Load checklist: the text of a step no longer runs up under its Skip button, and the bar that shows how far the gear is sits next to its count.
+
 2026.12.27.04
 - Restart the game once after this update (a reload of the UI is not enough): the addon has new files, and the game only finds new files at a start.
 - Tidied up the code: long files and functions are split by job. Nothing you see or do changes.
