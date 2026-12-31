@@ -5,7 +5,7 @@ Fury's Armory Toolset (an Elder Scrolls Online addon) can copy any saved build a
 | File | What it is |
 |---|---|
 | [decode.mjs](decode.mjs) | A ready reader: code in, plain object with names out. Browser or Node, no packages. |
-| [icon-paths.json](icon-paths.json) | Icon texture paths for some skills (41) and the seven classes. Paths only, no pictures. |
+| [icon-paths.json](icon-paths.json) | Icon texture paths for the skills, gear, traits and glyphs of one list of builds, the classes and the champion trees. Paths only, no pictures. |
 | [ids.json](ids.json) | Names for the ids: skills, scripts, passives, champion stars, sets, traits, glyphs, mundus, classes. |
 | [examples.json](examples.json) | 42 example builds to test with, one per class and role, pure and subclass. |
 
@@ -53,7 +53,7 @@ Fields are split by `;`, lists inside a field by `,`, and parts of one entry by 
 
 - **Passives:** the file has the rank 1 id of each passive. A code copied from the game holds the top rank's id, which is a different number, so many of its passives have no name yet. Show the passives as a count, or leave them out, until the missing ids are added.
 - **New content:** skills and sets added after that date are missing until the file is refreshed. `decode.mjs` gives `name: null` with the id, so nothing breaks.
-- **Pictures:** neither the code nor `ids.json` has icons. `icon-paths.json` has the game's own texture paths for some skills and the classes, but not the pictures.
+- **Pictures:** neither the code nor `ids.json` has icons. `icon-paths.json` has the game's own texture paths for some of them, but not the pictures.
 
 ## What the code can't carry
 

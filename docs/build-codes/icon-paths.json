@@ -1,245 +1,405 @@
 {
- "about": "Texture paths as the game itself writes them (combat log), for the skills on the bars of the build list. seen = date of the log. Paths only, no pictures. notFound = no path in any data on hand. check = a Dragonknight skill last seen in 2024: that class was reworked since and some of its icons changed, so this one may be out of date.",
+ "about": "Texture paths as the game itself gives them (read in game, December 31, 2026) for the skills, gear, traits and glyphs of one list of builds, the seven classes and the three champion trees. Gear keys are slot:type:setId, as in a build code. Paths only, no pictures.",
  "skills": {
+  "222966": {
+   "name": "Shield Throw",
+   "icon": "/esoui/art/icons/ability_grimoire_1handed.dds"
+  },
+  "220542": {
+   "name": "Trample",
+   "icon": "/esoui/art/icons/ability_grimoire_assault.dds"
+  },
   "42038": {
    "name": "Energy Orb",
-   "icon": "/esoui/art/icons/ability_undaunted_004b.dds",
-   "seen": "2024-03"
+   "icon": "/esoui/art/icons/ability_undaunted_004b.dds"
+  },
+  "217460": {
+   "name": "Soul Burst",
+   "icon": "/esoui/art/icons/ability_grimoire_soulmagic2.dds"
   },
   "183241": {
    "name": "Impervious Runeward",
-   "icon": "/esoui/art/icons/ability_arcanist_008_b.dds",
-   "seen": "2024-03"
+   "icon": "/esoui/art/icons/ability_arcanist_008_b.dds"
   },
   "192380": {
    "name": "Gibbering Shelter",
-   "icon": "/esoui/art/icons/ability_arcanist_012_b.dds",
-   "seen": "2024-03"
+   "icon": "/esoui/art/icons/ability_arcanist_012_b.dds"
   },
   "217784": {
    "name": "Wield Soul",
-   "icon": "/esoui/art/icons/ability_grimoire_soulmagic1.dds",
-   "seen": "2026-12"
+   "icon": "/esoui/art/icons/ability_grimoire_soulmagic1.dds"
   },
   "185908": {
    "name": "Cruxweaver Armor",
-   "icon": "/esoui/art/icons/ability_arcanist_009_a.dds",
-   "seen": "2024-03"
+   "icon": "/esoui/art/icons/ability_arcanist_009_a.dds"
   },
   "39089": {
    "name": "Elemental Susceptibility",
-   "icon": "/esoui/art/icons/ability_destructionstaff_011b.dds",
-   "seen": "2026-12"
+   "icon": "/esoui/art/icons/ability_destructionstaff_011b.dds"
   },
   "39011": {
    "name": "Elemental Blockade",
-   "icon": "/esoui/art/icons/ability_destructionstaff_002a.dds",
-   "seen": "2026-12"
+   "icon": "/esoui/art/icons/ability_destructionstaff_002a.dds"
   },
   "183401": {
    "name": "Runeguard of Still Waters",
-   "icon": "/esoui/art/icons/ability_arcanist_010_a.dds",
-   "seen": "2026-12"
+   "icon": "/esoui/art/icons/ability_arcanist_010_a.dds"
+  },
+  "193794": {
+   "name": "Glyphic of the Tides",
+   "icon": "/esoui/art/icons/ability_arcanist_018_a.dds"
+  },
+  "32792": {
+   "name": "Soul of Flame",
+   "icon": "/esoui/art/icons/ability_dragonknight_012_a.dds"
   },
   "32722": {
    "name": "Blood of the Elder Dragon",
-   "icon": "/esoui/art/icons/ability_dragonknight_011_a.dds",
-   "seen": "2024-03",
-   "check": true
+   "icon": "/esoui/art/icons/ability_dragonknight_011_a.dds"
   },
   "38312": {
    "name": "Defensive Stance",
-   "icon": "/esoui/art/icons/ability_1handed_004_a.dds",
-   "seen": "2026-12"
+   "icon": "/esoui/art/icons/ability_1handed_004_a.dds"
   },
   "61524": {
    "name": "Blinding Flare",
-   "icon": "/esoui/art/icons/ability_ava_scorching_flare.dds",
-   "seen": "2026-12"
+   "icon": "/esoui/art/icons/ability_ava_scorching_flare.dds"
   },
   "103564": {
    "name": "Temporal Guard",
-   "icon": "/esoui/art/icons/ability_psijic_001_b.dds",
-   "seen": "2026-12"
+   "icon": "/esoui/art/icons/ability_psijic_001_b.dds"
   },
   "32710": {
    "name": "Hearth and Home",
-   "icon": "/esoui/art/icons/ability_dragonknight_016b.dds",
-   "seen": "2024-03",
-   "check": true
+   "icon": "/esoui/art/icons/ability_dragonknight_016b.dds"
   },
   "32947": {
    "name": "Standard of Might",
-   "icon": "/esoui/art/icons/ability_dragonknight_006_b.dds",
-   "seen": "2024-03",
-   "check": true
+   "icon": "/esoui/art/icons/ability_dragonknight_006_b.dds"
   },
   "183430": {
    "name": "Runic Sunder",
-   "icon": "/esoui/art/icons/ability_arcanist_007_a.dds",
-   "seen": "2026-12"
+   "icon": "/esoui/art/icons/ability_arcanist_007_a.dds"
   },
   "86152": {
    "name": "Polar Wind",
-   "icon": "/esoui/art/icons/ability_warden_003_a.dds",
-   "seen": "2026-12"
+   "icon": "/esoui/art/icons/ability_warden_003_a.dds"
   },
   "86126": {
    "name": "Expansive Frost Cloak",
-   "icon": "/esoui/art/icons/ability_warden_001_a.dds",
-   "seen": "2026-12"
+   "icon": "/esoui/art/icons/ability_warden_001_a.dds"
   },
   "40223": {
    "name": "Aggressive Horn",
-   "icon": "/esoui/art/icons/ability_ava_003_a.dds",
-   "seen": "2026-12"
+   "icon": "/esoui/art/icons/ability_ava_003_a.dds"
+  },
+  "186489": {
+   "name": "Runeguard of Freedom",
+   "icon": "/esoui/art/icons/ability_arcanist_010_b.dds"
+  },
+  "186477": {
+   "name": "Unbreakable Fate",
+   "icon": "/esoui/art/icons/ability_arcanist_009_b.dds"
+  },
+  "86139": {
+   "name": "Crystallized Slab",
+   "icon": "/esoui/art/icons/ability_warden_002_a.dds"
   },
   "35419": {
    "name": "Phantasmal Escape",
-   "icon": "/esoui/art/icons/ability_nightblade_009_b.dds",
-   "seen": "2024-03"
+   "icon": "/esoui/art/icons/ability_nightblade_009_b.dds"
+  },
+  "39075": {
+   "name": "Pack Leader",
+   "icon": "/esoui/art/icons/ability_werewolf_001_a.dds"
+  },
+  "25377": {
+   "name": "Dark Cloak",
+   "icon": "/esoui/art/icons/ability_nightblade_004_b.dds"
+  },
+  "39104": {
+   "name": "Feral Pounce",
+   "icon": "/esoui/art/icons/u50_ability_werewolf_feral_pounce.dds"
+  },
+  "58317": {
+   "name": "Hircine's Rage",
+   "icon": "/esoui/art/icons/ability_werewolf_004_b.dds"
+  },
+  "39113": {
+   "name": "Ferocious Roar",
+   "icon": "/esoui/art/icons/ability_werewolf_003_b.dds"
+  },
+  "58742": {
+   "name": "Rip and Tear",
+   "icon": "/esoui/art/icons/ability_werewolf_002_rend_a.dds"
+  },
+  "58855": {
+   "name": "Rending Claws",
+   "icon": "/esoui/art/icons/u50_ability_werewolf_raking_claws.dds"
+  },
+  "186209": {
+   "name": "Tidal Chakram",
+   "icon": "/esoui/art/icons/ability_arcanist_015_b.dds"
   },
   "40094": {
    "name": "Combat Prayer",
-   "icon": "/esoui/art/icons/ability_restorationstaff_003_b.dds",
-   "seen": "2024-03"
+   "icon": "/esoui/art/icons/ability_restorationstaff_003_b.dds"
   },
   "40058": {
    "name": "Illustrious Healing",
-   "icon": "/esoui/art/icons/ability_restorationstaff_004b.dds",
-   "seen": "2024-03"
+   "icon": "/esoui/art/icons/ability_restorationstaff_004b.dds"
   },
   "61505": {
    "name": "Echoing Vigor",
-   "icon": "/esoui/art/icons/ability_ava_echoing_vigor.dds",
-   "seen": "2026-12"
+   "icon": "/esoui/art/icons/ability_ava_echoing_vigor.dds"
+  },
+  "38571": {
+   "name": "Purge",
+   "icon": "/esoui/art/icons/ability_ava_005.dds"
+  },
+  "183267": {
+   "name": "Rune of the Colorless Pool",
+   "icon": "/esoui/art/icons/ability_arcanist_011_b.dds"
   },
   "41958": {
    "name": "Overflowing Altar",
-   "icon": "/esoui/art/icons/ability_undaunted_001_a.dds",
-   "seen": "2024-03"
+   "icon": "/esoui/art/icons/ability_undaunted_001_a.dds"
   },
   "40060": {
    "name": "Healing Springs",
-   "icon": "/esoui/art/icons/ability_restorationstaff_004a.dds",
-   "seen": "2024-03"
+   "icon": "/esoui/art/icons/ability_restorationstaff_004a.dds"
   },
   "40076": {
    "name": "Rapid Regeneration",
-   "icon": "/esoui/art/icons/ability_restorationstaff_002b.dds",
-   "seen": "2024-03"
+   "icon": "/esoui/art/icons/ability_restorationstaff_002b.dds"
+  },
+  "40103": {
+   "name": "Blessing of Restoration",
+   "icon": "/esoui/art/icons/ability_restorationstaff_003_a.dds"
+  },
+  "40239": {
+   "name": "Replenishing Barrier",
+   "icon": "/esoui/art/icons/ability_ava_006_a.dds"
   },
   "38256": {
    "name": "Ransack",
-   "icon": "/esoui/art/icons/ability_1handed_002_a.dds",
-   "seen": "2024-03"
+   "icon": "/esoui/art/icons/ability_1handed_002_a.dds"
+  },
+  "186193": {
+   "name": "Cascading Fortune",
+   "icon": "/esoui/art/icons/ability_arcanist_014_a.dds"
   },
   "186234": {
    "name": "Reconstructive Domain",
-   "icon": "/esoui/art/icons/ability_arcanist_017_b.dds",
-   "seen": "2024-03"
+   "icon": "/esoui/art/icons/ability_arcanist_017_b.dds"
   },
   "183006": {
    "name": "Cephaliarch's Flail",
-   "icon": "/esoui/art/icons/ability_arcanist_003_a.dds",
-   "seen": "2024-03"
+   "icon": "/esoui/art/icons/ability_arcanist_003_a.dds"
   },
   "186366": {
    "name": "Pragmatic Fatecarver",
-   "icon": "/esoui/art/icons/ability_arcanist_002_b.dds",
-   "seen": "2024-03"
+   "icon": "/esoui/art/icons/ability_arcanist_002_b.dds"
   },
   "38901": {
    "name": "Quick Cloak",
-   "icon": "/esoui/art/icons/ability_dualwield_004_a.dds",
-   "seen": "2024-03"
+   "icon": "/esoui/art/icons/ability_dualwield_004_a.dds"
   },
   "40195": {
    "name": "Camouflaged Hunter",
-   "icon": "/esoui/art/icons/ability_fightersguild_002_b.dds",
-   "seen": "2024-03"
+   "icon": "/esoui/art/icons/ability_fightersguild_002_b.dds"
+  },
+  "217699": {
+   "name": "Banner Bearer",
+   "icon": "/esoui/art/icons/ability_grimoire_support.dds"
   },
   "40161": {
    "name": "Flawless Dawnbreaker",
-   "icon": "/esoui/art/icons/ability_fightersguild_005_a.dds",
-   "seen": "2024-03"
+   "icon": "/esoui/art/icons/ability_fightersguild_005_a.dds"
   },
   "185842": {
    "name": "Inspired Scholarship",
-   "icon": "/esoui/art/icons/ability_arcanist_005_a.dds",
-   "seen": "2024-03"
+   "icon": "/esoui/art/icons/ability_arcanist_005_a.dds"
   },
   "38788": {
    "name": "Stampede",
-   "icon": "/esoui/art/icons/ability_2handed_003_a.dds",
-   "seen": "2024-03"
+   "icon": "/esoui/art/icons/ability_2handed_003_a.dds"
   },
   "40382": {
    "name": "Barbed Trap",
-   "icon": "/esoui/art/icons/ability_fightersguild_004_a.dds",
-   "seen": "2024-03"
+   "icon": "/esoui/art/icons/ability_fightersguild_004_a.dds"
   },
   "40169": {
    "name": "Ring of Preservation",
-   "icon": "/esoui/art/icons/ability_fightersguild_001_b.dds",
-   "seen": "2024-03"
+   "icon": "/esoui/art/icons/ability_fightersguild_001_b.dds"
   },
   "189837": {
    "name": "The Tide King's Gaze",
-   "icon": "/esoui/art/icons/ability_arcanist_006_a.dds",
-   "seen": "2024-03"
+   "icon": "/esoui/art/icons/ability_arcanist_006_a.dds"
   },
   "32744": {
    "name": "Blood of the Green Dragon",
-   "icon": "/esoui/art/icons/ability_dragonknight_011_b.dds",
-   "seen": "2024-03",
-   "check": true
+   "icon": "/esoui/art/icons/ability_dragonknight_011_b.dds"
+  },
+  "22182": {
+   "name": "Radiant Ward",
+   "icon": "/esoui/art/icons/ability_templar_radiant_ward.dds"
   },
   "189867": {
    "name": "The Languid Eye",
-   "icon": "/esoui/art/icons/ability_arcanist_006_b.dds",
-   "seen": "2024-03"
+   "icon": "/esoui/art/icons/ability_arcanist_006_b.dds"
   },
   "61503": {
    "name": "Vigor",
-   "icon": "/esoui/art/icons/ability_ava_vigor.dds",
-   "seen": "2024-03"
+   "icon": "/esoui/art/icons/ability_ava_vigor.dds"
   },
   "22095": {
    "name": "Solar Barrage",
-   "icon": "/esoui/art/icons/ability_templar_solar_power.dds",
-   "seen": "2024-03"
+   "icon": "/esoui/art/icons/ability_templar_solar_power.dds"
+  },
+  "39076": {
+   "name": "Werewolf Berserker",
+   "icon": "/esoui/art/icons/ability_werewolf_001_b.dds"
+  },
+  "58879": {
+   "name": "Bloodclaws",
+   "icon": "/esoui/art/icons/ability_werewolf_006_c.dds"
+  },
+  "58798": {
+   "name": "Bloody Gnash",
+   "icon": "/esoui/art/icons/ability_werewolf_002_rend_b.dds"
+  },
+  "39114": {
+   "name": "Deafening Roar",
+   "icon": "/esoui/art/icons/ability_werewolf_003_a.dds"
+  },
+  "58325": {
+   "name": "Hircine's Fortitude",
+   "icon": "/esoui/art/icons/ability_werewolf_004_c.dds"
   }
  },
- "notFound": {
-  "222966": "Shield Throw",
-  "220542": "Trample",
-  "217460": "Soul Burst",
-  "193794": "Glyphic of the Tides",
-  "32792": "Soul of Flame",
-  "186489": "Runeguard of Freedom",
-  "186477": "Unbreakable Fate",
-  "86139": "Crystallized Slab",
-  "39075": "Pack Leader",
-  "25377": "Dark Cloak",
-  "39104": "Feral Pounce",
-  "58317": "Hircine's Rage",
-  "39113": "Ferocious Roar",
-  "58742": "Rip and Tear",
-  "58855": "Rending Claws",
-  "186209": "Tidal Chakram",
-  "38571": "Purge",
-  "183267": "Rune of the Colorless Pool",
-  "40103": "Blessing of Restoration",
-  "40239": "Replenishing Barrier",
-  "186193": "Cascading Fortune",
-  "217699": "Banner Bearer",
-  "22182": "Radiant Ward",
-  "39076": "Werewolf Berserker",
-  "58879": "Bloodclaws",
-  "58798": "Bloody Gnash",
-  "39114": "Deafening Roar",
-  "58325": "Hircine's Fortitude"
+ "gear": {
+  "1:0:127": "/esoui/art/icons/gear_breton_neck_a.dds",
+  "3:2:127": "/esoui/art/icons/gear_breton_medium_shoulders_d.dds",
+  "4:11:127": "/esoui/art/icons/gear_breton_dagger_d.dds",
+  "5:11:127": "/esoui/art/icons/gear_breton_dagger_d.dds",
+  "12:0:127": "/esoui/art/icons/gear_breton_ring_a.dds",
+  "0:3:166": "/esoui/art/icons/gear_undaunteddwemer_head_a.dds",
+  "3:3:166": "/esoui/art/icons/gear_undaunteddwemer_shoulders_a.dds",
+  "0:3:169": "/esoui/art/icons/gear_undaunted_magma_head_a.dds",
+  "1:0:180": "/esoui/art/icons/gear_breton_neck_a.dds",
+  "4:9:180": "/esoui/art/icons/gear_breton_staff_d.dds",
+  "11:0:180": "/esoui/art/icons/gear_breton_ring_a.dds",
+  "12:0:180": "/esoui/art/icons/gear_breton_ring_a.dds",
+  "20:15:180": "/esoui/art/icons/gear_breton_staff_d.dds",
+  "2:1:185": "/esoui/art/icons/gear_imperialdaedric_light_robe_a.dds",
+  "6:1:185": "/esoui/art/icons/gear_imperialdaedric_light_waist_a.dds",
+  "8:1:185": "/esoui/art/icons/gear_imperialdaedric_light_legs_a.dds",
+  "9:1:185": "/esoui/art/icons/gear_imperialdaedric_light_feet_a.dds",
+  "16:1:185": "/esoui/art/icons/gear_imperialdaedric_light_hands_a.dds",
+  "0:1:270": "/esoui/art/icons/gear_undauntedcrocodile_head_a.dds",
+  "0:2:270": "/esoui/art/icons/gear_undauntedcrocodile_head_a.dds",
+  "0:3:276": "/esoui/art/icons/gear_undauntedsuneripper_head_a.dds",
+  "3:3:276": "/esoui/art/icons/gear_undauntedsuneripper_shoulders_a.dds",
+  "2:2:403": "/esoui/art/icons/gear_silverdawn_medium_chest_a.dds",
+  "6:2:403": "/esoui/art/icons/gear_silverdawn_medium_belt_a.dds",
+  "8:2:403": "/esoui/art/icons/gear_silverdawn_medium_legs_a.dds",
+  "9:2:403": "/esoui/art/icons/gear_silverdawn_medium_feet_a.dds",
+  "16:2:403": "/esoui/art/icons/gear_silverdawn_medium_hand_a.dds",
+  "20:4:522": "/esoui/art/icons/gear_dwarvenscavenged_2hsword_a.dds",
+  "1:0:622": "/esoui/art/icons/gear_breton_neck_a.dds",
+  "11:0:622": "/esoui/art/icons/gear_breton_ring_a.dds",
+  "12:0:622": "/esoui/art/icons/gear_breton_ring_a.dds",
+  "20:13:622": "/esoui/art/icons/gear_kraken_staff_a.dds",
+  "2:2:640": "/esoui/art/icons/gear_breton_medium_chest_d.dds",
+  "6:2:640": "/esoui/art/icons/gear_breton_medium_waist_d.dds",
+  "8:2:640": "/esoui/art/icons/gear_breton_medium_legs_d.dds",
+  "9:2:640": "/esoui/art/icons/gear_breton_medium_feet_d.dds",
+  "16:2:640": "/esoui/art/icons/gear_breton_medium_hands_d.dds",
+  "1:0:651": "/esoui/art/icons/gear_breton_neck_a.dds",
+  "2:3:651": "/esoui/art/icons/gear_amenossea_hvy_chest_a.dds",
+  "4:3:651": "/esoui/art/icons/gear_amenossea_sword_a.dds",
+  "4:9:651": "/esoui/art/icons/gear_amenossea_staff_a.dds",
+  "5:14:651": "/esoui/art/icons/gear_amenossea_sheild_a.dds",
+  "6:3:651": "/esoui/art/icons/gear_amenossea_hvy_waist_a.dds",
+  "8:3:651": "/esoui/art/icons/gear_amenossea_hvy_legs_a.dds",
+  "9:3:651": "/esoui/art/icons/gear_amenossea_hvy_feet_a.dds",
+  "11:0:651": "/esoui/art/icons/gear_breton_ring_a.dds",
+  "12:0:651": "/esoui/art/icons/gear_breton_ring_a.dds",
+  "16:3:651": "/esoui/art/icons/gear_amenossea_hvy_hands_a.dds",
+  "20:3:651": "/esoui/art/icons/gear_amenossea_sword_a.dds",
+  "20:13:651": "/esoui/art/icons/gear_amenossea_staff_a.dds",
+  "21:14:651": "/esoui/art/icons/gear_amenossea_sheild_a.dds",
+  "1:0:653": "/esoui/art/icons/gear_breton_neck_a.dds",
+  "3:1:653": "/esoui/art/icons/gear_amenossea_lgt_shoulder_a.dds",
+  "4:11:653": "/esoui/art/icons/gear_amenossea_dagger_a.dds",
+  "5:11:653": "/esoui/art/icons/gear_amenossea_dagger_a.dds",
+  "12:0:653": "/esoui/art/icons/gear_breton_ring_a.dds",
+  "11:0:658": "/esoui/art/icons/u34_mythic_oakensoul_ring.dds",
+  "0:1:687": "/esoui/art/icons/gear_undinfernium_head_a.dds",
+  "3:1:687": "/esoui/art/icons/gear_undinfernium_shoulder_a.dds",
+  "2:2:707": "/esoui/art/icons/gear_clandreamcarver_medium_chest_a.dds",
+  "6:2:707": "/esoui/art/icons/gear_clandreamcarver_medium_waist_a.dds",
+  "8:2:707": "/esoui/art/icons/gear_clandreamcarver_medium_legs_a.dds",
+  "9:2:707": "/esoui/art/icons/gear_clandreamcarver_medium_feet_a.dds",
+  "16:2:707": "/esoui/art/icons/gear_clandreamcarver_medium_hands_a.dds",
+  "2:3:771": "/esoui/art/icons/gear_lucentguardian_heavy_chest_a.dds",
+  "6:3:771": "/esoui/art/icons/gear_lucentguardian_heavy_waist_a.dds",
+  "8:3:771": "/esoui/art/icons/gear_lucentguardian_heavy_legs_a.dds",
+  "9:3:771": "/esoui/art/icons/gear_lucentguardian_heavy_feet_a.dds",
+  "16:3:771": "/esoui/art/icons/gear_lucentguardian_heavy_hands_a.dds",
+  "1:0:772": "/esoui/art/icons/gear_breton_neck_a.dds",
+  "3:2:772": "/esoui/art/icons/gear_lucentguardian_mediuam_chest_a.dds",
+  "4:11:772": "/esoui/art/icons/gear_lucentguardian_dagger_a.dds",
+  "5:11:772": "/esoui/art/icons/gear_lucentguardian_dagger_a.dds",
+  "12:0:772": "/esoui/art/icons/gear_breton_ring_a.dds",
+  "2:2:775": "/esoui/art/icons/gear_arcanistclass_chest_a.dds",
+  "6:2:775": "/esoui/art/icons/gear_arcanistclass_waist_a.dds",
+  "8:2:775": "/esoui/art/icons/gear_arcanistclass_legs_a.dds",
+  "9:2:775": "/esoui/art/icons/gear_arcanistclass_feet_a.dds",
+  "16:2:775": "/esoui/art/icons/gear_arcanistclass_hands_a.dds",
+  "1:0:809": "/esoui/art/icons/gear_breton_neck_a.dds",
+  "3:2:809": "/esoui/art/icons/gear_breton_medium_shoulders_d.dds",
+  "4:11:809": "/esoui/art/icons/gear_breton_dagger_d.dds",
+  "5:11:809": "/esoui/art/icons/gear_breton_dagger_d.dds",
+  "12:0:809": "/esoui/art/icons/gear_breton_ring_a.dds",
+  "20:12:809": "/esoui/art/icons/gear_breton_staff_d.dds",
+  "2:3:827": "/esoui/art/icons/gear_voskronaguardianhvy_chest_a.dds",
+  "6:3:827": "/esoui/art/icons/gear_voskronaguardianhvy_waist_a.dds",
+  "8:3:827": "/esoui/art/icons/gear_voskronaguardianhvy_legs_a.dds",
+  "9:3:827": "/esoui/art/icons/gear_voskronaguardianhvy_feet_a.dds",
+  "16:3:827": "/esoui/art/icons/gear_voskronaguardianhvy_hands_a.dds",
+  "11:0:848": "/esoui/art/icons/u49_antiquity_shatteredpathssignetring.dds"
+ },
+ "traits": {
+  "2": "/esoui/art/icons/crafting_jewelry_base_amethyst_r3.dds",
+  "4": "/esoui/art/icons/crafting_enchantment_base_jade_r3.dds",
+  "5": "/esoui/art/icons/crafting_jewelry_base_turquoise_r3.dds",
+  "8": "/esoui/art/icons/crafting_smith_potion__sp_names_003.dds",
+  "11": "/esoui/art/icons/crafting_runecrafter_plug_component_002.dds",
+  "13": "/esoui/art/icons/crafting_enchantment_base_sardonyx_r2.dds",
+  "18": "/esoui/art/icons/crafting_accessory_sp_names_001.dds",
+  "22": "/esoui/art/icons/jewelrycrafting_trait_refined_cobalt.dds",
+  "26": "/esoui/art/icons/crafting_potent_nirncrux_dust.dds",
+  "31": "/esoui/art/icons/crafting_enchantment_baxe_bloodstone_r1.dds",
+  "33": "/esoui/art/icons/crafting_enchantment_base_jade_r1.dds"
+ },
+ "glyphs": {
+  "26582": "/esoui/art/icons/enchantment_armor_magickaboost.dds",
+  "26583": "/esoui/art/icons/enchantment_jewelry_magickaregen.dds",
+  "26587": "/esoui/art/icons/enchantment_weapon_poisonessence.dds",
+  "26588": "/esoui/art/icons/enchantment_armor_staminaboost.dds",
+  "26844": "/esoui/art/icons/enchantment_weapon_shockessence.dds",
+  "26845": "/esoui/art/icons/enchantment_weapon_reducearmor.dds",
+  "26848": "/esoui/art/icons/enchantment_weapon_fireessence.dds",
+  "45867": "/esoui/art/icons/enchantment_weapon_staminaabsorption.dds",
+  "45868": "/esoui/art/icons/enchantment_weapon_magickaabsorbtion.dds",
+  "45873": "/esoui/art/icons/enchantment_jewelry_decreasebashblockcost.dds",
+  "45883": "/esoui/art/icons/enchantment_jewelry_increaseweapondamage.dds",
+  "45884": "/esoui/art/icons/enchantment_jewelry_increasespelldamage.dds",
+  "54484": "/esoui/art/icons/enchantment_weapon_berserking.dds",
+  "68343": "/esoui/art/icons/crafting_enchantment_036.dds",
+  "68344": "/esoui/art/icons/crafting_enchantment_035.dds"
  },
  "classes": {
   "dragonknight": "/esoui/art/icons/class/class_dragonknight.dds",
@@ -249,5 +409,10 @@
   "necromancer": "/esoui/art/icons/class/class_necromancer.dds",
   "templar": "/esoui/art/icons/class/class_templar.dds",
   "arcanist": "/esoui/art/icons/class/class_arcanist.dds"
+ },
+ "trees": {
+  "craft": "/esoui/art/champion/champion_points_stamina_icon.dds",
+  "warfare": "/esoui/art/champion/champion_points_magicka_icon.dds",
+  "fitness": "/esoui/art/champion/champion_points_health_icon.dds"
  }
 }
