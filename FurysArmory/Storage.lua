@@ -6,7 +6,7 @@
 local A = FurysArmory
 local EVENTS = A.name .. "Storage"
 local G = LibFury.Gear
-local MOVE_MS = 200   -- for the wait estimate only: each move waits for the game's answer
+local MOVE_MS = 60    -- for the wait estimate only: several pieces are on their way at once
 -- The bank and chest code lives once, in LibFury (LibFury.Gear): telling copies apart, the open bank
 -- bags, what each storage chest held, where each piece is, the moves, the banker.
 local function Clean(text) return zo_strformat("<<1>>", text or "") end

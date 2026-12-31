@@ -137,14 +137,7 @@ the points spent there were missing at the end of the tree.
 
 ## LoadGear.lua
 
-Above `local LOOK_MS, EQUIP_MAX_MS = 50, 1500`:
-
-```text
-One piece is sent each frame,
-without waiting for the game to answer (the way the fast gear addons do it), then the load
-waits until every piece shows as worn (1.5 s at most). Anything the game dropped is picked up
-by the second pass.
-```
+Putting pieces on (one a frame) is LibFury.Gear.EquipAll since 2026.12.31.01.
 
 Above `local function GearPass(second)`:
 
