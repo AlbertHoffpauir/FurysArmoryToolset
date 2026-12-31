@@ -1,0 +1,253 @@
+{
+ "about": "Texture paths as the game itself writes them (combat log), for the skills on the bars of the build list. seen = date of the log. Paths only, no pictures. notFound = no path in any data on hand. check = a Dragonknight skill last seen in 2024: that class was reworked since and some of its icons changed, so this one may be out of date.",
+ "skills": {
+  "42038": {
+   "name": "Energy Orb",
+   "icon": "/esoui/art/icons/ability_undaunted_004b.dds",
+   "seen": "2024-03"
+  },
+  "183241": {
+   "name": "Impervious Runeward",
+   "icon": "/esoui/art/icons/ability_arcanist_008_b.dds",
+   "seen": "2024-03"
+  },
+  "192380": {
+   "name": "Gibbering Shelter",
+   "icon": "/esoui/art/icons/ability_arcanist_012_b.dds",
+   "seen": "2024-03"
+  },
+  "217784": {
+   "name": "Wield Soul",
+   "icon": "/esoui/art/icons/ability_grimoire_soulmagic1.dds",
+   "seen": "2026-12"
+  },
+  "185908": {
+   "name": "Cruxweaver Armor",
+   "icon": "/esoui/art/icons/ability_arcanist_009_a.dds",
+   "seen": "2024-03"
+  },
+  "39089": {
+   "name": "Elemental Susceptibility",
+   "icon": "/esoui/art/icons/ability_destructionstaff_011b.dds",
+   "seen": "2026-12"
+  },
+  "39011": {
+   "name": "Elemental Blockade",
+   "icon": "/esoui/art/icons/ability_destructionstaff_002a.dds",
+   "seen": "2026-12"
+  },
+  "183401": {
+   "name": "Runeguard of Still Waters",
+   "icon": "/esoui/art/icons/ability_arcanist_010_a.dds",
+   "seen": "2026-12"
+  },
+  "32722": {
+   "name": "Blood of the Elder Dragon",
+   "icon": "/esoui/art/icons/ability_dragonknight_011_a.dds",
+   "seen": "2024-03",
+   "check": true
+  },
+  "38312": {
+   "name": "Defensive Stance",
+   "icon": "/esoui/art/icons/ability_1handed_004_a.dds",
+   "seen": "2026-12"
+  },
+  "61524": {
+   "name": "Blinding Flare",
+   "icon": "/esoui/art/icons/ability_ava_scorching_flare.dds",
+   "seen": "2026-12"
+  },
+  "103564": {
+   "name": "Temporal Guard",
+   "icon": "/esoui/art/icons/ability_psijic_001_b.dds",
+   "seen": "2026-12"
+  },
+  "32710": {
+   "name": "Hearth and Home",
+   "icon": "/esoui/art/icons/ability_dragonknight_016b.dds",
+   "seen": "2024-03",
+   "check": true
+  },
+  "32947": {
+   "name": "Standard of Might",
+   "icon": "/esoui/art/icons/ability_dragonknight_006_b.dds",
+   "seen": "2024-03",
+   "check": true
+  },
+  "183430": {
+   "name": "Runic Sunder",
+   "icon": "/esoui/art/icons/ability_arcanist_007_a.dds",
+   "seen": "2026-12"
+  },
+  "86152": {
+   "name": "Polar Wind",
+   "icon": "/esoui/art/icons/ability_warden_003_a.dds",
+   "seen": "2026-12"
+  },
+  "86126": {
+   "name": "Expansive Frost Cloak",
+   "icon": "/esoui/art/icons/ability_warden_001_a.dds",
+   "seen": "2026-12"
+  },
+  "40223": {
+   "name": "Aggressive Horn",
+   "icon": "/esoui/art/icons/ability_ava_003_a.dds",
+   "seen": "2026-12"
+  },
+  "35419": {
+   "name": "Phantasmal Escape",
+   "icon": "/esoui/art/icons/ability_nightblade_009_b.dds",
+   "seen": "2024-03"
+  },
+  "40094": {
+   "name": "Combat Prayer",
+   "icon": "/esoui/art/icons/ability_restorationstaff_003_b.dds",
+   "seen": "2024-03"
+  },
+  "40058": {
+   "name": "Illustrious Healing",
+   "icon": "/esoui/art/icons/ability_restorationstaff_004b.dds",
+   "seen": "2024-03"
+  },
+  "61505": {
+   "name": "Echoing Vigor",
+   "icon": "/esoui/art/icons/ability_ava_echoing_vigor.dds",
+   "seen": "2026-12"
+  },
+  "41958": {
+   "name": "Overflowing Altar",
+   "icon": "/esoui/art/icons/ability_undaunted_001_a.dds",
+   "seen": "2024-03"
+  },
+  "40060": {
+   "name": "Healing Springs",
+   "icon": "/esoui/art/icons/ability_restorationstaff_004a.dds",
+   "seen": "2024-03"
+  },
+  "40076": {
+   "name": "Rapid Regeneration",
+   "icon": "/esoui/art/icons/ability_restorationstaff_002b.dds",
+   "seen": "2024-03"
+  },
+  "38256": {
+   "name": "Ransack",
+   "icon": "/esoui/art/icons/ability_1handed_002_a.dds",
+   "seen": "2024-03"
+  },
+  "186234": {
+   "name": "Reconstructive Domain",
+   "icon": "/esoui/art/icons/ability_arcanist_017_b.dds",
+   "seen": "2024-03"
+  },
+  "183006": {
+   "name": "Cephaliarch's Flail",
+   "icon": "/esoui/art/icons/ability_arcanist_003_a.dds",
+   "seen": "2024-03"
+  },
+  "186366": {
+   "name": "Pragmatic Fatecarver",
+   "icon": "/esoui/art/icons/ability_arcanist_002_b.dds",
+   "seen": "2024-03"
+  },
+  "38901": {
+   "name": "Quick Cloak",
+   "icon": "/esoui/art/icons/ability_dualwield_004_a.dds",
+   "seen": "2024-03"
+  },
+  "40195": {
+   "name": "Camouflaged Hunter",
+   "icon": "/esoui/art/icons/ability_fightersguild_002_b.dds",
+   "seen": "2024-03"
+  },
+  "40161": {
+   "name": "Flawless Dawnbreaker",
+   "icon": "/esoui/art/icons/ability_fightersguild_005_a.dds",
+   "seen": "2024-03"
+  },
+  "185842": {
+   "name": "Inspired Scholarship",
+   "icon": "/esoui/art/icons/ability_arcanist_005_a.dds",
+   "seen": "2024-03"
+  },
+  "38788": {
+   "name": "Stampede",
+   "icon": "/esoui/art/icons/ability_2handed_003_a.dds",
+   "seen": "2024-03"
+  },
+  "40382": {
+   "name": "Barbed Trap",
+   "icon": "/esoui/art/icons/ability_fightersguild_004_a.dds",
+   "seen": "2024-03"
+  },
+  "40169": {
+   "name": "Ring of Preservation",
+   "icon": "/esoui/art/icons/ability_fightersguild_001_b.dds",
+   "seen": "2024-03"
+  },
+  "189837": {
+   "name": "The Tide King's Gaze",
+   "icon": "/esoui/art/icons/ability_arcanist_006_a.dds",
+   "seen": "2024-03"
+  },
+  "32744": {
+   "name": "Blood of the Green Dragon",
+   "icon": "/esoui/art/icons/ability_dragonknight_011_b.dds",
+   "seen": "2024-03",
+   "check": true
+  },
+  "189867": {
+   "name": "The Languid Eye",
+   "icon": "/esoui/art/icons/ability_arcanist_006_b.dds",
+   "seen": "2024-03"
+  },
+  "61503": {
+   "name": "Vigor",
+   "icon": "/esoui/art/icons/ability_ava_vigor.dds",
+   "seen": "2024-03"
+  },
+  "22095": {
+   "name": "Solar Barrage",
+   "icon": "/esoui/art/icons/ability_templar_solar_power.dds",
+   "seen": "2024-03"
+  }
+ },
+ "notFound": {
+  "222966": "Shield Throw",
+  "220542": "Trample",
+  "217460": "Soul Burst",
+  "193794": "Glyphic of the Tides",
+  "32792": "Soul of Flame",
+  "186489": "Runeguard of Freedom",
+  "186477": "Unbreakable Fate",
+  "86139": "Crystallized Slab",
+  "39075": "Pack Leader",
+  "25377": "Dark Cloak",
+  "39104": "Feral Pounce",
+  "58317": "Hircine's Rage",
+  "39113": "Ferocious Roar",
+  "58742": "Rip and Tear",
+  "58855": "Rending Claws",
+  "186209": "Tidal Chakram",
+  "38571": "Purge",
+  "183267": "Rune of the Colorless Pool",
+  "40103": "Blessing of Restoration",
+  "40239": "Replenishing Barrier",
+  "186193": "Cascading Fortune",
+  "217699": "Banner Bearer",
+  "22182": "Radiant Ward",
+  "39076": "Werewolf Berserker",
+  "58879": "Bloodclaws",
+  "58798": "Bloody Gnash",
+  "39114": "Deafening Roar",
+  "58325": "Hircine's Fortitude"
+ },
+ "classes": {
+  "dragonknight": "/esoui/art/icons/class/class_dragonknight.dds",
+  "sorcerer": "/esoui/art/icons/class/class_sorcerer.dds",
+  "nightblade": "/esoui/art/icons/class/class_nightblade.dds",
+  "warden": "/esoui/art/icons/class/class_warden.dds",
+  "necromancer": "/esoui/art/icons/class/class_necromancer.dds",
+  "templar": "/esoui/art/icons/class/class_templar.dds",
+  "arcanist": "/esoui/art/icons/class/class_arcanist.dds"
+ }
+}
