@@ -47,7 +47,7 @@ L'addon est conçu pour le clavier et la souris. Il n'est ni conçu ni testé po
 Commencer ici est un petit guide avec les vrais interrupteurs de l'addon. Ce que vous réglez dans le guide est vraiment réglé. Il a 7 étapes et prend environ 2 minutes.
 
 - Il s'ouvre quand vous tapez `/farmory` alors que Fury's Armory Toolset est désactivé.
-- **Retour**, **Suivant** et **Passer** sont en bas. **Passer** mène à la dernière étape. Cliquez sur un point pour aller à une étape.
+- **Retour**, **Suivant** et **Passer** sont en bas. **Passer** ferme le guide pour de bon, le X seulement pour l'instant. Cliquez sur un point pour aller à une étape.
 - Rien ne s'active tout seul. Un interrupteur marqué **(suggéré)** est un de ceux que la plupart des joueurs veulent. Lui aussi attend votre clic.
 - La première et la dernière étape ont un bouton pour la vidéo d'introduction.
 - La dernière étape montre ce qui est activé et ce qui ne l'est pas.
