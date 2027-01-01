@@ -2,8 +2,6 @@
 
 # Fury's Armory Toolset
 
-**AI disclosure:** This addon's code was written with the assistance of AI, working from my designs and direction. I test every release in game on my own characters before it goes up, and I maintain it.
-
 <!-- md-only -->
 **More builds than the armory has slots.**
 

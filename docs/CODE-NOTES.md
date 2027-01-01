@@ -310,8 +310,7 @@ Folder, saved data (FurysArmory_SV), globals and /farmory stay the same, so nobo
   attributes, gear and the champion bar. Loading a variation uses the game's own free respec.
   Alpha 1: variations (save, load, undo), a backup of every armory build, the window.
 
-This addon's code was written with the assistance of an AI coding assistant (Claude by
-Anthropic), working from my designs and instructions. License: PolyForm Noncommercial 1.0.0.
+License: PolyForm Noncommercial 1.0.0.
 ```
 
 Above `local loads = A.LoadCount()`:

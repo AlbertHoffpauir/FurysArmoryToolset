@@ -8,8 +8,6 @@
 
 *Traduction automatique du README anglais. En cas de différence, l'original anglais fait foi. L'addon affiche ses textes dans la langue de votre client de jeu.*
 
-**Mention sur l'IA :** Le code de cet addon a été écrit avec l'aide de l'IA, à partir de mes conceptions et de mes directives. Je teste chaque version en jeu sur mes propres personnages avant sa sortie, et j'en assure la maintenance.
-
 <!-- md-only -->
 **Plus d'archétypes que l'armurerie n'a d'emplacements.**
 
