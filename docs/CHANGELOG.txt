@@ -1,3 +1,7 @@
+2026.12.31.02
+- The mark on saved gear in the bag now takes the lower left quarter of the item's icon, so it gets smaller when another addon makes the rows and icons smaller. On rows of the game's size it is about as big as before.
+- A reload of the UI is enough.
+
 2026.12.31.01
 - **Gear swaps at the bank are faster.** Several pieces come out of the bank or a storage chest at a time instead of one by one, and the fixed pauses between taking out, putting on and putting back are gone. What goes on and what goes back is the same as before.
 - Needs LibFury 2026.12.31.05. A reload of the UI is enough.
