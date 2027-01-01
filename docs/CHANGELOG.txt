@@ -1,3 +1,6 @@
+2027.01.01.04
+- The Saved column is wider, so a date from last year shows its whole year. A reload of the UI is enough.
+
 2027.01.01.03
 - Restart the game once after this update (a reload of the UI is not enough): the addon has new files, and the game only finds new files at a start.
 - Tidied up the code: long files and functions are split by job. Nothing you see or do changes.
