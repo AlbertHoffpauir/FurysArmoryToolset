@@ -28,6 +28,26 @@ local function Progress(at, count)
     I.job.progress, I.job.progressAt = zo_strformat(GetString(SI_FURYSARMORY_OF_4), tostring(at), tostring(count)), at / count
 end
 
+-- What waits for the bank is kept with the character, so the next bank visit goes on with it.
+local function RememberPending(storage, wait, waitCount, waiting)
+    local c = A.Char()
+    if storage and (I.job.id or I.job.wear) and (waiting > 0 or waitCount > 0) then
+        -- old pieces still worn (their replacement waits in the bank) go back once they come off
+        for _, e in ipairs(A.Storage().putBack and waiting > 0 and A.GEAR or {}) do
+            local id = GetItemUniqueId(BAG_WORN, e)
+            local u = id and Id64ToString(id)
+            if u and I.job.back[u] then wait[u] = I.job.back[u] end
+        end
+        if I.job.wear then
+            c.pending = { gear = I.job.wear.gear, name = I.job.wear.name, back = wait }
+        else
+            c.pending = { id = I.job.id, back = wait }
+        end
+    else
+        c.pending = nil
+    end
+end
+
 -- The gear step is over: say what is still missing and where it is, and remember what waits for
 -- the bank (the pieces still to come out, the pieces still to go back in).
 local function SettleGear(backLeft)
@@ -94,22 +114,7 @@ local function SettleGear(backLeft)
         -- only said, never a lit step: nothing is wrong
         I.job.notes[#I.job.notes + 1] = zo_strformat(GetString(SI_FURYSARMORY_YOU_TOOK_OFF_CAN_GO_BACK), Pieces(waitCount))
     end
-    local c = A.Char()
-    if storage and (I.job.id or I.job.wear) and (waiting > 0 or waitCount > 0) then
-        -- old pieces still worn (their replacement waits in the bank) go back once they come off
-        for _, e in ipairs(A.Storage().putBack and waiting > 0 and A.GEAR or {}) do
-            local id = GetItemUniqueId(BAG_WORN, e)
-            local u = id and Id64ToString(id)
-            if u and I.job.back[u] then wait[u] = I.job.back[u] end
-        end
-        if I.job.wear then
-            c.pending = { gear = I.job.wear.gear, name = I.job.wear.name, back = wait }
-        else
-            c.pending = { id = I.job.id, back = wait }
-        end
-    else
-        c.pending = nil
-    end
+    RememberPending(storage, wait, waitCount, waiting)
     A.RememberOpenChest()
     WaitOver()
     I.Next()

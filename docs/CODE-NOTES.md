@@ -53,6 +53,8 @@ Returns { trees = { { name, need, free, stuck, full, total, reset } }, short, re
 
 ## Capture.lua
 
+Three files: Capture.lua reads and stores a snapshot, CaptureCompare.lua compares two, CaptureWords.lua puts one in words.
+
 Above `local PACK_BYTES = 1500          -- a saved text value has to stay well under 2000 bytes`:
 
 ```text
@@ -85,6 +87,8 @@ character already at rest is not touched (and not read), so this costs nothing f
   - skills without their names
 ```
 
+## CaptureCompare.lua
+
 Above `function A.HasAllSkills(target, live)`:
 
 ```text
@@ -95,16 +99,6 @@ variation needs when every skill it uses is bought with the same morph and every
 its rank or higher. Extra skills you bought since don't count against it, so no respec for them.
 ```
 
-Above `function A.Describe(s, where, icons, allScribed)`:
-
-```text
-A plain text summary of a snapshot, for the window's side panel.
-where (optional): a tag per equip slot saying where that piece is now (A.GearWhere).
-Icons = true (the side panel's icon view) leaves out the bars, the champion
-bar and the gear, which Icons.lua draws, and returns two texts: the lines above the icons and
-the lines under them. The third return: how many scribed skills are left out.
-```
-
 Above `if target.partial then`:
 
 ```text
@@ -113,6 +107,18 @@ before are no longer bought back after them ("bought ahead stay bought" is gone;
 with nothing new to buy still swaps bars only and leaves them as they are). Only a
 variation made from an armory build, which knows just its bar skills, still gets your
 other skills back (passives first) as far as the points go.
+```
+
+## CaptureWords.lua
+
+Above `function A.Describe(s, where, icons, allScribed)`:
+
+```text
+A plain text summary of a snapshot, for the window's side panel.
+where (optional): a tag per equip slot saying where that piece is now (A.GearWhere).
+Icons = true (the side panel's icon view) leaves out the bars, the champion
+bar and the gear, which Icons.lua draws, and returns two texts: the lines above the icons and
+the lines under them. The third return: how many scribed skills are left out.
 ```
 
 ## LoadChampion.lua
@@ -507,6 +513,9 @@ set often makes several gear sets. A name already taken gets a number.
 
 ## Sets.lua
 
+Four files: Sets.lua (the saved sets and groups, stacking), SetsPieces.lua (one piece, the pieces you own),
+SetsWear.lua (the set check, putting sets and mythics on), SetsNames.lua (where a set is, texts, short names, sets from what you wear).
+
 Above `local A = FurysArmory`:
 
 ```text
@@ -531,6 +540,8 @@ One list for every character
   group = { id, name, list = { set id, ... }, tags, at }
 ```
 
+## SetsPieces.lua
+
 Above `function A.PieceChoices(pool, e, filter, used)`:
 
 ```text
@@ -539,6 +550,8 @@ copy named), A to Z. filter: part of a piece's or a set's name, lower case.
 used: { [item id] = true }, the copies picked for the set's other slots. They are left out, so
 a piece shows again only when you own another copy of it.
 ```
+
+## SetsWear.lua
 
 Above `local function Go(name, gear, outfit, notes, onGo)`:
 
@@ -549,6 +562,8 @@ Puts the outfit's changes on: set check first, then the Gear step.
   notes    lines for chat
   onGo()   runs once it is decided (not on Cancel)
 ```
+
+## SetsNames.lua
 
 Above `function A.GroupPieces(group)`:
 

@@ -1,3 +1,7 @@
+2027.01.01.03
+- Restart the game once after this update (a reload of the UI is not enough): the addon has new files, and the game only finds new files at a start.
+- Tidied up the code: long files and functions are split by job. Nothing you see or do changes.
+
 2027.01.01.02
 - **You keep control after you pick a build.** The load checklist no longer holds the mouse cursor, so you can walk and use the armory right away, with no Esc. To click something on the checklist, press your cursor key first.
 - All pieces of gear go on at once (with LibFury 2027.01.01.01 or newer).
