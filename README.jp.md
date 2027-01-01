@@ -8,11 +8,13 @@
 
 *英語版READMEの機械翻訳です。内容が食い違う場合は英語の原文が優先されます。アドオンの表示はゲームクライアントの言語に従います。*
 
-**AI の利用について:** このアドオンのコードは、私の設計と指示に基づき、AI の支援を受けて書かれました。どのバージョンも公開前に自分のキャラクターでゲーム内でテストし、私が保守しています。
+**AIについて:** このアドオンのコードは、私の設計と指示にもとづき、AIの助けを借りて書きました。公開前にすべてのバージョンを自分のキャラクターでゲーム内テストしており、保守も私が行っています。
 
+<!-- md-only -->
 **武装の枠より多くのビルドを。**
 
 **ダウンロード:** [ESOUI の Fury's Armory Toolset](https://www.esoui.com/downloads/info5236.html)、または Minion で Fury's Armory Toolset を検索してください。
+<!-- /md-only -->
 
 ゲームの武装には枠が少ししかありません。Fury's Armory Toolset なら、好きなだけビルドを保存できます。
 
@@ -22,14 +24,14 @@
 
 **動画チュートリアル:** Fury's Armory Toolset は初めてですか？ 私の動画で使い方を見てください。[YouTube で見る](https://youtube.com/live/IZMRIGZ4n1k)（英語）。
 
-![メインウィンドウ](docs/images/main-window.png)
+![メインウィンドウ: 左にビルド、右に選んだビルドのアイコン](docs/images/main-window.png)
 
 ## 必要なもの
 
 小さなライブラリが3つ必要です。無料で、これがないとアドオンは読み込まれません。Minion でそれぞれを検索してインストールしてください。
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html)（バージョン43以降）。設定ページを作ります。
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.24.13以降）。すべての Fury アドオンが共有する見た目、ポップアップ、設定ウィンドウが入っています。
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.31.05以降)。Furyのアドオンすべてに共通の見た目、ポップアップ、設定ウィンドウが入っています。
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html)（3.1.6以降）、作者 votan、Sharlikran、Dack。LibFury が必要とします。
 
 このアドオンはキーボードとマウス用です。ゲームパッドモード向けには作られておらず、テストもしていません。
@@ -49,11 +51,11 @@
 - Fury's Armory Toolset がオフのときに `/farmory` と入力すると開きます。
 - **戻る**、**次へ**、**スキップ** は下にあります。**スキップ** はガイドを完全に終了し、X は今だけ閉じます。点をクリックすると、どのステップにも移動できます。
 - 勝手にオンになるものはありません。**（おすすめ）** と付いたスイッチは、多くのプレイヤーが使うものです。それもクリックするまでオフのままです。
-- 最初と最後のステップに、紹介動画のボタンがあります。
-- 最後のステップで、オンのものとオフのものがわかります。
+- 最初と最後のステップには、紹介動画のボタンがあります。
+- 最後のステップには、何がオンで何がオフかが表示されます。
 - もう一度見たいときは、Fury's Armory Toolset の設定 > **ここから開始**、または `/farmory start` と入力します。
 
-7のステップ:
+7つのステップ:
 
 1. **Fury's Armory Toolsetへようこそ**: ゲームの武装は枠が少ししかありません。このツールなら、好きなだけビルドを保存できます。
 2. **新しい2つの言葉**: ビルドには2つの部分があります。この2つの言葉を覚えれば、あとは簡単です。
@@ -132,6 +134,8 @@
 知っておくと便利:
 
 - **同じベース**: 読み込みはすぐに始まります。**別のベース**: その武装ビルドを読み込む（または呪いとムンダスのステップに従う）と、ベースが合った時点で残りが自動で始まります。
+- **装備が先**: バリエーションに新しく買うスキルがない場合、チャンピオンポイントとバーの設定がまだ進んでいる間に、装備がすべて一度に、すぐに着られます。
+- **操作はあなたの手に**: チェックリストはマウスカーソルを固定しないので、動作中も歩いたり武具庫を使ったりできます。チェックリストの何かをクリックするには、先にカーソルキーを押してください。
 - **即時切り替え**: バリエーションが取得済みのスキルだけを使う場合、変わるのはバーだけです。リスペックなし。試練のプルの合間に便利です。
 - **スキルを正確に**: リスペックが必要なときは、バリエーションのスキルがそのとおりに取られます。スキルポイントが足りないときはチェックリストが知らせます。
 - **能力値**: バリエーションが未使用のポイントを足すだけなら、リスペックも待ち時間もなく振られます。
@@ -281,8 +285,7 @@ ESO-Hub の文字列形式: Caro's Skill Point Saver（Irniben）と Combat Metr
 - `/farmory bases` ベース一覧を表示します。
 - `/farmory slots` 各武装の枠の中身を、「新しいベースとして保存」が見ているとおりにチャットに表示します。
 - `/farmory undo` 最後の読み込みを元に戻します。
-- `/farmory backup` 武装をバックアップします。`/farmory copy` と `/farmory copyfirst` でバックアップをテキストで表示します。
-- `/farmory first` 最初のバックアップを表示します。
+- `/farmory backup` は武具庫をバックアップします。`/farmory first` は一番最初のバックアップを表示します。`/farmory copy` と `/farmory copyfirst` は、バックアップをコピー用のテキストで表示します。
 - `/farmory fromarmory` 武装ビルドからバリエーションを作ります。
 - `/furyarmory` も同じ働きです。ほかのアドオンが `/farmory` を使っている場合に。
 
@@ -313,19 +316,24 @@ ZOS がビルド変更のほとんどを無料にしたとき、アイデアが�
 
 ## Fury のほかのアドオン
 
-- [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html): このPCのほかのアカウントをメインアカウントに合わせます: 設定、キー割り当て、アドオンの設定、ビルド。
-- [Fury's Character Toolset](https://www.esoui.com/downloads/info5078.html): 全キャラクターを1枚のボードに: スキルライン、クラフト、研究、デイリー依頼、所持金、装備。
-- [Fury's Command Center](https://www.esoui.com/downloads/info5131.html): すべての Fury アドオンのライブカウント（応募、銀行の警告、依頼、バッグの空きなど）を並べた小さなバーと、アドオンごとのカードが入ったウィンドウ1つ。
-- [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html): オフィサーのための道具箱: 銀行の警告、メンバーと非アクティブのレポート、トレーダーの週間合計、くじ引き、イベント参加登録、募集。
-- [Fury's Inventory Toolset](https://www.esoui.com/downloads/info5099.html): 持っているすべてのアイテムを1つのリストに。全キャラクター、銀行、家をまたいで、Excel への書き出し付き。
-- [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): 毎日のプレイを少し快適に: 解体時の「すべて選択」、正しい餌を教える釣りの当たり通知、キュー通知、身に着けているものすべてのロック。
-- [Fury's Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html): タンク向け: ターゲットが挑発されていないときの警告、タイマー付きの挑発リスト、メーター、上限に対するダメージ軽減のページ、保存できる戦闘ごとの詳しい内訳。
+- [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html): このPCのほかのアカウントをメインに合わせます。設定、キー割り当て、アドオンの設定、ビルド。
+- [Fury's Addon Test Bench](https://www.esoui.com/downloads/info5329-FurysAddonTestBench.html) (アルファ): アドオン作者と興味のある人向け。どのアドオンがエラーを出し、どれが時間を使っているか。
+- [Fury's Character Toolset](https://www.esoui.com/downloads/info5078.html): すべてのキャラクターを1つの画面に。スキルライン、クラフト、研究、デイリー依頼、所持金、装備。
+- [Fury's Command Center](https://www.esoui.com/downloads/info5131.html): Furyのアドオンすべての最新の数を示す小さな帯 (申請、銀行アラート、依頼、バッグの空きなど) と、それぞれのカードが並ぶウィンドウ。
+- [Fury's DPS Toolset](https://www.esoui.com/downloads/info5271-FurysDPSToolset.html) (ベータ): DPS向け。次のスキルを示すローテーションバー、戦闘ごとのローテーションの再生、最初に直すべきことを示す2枚のシート。
+- [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html): オフィサーの道具箱。銀行アラート、メンバーと非アクティブのレポート、ギルド商人の週間合計、抽選、イベントの参加登録、勧誘。
+- [Fury's Healer Toolset](https://www.esoui.com/downloads/info5265.html) (ベータ): ヒーラー向け。グループのバフをひと目で、グループが必要としていることのアラート、すべての戦闘と死亡の内訳。
+- [Fury's Inventory Toolset](https://www.esoui.com/downloads/info5099.html): 持っているすべてのアイテムを1つのリストに。全キャラクター、銀行、家をまたぎ、Excelへの書き出し付き。
+- [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): 小さな手助けが詰まったアドオン。代わりにやってくれる作業、ちょうどよい時のアラート、少ない確認ウィンドウ、独自のバーとウィンドウ、記憶するチャット。
+- [Fury's Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html): タンク向け。ターゲットが挑発されていないときの警告、タイマー付きの挑発リスト、メーター、上限と比べた軽減値、保存したすべての戦闘の詳しい内訳。
 
-すべて ESOUI と Minion で無料です。
+すべてESOUIとMinionで無料です。
 
+<!-- md-only -->
 ## ライセンス
 
 PolyForm Noncommercial 1.0.0。ソース: https://github.com/AlbertHoffpauir/FurysArmoryToolset
+<!-- /md-only -->
 
 ## Disclaimer
 
