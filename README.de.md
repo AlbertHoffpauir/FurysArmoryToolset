@@ -8,11 +8,13 @@
 
 *Maschinelle Übersetzung des englischen README. Bei Abweichungen gilt das englische Original. Das Addon zeigt seine Texte in der Sprache deines Spielclients.*
 
-**KI-Hinweis:** Der Code dieses Addons wurde mit Hilfe von KI nach meinen Entwürfen und Vorgaben geschrieben. Ich teste jede Version im Spiel mit meinen eigenen Charakteren, bevor sie erscheint, und ich pflege sie.
+**KI-Hinweis:** Der Code dieses Addons wurde mit Hilfe von KI geschrieben, nach meinen Entwürfen und Vorgaben. Ich teste jede Version im Spiel mit meinen eigenen Charakteren, bevor sie erscheint, und pflege es selbst.
 
+<!-- md-only -->
 **Mehr Zusammenstellungen, als das Arsenal Plätze hat.**
 
 **Download:** [Fury's Armory Toolset auf ESOUI](https://www.esoui.com/downloads/info5236.html), oder suche in Minion nach Fury's Armory Toolset.
+<!-- /md-only -->
 
 Das Arsenal des Spiels hat nur wenige Plätze. Mit Fury's Armory Toolset behältst du so viele Zusammenstellungen, wie du willst.
 
@@ -22,14 +24,14 @@ Und keine Gebühren für die Neuverteilung von Championpunkten\*: Speichere dein
 
 **Video-Anleitung:** Neu bei Fury's Armory Toolset? Sieh in meinem Video, wie es funktioniert. [Auf YouTube ansehen](https://youtube.com/live/IZMRIGZ4n1k) (Englisch).
 
-![Das Hauptfenster](docs/images/main-window.png)
+![Das Hauptfenster: links deine Builds, rechts der gewählte Build als Symbole](docs/images/main-window.png)
 
 ## Was du brauchst
 
 Du brauchst drei kleine Bibliotheken. Sie sind kostenlos, und ohne sie lädt das Addon nicht. Suche in Minion nach jeder einzelnen und installiere sie.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (Version 43 oder neuer). Sie erstellt die Einstellungsseite.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.24.13 oder neuer). Sie enthält den Look, die Fenster und Einstellungsfenster, die alle Fury-Addons teilen.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.31.05 oder neuer). Sie enthält das Aussehen, die Pop-ups und die Einstellungsfenster, die alle Fury-Addons teilen.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 oder neuer), von votan, Sharlikran und Dack. LibFury braucht sie.
 
 Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es weder gebaut noch getestet.
@@ -132,6 +134,8 @@ Ein guter Anfang: eine DPS-Variante und eine Handwerks-Variante (Handwerkspassiv
 Gut zu wissen:
 
 - **Gleiche Basis**: Das Laden beginnt sofort. **Andere Basis**: Lade ihre Arsenal-Zusammenstellung (oder folge den Schritten für Fluch und Mundus), und der Rest startet von selbst, sobald die Basis stimmt.
+- **Ausrüstung zuerst**: Wenn eine Variante keine neu gekauften Fertigkeiten braucht, wird ihre ganze Ausrüstung sofort auf einmal angelegt, während Championpunkte und Leisten noch gesetzt werden.
+- **Du behältst die Kontrolle**: Die Checkliste hält den Mauszeiger nicht fest, du kannst also laufen und das Arsenal benutzen, während sie arbeitet. Um etwas auf der Checkliste anzuklicken, drücke zuerst deine Mauszeiger-Taste.
 - **Sofortwechsel**: Nutzt eine Variante nur Fertigkeiten, die du schon gekauft hast, ändern sich nur deine Leisten. Keine Neuverteilung. Praktisch zwischen Pulls in Prüfungen.
 - **Genaue Fertigkeiten**: Wenn eine Neuverteilung nötig ist, bekommst du genau die Fertigkeiten der Variante. Die Checkliste sagt, wenn du nicht genug Fertigkeitspunkte hast.
 - **Attribute**: Wenn eine Variante nur deine nicht ausgegebenen Punkte hinzufügt, werden sie ohne Neuverteilung und ohne Wartezeit ausgegeben.
@@ -281,8 +285,7 @@ Seine gespeicherten Zusammenstellungen kommen beim ersten Mal von selbst herübe
 - `/farmory bases` zeigt die Basen-Liste.
 - `/farmory slots` sagt im Chat, was jeder Arsenal-Platz enthält, so wie Als neue Basis speichern es sieht.
 - `/farmory undo` macht das letzte Laden rückgängig.
-- `/farmory backup` sichert dein Arsenal. `/farmory copy` und `/farmory copyfirst` zeigen die Sicherungen als Text.
-- `/farmory first` zeigt deine allererste Sicherung.
+- `/farmory backup` sichert dein Arsenal. `/farmory first` zeigt deine allererste Sicherung. `/farmory copy` und `/farmory copyfirst` zeigen die Sicherungen als Text zum Kopieren.
 - `/farmory fromarmory` macht Varianten aus deinen Arsenal-Zusammenstellungen.
 - `/furyarmory` macht dasselbe, falls ein anderes Addon `/farmory` nutzt.
 
@@ -313,19 +316,24 @@ Beide sind großartige Addons. Wenn du mehr brauchst, als Fury's Armory Toolset 
 
 ## Mehr von Fury
 
-- [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html): Bring deine anderen Accounts auf diesem PC auf den Stand deines Hauptaccounts: Einstellungen, Tastenbelegung, Addon-Einstellungen und Builds.
-- [Fury's Character Toolset](https://www.esoui.com/downloads/info5078.html): Jeder Charakter auf einer Tafel: Fertigkeitslinien, Handwerk, Analyse, tägliche Schriebe, Geldbörse und Ausrüstung.
-- [Fury's Command Center](https://www.esoui.com/downloads/info5131.html): eine kleine Leiste mit Live-Zählern aus all deinen Fury-Addons (Bewerbungen, Bankwarnungen, Schriebe, Inventarplatz und mehr) und ein Fenster mit einer Karte für jedes.
-- [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html): Ein Werkzeugkasten für Offiziere: Bankwarnungen, Mitglieder- und Inaktivitätsberichte, Händler-Wochensummen, Verlosungen, Event-Anmeldungen und Anwerbung.
-- [Fury's Inventory Toolset](https://www.esoui.com/downloads/info5099.html): Jeder Gegenstand, den du besitzt, in einer Liste, über alle Charaktere, die Bank und deine Häuser, mit Export nach Excel.
-- [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): Kleine Annehmlichkeiten für jeden Tag: Alles auswählen beim Verwerten, ein Anbiss-Alarm beim Angeln mit dem richtigen Köder, ein Warteschlangen-Alarm und eine Sperre für alles, was du trägst.
-- [Fury's Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html): Für Tanks: eine Warnung, wenn dein Ziel nicht verspottet ist, eine Spott-Liste mit Timern, ein Messgerät, eine Seite mit deiner Schadensminderung gegen die Obergrenzen und eine vollständige Auswertung jedes Kampfes, die du speichern kannst.
+- [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html): Bringe deine anderen Konten auf diesem PC auf den Stand deines Hauptkontos: Einstellungen, Tastenbelegung, Addon-Einstellungen und Builds.
+- [Fury's Addon Test Bench](https://www.esoui.com/downloads/info5329-FurysAddonTestBench.html) (Alpha): für Addon-Autoren und Neugierige: welches Addon Fehler wirft und welches Zeit kostet.
+- [Fury's Character Toolset](https://www.esoui.com/downloads/info5078.html): jeder Charakter auf einer Tafel: Fertigkeitslinien, Handwerk, Forschung, tägliche Schriebe, Geldbeutel und Ausrüstung.
+- [Fury's Command Center](https://www.esoui.com/downloads/info5131.html): eine kleine Leiste mit Live-Zahlen aus all deinen Fury-Addons (Bewerbungen, Bankalarme, Schriebe, Taschenplatz und mehr) und ein Fenster mit einer Karte für jedes.
+- [Fury's DPS Toolset](https://www.esoui.com/downloads/info5271-FurysDPSToolset.html) (Beta): für Schadensausteiler: eine Rotationsleiste, die deine nächste Fähigkeit zeigt, eine Wiedergabe deiner Rotation nach jedem Kampf und zwei Blätter, die sagen, was zuerst zu verbessern ist.
+- [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html): ein Werkzeugkasten für Offiziere: Bankalarme, Mitglieder- und Inaktivitätsberichte, Wochensummen des Händlers, Verlosungen, Event-Anmeldungen und Anwerbung.
+- [Fury's Healer Toolset](https://www.esoui.com/downloads/info5265.html) (Beta): für Heiler: Gruppenbuffs auf einen Blick, Alarme für das, was die Gruppe braucht, und eine Auswertung jedes Kampfes und jedes Todes.
+- [Fury's Inventory Toolset](https://www.esoui.com/downloads/info5099.html): jeder Gegenstand, den du besitzt, in einer Liste, über alle deine Charaktere, die Bank und deine Häuser, mit Export nach Excel.
+- [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): ein Addon voller kleiner Helfer: Arbeiten, die dir abgenommen werden, Alarme zur rechten Zeit, weniger Pop-ups, eigene Leisten und Fenster und ein Chat mit Gedächtnis.
+- [Fury's Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html): für Tanks: eine Warnung, wenn dein Ziel nicht verspottet ist, eine Spottliste mit Timern, eine Anzeige, deine Schadensminderung gegenüber den Obergrenzen und eine vollständige Auswertung jedes gespeicherten Kampfes.
 
 Alle kostenlos auf ESOUI und in Minion.
 
+<!-- md-only -->
 ## Lizenz
 
 PolyForm Noncommercial 1.0.0. Quelle: https://github.com/AlbertHoffpauir/FurysArmoryToolset
+<!-- /md-only -->
 
 ## Disclaimer
 
