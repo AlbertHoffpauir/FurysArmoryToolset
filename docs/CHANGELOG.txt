@@ -1,3 +1,6 @@
+2027.01.01.05
+- A comment in the code changed. Nothing you see or do changes. A reload of the UI is enough.
+
 2027.01.01.04
 - The Saved column is wider, so a date from last year shows its whole year. A reload of the UI is enough.
 

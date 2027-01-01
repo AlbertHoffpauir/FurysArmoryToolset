@@ -1,11 +1,10 @@
 -- Fury's Armory Toolset.
 -- Folder, saved data (FurysArmory_SV), globals and /farmory stay the same, so nobody loses anything.
--- This addon's code was written with the assistance of an AI coding assistant (Claude by
--- Anthropic), working from my designs and instructions. License: PolyForm Noncommercial 1.0.0.
+-- License: PolyForm Noncommercial 1.0.0.
 
 FurysArmory = {
     name    = "FurysArmory",
-    version = "2027.01.01.04",
+    version = "2027.01.01.05",
 }
 local A = FurysArmory
 local sv
