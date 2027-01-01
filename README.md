@@ -29,7 +29,7 @@ And no champion point respec fees\*: save your bases with no champion points spe
 You need three small libraries. They are free, and the addon won't load without them. In Minion, search for each one and install it.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 or newer). It makes the settings page.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.24.13 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.31.05 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
 - [LibAsync](https://www.esoui.com/downloads/info2125-LibAsync.html) (3.1.6 or newer), by votan, Sharlikran and Dack. LibFury needs it.
 
 The addon is made for keyboard and mouse. It is not built or tested for gamepad mode.
@@ -132,6 +132,8 @@ A good start: one DPS variation and one Crafting variation (crafting passives on
 Good to know:
 
 - **Same base**: the load starts at once. **Other base**: load its armory build (or follow the curse and mundus steps), and the rest starts by itself as soon as the base is right.
+- **Gear first**: when a variation needs no new skills bought, all its gear goes on at once, right away, while champion points and bars are still being set.
+- **You keep control**: the checklist does not hold the mouse cursor, so you can walk and use the armory while it works. To click something on the checklist, press your cursor key first.
 - **Instant swaps**: if a variation only uses skills you already bought, only your bars change. No respec. Handy between trial pulls.
 - **Exact skills**: when a respec is needed, you get exactly the variation's skills. The checklist says when you don't have enough skill points.
 - **Attributes**: when a variation only adds your unspent points, they are spent with no respec and no wait.
@@ -313,12 +315,15 @@ Both are great addons. If you need more than Fury's Armory Toolset offers, start
 ## More from Fury
 
 - [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html): make your other accounts on this PC match your main one: settings, keybinds, addon settings and builds.
+- [Fury's Addon Test Bench](https://www.esoui.com/downloads/info5329-FurysAddonTestBench.html) (alpha): for addon authors and the curious: which addon throws errors, and which one costs time.
 - [Fury's Character Toolset](https://www.esoui.com/downloads/info5078.html): every character on one board: skill lines, crafting, research, daily writs, wallet and gear.
 - [Fury's Command Center](https://www.esoui.com/downloads/info5131.html): a small strip of live counts from all your Fury addons (applications, bank alerts, writs, bag space and more), and one window with a card for each.
+- [Fury's DPS Toolset](https://www.esoui.com/downloads/info5271-FurysDPSToolset.html) (beta): for damage dealers: a rotation bar that shows your next skill, a replay of your rotation after each fight, and two sheets that say what to fix first.
 - [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html): an officer's toolkit: bank alerts, member and inactivity reports, trader week totals, raffles, event sign-ups and recruiting.
+- [Fury's Healer Toolset](https://www.esoui.com/downloads/info5265.html) (beta): for healers: group buffs at a glance, alerts for what the group needs, and a breakdown of every fight and death.
 - [Fury's Inventory Toolset](https://www.esoui.com/downloads/info5099.html): every item you own in one list, across all your characters, the bank and your houses, with export to Excel.
-- [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): small comforts for everyday play: Select all when you deconstruct, a fishing bite alert with the right bait, a queue alert and a lock for everything you wear.
-- [Fury's Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html): for tanks: a warning when your target isn't taunted, a taunt list with timers, a meter, a page with your mitigation against the caps, and a full breakdown of every fight you can save.
+- [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): one addon full of small helpers: chores done for you, alerts in time, fewer pop-ups, bars and windows of your own, and a chat with a memory.
+- [Fury's Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html): for tanks: a warning when your target isn't taunted, a taunt list with timers, a meter, your mitigation against the caps, and a full breakdown of every fight you save.
 
 All free on ESOUI and in Minion.
 
