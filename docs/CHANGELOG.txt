@@ -1,3 +1,10 @@
+2027.01.01.02
+- **You keep control after you pick a build.** The load checklist no longer holds the mouse cursor, so you can walk and use the armory right away, with no Esc. To click something on the checklist, press your cursor key first.
+- All pieces of gear go on at once (with LibFury 2027.01.01.01 or newer).
+- After the armory loads your base, the rest of the build starts sooner.
+- When you open your bank or a house storage box for a build that waits for its gear, the gear starts moving sooner.
+- A reload of the UI is enough.
+
 2027.01.01.01
 - **Changing builds is faster.** When a build needs no new skills bought, your gear now goes on right away instead of after the champion points and the bars are answered, and a load that buys skills ends a little sooner. What a load changes is the same as before.
 - Fix: a build's ultimate could stay off your bar when you loaded it with Cryptcanon Vestments on and nothing else to buy. The bar is now set once more after the vestments are off.

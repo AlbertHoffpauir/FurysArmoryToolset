@@ -592,7 +592,7 @@ function A.ShowChecklist(id)
     A.HideWalkthrough()
     A.walkBack = nil   -- a load is starting; Start here stays away
     A.HideSetup()
-    A.CloseWindowKeepMouse()
+    A.CloseWindowFree()
     A.HideBankSide()
     A.HideSetWindows()
     A.HideCopy()

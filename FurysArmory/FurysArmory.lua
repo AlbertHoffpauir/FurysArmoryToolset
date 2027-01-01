@@ -5,7 +5,7 @@
 
 FurysArmory = {
     name    = "FurysArmory",
-    version = "2027.01.01.01",
+    version = "2027.01.01.02",
 }
 local A = FurysArmory
 local sv
@@ -131,6 +131,8 @@ function A.Listen(on)
                 local armoryName = zo_strformat("<<1>>", GetArmoryBuildName(buildIndex))
                 A.Char().lastArmory = armoryName
                 A.RefreshWindow()
+                -- a load that waits for this base goes on as soon as the game shows it
+                zo_callLater(function() A.RefreshChecklist(true) end, 300)
                 -- The armory can't tell an addon which passives a build bought, but once you load it
                 -- they are on you. A few seconds later every passive is copied: the variation made
                 -- from this build becomes a full one.

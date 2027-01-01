@@ -137,7 +137,7 @@ the points spent there were missing at the end of the tree.
 
 ## LoadGear.lua
 
-Putting pieces on (one a frame) is LibFury.Gear.EquipAll since 2026.12.31.01.
+Putting pieces on (all at once since LibFury 2027.01.01.01) is LibFury.Gear.EquipAll since 2026.12.31.01.
 
 Above `local function GearPass(second)`:
 
